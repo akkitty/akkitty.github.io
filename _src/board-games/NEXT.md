@@ -34,6 +34,27 @@ Not tested: two-finger pinch (the DevTools tools can't send multi-touch; test on
 Open points for the user: all 200 bubbles are tab stops (keyboard users tab 200 times to get past the map);
 on desktop the map is taller than an 800 px screen; an open pop-up covers the zoom buttons on mobile.
 
+## Section 5 (Catan), built 2026-11-29
+- `Catan.svelte`: the user's paragraph (paper card), a `<Todo>` for the stats (user decides), then the
+  question screen: the user's question line, a floating 3D Catan box (Three.js 0.187.0, pinned) and the 4
+  categories around it (desktop) or as full-width stacked buttons under it (phone).
+- Picking one: the other 3 go away, the pick stays (on desktop it slides under the box) with a dashed
+  "thread" below it. Clicking the pick again, or "Change", undoes it.
+- **Hand-off to section 6:** `story.preferences` = `[pick]` (ids in `src/lib/catan/categories.js`:
+  mechanics, themes, complexity, length); `[]` after undo. The Flowchart should start from `preferences[0]`.
+- 3D: `src/lib/catan/CatanBox.svelte` + `box3d.js`. Three.js is dynamically imported one screen before the
+  section (not in the opening's bundle); renders only while on screen and while the tab is visible; pixel
+  ratio capped at 2; sideways drag spins it (`touch-action: pan-y`, so one finger still scrolls).
+  Reduced motion: a still 3/4 view (front + right side). No WebGL: the flat front photo.
+- Photos: the user's 6 photos → `scripts/process_catan_box.py <photos_dir>` → `static/images/catan/*.webp`
+  (cropped to the box, resized, no metadata, 276 KB total). Box proportions from the photos: width 0.80,
+  depth 0.26 of the height (matches the real box, about 29.6 × 23.4 × 7.4 cm). Originals are not in git.
+- Checked at 360×740 (touch), 1280×800 and with reduced motion: renders, rotates, all 4 picks and undo work,
+  live region announces, no sideways scroll, no console errors; `npm run build` compiles (Vite warns that the
+  lazy Three.js chunk is over 500 kB; it only loads near section 5).
+- Still TODO: Catan stats; final question wording (both the paragraph and the question line show for now);
+  the "Catan enlarges" hand-off from section 4 (the box could be the target).
+
 ## Next steps, in order
 1. ~~Check the combined page at 360 px and desktop~~ (done, see above; original checklist kept for re-checks).
    Run `npm run dev`, open the page in Chrome (DevTools device mode 360×740, touch on, and 1280×800), scroll
@@ -89,7 +110,14 @@ on desktop the map is taller than an 800 px screen; an open pop-up covers the zo
 - Opening: the right-hand friend (who says the catan line) is green, the left one red.
 - Title: the shake style (per-letter jitter plus a red/teal glitch every 3 s); system fonts; provisional tokens.
 - Overchoice: each text block is its own scroll step.
-- Catan question: four toggle buttons that record picks in order.
+- Catan (section 5): the category icons (cog, hills under a sun, dial, hourglass; placeholders in
+  `src/lib/catan/CategoryIcon.svelte`); the "Change" button label; the live-region sentences ("You picked
+  …", "Pick cleared. Choose a category.") and the screen-reader description of the box (`UI` in
+  `Catan.svelte`); the dashed thread under the pick; the pick turning Catan red; the options' slight tilts.
+- Catan box animation: slow spin (about 20 s a turn), gentle bob and wobble, drag to spin with a short
+  coast; the still 3/4 angle under reduced motion; the lighting; the flat photo tilted −3° while loading.
+- Catan box photos: crops trim the lid rim and the strip of the bottom tray beside the "top" and "right"
+  photos; the top and bottom faces are turned so their lettering reads upright from the front.
 
 - Hand-offs (`src/lib/handoff.js`): after the opening ends, scrolling fades the opening picture out while the
   title grows from the last line's spot; the line and title cross-fade. "Catan" then cross-fades into a red
