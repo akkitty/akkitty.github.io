@@ -1,201 +1,201 @@
-rank,game,main_theme,sub_theme
-1,Pandemic,horror,nature
-2,Carcassonne,nature,history
-3,Catan,economic,nature
-4,7 Wonders,art,history
-5,Dominion,history,economic
-6,Ticket to Ride,history,economic
-7,Codenames,party,war
-8,Terraforming Mars,scifi,nature
-9,7 Wonders Duel,art,history
-10,Agricola,nature,history
-11,Puerto Rico,economic,history
-12,Small World,fantasy,war
-13,Splendor,economic,history
-14,Scythe,war,scifi
-15,Ticket to Ride: Europe,history,economic
-16,Azul,art,history
-17,King of Tokyo,scifi,horror
-18,Love Letter,party,history
-19,Power Grid,economic,history
-20,Wingspan,nature,art
-21,Dixit,art,party
-22,Patchwork,art,history
-23,The Castles of Burgundy,economic,history
-24,Citadels,party,history
-25,Race for the Galaxy,scifi,economic
-26,Lords of Waterdeep,fantasy,economic
-27,Gloomhaven,fantasy,war
-28,Stone Age,history,nature
-29,Pandemic Legacy: Season 1,horror,scifi
-30,Twilight Struggle,war,history
-31,Terra Mystica,fantasy,nature
-32,Hanabi,party,art
-33,Dead of Winter: A Crossroads Game,horror,war
-34,Jaipur,economic,history
-35,Bohnanza,nature,economic
-36,Lost Cities,nature,history
-37,Star Realms,scifi,war
-38,Takenoko,nature,fantasy
-39,Sushi Go!,party,economic
-40,Arkham Horror,horror,fantasy
-41,The Resistance,party,war
-42,Blood Rage,war,fantasy
-43,Robinson Crusoe: Adventures on the Cursed Island,nature,fantasy
-44,Kingdomino,history,nature
-45,Mysterium,horror,party
-46,Five Tribes,fantasy,history
-47,Magic: The Gathering,fantasy,scifi
-48,Viticulture Essential Edition,nature,economic
-49,Battlestar Galactica: The Board Game,scifi,war
-50,Tzolk'in: The Mayan Calendar,history,nature
-51,Great Western Trail,nature,economic
-52,Arkham Horror: The Card Game,horror,fantasy
-53,Clank!: A Deck-Building Adventure,fantasy,economic
-54,Hive,nature,fantasy
-55,Spirit Island,fantasy,nature
-56,Eldritch Horror,horror,fantasy
-57,Sheriff of Nottingham,party,history
-58,Concordia,history,economic
-59,Santorini,fantasy,history
-60,Dominion: Intrigue,history,economic
-61,Galaxy Trucker,scifi,economic
-62,Root,nature,war
-63,Chess,war,history
-64,A Game of Thrones: The Board Game (Second Edition),fantasy,war
-65,Alhambra,art,history
-66,Sagrada,art,history
-67,Caverna: The Cave Farmers,nature,fantasy
-68,Mage Knight Board Game,fantasy,war
-69,The Quacks of Quedlinburg,fantasy,history
-70,Cosmic Encounter,scifi,fantasy
-71,The Resistance: Avalon,fantasy,party
-72,Mansions of Madness: Second Edition,horror,fantasy
-73,Roll for the Galaxy,scifi,economic
-74,Everdell,nature,fantasy
-75,Le Havre,economic,history
-76,Android: Netrunner,scifi,war
-77,Caylus,history,economic
-78,Forbidden Desert,nature,scifi
-79,Istanbul,economic,history
-80,Eclipse,scifi,war
-81,Memoir '44,war,history
-82,Colt Express,party,history
-83,Tigris & Euphrates,war,history
-84,Shadows over Camelot,fantasy,horror
-85,For Sale,economic,party
-86,Sushi Go Party!,party,economic
-87,Through the Ages: A New Story of Civilization,history,economic
-88,Star Wars: Rebellion,scifi,war
-89,T.I.M.E Stories,scifi,history
-90,Brass: Birmingham,economic,history
-91,El Grande,war,history
-92,Orléans,history,economic
-93,The Crew: The Quest for Planet Nine,scifi,party
-94,Star Wars: X-Wing Miniatures Game,scifi,war
-95,Descent: Journeys in the Dark (Second Edition),fantasy,horror
-96,Castles of Mad King Ludwig,art,economic
-97,One Night Ultimate Werewolf,party,horror
-98,RoboRally,scifi,war
-99,San Juan,history,economic
-100,Suburbia,economic,history
-101,Imperial Settlers,fantasy,economic
-102,Survive: Escape from Atlantis!,fantasy,nature
-103,Seasons,fantasy,nature
-104,Flash Point: Fire Rescue,nature,war
-105,Isle of Skye: From Chieftain to King,nature,history
-106,The Lord of the Rings: The Card Game,fantasy,war
-107,No Thanks!,party,economic
-108,The Voyages of Marco Polo,history,economic
-109,Star Wars: Imperial Assault,scifi,war
-110,Village,history,economic
-111,Welcome To...,economic,history
-112,Brass: Lancashire,economic,history
-113,Legendary: A Marvel Deck Building Game,scifi,fantasy
-114,Secret Hitler,party,history
-115,Architects of the West Kingdom,history,economic
-116,Century: Spice Road,economic,history
-117,Troyes,history,economic
-118,Keyflower,economic,nature
-119,Ghost Stories,horror,fantasy
-120,A Feast for Odin,history,fantasy
-121,Ra,history,fantasy
-122,Alchemists,fantasy,history
-123,Gaia Project,scifi,nature
-124,Cyclades,fantasy,history
-125,Dominant Species,nature,history
-126,Kingsburg,fantasy,war
-127,Acquire,economic,party
-128,Thurn and Taxis,economic,history
-129,The 7th Continent,nature,fantasy
-130,Photosynthesis,nature,economic
-131,Twilight Imperium: Third Edition,scifi,war
-132,Tikal,history,nature
-133,Codenames: Pictures,party,art
-134,Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases,horror,history
-135,Through the Ages: A Story of Civilization,history,economic
-136,Raiders of the North Sea,war,history
-137,Modern Art,art,economic
-138,Dixit: Odyssey,party,art
-139,Friday,nature,fantasy
-140,Deception: Murder in Hong Kong,party,horror
-141,Mice and Mystics,fantasy,nature
-142,Rising Sun,war,fantasy
-143,Captain Sonar,war,history
-144,Nemesis,horror,scifi
-145,Kemet,war,history
-146,That's Pretty Clever!,party,economic
-147,Tiny Epic Galaxies,scifi,war
-148,Onitama,war,history
-149,The Pillars of the Earth,history,economic
-150,Chronicles of Crime,horror,history
-151,Dice Forge,fantasy,economic
-152,Targi,economic,nature
-153,Clans of Caledonia,economic,history
-154,Codenames: Duet,party,war
-155,Skull,party,war
-156,Legends of Andor,fantasy,war
-157,Battle Line,war,fantasy
-158,Ingenious,economic,party
-159,Cartographers,art,fantasy
-160,Biblios,art,economic
-161,Russian Railroads,history,economic
-162,Twilight Imperium: Fourth Edition,scifi,war
-163,Innovation,history,economic
-164,Trajan,history,economic
-165,Go,war,history
-166,Roll Player,fantasy,economic
-167,Lost Ruins of Arnak,fantasy,history
-168,War of the Ring: Second Edition,fantasy,war
-169,Food Chain Magnate,economic,history
-170,Samurai,war,history
-171,Sentinels of the Multiverse,scifi,fantasy
-172,Just One,party,art
-173,Space Alert,scifi,war
-174,Potion Explosion,fantasy,party
-175,The Quest for El Dorado,history,fantasy
-176,Gloomhaven: Jaws of the Lion,fantasy,war
-177,Mechs vs. Minions,scifi,war
-178,Saint Petersburg,economic,history
-179,Teotihuacan: City of Gods,history,economic
-180,Arboretum,nature,art
-181,Sid Meier's Civilization: The Board Game,war,history
-182,The Princes of Florence,art,history
-183,Chaos in the Old World,war,fantasy
-184,Grand Austria Hotel,history,economic
-185,Champions of Midgard,fantasy,history
-186,Alien Frontiers,scifi,economic
-187,Inis,war,fantasy
-188,Letters from Whitechapel,horror,history
-189,Port Royal,economic,history
-190,Decrypto,party,war
-191,Telestrations,party,art
-192,Tapestry,economic,history
-193,Lewis & Clark: The Expedition,nature,history
-194,Tichu,party,history
-195,Harry Potter: Hogwarts Battle,fantasy,war
-196,Above and Below,fantasy,nature
-197,Neuroshima Hex! 3.0,scifi,war
-198,Bärenpark,nature,economic
-199,Hero Realms,fantasy,war
-200,Flamme Rouge,nature,history
+rank,game,main_theme,sub_theme,description,bgg_id,bgg_url,link_checked
+1,Pandemic,horror,nature,Cooperative game where disease specialists race around the world to treat outbreaks and cure four plagues before they spread.,30549,https://boardgamegeek.com/boardgame/30549/pandemic,yes
+2,Carcassonne,nature,history,"Players draw and place landscape tiles to build a medieval French countryside, scoring cities, roads, monasteries and fields with their meeples.",822,https://boardgamegeek.com/boardgame/822/carcassonne,yes
+3,Catan,economic,nature,"Settlers gather and trade resources like wood, brick and grain to build roads, settlements and cities on a modular island.",13,https://boardgamegeek.com/boardgame/13/catan,yes
+4,7 Wonders,art,history,"Players draft cards over three ages to grow an ancient civilisation, balancing resources, military, science and a great wonder.",68448,https://boardgamegeek.com/boardgame/68448/7-wonders,yes
+5,Dominion,history,economic,The original deck-building game: start with a tiny deck of copper and estates and buy cards to grow a kingdom.,36218,https://boardgamegeek.com/boardgame/36218/dominion,yes
+6,Ticket to Ride,history,economic,Players collect coloured train cards to claim railway routes across North America and connect destination cities.,9209,https://boardgamegeek.com/boardgame/9209/ticket-to-ride,yes
+7,Codenames,party,war,"Two teams of spies race to find their agents on a grid of words, guided by one-word clues from their spymaster.",178900,https://boardgamegeek.com/boardgame/178900/codenames,yes
+8,Terraforming Mars,scifi,nature,"Corporations compete to make Mars habitable by raising temperature and oxygen and placing oceans, cities and greenery using project cards.",167791,https://boardgamegeek.com/boardgame/167791/terraforming-mars,yes
+9,7 Wonders Duel,art,history,A two-player version of 7 Wonders where players draft from a shared card layout and can win by military or science.,173346,https://boardgamegeek.com/boardgame/173346/7-wonders-duel,yes
+10,Agricola,nature,history,"Farming worker-placement game where you grow a family, plough fields, raise animals and expand your hut while feeding everyone each harvest.",31260,https://boardgamegeek.com/boardgame/31260/agricola,yes
+11,Puerto Rico,economic,history,"Colonial governors pick roles each round to plant crops, build buildings, produce goods and ship them back to Europe for points.",3076,https://boardgamegeek.com/boardgame/3076/puerto-rico,yes
+12,Small World,fantasy,war,"Fantasy races in random combinations conquer regions of a crowded map, then go into decline so a fresh race can take over.",40692,https://boardgamegeek.com/boardgame/40692/small-world,yes
+13,Splendor,economic,history,Renaissance gem merchants collect gem chips to buy development cards that give permanent discounts and attract noble patrons.,148228,https://boardgamegeek.com/boardgame/148228/splendor,yes
+14,Scythe,war,scifi,"In an alternate-history 1920s Eastern Europe, factions with giant mechs expand territory, produce resources and build an economic engine.",169786,https://boardgamegeek.com/boardgame/169786/scythe,yes
+15,Ticket to Ride: Europe,history,economic,"The European edition of Ticket to Ride, adding tunnels, ferries and train stations to the route-building formula.",14996,https://boardgamegeek.com/boardgame/14996/ticket-to-ride-europe,yes
+16,Azul,art,history,"Players draft colourful tiles from shared factory displays to decorate a Portuguese palace wall, losing points for tiles they waste.",230802,https://boardgamegeek.com/boardgame/230802/azul,yes
+17,King of Tokyo,scifi,horror,"Giant monsters roll dice to heal, power up and smash each other while fighting to control Tokyo.",70323,https://boardgamegeek.com/boardgame/70323/king-of-tokyo,yes
+18,Love Letter,party,history,A tiny 16-card deduction game where suitors use characters at court to get their letter delivered to the princess.,129622,https://boardgamegeek.com/boardgame/129622/love-letter,yes
+19,Power Grid,economic,history,"Players bid on power plants, buy fuel from a shifting market and expand an electrical network across cities.",2651,https://boardgamegeek.com/boardgame/2651/power-grid,yes
+20,Wingspan,nature,art,"Bird enthusiasts attract birds to wildlife habitats, chaining their abilities to lay eggs, gather food and score points.",266192,https://boardgamegeek.com/boardgame/266192/wingspan,yes
+21,Dixit,art,party,A storyteller gives a clue for one of their surreal illustrated cards and others try to guess it from a shuffled set.,39856,https://boardgamegeek.com/boardgame/39856/dixit,yes
+22,Patchwork,art,history,Two players buy oddly shaped fabric patches with buttons and time to build the best quilt on their board.,163412,https://boardgamegeek.com/boardgame/163412/patchwork,yes
+23,The Castles of Burgundy,economic,history,"Medieval aristocrats use dice to place settlements, castles, mines and ships to develop their region of Burgundy.",84876,https://boardgamegeek.com/boardgame/84876/the-castles-of-burgundy,yes
+24,Citadels,party,history,"Players secretly choose characters like the Assassin, Thief and Architect each round to collect gold and build a city.",478,https://boardgamegeek.com/boardgame/478/citadels,yes
+25,Race for the Galaxy,scifi,economic,"Players build galactic empires with cards representing worlds and technologies, secretly choosing which phases happen each round.",28143,https://boardgamegeek.com/boardgame/28143/race-for-the-galaxy,yes
+26,Lords of Waterdeep,fantasy,economic,"Lords secretly control the fantasy city of Waterdeep, hiring adventurers to complete quests through worker placement.",110327,https://boardgamegeek.com/boardgame/110327/lords-of-waterdeep,yes
+27,Gloomhaven,fantasy,war,A campaign dungeon crawler where adventurers fight monsters with card-driven tactical combat across a branching story.,174430,https://boardgamegeek.com/boardgame/174430/gloomhaven,yes
+28,Stone Age,history,nature,"Prehistoric tribes place workers to hunt, gather resources, make tools and build huts, with dice rolls deciding their success.",34635,https://boardgamegeek.com/boardgame/34635/stone-age,yes
+29,Pandemic Legacy: Season 1,horror,scifi,"A cooperative Pandemic campaign played over a year of sessions, where the board and rules change permanently as the story unfolds.",161936,https://boardgamegeek.com/boardgame/161936/pandemic-legacy-season-1,yes
+30,Twilight Struggle,war,history,The United States and Soviet Union battle for global influence across the Cold War using historical event cards.,12333,https://boardgamegeek.com/boardgame/12333/twilight-struggle,yes
+31,Terra Mystica,fantasy,nature,"Fantasy factions terraform the landscape to their home terrain and build structures, with neighbours sharing power when they expand.",120677,https://boardgamegeek.com/boardgame/120677/terra-mystica,yes
+32,Hanabi,party,art,A cooperative card game where players hold their cards facing outward and give limited clues to build a fireworks display.,98778,https://boardgamegeek.com/boardgame/98778/hanabi,yes
+33,Dead of Winter: A Crossroads Game,horror,war,"Survivors of a zombie apocalypse work together in a colony, but one player may secretly have their own traitorous goal.",150376,https://boardgamegeek.com/boardgame/150376/dead-of-winter-a-crossroads-game,yes
+34,Jaipur,economic,history,A two-player card game where rival merchants in Jaipur trade goods and camels to earn the most rupees.,54043,https://boardgamegeek.com/boardgame/54043/jaipur,yes
+35,Bohnanza,nature,economic,"Bean farmers plant and harvest beans in fields, with heavy trading since players cannot rearrange the cards in their hand.",11,https://boardgamegeek.com/boardgame/11/bohnanza,yes
+36,Lost Cities,nature,history,"A two-player card game where explorers fund expeditions to five lost cities, playing cards in ascending order to profit.",50,https://boardgamegeek.com/boardgame/50/lost-cities,yes
+37,Star Realms,scifi,war,A fast two-player deck-building game of space combat where you buy ships and bases to destroy your opponent.,147020,https://boardgamegeek.com/boardgame/147020/star-realms,yes
+38,Takenoko,nature,fantasy,"Players tend a bamboo garden for the Japanese emperor, irrigating plots and managing a hungry panda and gardener.",70919,https://boardgamegeek.com/boardgame/70919/takenoko,yes
+39,Sushi Go!,party,economic,"Players pass hands of sushi cards around the table, picking dishes to score the best combinations.",133473,https://boardgamegeek.com/boardgame/133473/sushi-go,yes
+40,Arkham Horror,horror,fantasy,Investigators in 1920s Arkham explore the town and close gates to other worlds before an Ancient One awakens.,15987,https://boardgamegeek.com/boardgame/15987/arkham-horror,yes
+41,The Resistance,party,war,A hidden-role game where resistance fighters try to complete missions while secret spies among them sabotage the effort.,41114,https://boardgamegeek.com/boardgame/41114/the-resistance,yes
+42,Blood Rage,war,fantasy,"Viking clans fight for glory as Ragnarök approaches, drafting upgrade cards and battling over the provinces of a doomed world.",170216,https://boardgamegeek.com/boardgame/170216/blood-rage,yes
+43,Robinson Crusoe: Adventures on the Cursed Island,nature,fantasy,"Shipwreck survivors cooperate to build shelter, gather food and complete a scenario objective on a dangerous island.",121921,https://boardgamegeek.com/boardgame/121921/robinson-crusoe-adventures-on-the-cursed-island,yes
+44,Kingdomino,history,nature,"A quick tile-laying game where players build a 5x5 kingdom of domino-like land tiles, scoring connected terrain.",204583,https://boardgamegeek.com/boardgame/204583/kingdomino,yes
+45,Mysterium,horror,party,A cooperative deduction game where a ghost sends illustrated vision cards to mediums who must solve its murder.,181304,https://boardgamegeek.com/boardgame/181304/mysterium,yes
+46,Five Tribes,fantasy,history,"Players move tribes of meeples around a mosaic of tiles in the Sultanate of Naqala, using them to claim land and summon djinns.",157354,https://boardgamegeek.com/boardgame/157354/five-tribes-the-djinns-of-naqala,yes
+47,Magic: The Gathering,fantasy,scifi,"The original collectible card game, where planeswalkers cast spells and summon creatures from customised decks to defeat an opponent.",463,https://boardgamegeek.com/boardgame/463/magic-the-gathering,yes
+48,Viticulture Essential Edition,nature,economic,"Players run a Tuscan vineyard, using workers to plant vines, make wine, fill orders and host visitors through the seasons.",183394,https://boardgamegeek.com/boardgame/183394/viticulture-essential-edition,yes
+49,Battlestar Galactica: The Board Game,scifi,war,Humans flee the Cylons in a cooperative game where one or more players may secretly be Cylon traitors.,37111,https://boardgamegeek.com/boardgame/37111/battlestar-galactica-the-board-game,yes
+50,Tzolk'in: The Mayan Calendar,history,nature,"Mayan tribes place workers on rotating calendar gears, where waiting longer on a gear unlocks better actions.",126163,https://boardgamegeek.com/boardgame/126163/tzolkin-the-mayan-calendar,yes
+51,Great Western Trail,nature,economic,"Ranchers drive cattle from Texas to Kansas City, upgrading their herd and the trail along the way.",193738,https://boardgamegeek.com/boardgame/193738/great-western-trail,yes
+52,Arkham Horror: The Card Game,horror,fantasy,A cooperative living card game where investigators build decks and work through a horror campaign in a Lovecraftian world.,205637,https://boardgamegeek.com/boardgame/205637/arkham-horror-the-card-game,yes
+53,Clank!: A Deck-Building Adventure,fantasy,economic,"Thieves build decks to sneak into a dragon's lair, steal treasure and escape before the noise wakes the dragon.",201808,https://boardgamegeek.com/boardgame/201808/clank-a-deck-building-adventure,yes
+54,Hive,nature,fantasy,"A two-player abstract game with insect pieces and no board, where you try to surround the opponent's queen bee.",2655,https://boardgamegeek.com/boardgame/2655/hive,yes
+55,Spirit Island,fantasy,nature,"Spirits of a colonised island work together to drive off invaders, growing their powers and help from local islanders.",162886,https://boardgamegeek.com/boardgame/162886/spirit-island,yes
+56,Eldritch Horror,horror,fantasy,Investigators travel the globe to solve mysteries and stop an Ancient One from awakening in a cooperative Lovecraftian adventure.,146021,https://boardgamegeek.com/boardgame/146021/eldritch-horror,yes
+57,Sheriff of Nottingham,party,history,"Merchants try to smuggle contraband past a rotating Sheriff, who inspects bags and may be bribed.",157969,https://boardgamegeek.com/boardgame/157969/sheriff-of-nottingham,yes
+58,Concordia,history,economic,"Traders expand across the Roman Empire with colonists and trade goods, using cards that also set their final scoring.",124361,https://boardgamegeek.com/boardgame/124361/concordia,yes
+59,Santorini,fantasy,history,"Players build towers on a Greek island with workers who have godly powers, trying to climb to the third level first.",194655,https://boardgamegeek.com/boardgame/194655/santorini,yes
+60,Dominion: Intrigue,history,economic,"A standalone Dominion set adding cards with choices, attacks and victory cards that double as action cards.",40834,https://boardgamegeek.com/boardgame/40834/dominion-intrigue,yes
+61,Galaxy Trucker,scifi,economic,"Players race to build a spaceship from sewer-pipe tiles, then fly it through an adventure deck of meteors, pirates and smugglers.",31481,https://boardgamegeek.com/boardgame/31481/galaxy-trucker,yes
+62,Root,nature,war,"Woodland factions with very different rules and goals fight for control of a forest, from industrial cats to rebel woodland creatures.",237182,https://boardgamegeek.com/boardgame/237182/root,yes
+63,Chess,war,history,"The classic two-player strategy game of kings, queens and pawns played on an 8x8 board.",171,https://boardgamegeek.com/boardgame/171/chess,yes
+64,A Game of Thrones: The Board Game (Second Edition),fantasy,war,"The great houses of Westeros fight for the Iron Throne, using diplomacy and hidden orders to take control of the land.",103343,https://boardgamegeek.com/boardgame/103343/a-game-of-thrones-the-board-game-second-edition,yes
+65,Alhambra,art,history,Builders buy buildings for the Alhambra palace with four currencies and score by having the most of each building type.,6249,https://boardgamegeek.com/boardgame/6249/alhambra,yes
+66,Sagrada,art,history,"Players draft coloured dice to build a stained-glass window, following placement rules for colour and shade.",199561,https://boardgamegeek.com/boardgame/199561/sagrada,yes
+67,Caverna: The Cave Farmers,nature,fantasy,"Dwarven families excavate caves, mine for ore, farm the forest, raise animals and arm themselves for adventures.",102794,https://boardgamegeek.com/boardgame/102794/caverna-the-cave-farmers,yes
+68,Mage Knight Board Game,fantasy,war,"A solo or cooperative fantasy adventure where you play a Mage Knight conquering a land, with card-driven exploration and combat.",96848,https://boardgamegeek.com/boardgame/96848/mage-knight-board-game,yes
+69,The Quacks of Quedlinburg,fantasy,history,"Quack doctors draw ingredients from a bag to brew potions, pushing their luck before the cauldron explodes.",244521,https://boardgamegeek.com/boardgame/244521/quacks,yes
+70,Cosmic Encounter,scifi,fantasy,"Alien races with unique powers negotiate, ally and fight to establish colonies across the galaxy.",39463,https://boardgamegeek.com/boardgame/39463/cosmic-encounter,yes
+71,The Resistance: Avalon,fantasy,party,A hidden-role game set in Camelot where Arthur's loyal knights complete quests while Mordred's minions sabotage them.,128882,https://boardgamegeek.com/boardgame/128882/the-resistance-avalon,yes
+72,Mansions of Madness: Second Edition,horror,fantasy,"A cooperative horror mystery driven by a companion app, where investigators explore haunted locations and solve scenarios.",205059,https://boardgamegeek.com/boardgame/205059/mansions-of-madness-second-edition,yes
+73,Roll for the Galaxy,scifi,economic,"A dice version of Race for the Galaxy, where your dice are workers you assign to build planets and developments.",132531,https://boardgamegeek.com/boardgame/132531/roll-for-the-galaxy,yes
+74,Everdell,nature,fantasy,"Woodland critters build a city in the valley of Everdell, placing workers to gather resources and play construction and critter cards.",199792,https://boardgamegeek.com/boardgame/199792/everdell,yes
+75,Le Havre,economic,history,"Players develop the port of Le Havre, collecting goods, building buildings and ships, and feeding their workers.",35677,https://boardgamegeek.com/boardgame/35677/le-havre,yes
+76,Android: Netrunner,scifi,war,"An asymmetric two-player card game of cyberpunk hacking, where a runner breaks into a megacorporation's servers.",124742,https://boardgamegeek.com/boardgame/124742/android-netrunner,yes
+77,Caylus,history,economic,"Players build the town and castle of Caylus in medieval France, using workers and a provost to control which buildings work.",18602,https://boardgamegeek.com/boardgame/18602/caylus,yes
+78,Forbidden Desert,nature,scifi,Explorers cooperate to recover a legendary flying machine from a desert city while sandstorms and thirst threaten them.,136063,https://boardgamegeek.com/boardgame/136063/forbidden-desert,yes
+79,Istanbul,economic,history,Merchants move through the bazaar of Istanbul with assistants to collect goods and gather rubies.,148949,https://boardgamegeek.com/boardgame/148949/istanbul,yes
+80,Eclipse,scifi,war,"Space civilisations explore the galaxy, research technology, design warships and fight for victory points.",72125,https://boardgamegeek.com/boardgame/72125/eclipse-new-dawn-for-the-galaxy,yes
+81,Memoir '44,war,history,A World War II game that recreates famous battles like D-Day as scenarios played with cards and miniatures.,10630,https://boardgamegeek.com/boardgame/10630/memoir-44,yes
+82,Colt Express,party,history,Bandits on a moving train in the Wild West programme their actions to grab loot and shoot each other.,158899,https://boardgamegeek.com/boardgame/158899/colt-express,yes
+83,Tigris & Euphrates,war,history,"Leaders in ancient Mesopotamia lay tiles to build civilisations, managing conflict and balancing four kinds of points.",42,https://boardgamegeek.com/boardgame/42/tigris-and-euphrates,yes
+84,Shadows over Camelot,fantasy,horror,"Knights of the Round Table cooperate to complete quests like finding the Holy Grail, but one may be a traitor.",15062,https://boardgamegeek.com/boardgame/15062/shadows-over-camelot,yes
+85,For Sale,economic,party,"Players bid on properties, then sell them for cheques, in a quick auction game.",172,https://boardgamegeek.com/boardgame/172/for-sale,yes
+86,Sushi Go Party!,party,economic,"An expanded Sushi Go! for up to eight players, letting the group choose which sushi dishes are on the menu.",192291,https://boardgamegeek.com/boardgame/192291/sushi-go-party,yes
+87,Through the Ages: A New Story of Civilization,history,economic,"Players lead a civilisation through history, using cards to develop technology, leaders, wonders and military.",182028,https://boardgamegeek.com/boardgame/182028/through-the-ages-a-new-story-of-civilization,yes
+88,Star Wars: Rebellion,scifi,war,"The Galactic Civil War from the original Star Wars trilogy, with the Empire hunting the Rebel base across the galaxy.",187645,https://boardgamegeek.com/boardgame/187645/star-wars-rebellion,yes
+89,T.I.M.E Stories,scifi,history,A time-travel storytelling game where agents are sent into the bodies of others to complete missions in different eras.,146508,https://boardgamegeek.com/boardgame/146508/time-stories,yes
+90,Brass: Birmingham,economic,history,"Entrepreneurs build canals, rails and industries in industrial-revolution Birmingham to make money and points.",224517,https://boardgamegeek.com/boardgame/224517/brass-birmingham,yes
+91,El Grande,war,history,Grandees in medieval Spain place caballeros to control regions and win the king's favour.,93,https://boardgamegeek.com/boardgame/93/el-grande,yes
+92,Orléans,history,economic,"Players build a following of farmers, merchants, monks and knights in medieval Orléans by drawing them from a bag.",164928,https://boardgamegeek.com/boardgame/164928/orleans,yes
+93,The Crew: The Quest for Planet Nine,scifi,party,A cooperative trick-taking game where astronauts complete missions on a journey to find the mysterious Planet Nine.,284083,https://boardgamegeek.com/boardgame/284083/the-crew-the-quest-for-planet-nine,yes
+94,Star Wars: X-Wing Miniatures Game,scifi,war,A miniatures dogfighting game where X-wings and TIE fighters fight using hidden manoeuvre dials.,103885,https://boardgamegeek.com/boardgame/103885/star-wars-x-wing-miniatures-game,yes
+95,Descent: Journeys in the Dark (Second Edition),fantasy,horror,A dungeon crawler where heroes explore and fight while one player controls the overlord and the monsters.,104162,https://boardgamegeek.com/boardgame/104162/descent-journeys-in-the-dark-second-edition,yes
+96,Castles of Mad King Ludwig,art,economic,"Players build castles for King Ludwig II, buying rooms from each other and fitting them together.",155426,https://boardgamegeek.com/boardgame/155426/castles-of-mad-king-ludwig,yes
+97,One Night Ultimate Werewolf,party,horror,A one-night hidden-role game where players use secret night actions to find the werewolves.,147949,https://boardgamegeek.com/boardgame/147949/one-night-ultimate-werewolf,yes
+98,RoboRally,scifi,war,"Robots in a factory race through conveyor belts, lasers and pits using pre-programmed movement cards.",18,https://boardgamegeek.com/boardgame/18/roborally,yes
+99,San Juan,history,economic,A card game based on Puerto Rico where players choose roles and use cards as both buildings and money.,8217,https://boardgamegeek.com/boardgame/8217/san-juan,yes
+100,Suburbia,economic,history,"Players grow a small town into a big city with residential, commercial, civic and industrial tiles.",123260,https://boardgamegeek.com/boardgame/123260/suburbia,yes
+101,Imperial Settlers,fantasy,economic,"Factions such as Barbarians and Romans build an empire with cards, gathering resources and raiding opponents.",154203,https://boardgamegeek.com/boardgame/154203,no
+102,Survive: Escape from Atlantis!,fantasy,nature,"Islanders escape sinking Atlantis by boat, dodging sea monsters, whales and sharks.",2653,https://boardgamegeek.com/boardgame/2653,no
+103,Seasons,fantasy,nature,"Wizards compete in a magical tournament over three years, drafting cards and rolling dice to collect energy.",108745,https://boardgamegeek.com/boardgame/108745,no
+104,Flash Point: Fire Rescue,nature,war,Firefighters cooperate to rescue victims from a burning building before it collapses.,100901,https://boardgamegeek.com/boardgame/100901,no
+105,Isle of Skye: From Chieftain to King,nature,history,"Scottish chieftains build kingdoms from tiles, setting their own prices and buying from each other.",176494,https://boardgamegeek.com/boardgame/176494,no
+106,The Lord of the Rings: The Card Game,fantasy,war,A cooperative living card game where heroes from Middle-earth complete quests against Sauron's forces.,77423,https://boardgamegeek.com/boardgame/77423,no
+107,No Thanks!,party,economic,A simple card game where players pay chips to avoid taking cards worth negative points.,12942,https://boardgamegeek.com/boardgame/12942,no
+108,The Voyages of Marco Polo,history,economic,"Merchants travel from Venice to Beijing in the footsteps of Marco Polo, using dice to take actions and complete contracts.",171623,https://boardgamegeek.com/boardgame/171623,no
+109,Star Wars: Imperial Assault,scifi,war,"A tactical skirmish game in the Star Wars universe, with a campaign mode where one player controls the Empire.",164153,https://boardgamegeek.com/boardgame/164153,no
+110,Village,history,economic,"Villagers in a medieval village farm, trade and send family members to church, travels and office, while the generations pass.",104006,https://boardgamegeek.com/boardgame/104006,no
+111,Welcome To...,economic,history,A flip-and-write game where players fill in house numbers to plan the best 1950s American suburb.,233867,https://boardgamegeek.com/boardgame/233867,no
+112,Brass: Lancashire,economic,history,"The original Brass, where entrepreneurs build industries in industrial-revolution Lancashire.",28720,https://boardgamegeek.com/boardgame/28720,no
+113,Legendary: A Marvel Deck Building Game,scifi,fantasy,A cooperative deck-building game where Marvel superheroes fight a villain and their henchmen.,129437,https://boardgamegeek.com/boardgame/129437,no
+114,Secret Hitler,party,history,A hidden-role game in 1930s Germany where liberals try to stop a secret fascist faction and Hitler.,188834,https://boardgamegeek.com/boardgame/188834,no
+115,Architects of the West Kingdom,history,economic,"Architects build in the West Kingdom, gathering resources and workers while avoiding being captured by rivals.",236457,https://boardgamegeek.com/boardgame/236457,no
+116,Century: Spice Road,economic,history,"Caravan traders collect spices, upgrade them and trade them in to score point cards.",209685,https://boardgamegeek.com/boardgame/209685,no
+117,Troyes,history,economic,"Families in medieval Troyes roll dice to work in the city, the cathedral and the army.",73439,https://boardgamegeek.com/boardgame/73439,no
+118,Keyflower,economic,nature,A worker-placement game where players use workers as bids on village tiles over four seasons.,122515,https://boardgamegeek.com/boardgame/122515,no
+119,Ghost Stories,horror,fantasy,Taoist monks cooperate to protect a village from waves of ghosts trying to bring back the lord of the dead.,37046,https://boardgamegeek.com/boardgame/37046,no
+120,A Feast for Odin,history,fantasy,"Vikings fill boards with goods tiles, using worker placement to hunt, raid, trade and settle new lands.",177736,https://boardgamegeek.com/boardgame/177736,no
+121,Ra,history,fantasy,"An auction game in ancient Egypt where players bid with sun tiles for collections of artifacts, monuments and pharaohs.",12,https://boardgamegeek.com/boardgame/12,no
+122,Alchemists,fantasy,history,Alchemists research ingredients with a companion app to discover their properties and publish theories.,161970,https://boardgamegeek.com/boardgame/161970,no
+123,Gaia Project,scifi,nature,"A science fiction version of Terra Mystica, where races terraform planets to build an empire in space.",220308,https://boardgamegeek.com/boardgame/220308,no
+124,Cyclades,fantasy,history,"Ancient Greek cities compete for the favour of the gods, bidding for powers and recruiting mythical creatures.",54998,https://boardgamegeek.com/boardgame/54998,no
+125,Dominant Species,nature,history,Animal species fight for survival on a changing world before the coming ice age.,62219,https://boardgamegeek.com/boardgame/62219,no
+126,Kingsburg,fantasy,war,Players use dice to win the favour of the king's advisors to build a kingdom and defend it from invaders.,27162,https://boardgamegeek.com/boardgame/27162,no
+127,Acquire,economic,party,"Players found and merge hotel chains, buying stock and paying out shareholders.",5,https://boardgamegeek.com/boardgame/5,no
+128,Thurn and Taxis,economic,history,Postmasters in 16th-century Germany build routes between cities to set up the postal network.,21790,https://boardgamegeek.com/boardgame/21790,no
+129,The 7th Continent,nature,fantasy,A cooperative exploration game where explorers try to lift curses on a mysterious continent.,180263,https://boardgamegeek.com/boardgame/180263,no
+130,Photosynthesis,nature,economic,"Trees grow through their life cycle around a forest, collecting sunlight as the sun moves around the board.",218603,https://boardgamegeek.com/boardgame/218603,no
+131,Twilight Imperium: Third Edition,scifi,war,"An epic space game where factions compete for control of the galaxy through combat, politics and trade.",12493,https://boardgamegeek.com/boardgame/12493,no
+132,Tikal,history,nature,Explorers uncover the jungle of Tikal to find temples and treasures.,54,https://boardgamegeek.com/boardgame/54,no
+133,Codenames: Pictures,party,art,A version of Codenames that uses pictures instead of words.,198773,https://boardgamegeek.com/boardgame/198773,no
+134,Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases,horror,history,"A detective game where players investigate cases in Victorian London, comparing their deductions with Sherlock Holmes.",204305,https://boardgamegeek.com/boardgame/204305,no
+135,Through the Ages: A Story of Civilization,history,economic,"The original Through the Ages, a card game of building a civilisation through history.",25613,https://boardgamegeek.com/boardgame/25613,no
+136,Raiders of the North Sea,war,history,"Vikings raid settlements along the North Sea, collecting crew and supplies to win fame and impress the Jarl.",170042,https://boardgamegeek.com/boardgame/170042,no
+137,Modern Art,art,economic,An auction game where players act as gallery owners buying and selling modern art.,118,https://boardgamegeek.com/boardgame/118,no
+138,Dixit: Odyssey,party,art,A version of Dixit for up to 12 players.,92828,https://boardgamegeek.com/boardgame/92828,no
+139,Friday,nature,fantasy,A solo game where you help Robinson Crusoe survive on the island and build up his deck to defeat two pirates.,43570,https://boardgamegeek.com/boardgame/43570,no
+140,Deception: Murder in Hong Kong,party,horror,"A social deduction game where a murderer and an accomplice try to fool investigators, with a forensic scientist giving clues.",156129,https://boardgamegeek.com/boardgame/156129,no
+141,Mice and Mystics,fantasy,nature,Mice heroes adventure through a castle in a story-driven cooperative game.,124708,https://boardgamegeek.com/boardgame/124708,no
+142,Rising Sun,war,fantasy,Clans in feudal Japan make alliances and fight for control with the help of the gods.,205896,https://boardgamegeek.com/boardgame/205896,no
+143,Captain Sonar,war,history,"Two teams of submarines hunt each other in real time with a captain, engineer and radio operator.",171131,https://boardgamegeek.com/boardgame/171131,no
+144,Nemesis,horror,scifi,A cooperative sci-fi horror game where crew members on a ship try to survive an alien threat while pursuing secret goals.,167355,https://boardgamegeek.com/boardgame/167355,no
+145,Kemet,war,history,Egyptian gods back armies that fight for control of ancient Egypt.,127023,https://boardgamegeek.com/boardgame/127023,no
+146,That's Pretty Clever!,party,economic,A roll-and-write game where players choose dice to fill in coloured areas and trigger combos.,244522,https://boardgamegeek.com/boardgame/244522,no
+147,Tiny Epic Galaxies,scifi,war,A small game where players build galactic empires using dice and planet cards.,163967,https://boardgamegeek.com/boardgame/163967,no
+148,Onitama,war,history,A two-player abstract game where masters and students fight with movement cards in ancient Japan.,160477,https://boardgamegeek.com/boardgame/160477,no
+149,The Pillars of the Earth,history,economic,"Builders help construct the Kingsbridge cathedral in a medieval town, based on Ken Follett's novel.",24480,https://boardgamegeek.com/boardgame/24480,no
+150,Chronicles of Crime,horror,history,A crime investigation game using an app and QR codes to find clues and question witnesses.,239188,https://boardgamegeek.com/boardgame/239188,no
+151,Dice Forge,fantasy,economic,Players build their own dice and roll them to collect resources and buy powers.,194594,https://boardgamegeek.com/boardgame/194594,no
+152,Targi,economic,nature,"A two-player game of Saharan trade, where players use workers to gather goods and complete tribes.",118048,https://boardgamegeek.com/boardgame/118048,no
+153,Clans of Caledonia,economic,history,"Scottish clans develop farming, trade and production in 19th-century Scotland.",216132,https://boardgamegeek.com/boardgame/216132,no
+154,Codenames: Duet,party,war,A two-player cooperative version of Codenames.,224037,https://boardgamegeek.com/boardgame/224037,no
+155,Skull,party,war,A bluffing game where players bet on how many flowers they can reveal without hitting a skull.,92415,https://boardgamegeek.com/boardgame/92415,no
+156,Legends of Andor,fantasy,war,A cooperative fantasy adventure where heroes protect the castle of Andor from monsters.,127398,https://boardgamegeek.com/boardgame/127398,no
+157,Battle Line,war,fantasy,A two-player game of formations and battle lines inspired by ancient warfare.,760,https://boardgamegeek.com/boardgame/760,no
+158,Ingenious,economic,party,"An abstract tile game where players score the colours they connect, but final score is their weakest colour.",9674,https://boardgamegeek.com/boardgame/9674,no
+159,Cartographers,art,fantasy,A flip-and-write mapping game where players draw terrain shapes on a map to meet the queen's scoring goals.,263918,https://boardgamegeek.com/boardgame/263918,no
+160,Biblios,art,economic,"Monks collect cards to build a library of illuminated manuscripts, using auctions and dice to set the value.",34219,https://boardgamegeek.com/boardgame/34219,no
+161,Russian Railroads,history,economic,"Players build railways in Russia, upgrading engines and industry to score points.",144733,https://boardgamegeek.com/boardgame/144733,no
+162,Twilight Imperium: Fourth Edition,scifi,war,The fourth edition of the epic space game where factions fight for control of the galaxy.,233078,https://boardgamegeek.com/boardgame/233078,no
+163,Innovation,history,economic,"A card game where players advance civilisations through technology, using the special powers of each card.",63888,https://boardgamegeek.com/boardgame/63888,no
+164,Trajan,history,economic,"Players manage a Roman empire, using a mancala-like system to choose actions.",102680,https://boardgamegeek.com/boardgame/102680,no
+165,Go,war,history,The ancient two-player strategy game of placing black and white stones to control territory.,188,https://boardgamegeek.com/boardgame/188,no
+166,Roll Player,fantasy,economic,Players build a fantasy role-playing character using dice to set attributes and their alignment.,169426,https://boardgamegeek.com/boardgame/169426,no
+167,Lost Ruins of Arnak,fantasy,history,"Explorers uncover an island's lost ruins, using deck-building and worker placement to find artifacts.",312484,https://boardgamegeek.com/boardgame/312484,no
+168,War of the Ring: Second Edition,fantasy,war,"The battle for Middle-earth from The Lord of the Rings, with the Shadow armies against the Free Peoples and the Fellowship.",115746,https://boardgamegeek.com/boardgame/115746,no
+169,Food Chain Magnate,economic,history,"Fast-food chains compete in a city, hiring staff and marketing burgers, pizza and drinks.",175914,https://boardgamegeek.com/boardgame/175914,no
+170,Samurai,war,history,"Samurai in feudal Japan compete for influence with the military, religious and farming communities.",3,https://boardgamegeek.com/boardgame/3,no
+171,Sentinels of the Multiverse,scifi,fantasy,A cooperative card game where superheroes fight a villain in a comic-book world.,102652,https://boardgamegeek.com/boardgame/102652,no
+172,Just One,party,art,A cooperative party game where players write one-word clues to help someone guess a mystery word.,254640,https://boardgamegeek.com/boardgame/254640,no
+173,Space Alert,scifi,war,A cooperative real-time game where a spaceship crew defends against threats before the timer runs out.,38453,https://boardgamegeek.com/boardgame/38453,no
+174,Potion Explosion,fantasy,party,"Students at a magic school collect potion ingredients from a dispenser, causing explosions of matching colours.",180974,https://boardgamegeek.com/boardgame/180974,no
+175,The Quest for El Dorado,history,fantasy,"Explorers race through the jungle to reach El Dorado first, using deck-building.",217372,https://boardgamegeek.com/boardgame/217372,no
+176,Gloomhaven: Jaws of the Lion,fantasy,war,"A streamlined introduction to Gloomhaven, with a smaller campaign that teaches the game as you play.",291457,https://boardgamegeek.com/boardgame/291457,no
+177,Mechs vs. Minions,scifi,war,"Players program cute robots in a cooperative game against waves of minions, based on League of Legends.",209010,https://boardgamegeek.com/boardgame/209010,no
+178,Saint Petersburg,economic,history,"Players build the city of St Petersburg, buying workers, buildings and aristocrats.",9217,https://boardgamegeek.com/boardgame/9217,no
+179,Teotihuacan: City of Gods,history,economic,"Players build the pyramid of the sun in Teotihuacan, using dice workers that grow in power.",229853,https://boardgamegeek.com/boardgame/229853,no
+180,Arboretum,nature,art,A card game where players plant trees in an arboretum and compete for the right to score each species.,140934,https://boardgamegeek.com/boardgame/140934,no
+181,Sid Meier's Civilization: The Board Game,war,history,"Players lead a civilisation from ancient times, developing technology and culture and fighting rivals.",77130,https://boardgamegeek.com/boardgame/77130,no
+182,The Princes of Florence,art,history,Renaissance princes in Florence attract artists and builders to their estate to create great works.,555,https://boardgamegeek.com/boardgame/555,no
+183,Chaos in the Old World,war,fantasy,The dark gods of chaos fight for domination of the Old World in a fantasy war of conquest.,43111,https://boardgamegeek.com/boardgame/43111,no
+184,Grand Austria Hotel,history,economic,Hotel owners in Vienna serve guests in their cafés and build rooms to please the emperor.,182874,https://boardgamegeek.com/boardgame/182874,no
+185,Champions of Midgard,fantasy,history,Viking leaders send warriors to fight trolls and monsters to gain glory.,172287,https://boardgamegeek.com/boardgame/172287,no
+186,Alien Frontiers,scifi,economic,"Players use dice to colonise a planet, controlling stations and alien technology.",48726,https://boardgamegeek.com/boardgame/48726,no
+187,Inis,war,fantasy,"Celtic clans fight for control of Ireland, using card drafting and area control.",155821,https://boardgamegeek.com/boardgame/155821,no
+188,Letters from Whitechapel,horror,history,A hidden-movement game where one player is Jack the Ripper and the others are police hunting him.,59959,https://boardgamegeek.com/boardgame/59959,no
+189,Port Royal,economic,history,A push-your-luck card game where merchants trade in a Caribbean port.,156009,https://boardgamegeek.com/boardgame/156009,no
+190,Decrypto,party,war,Two teams send each other coded messages while trying to intercept the other team's codes.,225694,https://boardgamegeek.com/boardgame/225694,no
+191,Telestrations,party,art,"A party game of drawing and guessing, passing sketchbooks around like a game of telephone.",46213,https://boardgamegeek.com/boardgame/46213,no
+192,Tapestry,economic,history,"Civilisations develop through history on a tapestry, using tracks for science, exploration, technology and military.",286096,https://boardgamegeek.com/boardgame/286096,no
+193,Lewis & Clark: The Expedition,nature,history,"Explorers lead an expedition across America, using cards and workers to recruit and travel.",140620,https://boardgamegeek.com/boardgame/140620,no
+194,Tichu,party,history,"A trick-taking card game played in two teams, with bombs and a dragon card.",215,https://boardgamegeek.com/boardgame/215,no
+195,Harry Potter: Hogwarts Battle,fantasy,war,A cooperative deck-building game where Hogwarts students defend against the villains of the Harry Potter books.,199042,https://boardgamegeek.com/boardgame/199042,no
+196,Above and Below,fantasy,nature,"Players build a village after their old home is raided, exploring underground caves with storybook adventures.",172818,https://boardgamegeek.com/boardgame/172818,no
+197,Neuroshima Hex! 3.0,scifi,war,A tactical tile game where armies in a post-apocalyptic world battle on a hex board.,21241,https://boardgamegeek.com/boardgame/21241,no
+198,Bärenpark,nature,economic,"Players build a bear park, fitting animal enclosures and buildings into their grid.",219513,https://boardgamegeek.com/boardgame/219513,no
+199,Hero Realms,fantasy,war,A deck-building card game of fantasy combat between heroes.,198994,https://boardgamegeek.com/boardgame/198994,no
+200,Flamme Rouge,nature,history,"Teams of cyclists race in early 20th-century bike races, managing rider fatigue and slipstreaming behind others.",199478,https://boardgamegeek.com/boardgame/199478,no
