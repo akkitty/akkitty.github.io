@@ -5,7 +5,9 @@
 -->
 <script>
 	// The page binds these to animate the hand-offs from the opening and into the map (#lib/handoff.js).
-	let { h1El = $bindable(), catanEl = $bindable() } = $props();
+	// joined: the opening's last line is turning into this title (#lib/handoff.js). The title then
+	// sits at the top, where that line is, and the page pulls it up under the opening.
+	let { h1El = $bindable(), catanEl = $bindable(), joined = false } = $props();
 
 	const catan = 'Catan'.split('');
 	// Fixed per-letter tilt and timing, so each letter shakes out of step with the others.
@@ -13,7 +15,7 @@
 	const delays = [0, 0.13, 0.05, 0.21, 0.09];
 </script>
 
-<header class="title full-height wrap">
+<header class="title full-height wrap" class:joined>
 	<h1 bind:this={h1El}>
 		I don't want to play
 		<span class="catan" bind:this={catanEl}>
@@ -37,6 +39,11 @@
 		justify-content: center;
 		max-width: calc(52rem + 2 * var(--gutter));
 		padding-block: 4rem;
+	}
+	/* Same top as the opening's words (Opening.svelte .words), so the line becomes the title in place. */
+	.title.joined {
+		justify-content: flex-start;
+		padding-top: 0.75rem;
 	}
 
 	h1 {
@@ -120,8 +127,10 @@
 	.subtitle {
 		font-size: var(--step-1);
 		font-style: italic;
-		max-width: 30rem;
+		line-height: 1.4;
+		max-width: 38rem;
 		margin-bottom: 0.75rem;
+		text-wrap: balance;
 	}
 
 	.byline {

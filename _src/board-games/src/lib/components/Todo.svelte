@@ -20,14 +20,9 @@
 		width: 100%;
 		border: 2px dashed var(--todo);
 		border-radius: 6px;
-		background: repeating-linear-gradient(
-				-45deg,
-				transparent 0 12px,
-				rgb(194 24 122 / 0.05) 12px 24px
-			),
-			var(--todo-bg);
+		background: var(--todo-bg);
 		color: var(--ink);
-		padding: 0.9rem 1rem;
+		padding: 1rem 1.15rem;
 		font-family: var(--font-ui);
 		font-size: var(--step--1);
 		line-height: 1.45;
@@ -45,8 +40,9 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: 0.5rem;
-		margin: 0 0 0.4rem;
+		margin: 0 0 0.5rem;
 		font-weight: 700;
+		line-height: 1.3;
 		color: var(--todo);
 	}
 
@@ -54,8 +50,8 @@
 		background: var(--todo);
 		color: #fff;
 		border-radius: 3px;
-		padding: 0.05rem 0.4rem;
-		letter-spacing: 0.06em;
+		padding: 0.1rem 0.45rem;
+		letter-spacing: 0.04em;
 		font-size: 0.8em;
 	}
 
@@ -70,5 +66,11 @@
 
 	.body :global(ul) {
 		padding-left: 1.2em;
+	}
+	.body :global(li + li) {
+		margin-top: 0.2em;
+	}
+	.body {
+		max-width: 40rem;
 	}
 </style>

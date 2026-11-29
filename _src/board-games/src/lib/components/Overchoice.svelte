@@ -65,6 +65,10 @@
 </section>
 
 <style>
+	.overchoice {
+		padding-top: calc(var(--section-gap) / 2);
+	}
+
 	.fn-ref {
 		font-size: 0.75em;
 		vertical-align: super;

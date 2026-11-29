@@ -50,6 +50,14 @@ export function pickQuality() {
 /** Wide screens put the arch on the left; tall ones put it at the top. Same rule as Gateway.svelte's CSS. */
 export const isWide = (w, h) => w >= h;
 
+/**
+ * Fetch the arch and landscape modules ahead of time (Archway.svelte calls this when the browser is idle),
+ * so createGatewayScene only has to build. Safe to call more than once.
+ */
+export function preload() {
+	return Promise.all([load('./archway.js', 'createArchway'), load('./environment.js', 'createEnvironment')]);
+}
+
 async function load(path, name) {
 	const loader = modules[path];
 	if (!loader) return null;
@@ -67,10 +75,7 @@ async function load(path, name) {
  * @param {{ reduced?: boolean, quality?: 'high' | 'low' }} options
  */
 export async function createGatewayScene(canvas, { reduced = false, quality = pickQuality() } = {}) {
-	const [createArchway, createEnvironment] = await Promise.all([
-		load('./archway.js', 'createArchway'),
-		load('./environment.js', 'createEnvironment')
-	]);
+	const [createArchway, createEnvironment] = await preload();
 
 	// Throws without WebGL; the caller catches it.
 	const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -131,13 +136,17 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 		// Start: centred, facing, ~60% of the height (narrower on phones so the sides fit).
 		const d0 = fit(0.6, 0.78, ARCH.width);
 		// End: 3/4 view, smaller. Desktop: in the left third. Phone: in the top third.
-		const angle = (35 * Math.PI) / 180;
-		const turned = ARCH.width * Math.cos(angle) + ARCH.depth * Math.sin(angle);
+		// Desktop orbits to the left (negative angle) so the arch's front face turns towards screen-right,
+		// towards the charts (user, 2026-11-29: "arch on desktop should face right not left"). From there the
+		// camera is on the sun's side, so the visible side face is sunlit. Phones keep the original turn.
+		const angle = ((wide ? -35 : 35) * Math.PI) / 180;
+		const turned = ARCH.width * Math.cos(angle) + ARCH.depth * Math.abs(Math.sin(angle));
 		// Tall screens end with a wider lens (from closer, so the arch keeps its size): the distant hills then
 		// take fewer pixels, which leaves the top ~quarter of the screen as sky above the top-third arch.
 		const fov1 = wide ? FOV : TALL_END_FOV;
-		const d1 = wide ? Math.max(16, fit(0.4, 0.27, turned)) : fit(0.26, 0.62, turned, fov1);
-		const end = wide ? { x: 0.2, y: 0.5 } : { x: 0.5, y: 0.22 };
+		// Wide end: small and on the left (user, 2026-11-29: "smaller and on the left on desktop").
+		const d1 = wide ? Math.max(16, fit(0.28, 0.19, turned)) : fit(0.26, 0.62, turned, fov1);
+		const end = wide ? { x: 0.15, y: 0.5 } : { x: 0.5, y: 0.22 };
 
 		const a = angle * mix.turn;
 		const d = d0 + (d1 - d0) * mix.pull;
@@ -202,10 +211,12 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 		if (!frame) still();
 	}
 
-	// Compile every material now (three otherwise compiles each one the first time it comes into view, which
-	// stalls the scroll as the camera turns).
+	// Compile every material before the canvas is shown (three otherwise compiles each one the first time it
+	// comes into view, which stalls the scroll as the camera turns). compileAsync waits for the driver's
+	// parallel shader compile where available, so the first visible frame doesn't hitch.
 	try {
-		renderer.compile(scene, camera);
+		placeCamera();
+		await renderer.compileAsync(scene, camera);
 	} catch (e) {
 		destroyAll();
 		throw e;

@@ -104,7 +104,7 @@
 
 <style>
 	.catan {
-		padding-block: 3rem 2rem;
+		padding-block: calc(var(--section-gap) / 2) 2rem;
 		overflow-x: clip;
 	}
 

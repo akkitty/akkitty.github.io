@@ -4,14 +4,17 @@
 
 	/**
 	 * Small pop-up for one game in the bubble map.
-	 * Missing description or image: that part is simply left out.
+	 * Picture: the gameplay photo if there is one, else the box image (BGG thumbnail); if neither, none.
+	 * Missing description: left out.
 	 */
 	let { game, onclose, onhover, style = '', docked = false, id = undefined, linkEl = $bindable(), height = $bindable(0) } = $props();
 
 	let imgFailed = $state(false);
+	let boxFailed = $state(false);
 	$effect(() => {
 		game.bgg_id;
 		imgFailed = false;
+		boxFailed = false;
 	});
 
 	const players = $derived.by(() => {
@@ -38,6 +41,17 @@
 	<button class="close" type="button" aria-label="Close" onclick={onclose}>×</button>
 	{#if game.image && !imgFailed}
 		<img src={asset(/** @type {any} */ (game.image))} alt="" onerror={() => (imgFailed = true)} />
+	{:else if game.box && !boxFailed}
+		<div class="boxwrap">
+			<img
+				class="box"
+				src={asset(/** @type {any} */ (game.box))}
+				width={game.box_w}
+				height={game.box_h}
+				alt=""
+				onerror={() => (boxFailed = true)}
+			/>
+		</div>
 	{/if}
 	<div class="body">
 		<p class="theme"><span class="dot" style:background={theme.swatch}></span>{theme.label}</p>
@@ -57,11 +71,10 @@
 		position: absolute;
 		z-index: 5;
 		width: 15rem;
-		background: #fffdf8;
-		color: #1a1a1a;
-		border: 1px solid #d9d3c7;
-		border-radius: 10px;
-		box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+		background: var(--card);
+		color: var(--ink);
+		border-radius: 8px;
+		box-shadow: 0 8px 28px rgb(60 40 20 / 0.24);
 		overflow: hidden;
 		font-size: 0.875rem;
 		line-height: 1.4;
@@ -84,6 +97,38 @@
 		margin: 0.7rem 0 0 0.7rem;
 		border-radius: 6px;
 	}
+	.boxwrap {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		height: 8.5rem;
+		padding: 0.6rem;
+		background: var(--paper-deep);
+	}
+	img.box {
+		width: auto;
+		height: 100%;
+		max-width: 100%;
+		aspect-ratio: auto;
+		object-fit: contain;
+		background: none;
+		border-radius: 2px;
+		transform: rotate(-2deg);
+		box-shadow: 0 1px 3px rgb(60 40 20 / 0.3);
+	}
+	.docked .boxwrap {
+		width: 4.5rem;
+		height: 4.5rem;
+		margin: 0.7rem 0 0 0.7rem;
+		padding: 0;
+		background: none;
+	}
+	.docked img.box {
+		margin: 0;
+		width: auto;
+		height: 100%;
+		border-radius: 2px;
+	}
 	.docked .body {
 		grid-column: 2;
 	}
@@ -99,10 +144,9 @@
 	}
 	.theme {
 		margin: 0;
-		font-size: 0.75rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
-		color: #5a554c;
+		font-family: var(--font-ui);
+		font-size: 0.8125rem;
+		color: var(--ink-muted);
 		display: flex;
 		align-items: center;
 		gap: 0.35rem;
@@ -120,7 +164,7 @@
 	}
 	.facts {
 		margin: 0 0 0.4rem;
-		color: #4a463f;
+		color: var(--ink-muted);
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0 0.6rem;
@@ -134,13 +178,13 @@
 		margin: 0 0 0.5rem;
 	}
 	a {
-		color: #1f3c88;
+		color: var(--focus);
 		font-weight: 600;
 		text-underline-offset: 2px;
 	}
 	a:focus-visible,
 	.close:focus-visible {
-		outline: 2px solid #1f3c88;
+		outline: 3px solid var(--focus);
 		outline-offset: 2px;
 	}
 	.close {

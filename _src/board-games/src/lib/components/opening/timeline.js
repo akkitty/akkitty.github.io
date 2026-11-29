@@ -2,7 +2,8 @@
 // keyframes. Each keyframe changes a copy of the state. The state at the end of any step is the
 // fold of every keyframe up to it, so jumping back or replaying always lands in a clean state.
 
-import { SLOTS } from '#lib/art/Shelf.svelte';
+import { TIER_FLOOR, WALL } from '#lib/art/Shelf.svelte';
+import { boxCm, sideCm, sideRotation } from '#lib/art/shelfBoxes.js';
 import { ARM_POINT, ASPECT as MEEPLE_ASPECT } from '#lib/art/Meeple.svelte';
 import { topPoint } from '#lib/art/Table.svelte';
 import { GAMES, FLAT, TEXT, SR, describe } from './script.js';
@@ -14,15 +15,22 @@ export const HAND_SIZE = 270;
 const HAND_REST_SHELF = { x: 600, y: -320, rot: -18 };
 const HAND_REST_TABLE = { x: 1220, y: -120, rot: -18 };
 
+// The shelf is 290 x 470 (narrower than the art's 380 design, so it and the meeple beside it fit a
+// phone), standing on the floor at y = 470. The meeple stands next to it, on the right.
+export const SHELF_W = 290;
+export const SHELF_H = 470;
+
 export const CAM = {
-	shelf: { x: -5, y: -5, w: 390, h: 485 },
-	shelfWide: { x: -60, y: -10, w: 500, h: 670 },
+	// margins clear the stage's faded edges (16 px at the sides, 40 px at the foot)
+	shelf: { x: -22, y: -10, w: 462, h: 528 },
+	shelfWide: { x: -40, y: -50, w: 510, h: 580 },
 	table: { x: 700, y: 165, w: 400, h: 495 },
 	close: { x: 828, y: 168, w: 144, h: 200 }
 };
 
-export const MAIN_AT_SHELF = { x: 70, y: FLOOR, s: 230, rot: 0 };
-export const MAIN_FRONT = { x: 190, y: FLOOR, s: 230, rot: 0 };
+// right beside the shelf; its outstretched arm just reaches past the shelf's side
+export const MAIN_AT_SHELF = { x: SHELF_W + 50, y: SHELF_H + 4, s: 165, rot: 0 };
+export const MAIN_FRONT = { ...MAIN_AT_SHELF }; // beat 2: stays beside the shelf, arms out
 export const MAIN_AT_HEAD = { x: 900, y: TABLE.y + 16, s: 150, rot: 0 };
 export const FRIENDS = {
 	left: { color: 'red', x: 742, y: FLOOR + 6, s: 178 },
@@ -31,26 +39,129 @@ export const FRIENDS = {
 
 const PALETTE = ['#4f8a5b', '#c4693d', '#3f6fa8', '#d1a43b', '#8a4f7d', '#5c9b9a', '#b84a4a', '#6d7d3a', '#e07b5f', '#45627a'];
 
-/** Each game's shelf slot (world centre x/y, w, h) and colour. */
+// ---- the shelf, from the real boxes ----
+// Every box is sized from its real dimensions (static/data/shelf-boxes.json) on one scale.
+// 4.3 px per cm lets the tallest upright (Dune: Imperium, 30.2 cm) stand in a 140 px tier with room
+// to lift when picked; San Francisco (31.6 cm) lies flat.
+export const SHELF_SCALE = 4.3; // world px per cm on the shelf
+const CARRY_SCALE = 2.4; // px per cm for the lids on the meeple's arms (at meeple size 230)
+const TABLE_SCALE = 2.4; // px per cm for the lids on the table (times the table's perspective)
+const MIN_HIT_W = 30; // thin spines get an invisible tap area at least this wide (world px)
+const MIN_HIT_H = 40; // the box on top of a stack gets one at least this tall
+const MIN_HIT_TOP_W = 56; // and at least this wide (Hanabi)
+const GAP = 3;
+
+// Which games stand and which lie flat (Claude's layout). Stacks list the bottom box first. Boxes
+// whose side photo is portrait stand; the four landscape ones that stand (Carcassone, Citadels,
+// Codenames, Sushi Go Party!) are turned so their titles read top to bottom like real spines. The
+// longest boxes (San Francisco is too tall to stand) lie at the bottom, the small ones on top.
+const TIERS = [
+	['Courtisans', 'Avalon', { stack: ['Sky Team', 'Parks', 'No Thanks!', 'Hanabi'] }, 'Citadels', 'Codenames'],
+	['Azul', 'Century: Golem Edition', 'Race for the Galaxy', 'Carcassone', 'Sushi Go Party!', 'Terraforming Mars', 'Camel Up 2nd Edition'],
+	[{ stack: ['San Francisco', 'Wingspan', 'Giza'] }, 'Dune: Imperium', 'Everdell']
+];
+
+function spineSize(g, upright) {
+	const c = sideCm(g);
+	const len = c.len * SHELF_SCALE;
+	const d = c.d * SHELF_SCALE;
+	return upright ? { w: d, h: len } : { w: len, h: d };
+}
+
+/** Each game's shelf place: centre x/y, w, h (world px), upright, photo rotation, tap padding, colour. */
 export const SHELF = (() => {
-	const flatSlots = SLOTS.filter((s) => s.h < s.w);
-	const upSlots = SLOTS.filter((s) => s.h >= s.w);
-	const flats = GAMES.filter((g) => FLAT.includes(g));
-	const ups = GAMES.filter((g) => !FLAT.includes(g));
 	const out = {};
-	flats.forEach((g, i) => (out[g] = { ...flatSlots[i] }));
-	// spread uprights so neighbouring names aren't alphabetical
-	ups.forEach((g, i) => (out[g] = { ...upSlots[(i * 5) % upSlots.length] }));
-	GAMES.forEach((g, i) => (out[g].color = PALETTE[(i * 3) % PALETTE.length]));
+	TIERS.forEach((items, t) => {
+		const floor = TIER_FLOOR[t];
+		const parts = items.map((it) => {
+			if (typeof it === 'string') {
+				const b = spineSize(it, true);
+				const padX = Math.max(0, (MIN_HIT_W - b.w) / 2);
+				return { g: it, b, padX, span: b.w + 2 * padX };
+			}
+			const boxes = it.stack.map((g) => ({ g, ...spineSize(g, false) }));
+			return { stack: boxes, span: Math.max(...boxes.map((b) => b.w)) };
+		});
+		const used = parts.reduce((a, p) => a + p.span, 0) + GAP * (parts.length - 1);
+		// spread the spare room a little between the boxes (up to 6 px each), the rest stays at the end
+		const x0 = WALL + 3;
+		const spare = Math.max(0, SHELF_W - WALL - 3 - x0 - used);
+		const extra = Math.min(6, spare / parts.length);
+		if (used > SHELF_W - 2 * WALL) console.warn(`timeline: shelf tier ${t} overflows`);
+		let x = x0;
+		parts.forEach((p, i) => {
+			if (p.stack) {
+				let y = floor;
+				p.stack.forEach((b, j) => {
+					const top = j === p.stack.length - 1;
+					out[b.g] = {
+						x: x + p.span / 2 + (j % 2 ? 2.5 : -1.5), // not quite squared up
+						y: y - b.h / 2,
+						w: b.w,
+						h: b.h,
+						tier: t,
+						upright: false,
+						clear: top, // nothing on top of it, so it can lift when picked
+						stack: `${t}`, // which stack, and its floor, so boxes above a taken one settle down
+						floor,
+						photoRot: sideRotation(b.g, false),
+						padX: top ? Math.max(0, (MIN_HIT_TOP_W - b.w) / 2) : 0,
+						padTop: top ? Math.max(0, MIN_HIT_H - b.h) : 0
+					};
+					y -= b.h;
+				});
+				x += p.span + GAP + extra;
+			} else {
+				out[p.g] = {
+					x: x + p.span / 2,
+					y: floor - p.b.h / 2,
+					w: p.b.w,
+					h: p.b.h,
+					tier: t,
+					upright: true,
+					clear: true,
+					photoRot: sideRotation(p.g, true),
+					padX: p.padX,
+					padTop: 0
+				};
+				x += p.span + GAP + extra;
+			}
+		});
+	});
+	GAMES.forEach((g, i) => {
+		if (!out[g]) throw new Error(`timeline: ${g} has no place on the shelf`);
+		if (FLAT.includes(g) === out[g].upright) console.warn(`timeline: FLAT and TIERS disagree on ${g}`);
+		out[g].color = PALETTE[(i * 3) % PALETTE.length];
+	});
 	return out;
 })();
 
-const STACK_BOX = { w: 66, h: 20 };
+/** Boxes left in a stack drop down onto whatever is still under them. */
+function settleStacks(s) {
+	const stacks = {};
+	for (const g of GAMES) if (SHELF[g].stack) (stacks[SHELF[g].stack] ??= []).push(g);
+	for (const list of Object.values(stacks)) {
+		list.sort((a, b) => SHELF[b].y - SHELF[a].y); // bottom first
+		let y = SHELF[list[0]].floor;
+		for (const g of list) {
+			if (s.games[g].where !== 'shelf') continue;
+			s.games[g].y = y - SHELF[g].h / 2;
+			y -= SHELF[g].h;
+		}
+	}
+}
+
+/** A game's lid (front photo) size at `scale` px per cm. */
+function lid(g, scale) {
+	const c = boxCm(g);
+	return { w: c.w * scale, h: c.h * scale };
+}
+
 const TABLE_SPOTS = [
-	[0.32, 0.24],
-	[0.68, 0.24],
-	[0.29, 0.56],
-	[0.71, 0.56]
+	[0.22, 0.24],
+	[0.78, 0.24],
+	[0.19, 0.56],
+	[0.81, 0.56]
 ];
 const CATAN_SPOT = [0.5, 0.86];
 
@@ -58,10 +169,12 @@ function tablePoint(u, v) {
 	const p = topPoint(u, v, TABLE.w, TABLE.h);
 	return { x: TABLE.x + p.x, y: TABLE.y + p.y };
 }
-export function tableBox([u, v]) {
+/** A box lying on the table at spot [u, v]: game g's lid at its real proportions, or a 64 x 34 box. */
+export function tableBox([u, v], g = null) {
 	const p = tablePoint(u, v);
 	const k = 0.8 + 0.45 * v;
-	return { x: p.x, y: p.y, w: 64 * k, h: 34 * k, rot: (u - 0.5) * 8 };
+	const size = g ? lid(g, TABLE_SCALE * k) : { w: 64 * k, h: 34 * k };
+	return { x: p.x, y: p.y, ...size, rot: (u - 0.5) * 8 };
 }
 export const CATAN_BOX = { ...tableBox(CATAN_SPOT), rot: 0, w: 104, h: 56 };
 
@@ -83,11 +196,16 @@ const STACK = [
 	{ side: 'left', j: 0 },
 	{ side: 'right', j: 0 }
 ];
-function stackBox(m, i) {
+// Each arm holds two lids, the top one (j = 1) resting a little over the one below (index i + 2).
+function stackBox(m, i, chosen) {
 	const { side, j } = STACK[i];
 	const p = armPoint(m, side);
 	const k = m.s / 230;
-	return { x: p.x, y: p.y - (STACK_BOX.h * k) * (j + 0.5) - 4 * k, w: STACK_BOX.w * k, h: STACK_BOX.h * k, rot: m.rot ?? 0 };
+	const b = lid(chosen[i], CARRY_SCALE * k);
+	let base = p.y - 4 * k;
+	if (j === 1 && chosen[i + 2]) base -= lid(chosen[i + 2], CARRY_SCALE * k).h * 0.86;
+	const tilt = (j ? 4 : -3) * (side === 'left' ? 1 : -1);
+	return { x: p.x + (j ? 3 : -2) * k, y: base - b.h / 2, w: b.w, h: b.h, rot: (m.rot ?? 0) + tilt };
 }
 
 // ---- state ----
@@ -110,7 +228,7 @@ const clone = (s) => structuredClone(s);
 
 function carried(s, chosen) {
 	chosen.forEach((g, i) => {
-		if (s.games[g].where === 'arms') Object.assign(s.games[g], stackBox(s.main, i));
+		if (s.games[g].where === 'arms') Object.assign(s.games[g], stackBox(s.main, i, chosen));
 	});
 }
 
@@ -154,7 +272,8 @@ export function buildSteps(chosen) {
 				ms: 620,
 				fn: (s) => {
 					s.games[g].where = 'arms';
-					const t = stackBox(s.main, i);
+					settleStacks(s);
+					const t = stackBox(s.main, i, chosen);
 					Object.assign(s.games[g], t);
 					Object.assign(s.hand, { x: t.x, y: t.y - t.h / 2 + 4, rot: -8 });
 				}
@@ -197,7 +316,7 @@ export function buildSteps(chosen) {
 
 	// beat 4: the hand puts each game on the table; the meeple describes it
 	chosen.forEach((g, i) => {
-		const spot = tableBox(TABLE_SPOTS[i]);
+		const spot = tableBox(TABLE_SPOTS[i], g);
 		steps.push({
 			id: `place-${i}`,
 			beat: 4,

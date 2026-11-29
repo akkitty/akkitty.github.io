@@ -15,10 +15,10 @@
 </section>
 
 <style>
+	/* Normal section rhythm instead of a 60%-of-the-screen band around each box. */
 	.todo-section {
-		min-height: calc(var(--viewport-height) * 0.6);
 		display: flex;
 		align-items: center;
-		padding-block: 3rem;
+		padding-block: calc(var(--section-gap) / 2);
 	}
 </style>

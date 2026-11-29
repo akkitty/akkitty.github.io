@@ -101,10 +101,11 @@
 		.sticky-scrolly {
 			display: grid;
 			grid-template-columns: minmax(20rem, 2fr) 3fr;
-			gap: 2rem;
-			max-width: 80rem;
+			gap: clamp(2rem, 4vw, 4rem);
+			max-width: 76rem;
 			margin-inline: auto;
-			padding-inline: var(--gutter);
+			/* same side margins as the rest of the page's wide sections */
+			padding-inline: clamp(var(--gutter), 4vw, 3rem);
 		}
 
 		.graphic {

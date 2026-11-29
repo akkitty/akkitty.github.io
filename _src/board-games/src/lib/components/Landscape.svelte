@@ -6,6 +6,9 @@
 	import { select } from 'd3-selection';
 	import { THEMES, RAINBOW, RING, createLayout } from '#lib/charts/landscape-layout.js';
 	import GamePopup from '#lib/charts/GamePopup.svelte';
+	import BubbleBox from '#lib/charts/BubbleBox.svelte';
+	import BubbleDecor from '#lib/charts/BubbleDecor.svelte';
+	import BubbleDefs from '#lib/charts/BubbleDefs.svelte';
 
 	/**
 	 * @type {{ games?: any[] | null, heading?: string, showHeading?: boolean }}
@@ -16,6 +19,11 @@
 
 	const BREATHE = 3; // px of slow drift per bubble
 	const MAX_ZOOM = 5;
+	// Box images (BGG thumbnails) sit on each bubble as a small tilted sticker; see BubbleBox.svelte.
+	const LOOK = 'sticker';
+	// A bubble shows its box once its on-screen radius is at least this many px (smaller ones show
+	// the theme colour only, and their images load when the reader zooms in).
+	const MIN_BOX_R = 7;
 
 	let data = $state.raw(/** @type {any[] | null} */ (null));
 	let wrap = $state(/** @type {HTMLElement | null} */ (null));
@@ -35,7 +43,7 @@
 	/** @type {any} */ let layout = null;
 	/** @type {any} */ let zoomer = null;
 	/** @type {ReturnType<typeof setTimeout> | undefined} */ let closeTimer;
-	let visible = true;
+	let visible = $state(true);
 
 	const narrow = $derived(width < 560);
 	const ordered = ['party', ...RING];
@@ -266,6 +274,23 @@
 		return `translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`;
 	}
 
+	const boxSrc = (/** @type {any} */ n) => (n.box ? asset(n.box) : null);
+
+	/** Bubbles with a theme decoration: each theme's anchor and its most-rated game. */
+	const decorated = $derived.by(() => {
+		/** @type {any[]} */
+		const out = [];
+		for (const t of ordered) {
+			const list = nodes.filter((n) => n.main_theme === t);
+			if (!list.length) continue;
+			const big = list.reduce((m, n) => (n.num_user_ratings > m.num_user_ratings ? n : m), list[0]);
+			const anchor = list.find((n) => n.is_anchor);
+			if (anchor) out.push(anchor);
+			if (big !== anchor) out.push(big);
+		}
+		return out;
+	});
+
 	function label(/** @type {any} */ n) {
 		const t = THEMES[n.main_theme].label;
 		return `${n.name}${n.year ? ` (${n.year})` : ''}. ${t}. ${n.num_user_ratings.toLocaleString('en')} ratings.`;
@@ -297,6 +322,7 @@
 				aria-label="Bubble map of {nodes.length} board games, grouped by theme. Bubble size shows the number of ratings on BoardGameGeek."
 				onclick={close}
 			>
+				<BubbleDefs />
 				<defs>
 					<linearGradient id="lsc-rainbow" x1="0" y1="0" x2="1" y2="1">
 						{#each RAINBOW as c, i (i)}
@@ -323,15 +349,38 @@
 							onfocus={() => onFocus(n)}
 							onblur={onBlur}
 						>
-							<circle r={n.r} fill={THEMES[n.main_theme].color} />
+							<BubbleBox
+								game={n}
+								r={n.r}
+								fill={THEMES[n.main_theme].color}
+								look={LOOK}
+								src={boxSrc(n)}
+								showBox={n.r * tz.k >= MIN_BOX_R}
+							/>
 						</g>
 					{/each}
+					<!-- Theme marks (Claude's design): drawn over the bubbles, outside the layout. -->
+					<g class="decor" class:dim={!!active}>
+						{#each decorated as n (n.bgg_id)}
+							<g transform={at(n, frame)}>
+								<BubbleDecor theme={n.main_theme} r={n.r} uid="lsc{n.bgg_id}" animate={!reduced} paused={!visible} />
+							</g>
+						{/each}
+					</g>
 					{#if active}
 						<!-- Copy of the active bubble on top, so the enlarged one is not hidden by neighbours. -->
 						<g class="lift" transform={at(active, frame)} aria-hidden="true">
 							<g class="grow">
 								<circle class="ring" r={active.r + 2.5} />
-								<circle class="face" r={active.r} fill={THEMES[active.main_theme].color} />
+								<BubbleBox
+									class="face"
+									game={active}
+									r={active.r}
+									fill={THEMES[active.main_theme].color}
+									look={LOOK}
+									src={boxSrc(active)}
+									showBox={active.r * 1.3 * tz.k >= MIN_BOX_R}
+								/>
 							</g>
 						</g>
 					{/if}
@@ -395,9 +444,10 @@
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
-		gap: 0.3rem 0.85rem;
-		font-size: 0.8125rem;
-		color: var(--lsc-muted);
+		gap: 0.35rem 1rem;
+		font-family: var(--font-ui);
+		font-size: 0.875rem;
+		color: var(--ink);
 	}
 	.legend li {
 		display: flex;
@@ -426,18 +476,24 @@
 		cursor: pointer;
 		outline: none;
 	}
-	.bubble circle {
+	.bubble :global(.bb-disc) {
 		stroke: var(--lsc-bg);
 		stroke-width: 1;
+	}
+	.bubble,
+	.decor {
 		transition: opacity 0.2s;
 	}
-	.bubble.dim circle {
+	.bubble.dim,
+	.decor.dim {
 		opacity: 0.7;
 	}
-	.bubble:focus-visible circle {
+	.bubble:focus-visible {
+		opacity: 1;
+	}
+	.bubble:focus-visible :global(.bb-disc) {
 		stroke: #1a1a1a;
 		stroke-width: 3;
-		opacity: 1;
 	}
 	.lift {
 		pointer-events: none;
@@ -445,7 +501,7 @@
 	.lift .ring {
 		fill: #1a1a1a;
 	}
-	.lift .face {
+	.lift :global(.face .bb-disc) {
 		stroke: #fff;
 		stroke-width: 1.5;
 	}
@@ -468,32 +524,40 @@
 		display: flex;
 		gap: 0.25rem;
 	}
+	/* Same plain ink buttons as the opening's controls. */
 	.controls button {
-		min-width: 2.25rem;
-		height: 2.25rem;
-		border: 1px solid #cfc8bb;
-		border-radius: 6px;
-		background: rgb(255 255 255 / 0.92);
-		color: var(--lsc-ink);
-		font-size: 1.1rem;
+		min-width: 2.5rem;
+		height: 2.5rem;
+		border: 1.5px solid var(--ink);
+		border-radius: 999px;
+		background: var(--card);
+		color: var(--ink);
+		font: 600 1.15rem/1 var(--font-ui);
 		cursor: pointer;
+		transition: background-color 150ms ease;
+	}
+	.controls button:not(:disabled):hover {
+		background: var(--paper-deep);
 	}
 	.controls .reset {
-		font-size: 0.8125rem;
-		padding: 0 0.6rem;
+		font-size: 0.875rem;
+		padding: 0 0.85rem;
 	}
 	.controls button:disabled {
 		opacity: 0.4;
 		cursor: default;
 	}
 	.controls button:focus-visible {
-		outline: 2px solid #1f3c88;
+		outline: 3px solid var(--focus);
 		outline-offset: 2px;
 	}
 	.note {
-		margin: 0.5rem 0 0;
-		font-size: 0.8125rem;
-		color: var(--lsc-muted);
+		margin: 0.75rem auto 0;
+		max-width: 34rem;
+		font-family: var(--font-ui);
+		font-size: 0.875rem;
+		line-height: 1.45;
+		color: var(--ink-muted);
 		text-align: center;
 	}
 	.hint {
@@ -503,7 +567,8 @@
 		.lift .grow {
 			animation: none;
 		}
-		.bubble circle {
+		.bubble,
+		.decor {
 			transition: none;
 		}
 	}

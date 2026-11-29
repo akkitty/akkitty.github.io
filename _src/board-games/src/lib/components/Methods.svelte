@@ -28,14 +28,17 @@
 </section>
 
 <style>
+	/* No rule above: space and a heading in the display face mark the end matter. */
 	.methods {
-		padding-block: 4rem 6rem;
-		border-top: 2px solid var(--rule);
-		margin-top: 3rem;
+		padding-block: var(--section-gap) calc(var(--section-gap) * 1.25);
 	}
 
 	h2 {
-		font-size: var(--step-2);
+		font-family: var(--font-display);
+		font-size: var(--step-3);
+		line-height: 1.05;
+		letter-spacing: -0.01em;
+		margin-bottom: 1.25rem;
 	}
 
 	.gap {

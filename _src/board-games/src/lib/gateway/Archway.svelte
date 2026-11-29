@@ -1,6 +1,9 @@
 <!--
 	Section 4: the 3D stone archway in its landscape (scene.js), as a full-size canvas.
-	- scene.js (and Three.js) is imported only when the archway comes within ~1 screen of the viewport.
+	- scene.js (and Three.js) is fetched when the browser is idle after the page has loaded (off the
+	  opening's critical path), and the scene is built when the archway comes within ~2 screens.
+	- While it loads: a plain sky-to-meadow gradient in the scene's colours; the canvas fades in over it
+	  once its first frame is drawn.
 	- Renders only while on screen and while the tab is visible.
 	- Reduced motion: the end composition (turned, pulled back), one still frame.
 	- No WebGL, or anything fails: a CSS picture (sky, hills, arch silhouette) stays.
@@ -37,8 +40,20 @@
 				near.disconnect();
 				start();
 			},
-			{ rootMargin: '100% 0px' }
+			{ rootMargin: '200% 0px' }
 		);
+
+		// Fetch the code early, once the page has loaded and the browser is idle.
+		const noWebgl = new URLSearchParams(location.search).has('nowebgl');
+		let sceneModule;
+		const fetchModule = () => (sceneModule ??= import('./scene.js').then(async (m) => (await m.preload(), m)));
+		let idleId;
+		const whenIdle = () => {
+			const ric = window.requestIdleCallback ?? ((fn) => setTimeout(fn, 1500));
+			idleId = ric(() => !destroyed && !noWebgl && fetchModule().catch(() => {}), { timeout: 4000 });
+		};
+		if (document.readyState === 'complete') whenIdle();
+		else window.addEventListener('load', whenIdle, { once: true });
 		const visible = new IntersectionObserver((entries) => {
 			onScreen = entries[entries.length - 1].isIntersecting;
 			setActive();
@@ -67,8 +82,8 @@
 		async function start() {
 			try {
 				// ?nowebgl=1 tests the fallback.
-				if (new URLSearchParams(location.search).has('nowebgl')) throw new Error('WebGL disabled by ?nowebgl');
-				const { createGatewayScene } = await import('./scene.js');
+				if (noWebgl) throw new Error('WebGL disabled by ?nowebgl');
+				const { createGatewayScene } = await fetchModule();
 				if (destroyed) return;
 				const s = await createGatewayScene(canvas, { reduced: prefersReducedMotion.current });
 				if (destroyed) return s.destroy();
@@ -76,6 +91,9 @@
 				scene.setGems(gems);
 				scene.setProgress(progress);
 				setActive();
+				// Reveal once the first frame has reached the screen.
+				await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+				if (destroyed) return;
 				ready = true;
 			} catch (e) {
 				fail(e);
@@ -85,6 +103,8 @@
 		return () => {
 			destroyed = true;
 			near.disconnect();
+			window.removeEventListener('load', whenIdle);
+			if (idleId) (window.cancelIdleCallback ?? clearTimeout)(idleId);
 			visible.disconnect();
 			ro.disconnect();
 			document.removeEventListener('visibilitychange', setActive);
@@ -110,13 +130,18 @@
 <div class="archway" bind:this={el}>
 	<p class="sr-only">{DESCRIPTION}</p>
 
-	<!-- CSS picture: shown while loading and kept if WebGL fails. -->
-	<div class="fallback" class:hidden={ready} class:wide aria-hidden="true">
-		<div class="hill far"></div>
-		<div class="hill mid"></div>
-		<div class="hill near"></div>
-		<div class="arch"><span></span></div>
-	</div>
+	<!-- While loading: only the scene's sky-to-meadow colours, so the canvas fading in reads as the same
+	     picture. If WebGL fails: a CSS picture (sky, hills, arch silhouette) instead. -->
+	{#if failed}
+		<div class="fallback" class:wide aria-hidden="true">
+			<div class="hill far"></div>
+			<div class="hill mid"></div>
+			<div class="hill near"></div>
+			<div class="arch"><span></span></div>
+		</div>
+	{:else}
+		<div class="loading" aria-hidden="true"></div>
+	{/if}
 
 	{#if !failed}
 		<canvas bind:this={canvas} class:ready aria-hidden="true"></canvas>
@@ -139,10 +164,27 @@
 		max-width: none;
 		display: block;
 		opacity: 0;
-		transition: opacity 500ms ease;
+		transition: opacity 700ms ease;
 	}
 	canvas.ready {
 		opacity: 1;
+	}
+
+	/* ---- loading: the 3D scene's opening colours as rendered (sky, horizon at ~40%, meadow), no shapes. */
+	.loading {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(
+			#bdcfdb 0%,
+			#bfd1db 20%,
+			#d6d4d1 36%,
+			#c3cacb 41%,
+			#a5bd96 46%,
+			#8fb05c 51%,
+			#739a4c 58%,
+			#6e9038 72%,
+			#739236 100%
+		);
 	}
 
 	/* ---- fallback: golden-hour sky, three hill layers, an arch silhouette (end composition) */
@@ -152,10 +194,6 @@
 		background:
 			radial-gradient(ellipse 60% 40% at 22% 62%, rgb(255 236 190 / 0.9), transparent 70%),
 			linear-gradient(#86aedb 0%, #b9c9dc 38%, #f3cfa0 62%, #f6dcb0 70%);
-		transition: opacity 500ms ease;
-	}
-	.fallback.hidden {
-		opacity: 0;
 	}
 	.hill {
 		position: absolute;

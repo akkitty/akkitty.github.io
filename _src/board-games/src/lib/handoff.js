@@ -3,8 +3,15 @@
 //
 // Both use the same trick: the arriving words are moved (translate + scale) so that, at the start of
 // the scroll range, they sit exactly on top of the departing words, then slide home as the reader
-// scrolls. The two cross-fade at the start. Only transform and opacity change, set straight on the
-// elements, so nothing re-renders while scrolling. Under reduced motion nothing is touched.
+// scrolls. The two cross-fade at the start. Only transform, opacity and a mask edge change, set
+// straight on the elements, so nothing re-renders while scrolling. Under reduced motion nothing is
+// touched.
+//
+// 1 → 2 is one scene: the opening's last line is set exactly like the title (same font, size,
+// colour and column), and while it is on screen the title is pulled up (negative margin) so its
+// subtitle follows straight after the opening's picture. As the reader scrolls, the title stays
+// where the line was, the picture slides up under it and dissolves at its lower edge, and the
+// subtitle rises into place. No empty band, no jump.
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -20,15 +27,22 @@ function pageBox(el) {
 	return { x, y };
 }
 
-/** Where the text itself starts (a centred line's box is wider than its words). */
-function textBox(el) {
-	const range = document.createRange();
-	range.selectNodeContents(el);
-	const r = range.getBoundingClientRect();
-	return { x: r.left + window.scrollX, y: r.top + window.scrollY };
-}
-
 const fontSize = (el) => parseFloat(getComputedStyle(el).fontSize);
+
+/** Mask out the part of each art element above screen y `cut` (see Opening.svelte --cut). */
+function cutArt(art, tops, cut, y, feather) {
+	art.forEach((el, i) => {
+		el.style.setProperty('--cut', `${Math.round(cut - (tops[i] - y))}px`);
+		el.style.setProperty('--feather', `${Math.round(feather)}px`);
+	});
+}
+function clearArt(art) {
+	for (const el of art ?? []) {
+		el.style.removeProperty('--cut');
+		el.style.removeProperty('--feather');
+		el.style.opacity = '';
+	}
+}
 
 /**
  * Move `el` (whose own place is `to`, document px) so it glides on screen from where `from` was
@@ -45,6 +59,7 @@ function glide(el, from, to, k, y, y0, y1) {
 	const s = k + (1 - k) * e;
 	el.style.transformOrigin = '0 0';
 	el.style.transform = `translate(${dx}px, ${dy}px) scale(${s})`;
+	return to.y - y + dy; // its top on screen now
 }
 
 /** Keep `el` still on screen from y0 on (it scrolls normally before), while it fades out. */
@@ -64,6 +79,7 @@ function clear(...els) {
 /**
  * @param {() => {
  *   openingLine: HTMLElement | null,  // the opening's last line, only while it is on screen
+ *   openingArt: HTMLElement[],         // the opening's picture and controls (dissolve under the title)
  *   openingTop: HTMLElement,           // the opening's slot
  *   title: HTMLElement,                // the title's <h1>
  *   titleCatan: HTMLElement,           // "Catan" inside the title
@@ -80,6 +96,16 @@ export function handoffs(get) {
 	function measure() {
 		const g = get();
 		if (!g.title || !g.titleCatan || !g.headingCatan || !g.openingTop) return (m = null);
+		// Joined: pull the title up so its subtitle comes straight after the opening (the h1 itself
+		// is moved onto the opening's line while that is on screen). The lift is measured from the
+		// layout inside the header, so it doesn't depend on the margin it sets.
+		const header = g.title.closest('header');
+		if (header) {
+			const lift = g.openingLine && !g.reduced
+				? pageBox(g.title).y - pageBox(header).y + g.title.offsetHeight
+				: 0;
+			header.style.marginTop = lift ? `${-lift}px` : '';
+		}
 		m = {
 			openingTop: pageBox(g.openingTop).y,
 			titleTop: pageBox(g.title.closest('header') ?? g.title).y,
@@ -90,8 +116,12 @@ export function handoffs(get) {
 			titleCatanSize: fontSize(g.titleCatan),
 			headingCatan: pageBox(g.headingCatan),
 			headingCatanSize: fontSize(g.headingCatan),
-			line: g.openingLine ? textBox(g.openingLine) : null,
-			lineSize: g.openingLine ? fontSize(g.openingLine) : 0
+			titleH: g.title.offsetHeight,
+			// The line is set like the title, so line and title are matched box to box.
+			line: g.openingLine ? pageBox(g.openingLine) : null,
+			lineSize: g.openingLine ? fontSize(g.openingLine) : 0,
+			lineH: g.openingLine ? g.openingLine.offsetHeight : 0,
+			artTops: (g.openingArt ?? []).map((el) => pageBox(el).y)
 		};
 		// Screen y where the heading lands: just below where "Catan" sat in the title.
 		const catanScreen = m.titleCatan.y - m.titleTop;
@@ -103,6 +133,7 @@ export function handoffs(get) {
 		const g = get();
 		if (g.reduced || !m) {
 			clear(g.title, g.openingTop, g.openingLine, g.titleCatan, g.headingCatan, ...g.headingRest);
+			clearArt(g.openingArt);
 			return;
 		}
 		const y = window.scrollY;
@@ -110,16 +141,25 @@ export function handoffs(get) {
 		// 1 → 2: the opening's last line becomes the title, over the scroll from the opening to the title.
 		if (g.openingLine && m.line) {
 			const [y0, y1] = [m.openingTop, m.titleTop];
-			glide(g.title, m.line, m.title, m.lineSize / m.titleSize, y, y0, y1);
-			const fadeEnd = y0 + 0.2 * (y1 - y0);
+			const top = glide(g.title, m.line, m.title, m.lineSize / m.titleSize, y, y0, y1);
+			// Line and title are set alike, so a short cross-fade only shows the words that differ.
+			const fadeEnd = y0 + 0.12 * (y1 - y0);
 			hold(g.openingLine, y, y0, fadeEnd);
 			const fade = clamp((y - y0) / Math.max(1, fadeEnd - y0));
 			g.title.style.opacity = String(fade);
 			g.openingLine.style.opacity = String(1 - fade);
-			// The picture fades too, so the title never sits on top of the meeple (Claude's choice).
-			g.openingTop.style.opacity = String(1 - clamp((y - y0) / Math.max(1, 0.4 * (y1 - y0))));
+			// The picture slides up under the title and dissolves at the title's lower edge, so the
+			// title never sits on top of the meeple (Claude's choice) and nothing leaves a gap.
+			const k = m.lineSize / m.titleSize;
+			const s = k + (1 - k) * ease(clamp((y - y0) / Math.max(1, y1 - y0)));
+			const bottom = top + m.lineH + (m.titleH * s - m.lineH) * fade;
+			cutArt(g.openingArt ?? [], m.artTops, bottom, y, Math.min(48, Math.max(0, y - y0)));
+			// The story's buttons step back early, so no bar sits between the picture and the subtitle.
+			const controls = g.openingArt?.[1];
+			if (controls) controls.style.opacity = String(1 - clamp((y - y0) / Math.max(1, 0.3 * (y1 - y0))));
 		} else {
 			clear(g.title, g.openingTop);
+			clearArt(g.openingArt);
 		}
 
 		// 2 → 3: only "catan" falls from the title into the map's heading; the rest fades in. The
@@ -161,6 +201,9 @@ export function handoffs(get) {
 			cancelAnimationFrame(raf);
 			const g = get();
 			clear(g.title, g.openingTop, g.openingLine, g.titleCatan, g.headingCatan, ...g.headingRest);
+			clearArt(g.openingArt);
+			const header = g.title?.closest('header');
+			if (header) header.style.marginTop = '';
 		}
 	};
 }

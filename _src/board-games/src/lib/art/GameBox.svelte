@@ -9,13 +9,14 @@
 	- variant  'box' | 'catan' (orange-red with hexes)  (default 'box')
 	- src      optional image URL (photo of the box). When set, an <img> replaces the drawing,
 	           stretched to width x height with object-fit: cover.
-	- torn     ripped-paper border (needs <ScrapDefs />) (default true)
+	- torn     ripped-paper border (needs <ScrapDefs />) (default false: the user's game photos
+	           have no torn edges, so the drawn stand-in doesn't either)
 -->
 <script>
 	import { shade } from './color.js';
 	import { TORN_FILTER_THIN } from './torn.js';
 
-	let { name = '', width = 60, height = 40, color = '#4f8a5b', variant = 'box', src = null, torn = true } = $props();
+	let { name = '', width = 60, height = 40, color = '#4f8a5b', variant = 'box', src = null, torn = false } = $props();
 
 	let fill = $derived(variant === 'catan' ? '#d8572a' : color);
 	let d = $derived(Math.max(2, Math.min(7, Math.min(width, height) * 0.12)));
