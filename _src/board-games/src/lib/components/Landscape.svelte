@@ -329,7 +329,10 @@
 					{#if active}
 						<!-- Copy of the active bubble on top, so the enlarged one is not hidden by neighbours. -->
 						<g class="lift" transform={at(active, frame)} aria-hidden="true">
-							<circle r={active.r} fill={THEMES[active.main_theme].color} />
+							<g class="grow">
+								<circle class="ring" r={active.r + 2.5} />
+								<circle class="face" r={active.r} fill={THEMES[active.main_theme].color} />
+							</g>
 						</g>
 					{/if}
 				</g>
@@ -439,9 +442,14 @@
 	.lift {
 		pointer-events: none;
 	}
-	.lift circle {
-		stroke: #1a1a1a;
-		stroke-width: 2;
+	.lift .ring {
+		fill: #1a1a1a;
+	}
+	.lift .face {
+		stroke: #fff;
+		stroke-width: 1.5;
+	}
+	.lift .grow {
 		transform: scale(1.3);
 		transform-box: fill-box;
 		transform-origin: center;
@@ -492,7 +500,7 @@
 		display: block;
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.lift circle {
+		.lift .grow {
 			animation: none;
 		}
 		.bubble circle {

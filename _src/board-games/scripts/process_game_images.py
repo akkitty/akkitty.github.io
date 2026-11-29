@@ -33,11 +33,25 @@ def ok_licence(lic):
     return any(k in s for k in FREE) and not any(k in s for k in ("-nc", " nc", "-nd", " nd", "noncommercial", "noderiv"))
 
 
+def tidy_author(a):
+    """Commons metadata sometimes repeats the author text ("Unknown authorUnknown author")."""
+    if not a:
+        return a
+    a = " ".join(a.split())
+    half = len(a) // 2
+    return a[:half] if len(a) % 2 == 0 and a[:half] == a[half:] else a
+
+
+def tidy_url(u):
+    """Drop tracking query strings (utm_*) from file URLs."""
+    return u.split("?")[0] if u and "utm_" in u else u
+
+
 def main(dl_dir, *credit_files):
     dl_dir = Path(dl_dir)
     entries = {}
     for f in credit_files:
-        for e in json.loads(Path(f).read_text(encoding="utf-8")):
+        for e in json.loads(Path(f).read_text(encoding="utf-8-sig")):
             entries[int(e["bgg_id"])] = e
 
     games = json.loads(GAMES.read_text(encoding="utf-8"))
@@ -53,8 +67,8 @@ def main(dl_dir, *credit_files):
             "name": g["name"],
             "image": None,
             "source_page": e.get("source_page"),
-            "file_url": e.get("file_url"),
-            "author": e.get("author"),
+            "file_url": tidy_url(e.get("file_url")),
+            "author": tidy_author(e.get("author")),
             "licence": e.get("licence"),
             "licence_url": e.get("licence_url"),
         }
