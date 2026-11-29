@@ -55,6 +55,30 @@ on desktop the map is taller than an 800 px screen; an open pop-up covers the zo
 - Still TODO: Catan stats; final question wording (both the paragraph and the question line show for now);
   the "Catan enlarges" hand-off from section 4 (the box could be the target).
 
+## Section 4 (Gateway), built 2026-11-29
+- `Gateway.svelte`: a full-bleed, sticky 3D landscape behind the whole section; the user's two text steps
+  scroll over it on paper cards (right-hand side on wide screens, centred on phones), then a third, card-less
+  stats step shows the **chart area** with the stats `<Todo>` (graph 1: most recommended games, Reddit
+  `rec_comments`, 9 gateway games highlighted; graph 2: the 9 gateway games spin down to their BGG rank,
+  Azul 58 … Sushi Go! 484). StickyScrolly is no longer used here (it can't do a full-bleed background);
+  Scrolly still reports the steps.
+- **GSAP added** (`gsap` 3.15.1 with `gsap/ScrollTrigger`, client only, loaded in `onMount`): one ScrollTrigger
+  with `scrub: true` (no smoothing) maps the section top → the stats step crossing 60% of the screen to
+  progress 0 → 1. Killed on destroy; refreshed when the page height changes.
+- 3D in `src/lib/gateway/` (see `BRIEF.md`): `scene.js` (renderer, camera, render loop, choreography as a paused
+  GSAP timeline, power2.inOut), `archway.js` (the arch and 8 gem sockets), `environment.js` (sky, hills, grass,
+  lights), `Archway.svelte` (canvas wrapper). Three.js loads one screen before the section; renders only while
+  on screen and the tab is visible; pixel ratio capped (1.75 high / 1.25 low); 'low' quality (no shadows,
+  less grass) under 700 px wide or with ≤ 4 cores / ≤ 4 GB. If either module is missing or throws, scene.js
+  uses grey stand-ins.
+- Choreography: starts centred and facing (arch ~60% of the height, slight low angle); ends turned 35°
+  (camera orbits right), pulled back and up; the arch slides to the left third (wide) or top third (tall)
+  by lens shift. Wide vs tall = aspect ≥ 1 (same rule in scene.js `isWide` and the CSS media query).
+- Reduced motion: the end composition, one still frame, no sway/drift/sparkle. No WebGL: a CSS picture
+  (sky, hills, arch silhouette); test with `?nowebgl=1`.
+- `Archway` takes `gems` (8 × CSS colour | null), passed to the arch's sockets. Not wired to anything yet.
+- Still TODO: the two graphs; games flying in from the map; Catan enlarging; the other 8 turning into gems.
+
 ## Next steps, in order
 1. ~~Check the combined page at 360 px and desktop~~ (done, see above; original checklist kept for re-checks).
    Run `npm run dev`, open the page in Chrome (DevTools device mode 360×740, touch on, and 1280×800), scroll
@@ -123,6 +147,12 @@ on desktop the map is taller than an 800 px screen; an open pop-up covers the zo
   title grows from the last line's spot; the line and title cross-fade. "Catan" then cross-fades into a red
   lowercase "catan" (heading typeface) and drops into "If not catan, then what?", landing a little below
   where it sat; the rest of that heading fades in. The page now draws that heading (`showHeading={false}`).
+
+- Gateway (section 4): the whole landscape design (golden-hour sky, hills, meadow, the arch's look, the 3/4
+  turn and pull-back, arch left/top at the end); the screen-reader line "A stone archway with eight empty gem
+  slots stands in a grassy field under a golden sky."; the chart-area layout (right two-thirds on wide screens,
+  lower 60% on phones, appears on the stats step) and the text cards on the right on wide screens; the CSS
+  fallback picture.
 
 ## Waiting on the user
 - Opening: the shelf games' descriptions (`DESCRIPTIONS` in `opening/script.js`); auto-play default (now

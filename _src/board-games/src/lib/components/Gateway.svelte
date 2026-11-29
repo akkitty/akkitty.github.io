@@ -1,57 +1,224 @@
 <!--
 	Section 4 · Gateway. Opening line and definition are the user's, as written (storyboard section 4).
-	Stats, the stone arch, the gems and the scroll steps are TODO.
+
+	Layout (Claude's): a full-bleed, sticky 3D landscape (#lib/gateway/Archway.svelte) behind the whole
+	section; the user's text scrolls over it on paper cards (right-hand side on wide screens, centred on
+	phones). GSAP ScrollTrigger scrubs the arch from "centred, facing" (section top) to "turned 3/4, pulled
+	back" (when the stats step is reached): to the left third on wide screens, the top third on tall ones.
+	That frees the chart area (right two-thirds / lower 60%), which appears on the stats step.
+
+	Still TODO: the two stats graphs; games flying in from the map; Catan enlarging; the other 8 turning
+	into gems on the arch (Archway takes `gems`, 8 × colour | null).
 -->
 <script>
-	import StickyScrolly from './StickyScrolly.svelte';
+	import { onMount } from 'svelte';
+	import Scrolly from './Scrolly.svelte';
 	import Todo from './Todo.svelte';
+	import Archway from '#lib/gateway/Archway.svelte';
+
+	let section = $state();
+	let statsStep = $state();
+	let active = $state(null);
+	let progress = $state(0);
+	let gems = $state(Array(8).fill(null));
+
+	const STATS = 2; // index of the stats step
+	// Also gated on the scroll progress: after a fast jump back up, Scrolly can leave `active` on the last step.
+	let charts = $derived(active === STATS && progress > 0.95);
+
+	onMount(() => {
+		let killed = false;
+		let tween;
+		let ro;
+		let ST;
+
+		(async () => {
+			const [{ gsap }, { ScrollTrigger }] = await Promise.all([import('gsap'), import('gsap/ScrollTrigger')]);
+			if (killed) return;
+			ST = ScrollTrigger;
+			gsap.registerPlugin(ScrollTrigger);
+			const state = { p: 0 };
+			// Section top at the screen top → stats step crossing the step line (Scrolly's offset 0.6).
+			tween = gsap.to(state, {
+				p: 1,
+				ease: 'none', // the easing lives in the scene's own timeline
+				onUpdate: () => (progress = state.p),
+				scrollTrigger: {
+					trigger: section,
+					start: 'top top',
+					endTrigger: statsStep,
+					end: 'top 60%',
+					scrub: true
+				}
+			});
+			// Sections above (map, opening) change height after loading: re-measure when the page does.
+			let t;
+			ro = new ResizeObserver(() => {
+				clearTimeout(t);
+				t = setTimeout(() => ScrollTrigger.refresh(), 150);
+			});
+			ro.observe(document.body);
+		})();
+
+		return () => {
+			killed = true;
+			ro?.disconnect();
+			tween?.scrollTrigger?.kill();
+			tween?.kill();
+		};
+	});
 </script>
 
-{#snippet opening()}
-	<p class="lead">to get someplace we need to start somewhere, why not start at the entrance</p>
-{/snippet}
+<section class="gateway" id="gateway" bind:this={section}>
+	<div class="stage">
+		<Archway {progress} {gems} />
 
-{#snippet definition()}
-	<p>
-		gateway games are the games most recommended frequently for beginners. appealing theme,
-		approachable mechanics (not too complex for beginners). it is a game that works to make people
-		who don't enjoy board games realize that there's more to this hobby than just monopoly (we don't
-		speak of monopoly). Gateway games are frequently very popular, but not always the best in the
-		genre.
-	</p>
-{/snippet}
-
-{#snippet stats()}
-	<Todo title="Gateway stats">
-		<p>"Stats will be displayed". Which stats and which chart: the user decides.</p>
-	</Todo>
-{/snippet}
-
-<section class="gateway" id="gateway">
-	<StickyScrolly steps={[opening, definition, stats]}>
-		{#snippet graphic(active)}
-			<Todo title="Stone gateway (step {active === null ? '–' : active + 1} of 3)" fill>
+		<!-- Where the arch makes room for the two graphs (Claude's layout). -->
+		<div class="chart-area" class:shown={charts} aria-hidden={!charts}>
+			<Todo title="Gateway stats: two graphs (user, 2026-11-29)" fill>
 				<p>
-					A stone medieval gateway with slots in the corners for gems. Games from the bubble map fly
-					down to form a circle in its centre.
+					<strong>Graph 1:</strong> the most recommended games (Reddit <code>rec_comments</code>), with
+					the 9 gateway games highlighted.
 				</p>
 				<p>
-					Gateway games: Catan, Carcassonne, Ticket to Ride: Europe, Pandemic, Splendor, Azul,
-					Codenames, Sushi Go!, Love Letter.
+					<strong>Graph 2:</strong> the 9 gateway games spin down to their overall BGG rank (Azul 58 …
+					Sushi Go! 484).
 				</p>
-				<ul>
-					<li>On scroll: Catan enlarges; the other 8 shrink, swirl and turn into gems on the arch</li>
-					<li>Gem colours and sparkle effects</li>
-					<li>Sketch; phone layout; reduced-motion version</li>
-				</ul>
 			</Todo>
-		{/snippet}
-	</StickyScrolly>
+		</div>
+	</div>
+
+	<div class="steps">
+		<Scrolly bind:active offset={0.6}>
+			<div class="step" class:is-active={active === 0} data-step>
+				<div class="step-card paper-shadow">
+					<div class="paper torn">
+						<p class="lead">to get someplace we need to start somewhere, why not start at the entrance</p>
+					</div>
+				</div>
+			</div>
+			<div class="step" class:is-active={active === 1} data-step>
+				<div class="step-card paper-shadow">
+					<div class="paper torn">
+						<p>
+							gateway games are the games most recommended frequently for beginners. appealing theme,
+							approachable mechanics (not too complex for beginners). it is a game that works to make
+							people who don't enjoy board games realize that there's more to this hobby than just
+							monopoly (we don't speak of monopoly). Gateway games are frequently very popular, but not
+							always the best in the genre.
+						</p>
+					</div>
+				</div>
+			</div>
+			<!-- Stats step: no card; the chart area shows while it is active. -->
+			<div class="step stats" data-step bind:this={statsStep}></div>
+		</Scrolly>
+	</div>
 </section>
 
 <style>
+	.gateway {
+		position: relative;
+		width: 100%;
+		/* Clip the full-bleed stage sideways only (overflow: clip keeps position: sticky working). */
+		overflow-x: clip;
+	}
+
+	.stage {
+		position: sticky;
+		top: 0;
+		width: 100%;
+		height: var(--viewport-height);
+		z-index: 0;
+	}
+
+	.steps {
+		position: relative;
+		z-index: 1;
+		margin-top: calc(-1 * var(--viewport-height));
+		padding-top: calc(var(--viewport-height) * 0.6);
+		pointer-events: none;
+	}
+
+	.step {
+		min-height: calc(var(--viewport-height) * 0.85);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		padding-inline: var(--gutter);
+	}
+
+	/* Long enough for the graphs to stay on screen a while before the section scrolls away. */
+	.step.stats {
+		min-height: calc(var(--viewport-height) * 1.4);
+		/* A gap first, so the definition card has left the screen before the chart area appears. */
+		margin-top: calc(var(--viewport-height) * 0.55);
+	}
+
+	.step-card {
+		width: 100%;
+		max-width: 30rem;
+		pointer-events: auto;
+	}
+	.step-card :global(p:last-child) {
+		margin-bottom: 0;
+	}
+
 	.lead {
 		font-size: var(--step-1);
 		line-height: 1.35;
+	}
+
+	/* ---- chart area: phone (tall) = lower 60% of the screen */
+	.chart-area {
+		position: absolute;
+		left: var(--gutter);
+		right: var(--gutter);
+		top: 40%;
+		bottom: var(--gutter);
+		display: flex;
+		opacity: 0;
+		visibility: hidden;
+		transform: translateY(12px);
+		transition:
+			opacity 400ms ease,
+			transform 400ms ease,
+			visibility 0s linear 400ms;
+	}
+	.chart-area.shown {
+		opacity: 1;
+		visibility: visible;
+		transform: none;
+		transition:
+			opacity 400ms ease,
+			transform 400ms ease;
+	}
+	.chart-area :global(.todo) {
+		overflow: auto;
+	}
+
+	/* ---- wide screens (same rule as scene.js isWide): arch on the left, cards and charts on the right */
+	@media (min-aspect-ratio: 1/1) {
+		.step {
+			justify-content: flex-end;
+			padding-inline: var(--gutter) max(var(--gutter), 5vw);
+		}
+		.step-card {
+			max-width: min(28rem, 40vw);
+		}
+		.chart-area {
+			left: 36%;
+			right: max(var(--gutter), 4vw);
+			top: 12%;
+			bottom: 12%;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.chart-area,
+		.chart-area.shown {
+			transform: none;
+			transition: none;
+		}
 	}
 </style>

@@ -1,0 +1,356 @@
+// Section 4 (Gateway): renderer, camera, render loop and the scroll choreography around the stone arch.
+// Loaded with a dynamic import by Archway.svelte, so Three.js and GSAP's timeline stay out of the first
+// bundle. The arch (archway.js) and the landscape (environment.js) are separate modules (see BRIEF.md);
+// until they exist, simple stand-ins below are used so this file works on its own.
+//
+// createGatewayScene(canvas, { reduced, quality }) ->
+//   Promise<{ setProgress(p), setActive(bool), setReduced(bool), setGems(colors), resize(), destroy() }>
+// Throws if WebGL is unavailable; the caller then shows the CSS fallback.
+
+import {
+	ACESFilmicToneMapping,
+	BoxGeometry,
+	CanvasTexture,
+	CircleGeometry,
+	Color,
+	DirectionalLight,
+	Fog,
+	Group,
+	HemisphereLight,
+	Mesh,
+	MeshStandardMaterial,
+	PCFShadowMap,
+	PerspectiveCamera,
+	Scene,
+	SphereGeometry,
+	SRGBColorSpace,
+	TorusGeometry,
+	Vector3,
+	WebGLRenderer
+} from 'three';
+import { gsap } from 'gsap';
+
+// The real modules, if they exist yet (an empty object otherwise, so a missing file is not an error).
+const modules = import.meta.glob(['./archway.js', './environment.js']);
+
+const FOV = 38;
+const ARCH = { height: 4.16, width: 3.8, depth: 0.9 }; // archway.js's real size
+const TALL_END_FOV = 62; // lens at the end on tall screens (see placeCamera)
+const TALL_END_Y = 0.6; // camera height at the end on tall screens (see placeCamera)
+const CENTRE_Y = 2.1; // the camera aims here (archway agent's advice: about the arch's middle)
+
+/** 'low' for phones and weak devices (see BRIEF.md). */
+export function pickQuality() {
+	if (typeof window === 'undefined') return 'low';
+	const cores = navigator.hardwareConcurrency || 8;
+	const memory = /** @type {any} */ (navigator).deviceMemory || 8;
+	return window.innerWidth < 700 || cores <= 4 || memory <= 4 ? 'low' : 'high';
+}
+
+/** Wide screens put the arch on the left; tall ones put it at the top. Same rule as Gateway.svelte's CSS. */
+export const isWide = (w, h) => w >= h;
+
+async function load(path, name) {
+	const loader = modules[path];
+	if (!loader) return null;
+	try {
+		const mod = await loader();
+		return typeof mod[name] === 'function' ? mod[name] : null;
+	} catch (e) {
+		console.warn(`Gateway: ${path} failed to load, using a stand-in.`, e);
+		return null;
+	}
+}
+
+/**
+ * @param {HTMLCanvasElement} canvas
+ * @param {{ reduced?: boolean, quality?: 'high' | 'low' }} options
+ */
+export async function createGatewayScene(canvas, { reduced = false, quality = pickQuality() } = {}) {
+	const [createArchway, createEnvironment] = await Promise.all([
+		load('./archway.js', 'createArchway'),
+		load('./environment.js', 'createEnvironment')
+	]);
+
+	// Throws without WebGL; the caller catches it.
+	const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+	renderer.outputColorSpace = SRGBColorSpace;
+	renderer.toneMapping = ACESFilmicToneMapping;
+	renderer.toneMappingExposure = 1;
+	const maxRatio = quality === 'high' ? 1.75 : 1.25;
+	if (quality === 'high') {
+		renderer.shadowMap.enabled = true;
+		// three r187 removed PCFSoftShadowMap (it warns and falls back); PCFShadowMap is the soft one now.
+		renderer.shadowMap.type = PCFShadowMap;
+	}
+
+	const scene = new Scene();
+	const camera = new PerspectiveCamera(FOV, 1, 0.1, 400);
+
+	let env;
+	let arch;
+	try {
+		env = createEnvironment ? safe(() => createEnvironment(scene, { quality, renderer }), 'environment') : null;
+		env ??= standInEnvironment(scene, quality);
+		arch = createArchway ? safe(() => createArchway({ quality }), 'archway') : null;
+		arch ??= standInArchway();
+		scene.add(arch.group);
+	} catch (e) {
+		renderer.dispose();
+		throw e;
+	}
+
+	// ---- choreography: GSAP eases three overlapping moves; the camera is worked out from them per frame,
+	// so the framing follows the screen's shape.
+	const mix = { turn: 0, pull: 0, slide: 0 };
+	const timeline = gsap
+		.timeline({ paused: true, defaults: { ease: 'power2.inOut' } })
+		.to(mix, { turn: 1, duration: 0.85 }, 0)
+		.to(mix, { pull: 1, duration: 0.9 }, 0.1)
+		.to(mix, { slide: 1, duration: 0.75 }, 0.25);
+
+	let width = 1;
+	let height = 1;
+	let progress = reduced ? 1 : 0;
+	let active = false;
+	let frame = 0;
+	const start = performance.now();
+	const target = new Vector3();
+
+	// Camera distance that makes the arch take `frac` of the screen height (and at most `wFrac` of its width).
+	function fit(frac, wFrac, archWidth, fov = FOV) {
+		const tan = Math.tan(((fov / 2) * Math.PI) / 180);
+		const aspect = width / height;
+		const byHeight = ARCH.height / frac / (2 * tan);
+		const byWidth = archWidth / wFrac / (2 * tan * aspect);
+		return Math.max(byHeight, byWidth);
+	}
+
+	function placeCamera() {
+		const wide = isWide(width, height);
+		// Start: centred, facing, ~60% of the height (narrower on phones so the sides fit).
+		const d0 = fit(0.6, 0.78, ARCH.width);
+		// End: 3/4 view, smaller. Desktop: in the left third. Phone: in the top third.
+		const angle = (35 * Math.PI) / 180;
+		const turned = ARCH.width * Math.cos(angle) + ARCH.depth * Math.sin(angle);
+		// Tall screens end with a wider lens (from closer, so the arch keeps its size): the distant hills then
+		// take fewer pixels, which leaves the top ~quarter of the screen as sky above the top-third arch.
+		const fov1 = wide ? FOV : TALL_END_FOV;
+		const d1 = wide ? Math.max(16, fit(0.4, 0.27, turned)) : fit(0.26, 0.62, turned, fov1);
+		const end = wide ? { x: 0.2, y: 0.5 } : { x: 0.5, y: 0.22 };
+
+		const a = angle * mix.turn;
+		const d = d0 + (d1 - d0) * mix.pull;
+		// Slight low angle at the start. Wide: up a little at the end. Tall: the lens shift lifts the arch to the
+		// top third, which would push the horizon to the screen's top edge, so the camera goes down instead:
+		// a low eye line puts the horizon near the arch's feet and leaves the top ~quarter as sky.
+		const y = 1.55 + (wide ? 1.6 : TALL_END_Y - 1.55) * mix.pull;
+		camera.position.set(Math.sin(a) * d, y, Math.cos(a) * d);
+		target.set(0, CENTRE_Y, 0);
+		camera.lookAt(target);
+
+		// Lens shift (not a turn) moves the arch across the frame, so verticals stay upright.
+		const fx = 0.5 + (end.x - 0.5) * mix.slide;
+		const fy = 0.5 + (end.y - 0.5) * mix.slide;
+		camera.aspect = width / height;
+		camera.fov = FOV + (fov1 - FOV) * mix.pull;
+		camera.setViewOffset(width, height, (0.5 - fx) * width, (0.5 - fy) * height, width, height);
+		camera.updateProjectionMatrix();
+	}
+
+	function draw() {
+		if (!width || !height) return;
+		timeline.progress(progress);
+		placeCamera();
+		renderer.render(scene, camera);
+	}
+
+	function tick(now) {
+		frame = 0;
+		if (!active || reduced) return;
+		const t = (now - start) / 1000;
+		env.update?.(t, false);
+		arch.update?.(t);
+		draw();
+		frame = requestAnimationFrame(tick);
+	}
+
+	function loop() {
+		if (frame || !active || reduced) return;
+		frame = requestAnimationFrame(tick);
+	}
+
+	function stop() {
+		if (frame) cancelAnimationFrame(frame);
+		frame = 0;
+	}
+
+	/** Draw one still frame (reduced motion, or a change while the loop isn't running). */
+	function still() {
+		env.update?.(0, true);
+		draw();
+	}
+
+	function resize() {
+		const w = canvas.clientWidth;
+		const h = canvas.clientHeight;
+		if (!w || !h) return;
+		width = w;
+		height = h;
+		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxRatio));
+		renderer.setSize(w, h, false);
+		if (!frame) still();
+	}
+
+	// Compile every material now (three otherwise compiles each one the first time it comes into view, which
+	// stalls the scroll as the camera turns).
+	try {
+		renderer.compile(scene, camera);
+	} catch (e) {
+		destroyAll();
+		throw e;
+	}
+	function destroyAll() {
+		arch.dispose?.();
+		env.dispose?.();
+		renderer.dispose();
+	}
+
+	resize();
+	if (reduced) still();
+
+	return {
+		setProgress(p) {
+			if (reduced) return; // reduced motion holds the end composition
+			progress = Math.min(1, Math.max(0, p));
+			if (!frame && active) loop();
+		},
+		setActive(on) {
+			active = !!on;
+			if (active && !reduced) loop();
+			else stop();
+		},
+		setReduced(on) {
+			reduced = !!on;
+			if (reduced) {
+				stop();
+				progress = 1;
+				still();
+			} else if (active) loop();
+		},
+		setGems(colors) {
+			arch.setGems?.(colors);
+			if (!frame) still();
+		},
+		resize,
+		destroy() {
+			stop();
+			timeline.kill();
+			arch.dispose?.();
+			env.dispose?.();
+			scene.remove(arch.group);
+			renderer.dispose();
+			renderer.forceContextLoss();
+		}
+	};
+}
+
+function safe(fn, name) {
+	try {
+		return fn();
+	} catch (e) {
+		console.warn(`Gateway: the ${name} module failed, using a stand-in.`, e);
+		return null;
+	}
+}
+
+// ---------------------------------------------------------------------------------------------------
+// Stand-ins, used only while archway.js / environment.js are missing or broken.
+
+function standInEnvironment(scene, quality) {
+	const c = document.createElement('canvas');
+	c.width = 2;
+	c.height = 256;
+	const g = c.getContext('2d');
+	const grad = g.createLinearGradient(0, 0, 0, 256);
+	grad.addColorStop(0, '#7fa8d6');
+	grad.addColorStop(0.62, '#f4c99a');
+	grad.addColorStop(1, '#f7dcae');
+	g.fillStyle = grad;
+	g.fillRect(0, 0, 2, 256);
+	const sky = new CanvasTexture(c);
+	sky.colorSpace = SRGBColorSpace;
+	scene.background = sky;
+	scene.fog = new Fog(0xf2d2a8, 30, 140);
+
+	const hemi = new HemisphereLight(0xcfe0ff, 0x5c7a3a, 1.1);
+	const sun = new DirectionalLight(0xffd9a0, 2.4);
+	sun.position.set(-8, 7, -6);
+	if (quality === 'high') {
+		sun.castShadow = true;
+		sun.shadow.mapSize.set(1024, 1024);
+		Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -6 });
+	}
+	const ground = new Mesh(new CircleGeometry(200, 48), new MeshStandardMaterial({ color: 0x6f9a45, roughness: 1 }));
+	ground.rotation.x = -Math.PI / 2;
+	ground.receiveShadow = true;
+	scene.add(hemi, sun, ground);
+
+	return {
+		sun,
+		update() {},
+		dispose() {
+			scene.remove(hemi, sun, ground);
+			ground.geometry.dispose();
+			ground.material.dispose();
+			sky.dispose();
+		}
+	};
+}
+
+function standInArchway() {
+	const group = new Group();
+	const stone = new MeshStandardMaterial({ color: 0x9a8f80, roughness: 0.95 });
+	const pillarH = 3.0 - 1.0; // pillars up to the spring line; ring radius 1.0 (opening 2.0 wide)
+	for (const x of [-1.4, 1.4]) {
+		const p = new Mesh(new BoxGeometry(0.8, pillarH + 0.4, ARCH.depth), stone);
+		p.position.set(x, (pillarH + 0.4) / 2, 0);
+		group.add(p);
+	}
+	const ring = new Mesh(new TorusGeometry(1.4, 0.4, 8, 24, Math.PI), stone);
+	ring.scale.z = ARCH.depth / 0.8;
+	ring.position.y = pillarH + 0.4;
+	group.add(ring);
+	group.traverse((o) => {
+		o.castShadow = true;
+		o.receiveShadow = true;
+	});
+
+	const sockets = [];
+	for (let i = 0; i < 4; i++) {
+		const y = 0.7 + i * 0.75;
+		sockets.push(new Vector3(-1.4, y, ARCH.depth / 2), new Vector3(1.4, y, ARCH.depth / 2));
+	}
+	const gemGeo = new SphereGeometry(0.13, 12, 8);
+	const gems = sockets.map((s) => {
+		const m = new Mesh(gemGeo, new MeshStandardMaterial({ color: 0x2a2420, roughness: 0.6 }));
+		m.position.copy(s);
+		group.add(m);
+		return m;
+	});
+
+	return {
+		group,
+		sockets,
+		setGems(colors = []) {
+			gems.forEach((m, i) => m.material.color.set(colors[i] ? new Color(colors[i]) : 0x2a2420));
+		},
+		update() {},
+		dispose() {
+			group.traverse((o) => {
+				o.geometry?.dispose();
+				o.material?.dispose?.();
+			});
+		}
+	};
+}

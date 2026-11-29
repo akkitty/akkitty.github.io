@@ -424,14 +424,15 @@ a quintessential board game trait.
 
 **Details (user, 2026-11-29):**
 - **Themes:** if the reader picks theme first, show a couple of themes, not just Economic. Which themes is the
-  user's editorial choice (Catan has only one theme tag in the data). **User's list: economic, negotiation.**
-  (In the BGG data, Negotiation is a mechanic of Catan, not a theme.)
+  user's editorial choice. **Superseded (user, 2026-11-29): use the gateway table in section 9: Catan's theme
+  is Economic.** (Earlier answer: economic, negotiation.)
 - **Complexity:** options relative to Catan (e.g. lighter / about the same / heavier; Catan's weight is 2.31
   of 5). TODO: exact labels and cut-offs.
 - **Length:** Catan's length highlighted, with a couple of other options nearby, such as "30 minutes or less"
   and "more than an hour". TODO: the full option list (Catan's publisher playtime is 120 min).
-- **Mechanics:** the reader sees only a few of Catan's mechanics. **User's list: dice rolling, hand
-  management, trading, route/network building, variable setup.** (Data check: Hand Management is not one of
+- **Mechanics:** the reader sees only a few of Catan's mechanics. **Superseded (user, 2026-11-29): use the
+  gateway table in section 9: Dice Rolling, Negotiation, Network and Route Building, Trading, Variable
+  Set-up.** (Earlier answer: dice rolling, hand management, trading, route/network building, variable setup.) (Data check: Hand Management is not one of
   Catan's 10 mechanics in the 2021 BGG data; the other four are. Kept as the user's editorial choice.)
 - **Graphs under each option:** the user will add them later. TODO.
 - **Layout and scroll:** the flowchart grows down the page; each choice adds the next step below.
@@ -471,8 +472,22 @@ The reader picks a different gateway game and redoes their choicemaking to get m
 replay is just a version of the flowchart with variable gateway games: no data, graphs or exposition ("I
 don't want them to be searching for data in this replay"). The gateway games offered are the section 4 list
 (Catan, Carcassonne, Ticket to Ride: Europe, Pandemic, Splendor, Azul, Codenames, Sushi Go!, Love Letter).
-The user will choose each game's main themes and mechanics, as for Catan. TODO: those lists, and each game's
-complexity and length options.
+**Curated themes and mechanics (user, 2026-11-29, as given):**
+
+| Game | Main themes | Main mechanics |
+|---|---|---|
+| Catan | Economic | Dice Rolling, Negotiation, Network and Route Building, Trading, Variable Set-up |
+| Carcassonne | City Building, Medieval | Area Majority / Influence, Map Addition, Tile Placement |
+| Ticket to Ride: Europe | Trains | End Game Bonuses, Hand Management, Network and Route Building, Push Your Luck |
+| Pandemic | Medical | Action Points, Cooperative Game, Hand Management, Variable Player Powers |
+| Splendor | Economic | Race, Set Collection, TableauBuilding |
+| Azul | Art | Pattern Building, Set Collection, Tile Placement |
+| Codenames | Spies/Secret Agents | Communication Limits, Deduction, Team-Based Game |
+| Sushi Go! | Food / Cooking | Drafting, Set Collection, Simultaneous Action Selection |
+| Love Letter | Renaissance | Deduction, Hand Management, Player Elimination, Score-and-Reset Game |
+
+Decision (user, 2026-11-29): **this table is the source for section 6 too**, including Catan (replaces the
+earlier section 6 answer). TODO: each game's complexity and length options.
 
 **Gems (user, 2026-11-29):** bring the reader to the archway again and open up all the gems into the gateway
 games, and let them choose another. The rest turn back into gems.
