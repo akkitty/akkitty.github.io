@@ -1,0 +1,698 @@
+<meta charset="utf-8">
+<title>Pudding Cup Board Games</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: one column, one numbered section per exploration; new ones get appended. */
+:root{--bg:#f6f7f9;--card:#ffffff;--fg:#14171c;--muted:#5b6270;--grid:#e3e6ec;--s1:#2a78d6;--s2:#eb6834;
+  --display:"Space Grotesk",system-ui,sans-serif;--body:Inter,system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101113;--card:#191919;--fg:#f1f2f4;--muted:#a4aab5;--grid:#30333a;--s1:#3987e5;--s2:#d95926;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101113;--card:#191919;--fg:#f1f2f4;--muted:#a4aab5;--grid:#30333a;--s1:#3987e5;--s2:#d95926;color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font:15px/1.55 var(--body)}
+main{max-width:960px;margin:0 auto;padding-block:32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font:700 30px/1.15 var(--display);margin:0 0 6px;text-wrap:balance}
+h2{font:500 20px/1.25 var(--display);margin:0 0 4px;text-wrap:balance}
+p{margin:0;max-width:68ch}
+.muted{color:var(--muted)}
+section{background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:20px;margin-top:24px;min-width:0}
+.chart{position:relative;margin-top:12px}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--muted);font:12px var(--body);font-variant-numeric:tabular-nums}
+svg .axis-title{fill:var(--fg);font-weight:500}
+.tip{position:absolute;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--muted);border-radius:6px;padding:6px 9px;font-size:12px;line-height:1.4;white-space:nowrap;z-index:2}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:12px}
+.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--grid);border-radius:6px;overflow:hidden}
+button{font:500 13px var(--body);background:transparent;color:var(--fg);border:0;padding:7px 12px;cursor:pointer}
+button[aria-pressed="true"]{background:var(--fg);color:var(--card)}
+.play{border:1px solid var(--grid);border-radius:6px;min-width:72px}
+:focus-visible{outline:2px solid var(--s1);outline-offset:2px}
+.slider{display:flex;gap:12px;align-items:center;margin-top:8px}
+.slider input{flex:1;min-width:0;accent-color:var(--s1)}
+.readout{font:700 28px var(--display);font-variant-numeric:tabular-nums;min-width:4ch}
+.stats{margin-top:8px;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:16px;margin-top:10px;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.legend i.line{height:3px;border-radius:2px;width:18px;vertical-align:3px}
+details{margin-top:14px;font-size:13px}
+summary{cursor:pointer;color:var(--muted)}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:3px 10px;border-bottom:1px solid var(--grid);text-align:right;white-space:nowrap}
+.note{margin-top:10px;font-size:13px;color:var(--muted)}
+.big{font:700 40px/1.1 var(--display);margin-top:12px}
+h3{font:500 15px var(--display);margin:18px 0 0}
+input[type="search"]{font:13px var(--body);color:var(--fg);background:var(--card);border:1px solid var(--muted);border-radius:6px;padding:7px 10px;min-width:0;width:240px;max-width:100%}
+.tall{max-height:480px;overflow:auto}
+.tall th{position:sticky;top:0;background:var(--card)}
+.list td,.list th{text-align:left;white-space:normal;vertical-align:top;padding-inline:6px}
+.list th button{padding:0;font-weight:600;text-align:left}
+.list .n{text-align:right}
+.list a{color:var(--s1)}
+.list tr.start td{border-top:2px solid var(--muted)}
+.pager{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:10px;font-size:13px}
+.pager button{border:1px solid var(--grid);border-radius:6px}
+.pager button:disabled{opacity:.4;cursor:default}
+.seg[hidden]{display:none}
+.tabs{display:flex;gap:4px;margin:12px 0 16px;border-bottom:1px solid var(--grid)}
+.tabs button{font-size:14px;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button[aria-pressed="true"]{background:transparent;color:var(--fg);border-bottom-color:var(--s1)}
+main.wide{max-width:1500px}
+.graph{display:block;width:100%;padding:0;margin-top:16px;overflow-x:auto;border:1px solid var(--grid);border-radius:8px;background:#fcfcfb;cursor:zoom-in}
+.graph img{display:block;width:100%}
+.graph[aria-pressed="true"]{background:#fcfcfb;cursor:zoom-out}
+.graph[aria-pressed="true"] img{width:2400px;max-width:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(240px,100%),1fr));gap:12px;margin-top:16px}
+.mini{min-width:0;background:var(--card);border:1px solid var(--grid);border-radius:8px;padding:12px}
+.mini h3{margin:0;font-size:14px;line-height:1.3;min-height:2.6em}
+.mini p{font-size:12px}
+.filterbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:10px;margin-top:12px;border-bottom:1px solid var(--grid)}
+.filterbar .seg{background:var(--card)}
+.filterbar span{font-size:13px;color:var(--muted);flex:1;min-width:220px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+</style>
+
+<main>
+  <h1>Pudding Cup Board Games</h1>
+  <div class="tabs" role="group" aria-label="View" id="tabs">
+    <button type="button" data-v="analysis" aria-pressed="true">Analysis</button>
+    <button type="button" data-v="graphs" aria-pressed="false">Graphs</button>
+  </div>
+  <div id="tab-analysis">
+  <p class="muted">Exploratory analysis of <span id="n"></span> games from BoardGameGeek, published up to <span id="last"></span>. Source: <span id="source"></span>.</p>
+  <p class="muted" id="removed-note"></p>
+  <div class="filterbar">
+    <div class="seg" role="group" aria-label="Which games the charts show" id="subset">
+      <button type="button" data-v="all" aria-pressed="true">All games</button>
+      <button type="button" data-v="flagged" aria-pressed="false">Flagged games only</button>
+    </div>
+    <span id="subset-note"></span>
+  </div>
+
+  <section>
+    <h2>1. How many mechanics does a game have?</h2>
+    <p class="muted">Each dot is a mechanic count. Its height is the number of games with that many mechanics.</p>
+    <div class="chart" id="c1"></div>
+    <p class="note" id="note1"></p>
+    <details><summary>Show the numbers</summary><div class="scroll" id="t1"></div></details>
+  </section>
+
+  <section>
+    <h2>2. The same chart over time</h2>
+    <p class="muted">Drag the slider under the chart, or press Play. The vertical scale stays fixed within each view, so heights can be compared between years.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Which games to count" id="mode">
+        <button type="button" data-v="cum" aria-pressed="true">All games up to the year</button>
+        <button type="button" data-v="one" aria-pressed="false">Only that year</button>
+      </div>
+      <button type="button" class="play" id="play">Play</button>
+    </div>
+    <p class="stats" id="stats"></p>
+    <div class="chart" id="c2"></div>
+    <div class="slider">
+      <span class="readout" id="yr"></span>
+      <input type="range" id="year" aria-label="Year published" step="1">
+    </div>
+    <p class="note" id="note2"></p>
+  </section>
+
+  <section>
+    <h2>3. Game weight over time</h2>
+    <p class="muted">Weight is BoardGameGeek's community rating of complexity, from 1 (light) to 5 (heavy). Games are grouped into 5-year periods and into weight steps of 0.25. A bigger bubble means more games in that group.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Bubble size" id="size">
+        <button type="button" data-v="count" aria-pressed="true">Size by number of games</button>
+        <button type="button" data-v="share" aria-pressed="false">Size by share of the period</button>
+      </div>
+      <div class="seg" role="group" aria-label="Minimum weight votes" id="votes">
+        <button type="button" data-v="all" aria-pressed="true">All games with a weight</button>
+        <button type="button" data-v="voted" aria-pressed="false">5+ weight votes only</button>
+      </div>
+    </div>
+    <div class="legend"><span><i style="background:var(--s1)"></i>Games in the group</span><span><i class="line" style="background:var(--s2)"></i>Median weight of the period</span></div>
+    <div class="chart" id="c3"></div>
+    <p class="note" id="note3"></p>
+    <details><summary>Show the numbers</summary><div class="scroll" id="t3"></div></details>
+  </section>
+
+  <section>
+    <h2>4. Games released per year</h2>
+    <p class="muted">Number of games in the data by publication year, from 1950. Hover or tap to read a year.</p>
+    <div class="chart" id="c4"></div>
+    <p class="note" id="note4"></p>
+    <details><summary>Show the numbers</summary><div class="scroll" id="t4"></div></details>
+  </section>
+
+  <section>
+    <h2>5. How many ratings does a game have?</h2>
+    <p class="muted">Games against number of user ratings. The data counts ratings, not written reviews.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Range" id="ratings-seg">
+        <button type="button" data-v="all" aria-pressed="true">All games</button>
+        <button type="button" data-v="zoom" aria-pressed="false">Zoom: 30–299</button>
+      </div>
+    </div>
+    <div class="chart" id="ratings-chart"></div>
+    <p class="note" id="ratings-note"></p>
+    <h3>Games left at each cutoff</h3>
+    <div class="scroll" id="ratings-cut"></div>
+  </section>
+
+  <section>
+    <h2>6. Games with no mechanic listed</h2>
+    <p class="note">Ignores the flagged-games switch.</p>
+    <p class="big" id="nm-big"></p>
+    <p class="muted" id="nm-sub"></p>
+    <h3>Share with no mechanic, by publication year</h3>
+    <div class="scroll" id="nm-year"></div>
+    <h3>Share with no mechanic, by number of ratings</h3>
+    <div class="scroll" id="nm-ratings"></div>
+  </section>
+
+  <section>
+    <h2>7. How many weight votes does a game have?</h2>
+    <p class="muted">Games against the number of people who voted on its weight.</p>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Range" id="weightVotes-seg">
+        <button type="button" data-v="all" aria-pressed="true">All games</button>
+        <button type="button" data-v="zoom" aria-pressed="false">Zoom: 0–50</button>
+      </div>
+    </div>
+    <div class="chart" id="weightVotes-chart"></div>
+    <p class="note" id="weightVotes-note"></p>
+    <h3>Games left at each cutoff</h3>
+    <div class="scroll" id="weightVotes-cut"></div>
+  </section>
+
+  <section>
+    <h2>8. Reimplemented games</h2>
+    <p class="muted">Games BoardGameGeek marks as a reimplementation of an earlier game. The data does not say which game each one came from, so open the name on BoardGameGeek to check. Click a column heading to sort. This list ignores the flagged-games switch and leaves out removed duplicates.</p>
+    <div class="controls"><input type="search" id="re-q" placeholder="Search name or designer" aria-label="Search reimplemented games"></div>
+    <div class="scroll list" id="re-table"></div>
+    <div class="pager"><button type="button" id="re-prev">Previous</button><button type="button" id="re-next">Next</button><span id="re-count"></span></div>
+  </section>
+
+  <section>
+    <h2>9. Games sharing a name</h2>
+    <p class="muted">Rows whose names match, ignoring capitals. A heavier line separates each name. Open a name on BoardGameGeek to compare. A dash under Designers means the data does not name one. Rows with the same name and a shared designer count as one game: the most rated is kept and the others are removed from the rest of the page. This list includes the removed rows.</p>
+    <div class="controls"><div class="seg" role="group" aria-label="Which repeated names" id="dup-seg">
+        <button type="button" data-v="all" aria-pressed="true">All</button>
+        <button type="button" data-v="year" aria-pressed="false">Same year</button>
+        <button type="button" data-v="designer" aria-pressed="false">Had duplicates</button>
+      </div><input type="search" id="dup-q" placeholder="Search name or designer" aria-label="Search games sharing a name"></div>
+    <div class="scroll list" id="dup-table"></div>
+    <div class="pager"><button type="button" id="dup-prev">Previous</button><button type="button" id="dup-next">Next</button><span id="dup-count"></span></div>
+  </section>
+  </div>
+  <div id="tab-graphs" hidden>
+    <div class="seg" role="group" aria-label="Which graphs" id="gview">
+      <button type="button" data-v="chosen" aria-pressed="true">Chosen graphs</button>
+      <button type="button" data-v="picked" aria-pressed="false">Selected mechanics</button>
+      <button type="button" data-v="every" aria-pressed="false">Every mechanic</button>
+      <button type="button" data-v="themes" aria-pressed="false">Every theme</button>
+    </div>
+    <div id="g-chosen">
+__GRAPHS__
+    </div>
+    <div id="g-picked" hidden>
+__PICKED__
+    </div>
+    <div id="g-every" hidden>
+      <p class="muted" id="every-note" style="margin-top:12px"></p>
+      <div class="controls">
+        <input type="search" id="mech-q" placeholder="Search mechanics" aria-label="Search mechanics">
+        <div class="seg" role="group" aria-label="Order" id="mech-order">
+          <button type="button" data-v="games" aria-pressed="true">Most games first</button>
+          <button type="button" data-v="name" aria-pressed="false">A to Z</button>
+        </div>
+        <div class="seg" role="group" aria-label="Vertical scale" id="mech-scale">
+          <button type="button" data-v="own" aria-pressed="true">Own scale</button>
+          <button type="button" data-v="same" aria-pressed="false">Same scale</button>
+        </div>
+      </div>
+      <div class="grid" id="mech-grid"></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const D = __DATA__;
+// The chart fields of D (nGames, overall, byYear, ...) are swapped by the "flagged games only" switch.
+Object.assign(D, D.sets.all);
+const view = { subset: "all" };
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString("en-GB");
+const sum = a => a.reduce((s, v) => s + v, 0);
+function el(parent, tag, attrs, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  parent.appendChild(e);
+  return e;
+}
+function niceStep(max) {
+  const raw = max / 5, p = Math.pow(10, Math.floor(Math.log10(raw)));
+  return [1, 2, 2.5, 5, 10].map(m => m * p).find(s => s >= raw);
+}
+function tooltip(box) {
+  const t = document.createElement("div");
+  t.className = "tip"; t.hidden = true; box.appendChild(t);
+  return {
+    show(x, y, lines) {
+      t.replaceChildren(...lines.map(l => { const d = document.createElement("div"); d.textContent = l; return d; }));
+      t.hidden = false;
+      t.style.left = Math.max(0, Math.min(x + 12, box.clientWidth - t.offsetWidth)) + "px";
+      t.style.top = Math.max(0, y - t.offsetHeight - 8) + "px";
+    },
+    hide() { t.hidden = true; }
+  };
+}
+function fillTable(id, head, body) {
+  const table = document.createElement("table");
+  const row = (cells, tag) => { const tr = table.insertRow(); cells.forEach(c => { const td = document.createElement(tag); td.textContent = c; tr.appendChild(td); }); };
+  row(head, "th");
+  body.forEach(r => row(r, "td"));
+  $(id).replaceChildren(table);
+}
+
+/* Scatter of games against number of mechanics (charts 1 and 2). */
+function scatter(box, values, yMax, ghost) {
+  box.replaceChildren();
+  const W = box.clientWidth, H = Math.min(400, Math.max(280, W * 0.5));
+  const m = { l: 52, r: 10, t: 24, b: 40 };
+  const svg = el(box, "svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Number of games against number of mechanics per game" });
+  const step = niceStep(yMax), top = Math.ceil(yMax / step) * step;
+  const band = (W - m.l - m.r) / (D.maxK + 1);
+  const x = k => m.l + (k + 0.5) * band;
+  const y = v => H - m.b - v / top * (H - m.t - m.b);
+  for (let v = 0; v <= top + step / 2; v += step) {
+    el(svg, "line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)" });
+    el(svg, "text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, fmt(v));
+  }
+  const every = W < 520 ? 2 : 1;
+  for (let k = 0; k <= D.maxK; k += every) el(svg, "text", { x: x(k), y: H - m.b + 17, "text-anchor": "middle" }, k);
+  el(svg, "text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle", class: "axis-title" }, "Mechanics per game");
+  el(svg, "text", { x: 0, y: 12, class: "axis-title" }, "Number of games");
+  const r = W < 520 ? 4 : 5.5;
+  if (ghost) ghost.forEach((v, k) => el(svg, "circle", { cx: x(k), cy: y(v), r, fill: "none", stroke: "var(--muted)", "stroke-width": 1, opacity: 0.5 }));
+  values.forEach((v, k) => el(svg, "circle", { cx: x(k), cy: y(v), r, fill: k === 0 ? "var(--card)" : "var(--s1)", stroke: "var(--s1)", "stroke-width": 2 }));
+  const tip = tooltip(box), total = sum(values);
+  values.forEach((v, k) => {
+    const hit = el(svg, "rect", { x: x(k) - band / 2, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" });
+    hit.addEventListener("pointerenter", () => tip.show(x(k), y(v), [
+      k === 0 ? "No mechanic listed" : `${k} mechanic${k === 1 ? "" : "s"}`,
+      `${fmt(v)} games` + (total ? ` (${(100 * v / total).toFixed(1)}%)` : "")
+    ]));
+    hit.addEventListener("pointerleave", () => tip.hide());
+  });
+}
+
+/* Chart 2 */
+const state2 = { mode: "cum", year: D.lastYear };
+let cumulative, oneMax, perYear, peak;
+function derive() {
+  cumulative = D.byYear.reduce((acc, row) => { const prev = acc.length ? acc[acc.length - 1] : D.before; acc.push(prev.map((v, k) => v + row[k])); return acc; }, []);
+  oneMax = Math.max(...D.byYear.map(r => Math.max(...r)));
+  perYear = D.byYear.map(sum);
+  peak = perYear.indexOf(Math.max(...perYear));
+}
+derive();
+function draw2() {
+  const i = state2.year - D.firstYear, cum = state2.mode === "cum";
+  const values = cum ? cumulative[i] : D.byYear[i];
+  const final = cumulative[cumulative.length - 1];
+  scatter($("c2"), values, cum ? Math.max(...final) : oneMax, cum ? final : null);
+  const total = sum(values), withM = total - values[0];
+  const mean = withM ? sum(values.map((v, k) => v * k)) / withM : 0;
+  $("yr").textContent = state2.year;
+  $("year").value = state2.year;
+  $("stats").textContent = `${fmt(total)} games ${cum ? "published up to" : "published in"} ${state2.year}. Average ${mean.toFixed(2)} mechanics per game, counting games with at least one listed.`;
+  $("note2").textContent = (cum ? `Faint rings show where the dots end up in ${D.lastYear}. Games from before 1950 are included from the start. ` : "The slider starts at 1950 because earlier years have very few games each. ")
+    + `${fmt(D.unknownYear)} games with no publication year are left out. The data may not cover all of ${D.lastYear}.`;
+}
+let timer = null;
+function stop() { clearInterval(timer); timer = null; $("play").textContent = "Play"; }
+$("play").addEventListener("click", () => {
+  if (timer) return stop();
+  if (state2.year >= D.lastYear) state2.year = D.firstYear;
+  draw2();
+  $("play").textContent = "Pause";
+  timer = setInterval(() => { if (state2.year >= D.lastYear) return stop(); state2.year++; draw2(); }, 250);
+});
+Object.assign($("year"), { min: D.firstYear, max: D.lastYear, value: D.lastYear });
+$("year").addEventListener("input", e => { stop(); state2.year = +e.target.value; draw2(); });
+
+/* Chart 3 */
+const state3 = { size: "count", votes: "all" };
+const weightOf = b => 1 + b * 0.25;
+const lastSpan = D.lastYear - D.lastPeriodStart + 1;
+const lastPeriodNote = lastSpan === 5 ? ""
+  : lastSpan === 1 ? ` and the last covers only ${D.lastYear}`
+  : ` and the last covers only ${D.lastPeriodStart} ${lastSpan === 2 ? "and" : "to"} ${D.lastYear}`;
+function draw3() {
+  const box = $("c3"), B = D.bubbles[state3.votes], share = state3.size === "share";
+  box.replaceChildren();
+  const W = box.clientWidth, H = W < 640 ? 440 : 540;
+  const m = { l: 36, r: 12, t: 24, b: 84 };
+  const svg = el(box, "svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Bubble plot of game weight against publication period" });
+  const col = (W - m.l - m.r) / D.periods.length;
+  const x = p => m.l + (p + 0.5) * col;
+  const y = w => H - m.b - (w - 0.8) / 4.4 * (H - m.t - m.b);
+  const rowH = (H - m.t - m.b) / 17.6;
+  for (let w = 1; w <= 5; w++) {
+    el(svg, "line", { x1: m.l, x2: W - m.r, y1: y(w), y2: y(w), stroke: "var(--grid)" });
+    el(svg, "text", { x: m.l - 8, y: y(w) + 4, "text-anchor": "end" }, w);
+  }
+  D.periods.forEach((label, p) => el(svg, "text", { transform: `translate(${x(p) + 4},${H - m.b + 14}) rotate(-50)`, "text-anchor": "end" }, label));
+  el(svg, "text", { x: 0, y: 12, class: "axis-title" }, "Game weight");
+  el(svg, "text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle", class: "axis-title" }, "Year published");
+  const value = ([p, , n]) => share ? n / B.totals[p] : n;
+  const vMax = Math.max(...B.cells.map(value));
+  const rMax = Math.min(col * 0.55, rowH * 0.8);
+  const tip = tooltip(box);
+  [...B.cells].sort((a, b) => value(b) - value(a)).forEach(c => {
+    const [p, b, n] = c;
+    const r = Math.max(1.2, rMax * Math.sqrt(value(c) / vMax));
+    const dot = el(svg, "circle", { cx: x(p), cy: y(weightOf(b)), r, fill: "var(--s1)", "fill-opacity": 0.6, stroke: "var(--card)", "stroke-width": 1 });
+    dot.addEventListener("pointerenter", () => tip.show(x(p), y(weightOf(b)) - r, [
+      `${D.periods[p]}, weight about ${weightOf(b).toFixed(2)}`,
+      `${fmt(n)} games, ${(100 * n / B.totals[p]).toFixed(1)}% of the period`
+    ]));
+    dot.addEventListener("pointerleave", () => tip.hide());
+  });
+  const pts = B.medians.map((w, p) => w === null ? null : [x(p), y(w)]).filter(Boolean);
+  const path = "M" + pts.map(q => q.join(",")).join("L");
+  el(svg, "path", { d: path, fill: "none", stroke: "var(--card)", "stroke-width": 5, "pointer-events": "none" });
+  el(svg, "path", { d: path, fill: "none", stroke: "var(--s2)", "stroke-width": 2.5, "pointer-events": "none" });
+  pts.forEach(([cx, cy]) => el(svg, "circle", { cx, cy, r: 3.5, fill: "var(--s2)", stroke: "var(--card)", "stroke-width": 1.5, "pointer-events": "none" }));
+
+  const flagged = view.subset === "flagged";
+  $("note3").textContent = `${fmt(sum(B.totals))} of ${fmt(D.nGames)} ${flagged ? "flagged " : ""}games are shown. The rest have no year or no weight`
+    + (!flagged && state3.votes === "voted" ? ", or fewer than 5 weight votes" : "")
+    + ". The first column covers every year before 1950" + lastPeriodNote + "."
+    + (flagged ? ` Every flagged game has at least ${D.minWeightVotes} weight votes, so the vote filter is hidden.`
+      : state3.votes === "all" ? " Many weights rest on very few votes, which is why games pile up at exactly 1 and 2." : "")
+    + (share ? " Share sizing compares the mix between periods that have very different numbers of games." : "");
+  fillTable("t3", ["Period", "Games", "Median weight"],
+    D.periods.map((label, p) => [label, fmt(B.totals[p]), B.medians[p] === null ? "–" : B.medians[p].toFixed(2)]));
+}
+
+/* Chart 4 */
+function draw4() {
+  const box = $("c4");
+  box.replaceChildren();
+  const W = box.clientWidth, H = Math.min(400, Math.max(280, W * 0.45));
+  const m = { l: 52, r: 16, t: 36, b: 40 };
+  const svg = el(box, "svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": "Number of games released per year" });
+  const step = niceStep(perYear[peak]), top = Math.ceil(perYear[peak] / step) * step;
+  const span = D.lastYear - D.firstYear;
+  const x = yr => m.l + (yr - D.firstYear) / span * (W - m.l - m.r);
+  const y = v => H - m.b - v / top * (H - m.t - m.b);
+  for (let v = 0; v <= top + step / 2; v += step) {
+    el(svg, "line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)" });
+    el(svg, "text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, fmt(v));
+  }
+  for (let yr = D.firstYear; yr <= D.lastYear; yr += W < 520 ? 20 : 10) el(svg, "text", { x: x(yr), y: H - m.b + 17, "text-anchor": "middle" }, yr);
+  el(svg, "text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle", class: "axis-title" }, "Year published");
+  el(svg, "text", { x: 0, y: 12, class: "axis-title" }, "Games released");
+  const pts = perYear.map((v, i) => [x(D.firstYear + i), y(v)]);
+  el(svg, "path", { d: "M" + pts.map(q => q.join(",")).join("L"), fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round" });
+  const last = perYear.length - 1;
+  [[peak, "var(--s1)"], [last, "var(--card)"]].forEach(([i, fill]) => el(svg, "circle", { cx: pts[i][0], cy: pts[i][1], r: 4.5, fill, stroke: "var(--s1)", "stroke-width": 2 }));
+  el(svg, "text", { x: pts[peak][0], y: pts[peak][1] - 10, "text-anchor": "end", class: "axis-title" }, `${D.firstYear + peak}: ${fmt(perYear[peak])}`);
+  el(svg, "text", { x: W - m.r, y: pts[last][1] + 20, "text-anchor": "end" }, `${D.lastYear}: ${fmt(perYear[last])}`);
+  const cross = el(svg, "line", { y1: m.t, y2: H - m.b, stroke: "var(--muted)", visibility: "hidden" });
+  const dot = el(svg, "circle", { r: 4.5, fill: "var(--s1)", stroke: "var(--card)", "stroke-width": 2, visibility: "hidden" });
+  const hit = el(svg, "rect", { x: m.l, y: m.t, width: W - m.l - m.r, height: H - m.t - m.b, fill: "transparent" });
+  const tip = tooltip(box);
+  const move = e => {
+    const px = (e.clientX - svg.getBoundingClientRect().left - m.l) / (W - m.l - m.r);
+    const i = Math.max(0, Math.min(last, Math.round(px * span)));
+    cross.setAttribute("x1", pts[i][0]); cross.setAttribute("x2", pts[i][0]); cross.setAttribute("visibility", "visible");
+    dot.setAttribute("cx", pts[i][0]); dot.setAttribute("cy", pts[i][1]); dot.setAttribute("visibility", "visible");
+    tip.show(pts[i][0], pts[i][1], [`${D.firstYear + i}`, `${fmt(perYear[i])} games`]);
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { cross.setAttribute("visibility", "hidden"); dot.setAttribute("visibility", "hidden"); tip.hide(); });
+}
+/* Text and tables under charts 1 and 4 */
+function refreshText() {
+  const flagged = view.subset === "flagged";
+  $("subset-note").textContent = flagged
+    ? `${fmt(D.nGames)} of ${fmt(D.totalGames)} games: ${D.minWeightVotes}+ weight votes, ${D.minRatings}+ ratings and at least one mechanic. Applies to charts 1–5 and 7; axes rescale.`
+    : `${fmt(D.nGames)} games. The switch applies to charts 1–5 and 7.`;
+  $("note1").textContent = flagged
+    ? "Flagged games all have at least one mechanic, so the dot at 0 is empty."
+    : "The hollow dot at 0 is games with no mechanic listed. That is more likely missing information than a game with no mechanics.";
+  $("note4").textContent = `Not shown: ${fmt(sum(D.before))} games from before 1950 and ${fmt(D.unknownYear)} with no publication year. `
+    + `The ${D.lastYear} point is hollow because the data may not cover the whole year.`
+    + (peak < perYear.length - 1 ? ` The fall after ${D.firstYear + peak} may partly reflect newer games not yet being fully recorded${flagged ? " or not yet having enough votes to be flagged" : ""}, so it does not show on its own that fewer games were released.` : "");
+  fillTable("t1", ["Mechanics per game", "Games"], D.overall.map((n, k) => [k, fmt(n)]));
+  fillTable("t4", ["Year", "Games"], perYear.map((v, i) => [D.firstYear + i, fmt(v)]));
+}
+
+/* Charts 5 and 7: bar histograms */
+function bars(box, bins, xTitle) {
+  box.replaceChildren();
+  const W = box.clientWidth, H = Math.min(380, Math.max(300, W * 0.42));
+  const m = { l: 52, r: 8, t: 36, b: 78 };
+  const svg = el(box, "svg", { viewBox: `0 0 ${W} ${H}`, height: H, role: "img", "aria-label": `Number of games against ${xTitle}` });
+  const max = Math.max(...bins.map(b => b[1])), step = niceStep(max), top = Math.ceil(max / step) * step;
+  const band = (W - m.l - m.r) / bins.length;
+  const y = v => H - m.b - v / top * (H - m.t - m.b);
+  for (let v = 0; v <= top + step / 2; v += step) {
+    el(svg, "line", { x1: m.l, x2: W - m.r, y1: y(v), y2: y(v), stroke: "var(--grid)" });
+    el(svg, "text", { x: m.l - 8, y: y(v) + 4, "text-anchor": "end" }, fmt(v));
+  }
+  const every = Math.ceil(16 / band);
+  const tip = tooltip(box);
+  bins.forEach(([label, n], i) => {
+    const x = m.l + i * band, w = Math.max(1, band - 2), h = H - m.b - y(n), r = Math.min(4, w / 2, h);
+    el(svg, "path", { d: `M${x + 1},${H - m.b}v${-(h - r)}q0,${-r} ${r},${-r}h${w - 2 * r}q${r},0 ${r},${r}v${h - r}z`, fill: "var(--s1)" });
+    if (i % every === 0) el(svg, "text", { transform: `translate(${x + band / 2 + 4},${H - m.b + 14}) rotate(-50)`, "text-anchor": "end" }, label);
+    const hit = el(svg, "rect", { x, y: m.t, width: band, height: H - m.t - m.b, fill: "transparent" });
+    hit.addEventListener("pointerenter", () => tip.show(x, y(n), [`${xTitle}: ${label}`, `${fmt(n)} games`]));
+    hit.addEventListener("pointerleave", () => tip.hide());
+  });
+  el(svg, "text", { x: (m.l + W - m.r) / 2, y: H - 4, "text-anchor": "middle", class: "axis-title" }, xTitle);
+  el(svg, "text", { x: 0, y: 12, class: "axis-title" }, "Number of games");
+}
+
+/* Sections 8 and 9: searchable lists. Column 0 is the BGG id, column 1 the name. */
+function gameList(prefix, rows, heads, numeric, opts) {
+  const state = { q: "", page: 0, sort: null, dir: 1, which: "all" }, size = 25;
+  const draw = () => {
+    const q = state.q.toLowerCase();
+    let shown = rows.filter(r => !opts.keep || opts.keep(r, state.which));
+    if (q) {
+      const hits = shown.filter(r => `${r[1]} ${r[3]}`.toLowerCase().includes(q));
+      if (opts.group) { const groups = new Set(hits.map(opts.group)); shown = shown.filter(r => groups.has(opts.group(r))); }
+      else shown = hits;
+    }
+    if (state.sort !== null) {
+      const c = state.sort;
+      shown = [...shown].sort((a, b) => {
+        const ea = a[c] === null || a[c] === "", eb = b[c] === null || b[c] === "";
+        if (ea || eb) return ea - eb;
+        return state.dir * (typeof a[c] === "number" ? a[c] - b[c] : String(a[c]).localeCompare(String(b[c])));
+      });
+    }
+    const pages = Math.max(1, Math.ceil(shown.length / size));
+    state.page = Math.min(state.page, pages - 1);
+    const table = document.createElement("table"), head = table.insertRow();
+    heads.forEach((h, i) => {
+      const th = document.createElement("th"), c = i + 1;
+      if (numeric.includes(c)) th.className = "n";
+      if (opts.sortable) {
+        const b = document.createElement("button");
+        b.type = "button"; b.textContent = h + (state.sort === c ? (state.dir > 0 ? " ▲" : " ▼") : "");
+        b.addEventListener("click", () => { state.dir = state.sort === c ? -state.dir : (numeric.includes(c) ? -1 : 1); state.sort = c; state.page = 0; draw(); });
+        th.appendChild(b);
+      } else th.textContent = h;
+      head.appendChild(th);
+    });
+    let previous = null;
+    shown.slice(state.page * size, (state.page + 1) * size).forEach(r => {
+      const tr = table.insertRow();
+      if (opts.group) { if (previous !== null && opts.group(r) !== previous) tr.className = "start"; previous = opts.group(r); }
+      heads.forEach((_, i) => {
+        const c = i + 1, td = tr.insertCell();
+        if (numeric.includes(c)) td.className = "n";
+        if (c === 1) {
+          const a = document.createElement("a");
+          a.href = `https://boardgamegeek.com/boardgame/${r[0]}`; a.target = "_blank"; a.rel = "noopener"; a.textContent = r[1];
+          td.appendChild(a);
+        } else td.textContent = r[c] === null || r[c] === "" ? "–" : r[c];
+      });
+    });
+    $(`${prefix}-table`).replaceChildren(table);
+    $(`${prefix}-count`).textContent = `${fmt(shown.length)} rows. Page ${state.page + 1} of ${fmt(pages)}.`;
+    $(`${prefix}-prev`).disabled = state.page === 0;
+    $(`${prefix}-next`).disabled = state.page >= pages - 1;
+  };
+  $(`${prefix}-q`).addEventListener("input", e => { state.q = e.target.value; state.page = 0; draw(); });
+  $(`${prefix}-prev`).addEventListener("click", () => { state.page--; draw(); });
+  $(`${prefix}-next`).addEventListener("click", () => { state.page++; draw(); });
+  if (opts.seg) segmented(opts.seg, "which", state, () => { state.page = 0; draw(); });
+  draw();
+}
+
+function segmented(id, key, state, redraw) {
+  const buttons = [...$(id).querySelectorAll("button")];
+  buttons.forEach(b => b.addEventListener("click", () => {
+    state[key] = b.dataset.v;
+    buttons.forEach(o => o.setAttribute("aria-pressed", o === b));
+    redraw();
+  }));
+}
+segmented("mode", "mode", state2, draw2);
+segmented("size", "size", state3, draw3);
+segmented("votes", "votes", state3, draw3);
+
+const histos = [["ratings", "User ratings"], ["weightVotes", "Weight votes"]].map(([key, title]) => {
+  const state = { range: "all" };
+  const draw = () => {
+    const H = D[key];
+    bars($(`${key}-chart`), H[state.range], title);
+    fillTable(`${key}-cut`, [`At least this many ${title.toLowerCase()}`, "Games left", view.subset === "flagged" ? "Share of flagged" : "Share of all"],
+      H.cutoffs.map(([c, n]) => [fmt(c), fmt(n), `${(100 * n / D.nGames).toFixed(1)}%`]));
+    $(`${key}-note`).textContent = `Fewest: ${fmt(H.min)}. Median: ${fmt(H.median)}. `
+      + (state.range === "all" ? "Each bar covers twice the range of the bar before it, because a few games have very many."
+        : `${fmt(H.beyond)} games with ${fmt(H.zoomEnd)} or more are outside this view.`);
+  };
+  segmented(`${key}-seg`, "range", state, draw);
+  return draw;
+});
+
+$("nm-big").textContent = `${(100 * D.noMech.n / D.totalGames).toFixed(1)}%`;
+$("nm-sub").textContent = `${fmt(D.noMech.n)} of ${fmt(D.totalGames)} games have no mechanic listed.`;
+for (const [id, rows, head] of [["nm-year", D.noMech.byYear, "Published"], ["nm-ratings", D.noMech.byRatings, "Ratings"]])
+  fillTable(id, [head, "No mechanic", "Games", "Share"], rows.map(([l, n, t]) => [l, fmt(n), fmt(t), t ? `${(100 * n / t).toFixed(1)}%` : "–"]));
+
+gameList("re", [...D.reimpl].sort((a, b) => b[4] - a[4]),
+  ["Name", "Year", "Designers", "Ratings", "Average rating", "Weight", "Linked versions", "Family"], [2, 4, 5, 6, 7], { sortable: true });
+gameList("dup", D.dups,
+  ["Name", "Year", "Designers", "Players", "Minutes", "Weight", "Mechanics", "Ratings", "Reimplementation", "Status"], [2, 5, 6, 7, 8],
+  { seg: "dup-seg", group: r => r[13], keep: (r, which) => which === "all" || (which === "year" ? r[11] : r[12]) });
+
+$("n").textContent = fmt(D.totalGames);
+$("last").textContent = D.lastYear;
+$("source").textContent = D.source;
+$("removed-note").textContent = `${fmt(D.nRemoved)} duplicate editions (same name and a shared designer) are left out; section 9 lists them.`;
+refreshText();
+segmented("subset", "subset", view, () => {
+  stop();
+  Object.assign(D, D.sets[view.subset]);
+  derive();
+  refreshText();
+  $("votes").hidden = view.subset === "flagged";
+  drawAll();
+});
+
+const tab = { name: "analysis" };
+segmented("tabs", "name", tab, () => {
+  const graphs = tab.name === "graphs";
+  stop();
+  $("tab-analysis").hidden = graphs;
+  $("tab-graphs").hidden = !graphs;
+  document.querySelector("main").classList.toggle("wide", graphs);
+});
+document.querySelectorAll(".graph").forEach(g => g.addEventListener("click", () => g.setAttribute("aria-pressed", g.getAttribute("aria-pressed") !== "true")));
+
+/* Graphs tab: one small line graph per mechanic or per theme. */
+const every = { show: "chosen", order: "games", scale: "own", q: "" };
+function drawEvery() {
+  const M = D.mechYears, last = M.first + M.totals.length - 1;
+  const themes = every.show === "themes", one = themes ? "theme" : "mechanic";
+  $("mech-q").placeholder = `Search ${one}s`;
+  $("mech-q").setAttribute("aria-label", `Search ${one}s`);
+  const all = M[one + "s"].map(([name, counts]) => ({ name, counts, games: sum(counts), share: counts.map((n, i) => M.totals[i] ? 100 * n / M.totals[i] : 0) }));
+  const sharedMax = Math.max(...all.map(m => Math.max(...m.share)));
+  const q = every.q.trim().toLowerCase();
+  const list = all.filter(m => m.name.toLowerCase().includes(q));
+  if (every.order === "name") list.sort((a, b) => a.name.localeCompare(b.name));
+  const pct = v => (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + "%";
+  $("every-note").textContent = `Share of each year's games that have the ${one}, ${M.first}–${last}. ${fmt(sum(M.totals))} games, duplicate editions left out; the flagged-games switch does not apply. ${list.length} of ${all.length} ${one}s shown. Lines for rare ${one}s rest on very few games.`
+    + (themes ? ` ${fmt(M.noTheme)} of the games have no theme listed and still count in each year's total.` : "");
+  const grid = $("mech-grid");
+  grid.replaceChildren();
+  list.forEach(m => {
+    const card = document.createElement("div"), title = document.createElement("h3"), sub = document.createElement("p"), box = document.createElement("div");
+    card.className = "mini"; sub.className = "muted"; box.className = "chart";
+    title.textContent = m.name;
+    sub.textContent = `${fmt(m.games)} games. ${last}: ${pct(m.share[m.share.length - 1])}`;
+    card.append(title, sub, box);
+    grid.appendChild(card);
+    const W = 240, H = 110, top = every.scale === "same" ? sharedMax : Math.max(...m.share);
+    const x = i => i / (m.share.length - 1) * W, y = v => 92 - v / top * 76;
+    const svg = el(box, "svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": `${m.name}: share of games by year` });
+    el(svg, "line", { x1: 0, x2: W, y1: y(top), y2: y(top), stroke: "var(--grid)" });
+    el(svg, "line", { x1: 0, x2: W, y1: y(0), y2: y(0), stroke: "var(--grid)" });
+    el(svg, "text", { x: 0, y: y(top) - 4 }, pct(top));
+    el(svg, "text", { x: 0, y: H - 2 }, M.first);
+    el(svg, "text", { x: W, y: H - 2, "text-anchor": "end" }, last);
+    el(svg, "path", { d: "M" + m.share.map((v, i) => `${x(i).toFixed(1)},${y(v).toFixed(1)}`).join("L"), fill: "none", stroke: "var(--s1)", "stroke-width": 2, "stroke-linejoin": "round" });
+    const dot = el(svg, "circle", { r: 3.5, fill: "var(--s1)", visibility: "hidden" });
+    const tip = tooltip(box);
+    const move = e => {
+      const r = svg.getBoundingClientRect(), scale = r.width / W;
+      const i = Math.max(0, Math.min(m.share.length - 1, Math.round((e.clientX - r.left) / r.width * (m.share.length - 1))));
+      dot.setAttribute("cx", x(i)); dot.setAttribute("cy", y(m.share[i])); dot.setAttribute("visibility", "visible");
+      tip.show(x(i) * scale, y(m.share[i]) * scale, [`${M.first + i}: ${pct(m.share[i])}`, `${fmt(m.counts[i])} of ${fmt(M.totals[i])} games`]);
+    };
+    svg.addEventListener("pointermove", move);
+    svg.addEventListener("pointerdown", move);
+    svg.addEventListener("pointerleave", () => { dot.setAttribute("visibility", "hidden"); tip.hide(); });
+  });
+}
+segmented("gview", "show", every, () => {
+  const grid = every.show === "every" || every.show === "themes";
+  $("g-chosen").hidden = every.show !== "chosen";
+  $("g-picked").hidden = every.show !== "picked";
+  $("g-every").hidden = !grid;
+  every.q = $("mech-q").value = ""; // a search for a mechanic means nothing among themes
+  if (grid) drawEvery();
+});
+segmented("mech-order", "order", every, drawEvery);
+segmented("mech-scale", "scale", every, drawEvery);
+$("mech-q").addEventListener("input", e => { every.q = e.target.value; if (every.show === "every" || every.show === "themes") drawEvery(); });
+
+function drawAll() { if (!$("c1").clientWidth) return; scatter($("c1"), D.overall, Math.max(...D.overall)); draw2(); draw3(); draw4(); histos.forEach(d => d()); }
+drawAll();
+
+/* Publishing an update reloads an open page. Remember the tab, the choices and the scroll position. */
+const PLACE = "pudding-cup-place";
+const newest = document.querySelector(".graph img")?.alt || "";
+const place = () => ({ tab: tab.name, show: every.show, order: every.order, scale: every.scale, q: every.q, subset: view.subset, y: window.scrollY, box: $("rated-box").scrollTop, newest });
+const remember = () => { try { localStorage.setItem(PLACE, JSON.stringify(place())); } catch (e) {} };
+function restore(saved) {
+  let s = saved && saved.tab ? saved : null;
+  if (!s) try { s = JSON.parse(localStorage.getItem(PLACE)); } catch (e) {}
+  if (s && s.tab) {
+    const press = (id, v) => document.querySelector(`#${id} [data-v="${v}"]`)?.click();
+    press("subset", s.subset);
+    press("mech-order", s.order);
+    press("mech-scale", s.scale);
+    press("tabs", s.tab);
+    press("gview", s.show);
+    if (s.q) { $("mech-q").value = s.q; $("mech-q").dispatchEvent(new Event("input")); }
+    // A new graph sits at the top of the chosen graphs, so go there to show it.
+    const unseen = s.tab === "graphs" && s.show === "chosen" && s.newest !== newest;
+    requestAnimationFrame(() => { window.scrollTo(0, unseen ? 0 : s.y || 0); $("rated-box").scrollTop = s.box || 0; });
+  }
+  // Start saving only after the old place has been read back.
+  setTimeout(() => {
+    for (const type of ["click", "input", "scroll"]) window.addEventListener(type, remember, { passive: true });
+    window.addEventListener("pagehide", remember);
+    $("rated-box").addEventListener("scroll", remember, { passive: true });
+    remember();
+  }, 300);
+}
+window.claude?.hot?.snapshot?.(place);
+if (window.claude?.hot?.ready) window.claude.hot.ready(restore);
+else restore(window.claude?.hot?.data);
+
+let width = $("c1").clientWidth; // 0 if not laid out yet; the observer draws once it is
+new ResizeObserver(() => { const w = $("c1").clientWidth; if (w !== width) { width = w; drawAll(); } }).observe($("c1"));
+</script>
