@@ -1,10 +1,7 @@
 <script>
-	// Sections 1 and 3 are built on other branches. Until they are merged, their slots show
-	// SectionPlaceholder under the real component's name: swapping one in is a one-line import change.
-	// replace with Opening.svelte once the opening branch is merged:
-	import Opening from '#lib/components/SectionPlaceholder.svelte';
-	// replace with Landscape.svelte once the bubble-map branch is merged:
-	import Landscape from '#lib/components/SectionPlaceholder.svelte';
+	// Sections 1 and 3 were built on the opening and bubble-map branches, merged on integration.
+	import Opening from '#lib/components/Opening.svelte';
+	import Landscape from '#lib/components/Landscape.svelte';
 
 	import Title from '#lib/components/Title.svelte';
 	import Overchoice from '#lib/components/Overchoice.svelte';
@@ -24,17 +21,17 @@
 </svelte:head>
 
 <main>
-	<!-- 1 Opening. replace with Opening.svelte once the opening branch is merged -->
+	<!-- 1 Opening -->
 	<div class="slot" id="opening">
-		<Opening placeholderFor="opening" />
+		<Opening />
 	</div>
 
 	<!-- 2 Title -->
 	<Title />
 
-	<!-- 3 Landscape (bubble map). replace with Landscape.svelte once the bubble-map branch is merged -->
+	<!-- 3 Landscape (bubble map) -->
 	<div class="slot" id="landscape">
-		<Landscape placeholderFor="landscape" />
+		<Landscape />
 	</div>
 
 	<!-- 3b Overchoice -->
