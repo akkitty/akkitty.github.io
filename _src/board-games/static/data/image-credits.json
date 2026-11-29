@@ -1,0 +1,2002 @@
+[
+ {
+  "bgg_id": 30549,
+  "name": "Pandemic",
+  "image": "images/games/30549.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Pandemic_board_game_CDC.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Pandemic_board_game_CDC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Unknown authorUnknown author",
+  "licence": "Public domain",
+  "licence_url": null
+ },
+ {
+  "bgg_id": 822,
+  "name": "Carcassonne",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 13,
+  "name": "Catan",
+  "image": "images/games/13.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Gen_Con_-_20030724_-_Giant_Settlers_of_Catan_Game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Gen_Con_-_20030724_-_Giant_Settlers_of_Catan_Game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Alan De Smet",
+  "licence": "CC BY 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0"
+ },
+ {
+  "bgg_id": 68448,
+  "name": "7 Wonders",
+  "image": "images/games/68448.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:7_Wonders_game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/88/7_Wonders_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Marcin Wichary",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "bgg_id": 36218,
+  "name": "Dominion",
+  "image": "images/games/36218.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:En_upps%C3%A4ttning_av_Dominion.png",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f2/En_upps%C3%A4ttning_av_Dominion.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Shannon Prickett \"Binder Of Daemons\"",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "bgg_id": 9209,
+  "name": "Ticket to Ride",
+  "image": "images/games/9209.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Ticket_to_Ride_at_JunaCon_V.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Ticket_to_Ride_at_JunaCon_V.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "JIP",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 178900,
+  "name": "Codenames",
+  "image": "images/games/178900.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Codenames_board_game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Codenames_board_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "JIP",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 167791,
+  "name": "Terraforming Mars",
+  "image": "images/games/167791.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Terraforming_Mars.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Terraforming_Mars.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Mshuang2",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 173346,
+  "name": "7 Wonders Duel",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 31260,
+  "name": "Agricola",
+  "image": "images/games/31260.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Agricola_board_game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Agricola_board_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Geoff Peters from Vancouver, BC, Canada",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "bgg_id": 3076,
+  "name": "Puerto Rico",
+  "image": "images/games/3076.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Puerto_Rico(board_game).jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Puerto_Rico%28board_game%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Callie Reed",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "bgg_id": 40692,
+  "name": "Small World",
+  "image": "images/games/40692.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Small_World_game_being_played.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/42/Small_World_game_being_played.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Muovailuvaha",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 148228,
+  "name": "Splendor",
+  "image": "images/games/148228.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_465_1693484486999.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/76/Playing_board_game_-_Play_465_1693484486999.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "El Pantera",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 169786,
+  "name": "Scythe",
+  "image": "images/games/169786.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Scythe_set-up_1.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Scythe_set-up_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Charlestpt",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 14996,
+  "name": "Ticket to Ride: Europe",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 230802,
+  "name": "Azul",
+  "image": "images/games/230802.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:A_game_of_Azul_in_progress.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/A_game_of_Azul_in_progress.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Honza F.",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 70323,
+  "name": "King of Tokyo",
+  "image": "images/games/70323.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:King_of_Tokyo_jeu.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/43/King_of_Tokyo_jeu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "zizou man",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "bgg_id": 129622,
+  "name": "Love Letter",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 2651,
+  "name": "Power Grid",
+  "image": "images/games/2651.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Power_Grid_board_game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Power_Grid_board_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "JIP",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 266192,
+  "name": "Wingspan",
+  "image": "images/games/266192.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Components_in_Wingspan_board_game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/70/Components_in_Wingspan_board_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Pongrácz Zsolt",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 39856,
+  "name": "Dixit",
+  "image": "images/games/39856.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Dixit_game_0001.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/97/Dixit_game_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "yoppy",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "bgg_id": 163412,
+  "name": "Patchwork",
+  "image": "images/games/163412.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Patchwork_board_game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/27/Patchwork_board_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "JIP",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 84876,
+  "name": "The Castles of Burgundy",
+  "image": "images/games/84876.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Castles_of_Burgundy_(Board_Game).jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Castles_of_Burgundy_%28Board_Game%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Mshuang2",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 478,
+  "name": "Citadels",
+  "image": "images/games/478.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_06.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/47/%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Ата",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 28143,
+  "name": "Race for the Galaxy",
+  "image": "images/games/28143.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Race_for_the_Galaxy_gameplay.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Race_for_the_Galaxy_gameplay.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Flickr user Hubert Figuière took this photo. Tom Lehmann created the game shown.",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ {
+  "bgg_id": 110327,
+  "name": "Lords of Waterdeep",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 174430,
+  "name": "Gloomhaven",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 34635,
+  "name": "Stone Age",
+  "image": "images/games/34635.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Stone_Age_(board_game).jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/e/ee/Stone_Age_%28board_game%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "zizou man",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0"
+ },
+ {
+  "bgg_id": 161936,
+  "name": "Pandemic Legacy: Season 1",
+  "image": "images/games/161936.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Pandemic_Legacy_(34550432131).jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Pandemic_Legacy_%2834550432131%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Sean Hagen from Vancouver, Canada",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ {
+  "bgg_id": 12333,
+  "name": "Twilight Struggle",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 120677,
+  "name": "Terra Mystica",
+  "image": "images/games/120677.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Terra_Mystica_-_detail.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Terra_Mystica_-_detail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Hubert Figuière from Montréal, Canada",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ {
+  "bgg_id": 98778,
+  "name": "Hanabi",
+  "image": "images/games/98778.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Hanabi_card_game_materials.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/23/Hanabi_card_game_materials.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Mannivu",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 150376,
+  "name": "Dead of Winter: A Crossroads Game",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 54043,
+  "name": "Jaipur",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 11,
+  "name": "Bohnanza",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 50,
+  "name": "Lost Cities",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 147020,
+  "name": "Star Realms",
+  "image": "images/games/147020.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_03.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/dd/%D0%9A%D0%BB%D1%83%D0%B1_%D0%BD%D0%B0%D1%81%D1%82%D1%96%D0%BB%D1%8C%D0%BD%D0%B8%D1%85_%D1%96%D0%B3%D0%BE%D1%80_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Ата",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 70919,
+  "name": "Takenoko",
+  "image": "images/games/70919.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_2012_-_6818.JPG",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Deskohran%C3%AD_2012_-_6818.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Matěj Baťha",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 133473,
+  "name": "Sushi Go!",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 15987,
+  "name": "Arkham Horror",
+  "image": "images/games/15987.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Essen_2007_(a)_401.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/61/Essen_2007_%28a%29_401.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Matěj Baťha",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 41114,
+  "name": "The Resistance",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 170216,
+  "name": "Blood Rage",
+  "image": "images/games/170216.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_701_1705690728515.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Playing_board_game_-_Play_701_1705690728515.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "El Pantera",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 121921,
+  "name": "Robinson Crusoe: Adventures on the Cursed Island",
+  "image": "images/games/121921.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Pyrkon_2017_Robinson_Crusoe_Board_Game_4280061.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/26/Pyrkon_2017_Robinson_Crusoe_Board_Game_4280061.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Klapi",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 204583,
+  "name": "Kingdomino",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 181304,
+  "name": "Mysterium",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 157354,
+  "name": "Five Tribes",
+  "image": "images/games/157354.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Play_1945_1770411445650.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Play_1945_1770411445650.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "El Pantera",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 463,
+  "name": "Magic: The Gathering",
+  "image": "images/games/463.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Magic_the_Gathering_-_Commander.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/67/Magic_the_Gathering_-_Commander.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Tourtefouille",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 183394,
+  "name": "Viticulture Essential Edition",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 37111,
+  "name": "Battlestar Galactica: The Board Game",
+  "image": "images/games/37111.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Battlestar_Galactica_(5385297805).jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Battlestar_Galactica_%285385297805%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Nacho Facello from Montevideo, Uruguay",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0"
+ },
+ {
+  "bgg_id": 126163,
+  "name": "Tzolk'in: The Mayan Calendar",
+  "image": "images/games/126163.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Tzolk%27in_board_game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Tzolk%27in_board_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "JIP",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 193738,
+  "name": "Great Western Trail",
+  "image": "images/games/193738.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Herders_on_the_trail_in_the_board_game_Great_Western_Trail.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/0/07/Herders_on_the_trail_in_the_board_game_Great_Western_Trail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Pongrácz Zsolt",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 205637,
+  "name": "Arkham Horror: The Card Game",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 201808,
+  "name": "Clank!: A Deck-Building Adventure",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 2655,
+  "name": "Hive",
+  "image": "images/games/2655.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Black_wins_at_Hive.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Black_wins_at_Hive.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Alberto",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 162886,
+  "name": "Spirit Island",
+  "image": "images/games/162886.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Mission_completed_in_Spirit_Island.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Mission_completed_in_Spirit_Island.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Mathias N",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 146021,
+  "name": "Eldritch Horror",
+  "image": "images/games/146021.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Eldrich_Horror_board_game_2017.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Eldrich_Horror_board_game_2017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Klapi",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 157969,
+  "name": "Sheriff of Nottingham",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 124361,
+  "name": "Concordia",
+  "image": "images/games/124361.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Playing_board_game_-_Play_1824_1763202284392.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Playing_board_game_-_Play_1824_1763202284392.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "El Pantera",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 194655,
+  "name": "Santorini",
+  "image": "images/games/194655.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Santorini_board_game.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/85/Santorini_board_game.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "JIP",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 40834,
+  "name": "Dominion: Intrigue",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 31481,
+  "name": "Galaxy Trucker",
+  "image": "images/games/31481.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Deskohran%C3%AD_08s27_228.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Deskohran%C3%AD_08s27_228.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Matěj Baťha",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0"
+ },
+ {
+  "bgg_id": 237182,
+  "name": "Root",
+  "image": "images/games/237182.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Turn_1_in_board_game_Root.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/9f/Turn_1_in_board_game_Root.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "murphzero",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 171,
+  "name": "Chess",
+  "image": "images/games/171.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Chess_game_Staunton_No._6_perfil_view_8.jpg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/Chess_game_Staunton_No._6_perfil_view_8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "Wilfredor",
+  "licence": "CC0",
+  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en"
+ },
+ {
+  "bgg_id": 103343,
+  "name": "A Game of Thrones: The Board Game (Second Edition)",
+  "image": "images/games/103343.jpg",
+  "source_page": "https://commons.wikimedia.org/wiki/File:Partita_a_Il_Trono_di_Spade_-_seconda_edizione.jpeg",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Partita_a_Il_Trono_di_Spade_-_seconda_edizione.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+  "author": "LuceBuia",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0"
+ },
+ {
+  "bgg_id": 6249,
+  "name": "Alhambra",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 199561,
+  "name": "Sagrada",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 102794,
+  "name": "Caverna: The Cave Farmers",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 96848,
+  "name": "Mage Knight Board Game",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 244521,
+  "name": "The Quacks of Quedlinburg",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 39463,
+  "name": "Cosmic Encounter",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 128882,
+  "name": "The Resistance: Avalon",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 205059,
+  "name": "Mansions of Madness: Second Edition",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 132531,
+  "name": "Roll for the Galaxy",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 199792,
+  "name": "Everdell",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 35677,
+  "name": "Le Havre",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 124742,
+  "name": "Android: Netrunner",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 18602,
+  "name": "Caylus",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 136063,
+  "name": "Forbidden Desert",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 148949,
+  "name": "Istanbul",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 72125,
+  "name": "Eclipse",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 10630,
+  "name": "Memoir '44",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 158899,
+  "name": "Colt Express",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 42,
+  "name": "Tigris & Euphrates",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 15062,
+  "name": "Shadows over Camelot",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 172,
+  "name": "For Sale",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 192291,
+  "name": "Sushi Go Party!",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 182028,
+  "name": "Through the Ages: A New Story of Civilization",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 187645,
+  "name": "Star Wars: Rebellion",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 146508,
+  "name": "T.I.M.E Stories",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 224517,
+  "name": "Brass: Birmingham",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 93,
+  "name": "El Grande",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 164928,
+  "name": "Orléans",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 284083,
+  "name": "The Crew: The Quest for Planet Nine",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 103885,
+  "name": "Star Wars: X-Wing Miniatures Game",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 104162,
+  "name": "Descent: Journeys in the Dark (Second Edition)",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 155426,
+  "name": "Castles of Mad King Ludwig",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 147949,
+  "name": "One Night Ultimate Werewolf",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 18,
+  "name": "RoboRally",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 8217,
+  "name": "San Juan",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 123260,
+  "name": "Suburbia",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 154203,
+  "name": "Imperial Settlers",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 2653,
+  "name": "Survive: Escape from Atlantis!",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 108745,
+  "name": "Seasons",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 100901,
+  "name": "Flash Point: Fire Rescue",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 176494,
+  "name": "Isle of Skye: From Chieftain to King",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 77423,
+  "name": "The Lord of the Rings: The Card Game",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 12942,
+  "name": "No Thanks!",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 171623,
+  "name": "The Voyages of Marco Polo",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 164153,
+  "name": "Star Wars: Imperial Assault",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 104006,
+  "name": "Village",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 233867,
+  "name": "Welcome To...",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 28720,
+  "name": "Brass: Lancashire",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 129437,
+  "name": "Legendary: A Marvel Deck Building Game",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 188834,
+  "name": "Secret Hitler",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 236457,
+  "name": "Architects of the West Kingdom",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 209685,
+  "name": "Century: Spice Road",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 73439,
+  "name": "Troyes",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 122515,
+  "name": "Keyflower",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 37046,
+  "name": "Ghost Stories",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 177736,
+  "name": "A Feast for Odin",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 12,
+  "name": "Ra",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 161970,
+  "name": "Alchemists",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 220308,
+  "name": "Gaia Project",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 54998,
+  "name": "Cyclades",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 62219,
+  "name": "Dominant Species",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 27162,
+  "name": "Kingsburg",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 5,
+  "name": "Acquire",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 21790,
+  "name": "Thurn and Taxis",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 180263,
+  "name": "The 7th Continent",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 218603,
+  "name": "Photosynthesis",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 12493,
+  "name": "Twilight Imperium: Third Edition",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 54,
+  "name": "Tikal",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 198773,
+  "name": "Codenames: Pictures",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 2511,
+  "name": "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 25613,
+  "name": "Through the Ages: A Story of Civilization",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 170042,
+  "name": "Raiders of the North Sea",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 118,
+  "name": "Modern Art",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 92828,
+  "name": "Dixit: Odyssey",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 43570,
+  "name": "Friday",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 156129,
+  "name": "Deception: Murder in Hong Kong",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 124708,
+  "name": "Mice and Mystics",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 205896,
+  "name": "Rising Sun",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 171131,
+  "name": "Captain Sonar",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 167355,
+  "name": "Nemesis",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 127023,
+  "name": "Kemet",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 244522,
+  "name": "That's Pretty Clever!",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 163967,
+  "name": "Tiny Epic Galaxies",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 160477,
+  "name": "Onitama",
+  "image": "images/games/160477.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=74313799",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/95/Onitama_02.jpg",
+  "author": "Achim Raschka",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "bgg_id": 24480,
+  "name": "The Pillars of the Earth",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 239188,
+  "name": "Chronicles of Crime",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 194594,
+  "name": "Dice Forge",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 118048,
+  "name": "Targi",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 216132,
+  "name": "Clans of Caledonia",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 224037,
+  "name": "Codenames: Duet",
+  "image": "images/games/224037.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=95298009",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Codenames_Duet.jpg",
+  "author": "JIP",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "bgg_id": 92415,
+  "name": "Skull",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 127398,
+  "name": "Legends of Andor",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 760,
+  "name": "Battle Line",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 9674,
+  "name": "Ingenious",
+  "image": "images/games/9674.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=58219809",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Ingenious_board_game_aboard_Viking_XPRS.jpg",
+  "author": "JIP",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "bgg_id": 263918,
+  "name": "Cartographers",
+  "image": "images/games/263918.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=112648328",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Map_in_board_game_Cartographers.jpg",
+  "author": "Daniel Thurot",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "bgg_id": 34219,
+  "name": "Biblios",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 144733,
+  "name": "Russian Railroads",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 233078,
+  "name": "Twilight Imperium: Fourth Edition",
+  "image": "images/games/233078.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=202294023",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Twilight_Imperium_4th_Edition_Gameplay.jpg",
+  "author": "MrGumballs",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "bgg_id": 63888,
+  "name": "Innovation",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 102680,
+  "name": "Trajan",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 188,
+  "name": "Go",
+  "image": "images/games/188.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=653286",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/4/40/GO_game.png",
+  "author": "Siriudie",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "bgg_id": 169426,
+  "name": "Roll Player",
+  "image": "images/games/169426.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=192891194",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/1/19/Roll_Player_Play_1512_1744820906999.jpg",
+  "author": "El Pantera",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "bgg_id": 312484,
+  "name": "Lost Ruins of Arnak",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 115746,
+  "name": "War of the Ring: Second Edition",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 175914,
+  "name": "Food Chain Magnate",
+  "image": "images/games/175914.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=184054649",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Food_Chain_Magnate_-_Nazaret_Jerez_-_IMG_20260124_184742-cropped.jpg",
+  "author": "El Pantera",
+  "licence": "CC BY-SA 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/"
+ },
+ {
+  "bgg_id": 3,
+  "name": "Samurai",
+  "image": "images/games/3.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=40993975",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/7/73/Samurai_board_game.jpg",
+  "author": "JIP",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "bgg_id": 102652,
+  "name": "Sentinels of the Multiverse",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 254640,
+  "name": "Just One",
+  "image": "images/games/254640.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=149478754",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Just_One_party_game_box%2C_rules%2C_cards%2C_and_pieces_01.jpg",
+  "author": "Harrison Keely",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "bgg_id": 38453,
+  "name": "Space Alert",
+  "image": "images/games/38453.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=14535157",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/8/84/Spacealert.JPG",
+  "author": "Luk",
+  "licence": "CC BY-SA 3.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/"
+ },
+ {
+  "bgg_id": 180974,
+  "name": "Potion Explosion",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 217372,
+  "name": "The Quest for El Dorado",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 291457,
+  "name": "Gloomhaven: Jaws of the Lion",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 209010,
+  "name": "Mechs vs. Minions",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 9217,
+  "name": "Saint Petersburg",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 229853,
+  "name": "Teotihuacan: City of Gods",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 140934,
+  "name": "Arboretum",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 77130,
+  "name": "Sid Meier's Civilization: The Board Game",
+  "image": "images/games/77130.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=56804336",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/9/92/Sid_meier%27s_civilization_the_board_game_in_progress.jpg",
+  "author": "yoppy from Kawasaki, Kanagawa, Japan",
+  "licence": "CC BY 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0/"
+ },
+ {
+  "bgg_id": 555,
+  "name": "The Princes of Florence",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 43111,
+  "name": "Chaos in the Old World",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 182874,
+  "name": "Grand Austria Hotel",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 172287,
+  "name": "Champions of Midgard",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 48726,
+  "name": "Alien Frontiers",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 155821,
+  "name": "Inis",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 59959,
+  "name": "Letters from Whitechapel",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 156009,
+  "name": "Port Royal",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 225694,
+  "name": "Decrypto",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 46213,
+  "name": "Telestrations",
+  "image": "images/games/46213.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=149475838",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/5/50/Telestrations_party_game_of_drawing_and_guessing_02.jpg",
+  "author": "Harrison Keely",
+  "licence": "CC BY 4.0",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0/"
+ },
+ {
+  "bgg_id": 286096,
+  "name": "Tapestry",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 140620,
+  "name": "Lewis & Clark: The Expedition",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 215,
+  "name": "Tichu",
+  "image": "images/games/215.jpg",
+  "source_page": "https://commons.wikimedia.org/w/index.php?curid=8300015",
+  "file_url": "https://upload.wikimedia.org/wikipedia/commons/2/21/Tichu_cards.jpg",
+  "author": "Clarence Risher (derivative work: Gnomus)",
+  "licence": "CC BY-SA 2.0",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0/"
+ },
+ {
+  "bgg_id": 199042,
+  "name": "Harry Potter: Hogwarts Battle",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 172818,
+  "name": "Above and Below",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 21241,
+  "name": "Neuroshima Hex! 3.0",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 219513,
+  "name": "Bärenpark",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 198994,
+  "name": "Hero Realms",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ },
+ {
+  "bgg_id": 199478,
+  "name": "Flamme Rouge",
+  "image": null,
+  "source_page": null,
+  "file_url": null,
+  "author": null,
+  "licence": null,
+  "licence_url": null
+ }
+]

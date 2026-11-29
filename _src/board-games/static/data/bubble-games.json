@@ -12,7 +12,7 @@
   "main_theme": "horror",
   "sub_theme": "nature",
   "description": "Cooperative game where disease specialists race around the world to treat outbreaks and cure four plagues before they spread.",
-  "image": null,
+  "image": "images/games/30549.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/30549/pandemic",
   "is_anchor": false
  },
@@ -46,7 +46,7 @@
   "main_theme": "economic",
   "sub_theme": "nature",
   "description": "Settlers gather and trade resources like wood, brick and grain to build roads, settlements and cities on a modular island.",
-  "image": null,
+  "image": "images/games/13.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/13/catan",
   "is_anchor": false
  },
@@ -63,7 +63,7 @@
   "main_theme": "art",
   "sub_theme": "history",
   "description": "Players draft cards over three ages to grow an ancient civilisation, balancing resources, military, science and a great wonder.",
-  "image": null,
+  "image": "images/games/68448.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/68448/7-wonders",
   "is_anchor": false
  },
@@ -80,7 +80,7 @@
   "main_theme": "history",
   "sub_theme": "economic",
   "description": "The original deck-building game: start with a tiny deck of copper and estates and buy cards to grow a kingdom.",
-  "image": null,
+  "image": "images/games/36218.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/36218/dominion",
   "is_anchor": false
  },
@@ -97,7 +97,7 @@
   "main_theme": "history",
   "sub_theme": "economic",
   "description": "Players collect coloured train cards to claim railway routes across North America and connect destination cities.",
-  "image": null,
+  "image": "images/games/9209.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/9209/ticket-to-ride",
   "is_anchor": false
  },
@@ -114,7 +114,7 @@
   "main_theme": "party",
   "sub_theme": "war",
   "description": "Two teams of spies race to find their agents on a grid of words, guided by one-word clues from their spymaster.",
-  "image": null,
+  "image": "images/games/178900.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/178900/codenames",
   "is_anchor": true
  },
@@ -131,7 +131,7 @@
   "main_theme": "scifi",
   "sub_theme": "nature",
   "description": "Corporations compete to make Mars habitable by raising temperature and oxygen and placing oceans, cities and greenery using project cards.",
-  "image": null,
+  "image": "images/games/167791.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/167791/terraforming-mars",
   "is_anchor": true
  },
@@ -165,7 +165,7 @@
   "main_theme": "nature",
   "sub_theme": "history",
   "description": "Farming worker-placement game where you grow a family, plough fields, raise animals and expand your hut while feeding everyone each harvest.",
-  "image": null,
+  "image": "images/games/31260.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/31260/agricola",
   "is_anchor": false
  },
@@ -182,7 +182,7 @@
   "main_theme": "economic",
   "sub_theme": "history",
   "description": "Colonial governors pick roles each round to plant crops, build buildings, produce goods and ship them back to Europe for points.",
-  "image": null,
+  "image": "images/games/3076.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/3076/puerto-rico",
   "is_anchor": false
  },
@@ -199,7 +199,7 @@
   "main_theme": "fantasy",
   "sub_theme": "war",
   "description": "Fantasy races in random combinations conquer regions of a crowded map, then go into decline so a fresh race can take over.",
-  "image": null,
+  "image": "images/games/40692.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/40692/small-world",
   "is_anchor": false
  },
@@ -216,7 +216,7 @@
   "main_theme": "economic",
   "sub_theme": "history",
   "description": "Renaissance gem merchants collect gem chips to buy development cards that give permanent discounts and attract noble patrons.",
-  "image": null,
+  "image": "images/games/148228.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/148228/splendor",
   "is_anchor": false
  },
@@ -233,7 +233,7 @@
   "main_theme": "war",
   "sub_theme": "scifi",
   "description": "In an alternate-history 1920s Eastern Europe, factions with giant mechs expand territory, produce resources and build an economic engine.",
-  "image": null,
+  "image": "images/games/169786.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/169786/scythe",
   "is_anchor": false
  },
@@ -267,7 +267,7 @@
   "main_theme": "art",
   "sub_theme": "history",
   "description": "Players draft colourful tiles from shared factory displays to decorate a Portuguese palace wall, losing points for tiles they waste.",
-  "image": null,
+  "image": "images/games/230802.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/230802/azul",
   "is_anchor": true
  },
@@ -284,7 +284,7 @@
   "main_theme": "scifi",
   "sub_theme": "horror",
   "description": "Giant monsters roll dice to heal, power up and smash each other while fighting to control Tokyo.",
-  "image": null,
+  "image": "images/games/70323.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/70323/king-of-tokyo",
   "is_anchor": false
  },
@@ -318,7 +318,7 @@
   "main_theme": "economic",
   "sub_theme": "history",
   "description": "Players bid on power plants, buy fuel from a shifting market and expand an electrical network across cities.",
-  "image": null,
+  "image": "images/games/2651.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/2651/power-grid",
   "is_anchor": false
  },
@@ -335,7 +335,7 @@
   "main_theme": "nature",
   "sub_theme": "art",
   "description": "Bird enthusiasts attract birds to wildlife habitats, chaining their abilities to lay eggs, gather food and score points.",
-  "image": null,
+  "image": "images/games/266192.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/266192/wingspan",
   "is_anchor": true
  },
@@ -352,7 +352,7 @@
   "main_theme": "art",
   "sub_theme": "party",
   "description": "A storyteller gives a clue for one of their surreal illustrated cards and others try to guess it from a shuffled set.",
-  "image": null,
+  "image": "images/games/39856.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/39856/dixit",
   "is_anchor": false
  },
@@ -369,7 +369,7 @@
   "main_theme": "art",
   "sub_theme": "history",
   "description": "Two players buy oddly shaped fabric patches with buttons and time to build the best quilt on their board.",
-  "image": null,
+  "image": "images/games/163412.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/163412/patchwork",
   "is_anchor": false
  },
@@ -386,7 +386,7 @@
   "main_theme": "economic",
   "sub_theme": "history",
   "description": "Medieval aristocrats use dice to place settlements, castles, mines and ships to develop their region of Burgundy.",
-  "image": null,
+  "image": "images/games/84876.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/84876/the-castles-of-burgundy",
   "is_anchor": false
  },
@@ -403,7 +403,7 @@
   "main_theme": "party",
   "sub_theme": "history",
   "description": "Players secretly choose characters like the Assassin, Thief and Architect each round to collect gold and build a city.",
-  "image": null,
+  "image": "images/games/478.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/478/citadels",
   "is_anchor": false
  },
@@ -420,7 +420,7 @@
   "main_theme": "scifi",
   "sub_theme": "economic",
   "description": "Players build galactic empires with cards representing worlds and technologies, secretly choosing which phases happen each round.",
-  "image": null,
+  "image": "images/games/28143.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/28143/race-for-the-galaxy",
   "is_anchor": false
  },
@@ -471,7 +471,7 @@
   "main_theme": "history",
   "sub_theme": "nature",
   "description": "Prehistoric tribes place workers to hunt, gather resources, make tools and build huts, with dice rolls deciding their success.",
-  "image": null,
+  "image": "images/games/34635.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/34635/stone-age",
   "is_anchor": false
  },
@@ -488,7 +488,7 @@
   "main_theme": "horror",
   "sub_theme": "scifi",
   "description": "A cooperative Pandemic campaign played over a year of sessions, where the board and rules change permanently as the story unfolds.",
-  "image": null,
+  "image": "images/games/161936.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/161936/pandemic-legacy-season-1",
   "is_anchor": false
  },
@@ -522,7 +522,7 @@
   "main_theme": "fantasy",
   "sub_theme": "nature",
   "description": "Fantasy factions terraform the landscape to their home terrain and build structures, with neighbours sharing power when they expand.",
-  "image": null,
+  "image": "images/games/120677.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/120677/terra-mystica",
   "is_anchor": false
  },
@@ -539,7 +539,7 @@
   "main_theme": "party",
   "sub_theme": "art",
   "description": "A cooperative card game where players hold their cards facing outward and give limited clues to build a fireworks display.",
-  "image": null,
+  "image": "images/games/98778.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/98778/hanabi",
   "is_anchor": false
  },
@@ -624,7 +624,7 @@
   "main_theme": "scifi",
   "sub_theme": "war",
   "description": "A fast two-player deck-building game of space combat where you buy ships and bases to destroy your opponent.",
-  "image": null,
+  "image": "images/games/147020.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/147020/star-realms",
   "is_anchor": false
  },
@@ -641,7 +641,7 @@
   "main_theme": "nature",
   "sub_theme": "fantasy",
   "description": "Players tend a bamboo garden for the Japanese emperor, irrigating plots and managing a hungry panda and gardener.",
-  "image": null,
+  "image": "images/games/70919.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/70919/takenoko",
   "is_anchor": false
  },
@@ -675,7 +675,7 @@
   "main_theme": "horror",
   "sub_theme": "fantasy",
   "description": "Investigators in 1920s Arkham explore the town and close gates to other worlds before an Ancient One awakens.",
-  "image": null,
+  "image": "images/games/15987.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/15987/arkham-horror",
   "is_anchor": true
  },
@@ -709,7 +709,7 @@
   "main_theme": "war",
   "sub_theme": "fantasy",
   "description": "Viking clans fight for glory as Ragnarök approaches, drafting upgrade cards and battling over the provinces of a doomed world.",
-  "image": null,
+  "image": "images/games/170216.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/170216/blood-rage",
   "is_anchor": false
  },
@@ -726,7 +726,7 @@
   "main_theme": "nature",
   "sub_theme": "fantasy",
   "description": "Shipwreck survivors cooperate to build shelter, gather food and complete a scenario objective on a dangerous island.",
-  "image": null,
+  "image": "images/games/121921.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/121921/robinson-crusoe-adventures-on-the-cursed-island",
   "is_anchor": false
  },
@@ -777,7 +777,7 @@
   "main_theme": "fantasy",
   "sub_theme": "history",
   "description": "Players move tribes of meeples around a mosaic of tiles in the Sultanate of Naqala, using them to claim land and summon djinns.",
-  "image": null,
+  "image": "images/games/157354.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/157354/five-tribes-the-djinns-of-naqala",
   "is_anchor": false
  },
@@ -794,7 +794,7 @@
   "main_theme": "fantasy",
   "sub_theme": "scifi",
   "description": "The original collectible card game, where planeswalkers cast spells and summon creatures from customised decks to defeat an opponent.",
-  "image": null,
+  "image": "images/games/463.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/463/magic-the-gathering",
   "is_anchor": false
  },
@@ -828,7 +828,7 @@
   "main_theme": "scifi",
   "sub_theme": "war",
   "description": "Humans flee the Cylons in a cooperative game where one or more players may secretly be Cylon traitors.",
-  "image": null,
+  "image": "images/games/37111.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/37111/battlestar-galactica-the-board-game",
   "is_anchor": false
  },
@@ -845,7 +845,7 @@
   "main_theme": "history",
   "sub_theme": "nature",
   "description": "Mayan tribes place workers on rotating calendar gears, where waiting longer on a gear unlocks better actions.",
-  "image": null,
+  "image": "images/games/126163.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/126163/tzolkin-the-mayan-calendar",
   "is_anchor": false
  },
@@ -862,7 +862,7 @@
   "main_theme": "nature",
   "sub_theme": "economic",
   "description": "Ranchers drive cattle from Texas to Kansas City, upgrading their herd and the trail along the way.",
-  "image": null,
+  "image": "images/games/193738.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/193738/great-western-trail",
   "is_anchor": false
  },
@@ -913,7 +913,7 @@
   "main_theme": "nature",
   "sub_theme": "fantasy",
   "description": "A two-player abstract game with insect pieces and no board, where you try to surround the opponent's queen bee.",
-  "image": null,
+  "image": "images/games/2655.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/2655/hive",
   "is_anchor": false
  },
@@ -930,7 +930,7 @@
   "main_theme": "fantasy",
   "sub_theme": "nature",
   "description": "Spirits of a colonised island work together to drive off invaders, growing their powers and help from local islanders.",
-  "image": null,
+  "image": "images/games/162886.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/162886/spirit-island",
   "is_anchor": false
  },
@@ -947,7 +947,7 @@
   "main_theme": "horror",
   "sub_theme": "fantasy",
   "description": "Investigators travel the globe to solve mysteries and stop an Ancient One from awakening in a cooperative Lovecraftian adventure.",
-  "image": null,
+  "image": "images/games/146021.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/146021/eldritch-horror",
   "is_anchor": false
  },
@@ -981,7 +981,7 @@
   "main_theme": "history",
   "sub_theme": "economic",
   "description": "Traders expand across the Roman Empire with colonists and trade goods, using cards that also set their final scoring.",
-  "image": null,
+  "image": "images/games/124361.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/124361/concordia",
   "is_anchor": false
  },
@@ -998,7 +998,7 @@
   "main_theme": "fantasy",
   "sub_theme": "history",
   "description": "Players build towers on a Greek island with workers who have godly powers, trying to climb to the third level first.",
-  "image": null,
+  "image": "images/games/194655.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/194655/santorini",
   "is_anchor": false
  },
@@ -1032,7 +1032,7 @@
   "main_theme": "scifi",
   "sub_theme": "economic",
   "description": "Players race to build a spaceship from sewer-pipe tiles, then fly it through an adventure deck of meteors, pirates and smugglers.",
-  "image": null,
+  "image": "images/games/31481.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/31481/galaxy-trucker",
   "is_anchor": false
  },
@@ -1049,7 +1049,7 @@
   "main_theme": "nature",
   "sub_theme": "war",
   "description": "Woodland factions with very different rules and goals fight for control of a forest, from industrial cats to rebel woodland creatures.",
-  "image": null,
+  "image": "images/games/237182.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/237182/root",
   "is_anchor": false
  },
@@ -1066,7 +1066,7 @@
   "main_theme": "war",
   "sub_theme": "history",
   "description": "The classic two-player strategy game of kings, queens and pawns played on an 8x8 board.",
-  "image": null,
+  "image": "images/games/171.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/171/chess",
   "is_anchor": false
  },
@@ -1083,7 +1083,7 @@
   "main_theme": "fantasy",
   "sub_theme": "war",
   "description": "The great houses of Westeros fight for the Iron Throne, using diplomacy and hidden orders to take control of the land.",
-  "image": null,
+  "image": "images/games/103343.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/103343/a-game-of-thrones-the-board-game-second-edition",
   "is_anchor": false
  },
@@ -2511,7 +2511,7 @@
   "main_theme": "war",
   "sub_theme": "history",
   "description": "A two-player abstract game where masters and students fight with movement cards in ancient Japan.",
-  "image": null,
+  "image": "images/games/160477.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/160477",
   "is_anchor": false
  },
@@ -2613,7 +2613,7 @@
   "main_theme": "party",
   "sub_theme": "war",
   "description": "A two-player cooperative version of Codenames.",
-  "image": null,
+  "image": "images/games/224037.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/224037",
   "is_anchor": false
  },
@@ -2681,7 +2681,7 @@
   "main_theme": "economic",
   "sub_theme": "party",
   "description": "An abstract tile game where players score the colours they connect, but final score is their weakest colour.",
-  "image": null,
+  "image": "images/games/9674.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/9674",
   "is_anchor": false
  },
@@ -2698,7 +2698,7 @@
   "main_theme": "art",
   "sub_theme": "fantasy",
   "description": "A flip-and-write mapping game where players draw terrain shapes on a map to meet the queen's scoring goals.",
-  "image": null,
+  "image": "images/games/263918.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/263918",
   "is_anchor": false
  },
@@ -2749,7 +2749,7 @@
   "main_theme": "scifi",
   "sub_theme": "war",
   "description": "The fourth edition of the epic space game where factions fight for control of the galaxy.",
-  "image": null,
+  "image": "images/games/233078.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/233078",
   "is_anchor": false
  },
@@ -2800,7 +2800,7 @@
   "main_theme": "war",
   "sub_theme": "history",
   "description": "The ancient two-player strategy game of placing black and white stones to control territory.",
-  "image": null,
+  "image": "images/games/188.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/188",
   "is_anchor": false
  },
@@ -2817,7 +2817,7 @@
   "main_theme": "fantasy",
   "sub_theme": "economic",
   "description": "Players build a fantasy role-playing character using dice to set attributes and their alignment.",
-  "image": null,
+  "image": "images/games/169426.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/169426",
   "is_anchor": false
  },
@@ -2868,7 +2868,7 @@
   "main_theme": "economic",
   "sub_theme": "history",
   "description": "Fast-food chains compete in a city, hiring staff and marketing burgers, pizza and drinks.",
-  "image": null,
+  "image": "images/games/175914.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/175914",
   "is_anchor": false
  },
@@ -2885,7 +2885,7 @@
   "main_theme": "war",
   "sub_theme": "history",
   "description": "Samurai in feudal Japan compete for influence with the military, religious and farming communities.",
-  "image": null,
+  "image": "images/games/3.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/3",
   "is_anchor": false
  },
@@ -2919,7 +2919,7 @@
   "main_theme": "party",
   "sub_theme": "art",
   "description": "A cooperative party game where players write one-word clues to help someone guess a mystery word.",
-  "image": null,
+  "image": "images/games/254640.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/254640",
   "is_anchor": false
  },
@@ -2936,7 +2936,7 @@
   "main_theme": "scifi",
   "sub_theme": "war",
   "description": "A cooperative real-time game where a spaceship crew defends against threats before the timer runs out.",
-  "image": null,
+  "image": "images/games/38453.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/38453",
   "is_anchor": false
  },
@@ -3072,7 +3072,7 @@
   "main_theme": "war",
   "sub_theme": "history",
   "description": "Players lead a civilisation from ancient times, developing technology and culture and fighting rivals.",
-  "image": null,
+  "image": "images/games/77130.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/77130",
   "is_anchor": false
  },
@@ -3242,7 +3242,7 @@
   "main_theme": "party",
   "sub_theme": "art",
   "description": "A party game of drawing and guessing, passing sketchbooks around like a game of telephone.",
-  "image": null,
+  "image": "images/games/46213.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/46213",
   "is_anchor": false
  },
@@ -3293,7 +3293,7 @@
   "main_theme": "party",
   "sub_theme": "history",
   "description": "A trick-taking card game played in two teams, with bombs and a dragon card.",
-  "image": null,
+  "image": "images/games/215.jpg",
   "bgg_url": "https://boardgamegeek.com/boardgame/215",
   "is_anchor": false
  },

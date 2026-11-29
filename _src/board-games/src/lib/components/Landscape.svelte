@@ -28,6 +28,7 @@
 	let active = $state.raw(/** @type {any} */ (null));
 	let pinned = $state(false);
 	let overPopup = false;
+	let popH = $state(320);
 	let reduced = $state(false);
 	let linkEl = $state(/** @type {HTMLAnchorElement | undefined} */ (undefined));
 
@@ -196,7 +197,7 @@
 		if (narrow) return { docked: true, style: sy > height * 0.5 ? 'top:0.5rem;bottom:auto' : '' };
 		const pw = 240;
 		const left = sx + rr + 12 + pw < width ? sx + rr + 12 : Math.max(0, sx - rr - 12 - pw);
-		const top = Math.max(0, Math.min(sy - 90, height - 300));
+		const top = Math.max(0, Math.min(sy - popH / 2, height - popH));
 		return { docked: false, style: `left:${left}px;top:${top}px` };
 	});
 
@@ -354,6 +355,7 @@
 						else clearTimeout(closeTimer);
 					}}
 					bind:linkEl
+					bind:height={popH}
 				/>
 			{/if}
 		{/if}

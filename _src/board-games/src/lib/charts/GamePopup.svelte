@@ -6,7 +6,7 @@
 	 * Small pop-up for one game in the bubble map.
 	 * Missing description or image: that part is simply left out.
 	 */
-	let { game, onclose, onhover, style = '', docked = false, id = undefined, linkEl = $bindable() } = $props();
+	let { game, onclose, onhover, style = '', docked = false, id = undefined, linkEl = $bindable(), height = $bindable(0) } = $props();
 
 	let imgFailed = $state(false);
 	$effect(() => {
@@ -27,6 +27,7 @@
 <div
 	class="popup"
 	class:docked
+	bind:offsetHeight={height}
 	{style}
 	{id}
 	role="dialog"
@@ -36,7 +37,7 @@
 >
 	<button class="close" type="button" aria-label="Close" onclick={onclose}>×</button>
 	{#if game.image && !imgFailed}
-		<img src={asset(/** @type {any} */ (game.image))} alt="" loading="lazy" onerror={() => (imgFailed = true)} />
+		<img src={asset(/** @type {any} */ (game.image))} alt="" onerror={() => (imgFailed = true)} />
 	{/if}
 	<div class="body">
 		<p class="theme"><span class="dot" style:background={theme.swatch}></span>{theme.label}</p>
@@ -73,14 +74,15 @@
 		width: auto;
 		display: grid;
 		grid-template-columns: auto 1fr;
-		max-height: 60%;
+		max-height: 80%;
 		overflow-y: auto;
 	}
 	.docked img {
-		width: 6.5rem;
-		height: 100%;
-		max-height: 9rem;
-		aspect-ratio: auto;
+		width: 4.5rem;
+		height: 4.5rem;
+		aspect-ratio: 1;
+		margin: 0.7rem 0 0 0.7rem;
+		border-radius: 6px;
 	}
 	.docked .body {
 		grid-column: 2;
