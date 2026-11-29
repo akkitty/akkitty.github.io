@@ -1,0 +1,161 @@
+<script>
+	import { asset } from '$app/paths';
+	import { THEMES } from './landscape-layout.js';
+
+	/**
+	 * Small pop-up for one game in the bubble map.
+	 * Missing description or image: that part is simply left out.
+	 */
+	let { game, onclose, onhover, style = '', docked = false, id = undefined, linkEl = $bindable(), height = $bindable(0) } = $props();
+
+	let imgFailed = $state(false);
+	$effect(() => {
+		game.bgg_id;
+		imgFailed = false;
+	});
+
+	const players = $derived.by(() => {
+		const { min_players: a, max_players: b } = game;
+		if (a == null && b == null) return null;
+		if (a == null || b == null || a === b) return `${a ?? b} player${(a ?? b) === 1 ? '' : 's'}`;
+		return `${a}–${b} players`;
+	});
+	const time = $derived(game.playtime ? `${game.playtime} min` : null);
+	const theme = $derived(THEMES[game.main_theme]);
+</script>
+
+<div
+	class="popup"
+	class:docked
+	bind:offsetHeight={height}
+	{style}
+	{id}
+	role="dialog"
+	aria-label={game.name}
+	onpointerenter={() => onhover?.(true)}
+	onpointerleave={() => onhover?.(false)}
+>
+	<button class="close" type="button" aria-label="Close" onclick={onclose}>×</button>
+	{#if game.image && !imgFailed}
+		<img src={asset(/** @type {any} */ (game.image))} alt="" onerror={() => (imgFailed = true)} />
+	{/if}
+	<div class="body">
+		<p class="theme"><span class="dot" style:background={theme.swatch}></span>{theme.label}</p>
+		<h3>{game.name}</h3>
+		<p class="facts">
+			{#if game.year}<span>{game.year}</span>{/if}
+			{#if players}<span>{players}</span>{/if}
+			{#if time}<span>{time}</span>{/if}
+		</p>
+		{#if game.description}<p class="desc">{game.description}</p>{/if}
+		<a bind:this={linkEl} href={game.bgg_url} target="_blank" rel="noopener">See it on BoardGameGeek<span aria-hidden="true"> ↗</span></a>
+	</div>
+</div>
+
+<style>
+	.popup {
+		position: absolute;
+		z-index: 5;
+		width: 15rem;
+		background: #fffdf8;
+		color: #1a1a1a;
+		border: 1px solid #d9d3c7;
+		border-radius: 10px;
+		box-shadow: 0 8px 28px rgb(0 0 0 / 0.18);
+		overflow: hidden;
+		font-size: 0.875rem;
+		line-height: 1.4;
+	}
+	.popup.docked {
+		left: 0.5rem !important;
+		right: 0.5rem;
+		top: auto;
+		bottom: 0.5rem;
+		width: auto;
+		display: grid;
+		grid-template-columns: auto 1fr;
+		max-height: 80%;
+		overflow-y: auto;
+	}
+	.docked img {
+		width: 4.5rem;
+		height: 4.5rem;
+		aspect-ratio: 1;
+		margin: 0.7rem 0 0 0.7rem;
+		border-radius: 6px;
+	}
+	.docked .body {
+		grid-column: 2;
+	}
+	img {
+		display: block;
+		width: 100%;
+		aspect-ratio: 16 / 10;
+		object-fit: cover;
+		background: #eee;
+	}
+	.body {
+		padding: 0.6rem 0.8rem 0.75rem;
+	}
+	.theme {
+		margin: 0;
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.06em;
+		color: #5a554c;
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+	.dot {
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		display: inline-block;
+	}
+	h3 {
+		margin: 0.15rem 1.4rem 0.2rem 0;
+		font-size: 1.05rem;
+		line-height: 1.2;
+	}
+	.facts {
+		margin: 0 0 0.4rem;
+		color: #4a463f;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0 0.6rem;
+	}
+	.facts span + span::before {
+		content: '·';
+		margin-right: 0.6rem;
+		color: #999;
+	}
+	.desc {
+		margin: 0 0 0.5rem;
+	}
+	a {
+		color: #1f3c88;
+		font-weight: 600;
+		text-underline-offset: 2px;
+	}
+	a:focus-visible,
+	.close:focus-visible {
+		outline: 2px solid #1f3c88;
+		outline-offset: 2px;
+	}
+	.close {
+		position: absolute;
+		top: 0.3rem;
+		right: 0.3rem;
+		z-index: 1;
+		width: 1.9rem;
+		height: 1.9rem;
+		border: 0;
+		border-radius: 50%;
+		background: rgb(255 253 248 / 0.9);
+		color: #1a1a1a;
+		font-size: 1.2rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+</style>
