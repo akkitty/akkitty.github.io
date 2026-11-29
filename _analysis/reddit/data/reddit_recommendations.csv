@@ -1,4 +1,4 @@
-﻿bgg_id,name,year_published,rec_threads,rec_comments,rec_upvotes,mention_threads_incl_replies,mention_comments_incl_replies,times_asked_about
+bgg_id,name,year_published,rec_threads,rec_comments,rec_upvotes,mention_threads_incl_replies,mention_comments_incl_replies,times_asked_about
 9209,Ticket to Ride,2004.0,3662,7043,22848,4459,12540,554
 13,Catan,1995.0,3571,7398,21144,4032,12220,784
 30549,Pandemic,2008.0,3251,5817,17066,4140,11528,469
@@ -65,7 +65,6 @@
 316554,Dune: Imperium,2020.0,822,1199,4421,1285,2549,80
 70919,Takenoko,2011.0,821,1060,2591,1182,1841,91
 143884,Machi Koro,2012.0,810,997,3210,1233,1913,83
-242529,Medium,2019.0,809,1128,2085,943,1350,37
 50381,Cards Against Humanity,2009.0,798,981,4010,958,1342,133
 925,Werewolf,1986.0,791,947,3366,1155,1607,122
 127023,Kemet,2012.0,790,1105,3254,1551,3337,64

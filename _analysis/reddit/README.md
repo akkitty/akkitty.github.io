@@ -6,7 +6,7 @@ Counts of how often each "highly reputable" board game is **recommended** in r/b
 | File | What |
 |---|---|
 | `reddit_recs.py` | Collector and counter (find threads, download comments, match names). See change log for edits. `requirements.txt`: `requests`, `pandas`, `wordfreq`. |
-| `data/reddit_recommendations.csv` | **Main result.** One row per name in `names_reputable.csv` (2,788 rows), sorted by `rec_threads`. |
+| `data/reddit_recommendations.csv` | **Main result.** One row per name in `names_reputable.csv` (2,787 rows; Medium dropped, see below), sorted by `rec_threads`. |
 | `data/names_reputable.csv` | The name list searched: `bgg_id,name,year_published`. |
 | `data/aliases.csv` | 30 short forms: `alias,name,bgg_id`. |
 | `data/guarded_names.csv` | 711 names matched under the stricter capitalisation rule (see below). |
@@ -43,16 +43,16 @@ Needs `wordfreq` installed (without it every one-word name is guarded). Takes ab
 ## Fields in `reddit_recommendations.csv`
 `bgg_id`, `name`, `year_published`, then: `rec_threads` (main measure), `rec_comments` (top-level comments naming it), `rec_upvotes` (sum of those scores, negatives as 0), `mention_threads_incl_replies`, `mention_comments_incl_replies`, `times_asked_about`.
 
-## Results (all 2,789 reputable games; counted from the CSV)
-- Total `rec_threads` over the 2,788 searched games: **246,700** game-thread pairs (`rec_comments` 322,537; threads incl. replies 437,606).
-- Share of that total held by the top N games by `rec_threads`: top 10 **11.74%**, top 20 **19.42%**, top 30 **25.29%**, top 50 **34.15%**, top 100 **49.04%**.
-- Smallest X for a share: 50% needs **105** games, 75% needs **310**, 90% needs **688**.
-- Games with 0 `rec_threads`: **361 of 2,789** (360 searched, plus Clue 130592 not searched). 235 searched games have no mention at all even counting replies. 914 have fewer than 5 threads.
+## Results (2,789 reputable games, Medium dropped; counted from the CSV)
+- Total `rec_threads` over the 2,787 games in the CSV: **245,891** game-thread pairs (`rec_comments` 321,409; threads incl. replies 436,663).
+- Share of that total held by the top N games by `rec_threads`: top 10 **11.78%**, top 20 **19.48%**, top 30 **25.38%**, top 50 **34.26%**, top 100 **49.10%**.
+- Smallest X for a share: 50% needs **105** games, 75% needs **310**, 90% needs **689**.
+- Games with 0 `rec_threads`: **361 of 2,789** (360 in the CSV, plus Clue 130592 not searched; Medium is excluded, not counted as 0). 235 searched games have no mention at all even counting replies. 914 have fewer than 5 threads (including the zeros).
 - Top 10: Ticket to Ride 3,662; Catan 3,571; Pandemic 3,251; Carcassonne 3,173; Codenames 2,925; Azul 2,661; 7 Wonders 2,652; Splendor 2,426; Gloomhaven 2,409; Wingspan 2,225.
 - "Share" here is of game-thread pairs among the reputable games, not of threads. A thread naming five games adds five.
 
 ## Known gaps and quirks
-- **Known false positive: "Medium"** (BGG id 242529, a 2019 game) has 809 `rec_threads` because request templates say "Complexity: Medium". It is real noise (0.3% of the total) and was left in. Other generic-word titles may inflate similarly. Spot checks of Hive and Skull looked right. Unlisted titles starting with a listed name count towards it (for example "Imperial Assault" counts towards "Imperial" if it is not itself in the list).
+- **Dropped: "Medium"** (BGG id 242529, a 2019 game). It had 809 `rec_threads`, almost all false hits from request templates saying "Complexity: Medium". The user chose to drop it (2026-11-29); it is removed from `names_reputable.csv`, `guarded_names.csv` and the results CSV, so a rerun leaves it out too. Other generic-word titles may inflate similarly. Spot checks of Hive and Skull looked right. Unlisted titles starting with a listed name count towards it (for example "Imperial Assault" counts towards "Imperial" if it is not itself in the list).
 - Unlisted expansions, editions or spin-offs of a listed game count towards the base game. A text mention of "Arkham Horror" cannot say which of the several BGG games with that name is meant.
 - Lowercase mentions of guarded names are missed (undercount of common-word titles). Nicknames and typos not in `aliases.csv` are missed.
 - Thread selection is by title keyword only: recommendation threads with other wording are missed, and broad keywords ("games for") catch some non-requests.
@@ -68,4 +68,5 @@ Needs `wordfreq` installed (without it every one-word name is guarded). Takes ab
 ## Change log
 - 2026-11-29: Added the first run (228 names) and the script as received.
 - 2026-11-29: Script changes: (a) one or two-word names made only of common words are guarded, not just single words; (b) matches from the safe and guarded regexes are merged and the longest non-overlapping one kept, so a guarded name inside a longer name is not counted twice; (c) the name regex is a prefix tree, so thousands of names run in about a minute; (d) `--data` option for the raw data folder. Extra columns of the name CSV (`bgg_id`, `year_published`) pass through to the output.
+- 2026-11-29: Dropped "Medium" (false positives from "Complexity: Medium" in request templates), user's decision.
 - 2026-11-29: Widened the name list to all 2,789 reputable games, added `aliases.csv`, reran matching on the full raw data.
