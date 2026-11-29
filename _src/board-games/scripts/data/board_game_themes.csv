@@ -1,0 +1,201 @@
+rank,game,main_theme,sub_theme
+1,Pandemic,horror,nature
+2,Carcassonne,nature,history
+3,Catan,economic,nature
+4,7 Wonders,art,history
+5,Dominion,history,economic
+6,Ticket to Ride,history,economic
+7,Codenames,party,war
+8,Terraforming Mars,scifi,nature
+9,7 Wonders Duel,art,history
+10,Agricola,nature,history
+11,Puerto Rico,economic,history
+12,Small World,fantasy,war
+13,Splendor,economic,history
+14,Scythe,war,scifi
+15,Ticket to Ride: Europe,history,economic
+16,Azul,art,history
+17,King of Tokyo,scifi,horror
+18,Love Letter,party,history
+19,Power Grid,economic,history
+20,Wingspan,nature,art
+21,Dixit,art,party
+22,Patchwork,art,history
+23,The Castles of Burgundy,economic,history
+24,Citadels,party,history
+25,Race for the Galaxy,scifi,economic
+26,Lords of Waterdeep,fantasy,economic
+27,Gloomhaven,fantasy,war
+28,Stone Age,history,nature
+29,Pandemic Legacy: Season 1,horror,scifi
+30,Twilight Struggle,war,history
+31,Terra Mystica,fantasy,nature
+32,Hanabi,party,art
+33,Dead of Winter: A Crossroads Game,horror,war
+34,Jaipur,economic,history
+35,Bohnanza,nature,economic
+36,Lost Cities,nature,history
+37,Star Realms,scifi,war
+38,Takenoko,nature,fantasy
+39,Sushi Go!,party,economic
+40,Arkham Horror,horror,fantasy
+41,The Resistance,party,war
+42,Blood Rage,war,fantasy
+43,Robinson Crusoe: Adventures on the Cursed Island,nature,fantasy
+44,Kingdomino,history,nature
+45,Mysterium,horror,party
+46,Five Tribes,fantasy,history
+47,Magic: The Gathering,fantasy,scifi
+48,Viticulture Essential Edition,nature,economic
+49,Battlestar Galactica: The Board Game,scifi,war
+50,Tzolk'in: The Mayan Calendar,history,nature
+51,Great Western Trail,nature,economic
+52,Arkham Horror: The Card Game,horror,fantasy
+53,Clank!: A Deck-Building Adventure,fantasy,economic
+54,Hive,nature,fantasy
+55,Spirit Island,fantasy,nature
+56,Eldritch Horror,horror,fantasy
+57,Sheriff of Nottingham,party,history
+58,Concordia,history,economic
+59,Santorini,fantasy,history
+60,Dominion: Intrigue,history,economic
+61,Galaxy Trucker,scifi,economic
+62,Root,nature,war
+63,Chess,war,history
+64,A Game of Thrones: The Board Game (Second Edition),fantasy,war
+65,Alhambra,art,history
+66,Sagrada,art,history
+67,Caverna: The Cave Farmers,nature,fantasy
+68,Mage Knight Board Game,fantasy,war
+69,The Quacks of Quedlinburg,fantasy,history
+70,Cosmic Encounter,scifi,fantasy
+71,The Resistance: Avalon,fantasy,party
+72,Mansions of Madness: Second Edition,horror,fantasy
+73,Roll for the Galaxy,scifi,economic
+74,Everdell,nature,fantasy
+75,Le Havre,economic,history
+76,Android: Netrunner,scifi,war
+77,Caylus,history,economic
+78,Forbidden Desert,nature,scifi
+79,Istanbul,economic,history
+80,Eclipse,scifi,war
+81,Memoir '44,war,history
+82,Colt Express,party,history
+83,Tigris & Euphrates,war,history
+84,Shadows over Camelot,fantasy,horror
+85,For Sale,economic,party
+86,Sushi Go Party!,party,economic
+87,Through the Ages: A New Story of Civilization,history,economic
+88,Star Wars: Rebellion,scifi,war
+89,T.I.M.E Stories,scifi,history
+90,Brass: Birmingham,economic,history
+91,El Grande,war,history
+92,Orléans,history,economic
+93,The Crew: The Quest for Planet Nine,scifi,party
+94,Star Wars: X-Wing Miniatures Game,scifi,war
+95,Descent: Journeys in the Dark (Second Edition),fantasy,horror
+96,Castles of Mad King Ludwig,art,economic
+97,One Night Ultimate Werewolf,party,horror
+98,RoboRally,scifi,war
+99,San Juan,history,economic
+100,Suburbia,economic,history
+101,Imperial Settlers,fantasy,economic
+102,Survive: Escape from Atlantis!,fantasy,nature
+103,Seasons,fantasy,nature
+104,Flash Point: Fire Rescue,nature,war
+105,Isle of Skye: From Chieftain to King,nature,history
+106,The Lord of the Rings: The Card Game,fantasy,war
+107,No Thanks!,party,economic
+108,The Voyages of Marco Polo,history,economic
+109,Star Wars: Imperial Assault,scifi,war
+110,Village,history,economic
+111,Welcome To...,economic,history
+112,Brass: Lancashire,economic,history
+113,Legendary: A Marvel Deck Building Game,scifi,fantasy
+114,Secret Hitler,party,history
+115,Architects of the West Kingdom,history,economic
+116,Century: Spice Road,economic,history
+117,Troyes,history,economic
+118,Keyflower,economic,nature
+119,Ghost Stories,horror,fantasy
+120,A Feast for Odin,history,fantasy
+121,Ra,history,fantasy
+122,Alchemists,fantasy,history
+123,Gaia Project,scifi,nature
+124,Cyclades,fantasy,history
+125,Dominant Species,nature,history
+126,Kingsburg,fantasy,war
+127,Acquire,economic,party
+128,Thurn and Taxis,economic,history
+129,The 7th Continent,nature,fantasy
+130,Photosynthesis,nature,economic
+131,Twilight Imperium: Third Edition,scifi,war
+132,Tikal,history,nature
+133,Codenames: Pictures,party,art
+134,Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases,horror,history
+135,Through the Ages: A Story of Civilization,history,economic
+136,Raiders of the North Sea,war,history
+137,Modern Art,art,economic
+138,Dixit: Odyssey,party,art
+139,Friday,nature,fantasy
+140,Deception: Murder in Hong Kong,party,horror
+141,Mice and Mystics,fantasy,nature
+142,Rising Sun,war,fantasy
+143,Captain Sonar,war,history
+144,Nemesis,horror,scifi
+145,Kemet,war,history
+146,That's Pretty Clever!,party,economic
+147,Tiny Epic Galaxies,scifi,war
+148,Onitama,war,history
+149,The Pillars of the Earth,history,economic
+150,Chronicles of Crime,horror,history
+151,Dice Forge,fantasy,economic
+152,Targi,economic,nature
+153,Clans of Caledonia,economic,history
+154,Codenames: Duet,party,war
+155,Skull,party,war
+156,Legends of Andor,fantasy,war
+157,Battle Line,war,fantasy
+158,Ingenious,economic,party
+159,Cartographers,art,fantasy
+160,Biblios,art,economic
+161,Russian Railroads,history,economic
+162,Twilight Imperium: Fourth Edition,scifi,war
+163,Innovation,history,economic
+164,Trajan,history,economic
+165,Go,war,history
+166,Roll Player,fantasy,economic
+167,Lost Ruins of Arnak,fantasy,history
+168,War of the Ring: Second Edition,fantasy,war
+169,Food Chain Magnate,economic,history
+170,Samurai,war,history
+171,Sentinels of the Multiverse,scifi,fantasy
+172,Just One,party,art
+173,Space Alert,scifi,war
+174,Potion Explosion,fantasy,party
+175,The Quest for El Dorado,history,fantasy
+176,Gloomhaven: Jaws of the Lion,fantasy,war
+177,Mechs vs. Minions,scifi,war
+178,Saint Petersburg,economic,history
+179,Teotihuacan: City of Gods,history,economic
+180,Arboretum,nature,art
+181,Sid Meier's Civilization: The Board Game,war,history
+182,The Princes of Florence,art,history
+183,Chaos in the Old World,war,fantasy
+184,Grand Austria Hotel,history,economic
+185,Champions of Midgard,fantasy,history
+186,Alien Frontiers,scifi,economic
+187,Inis,war,fantasy
+188,Letters from Whitechapel,horror,history
+189,Port Royal,economic,history
+190,Decrypto,party,war
+191,Telestrations,party,art
+192,Tapestry,economic,history
+193,Lewis & Clark: The Expedition,nature,history
+194,Tichu,party,history
+195,Harry Potter: Hogwarts Battle,fantasy,war
+196,Above and Below,fantasy,nature
+197,Neuroshima Hex! 3.0,scifi,war
+198,Bärenpark,nature,economic
+199,Hero Realms,fantasy,war
+200,Flamme Rouge,nature,history
