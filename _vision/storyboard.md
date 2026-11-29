@@ -231,8 +231,14 @@ Reduced motion (stop the "breathing"): TODO.
 
 **Notes for the build (Claude)**
 - War (red) and fantasy (dark red) may be hard to tell apart, and horror (black) needs a page background
-  it shows against. Exact shades: TODO.
-- 200 games means 200 images and 200 descriptions to collect. Status: TODO.
+  it shows against. Shades chosen in the build and **approved by the user (2026-11-29)**: nature #3b9a4c,
+  scifi #1f3c88, war #e3342f, art #ec6fa9, fantasy #7b1838, history #f2c12e, economic #f28a1e,
+  horror #151515, party diagonal rainbow gradient (#e8453c → #8e44ad). Bubbles have a white edge.
+- Descriptions: all 200 in the user's CSV. Images: 92 of 200 found (Wikimedia Commons, free licences, credits
+  in `static/data/image-credits.json`; most need attribution in the methods section). Retry the 3 that
+  rate limits blocked (Hero Realms, Thurn and Taxis, Mysterium): user approved, 2026-11-29.
+- **Not the user's (added by Claude in the build):** a small colour legend and a key/hint line under the
+  map. The user keeps them for now but may remove them (2026-11-29).
 
 **Game list file:** `Downloads\board_game_themes.csv` (outside git, user's file): 200 rows, columns
 `rank, game, main_theme, sub_theme`.
@@ -244,7 +250,8 @@ bgg_id, bgg_url, link_checked`. The bubble map branch copies it to `_src/board-g
 - `link_checked`: 100 yes, 100 no.
 - **Row 134, "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases", has `bgg_id` 204305,
   which the data names "…Jack the Ripper & West End Adventures" (2016). The Thames Murders is 2511.**
-  TODO: user to confirm which.
+  **Decided (user, 2026-11-29): The Thames Murders, id 2511.** The CSV still says 204305; the data script
+  uses 2511. Fix the CSV row when convenient.
 
 Checks of the first version, 2026-11-29:
 - All 200 names match a game in the data, and all themes are among the 9.
@@ -267,6 +274,9 @@ Checks of the first version, 2026-11-29:
 | fantasy | Gloomhaven, Spirit Island | both in file |
 | war | Twilight Struggle, War of the Ring | **War of the Ring (Second Edition) is `fantasy` in the file** |
 Anchors are not the biggest bubble in most themes; that is fine, they just sit at the anchor points.
+**Decided (user, 2026-11-29):** history uses **Through the Ages: A New Story of Civilization**. All other
+themes use the first choice (Cascadia, Wavelength and War of the Ring are backups only, so their problems
+don't matter).
 
 **Circle order:** party in the centre (user). The other 8 around it were chosen by Claude (user: "up to
 you") from how often two themes share a game in the file:
@@ -460,10 +470,8 @@ gem behaviour of section 9 are done. Pick up with the questions under "Next ques
 - **1 Opening:** the meeple's short description of each of the 20 shelf games; "catan" vs "Catan" casing in
   beat 6; image sources and permission; shelf of 20 at 360 px.
 - **2 Title:** style (scrapbook or not), phone layout, reduced-motion version of the shake.
-- **3 Bubble map:** Sherlock Holmes row 134 id (204305 vs 2511); image sources for 200 games; anchors:
-  Cascadia and Wavelength are not in the CSV, and 7 Wonders (history anchor) and War of the Ring (war
-  anchor) have other main themes in the CSV; Through the Ages edition; exact colour shades (war red vs fantasy dark red, horror black on the background);
-  further scroll steps in the map; reduced motion.
+- **3 Bubble map:** images for 108 games (retry 3 rate-limited ones first); further scroll steps in the map;
+  optional decoration (leaves, stars, paint); whether to keep Claude's legend and hint line.
 - **3b Overchoice:** Reddit scrape for X and Y (user will give details); which charts; scroll steps; phone;
   sketch. Source note: the study is about websites, not board games (see section 3b).
 - **4 Gateway:** which stats and chart (user will decide later); gem colours and sparkle effects; sketch;
@@ -474,5 +482,6 @@ gem behaviour of section 9 are done. Pick up with the questions under "Next ques
   `storyboard` with a PR on 2026-11-29 (user approved). Merge is the user's call.
 - The original one-page storyboard is on `main` as `_vision/photo_6079962714064232298_y.jpg` (uploaded by
   the user); the 6 frames are split from it.
-- Outside the repo, in the user's Downloads: `board_game_themes.csv` (200 games and themes; the build will
-  need a copy in the repo).
+- `board_game_themes.csv` is copied into the repo at `_src/board-games/scripts/data/` (bubble-map branch).
+- **The build has started.** Its state, decisions and next steps are in `_src/board-games/NEXT.md` on the
+  `integration` branch. Read that for anything about the website code; this file stays the plan.
