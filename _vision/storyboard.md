@@ -342,7 +342,22 @@ don't enjoy board games realize that there's more to this hobby than just monopo
 monopoly). Gateway games are frequently very popular, but not always the best in the genre."
 (Final on-page wording and casing: the user's, TODO if it changes.)
 
-**Stats:** "Stats will be displayed". Which stats and which chart: TODO (the user will decide later). Data (Claude, 2021, duplicates excluded):
+**Stats (user, 2026-11-29):** two graphs to make the point that gateway games are the popular, recommended
+ones, but not the best games. No stat cards per game.
+1. The most recommended games (Reddit counts, `rec_comments`).
+2. Transition to overall ranking: the top 10 most recommended games spin down significantly and show their
+   overall (BGG) ranking, to show how low they are overall.
+
+Claude data check (2026-11-29; Reddit `rec_comments` 2015 to Nov 2026, BGG rank by bayesian rating among
+non-duplicate games, 2021): the top 10 most recommended and their BGG rank are Catan 432, Ticket to Ride 191,
+Pandemic 107, Carcassonne 190, Codenames 103, Azul 58, 7 Wonders 74, **Gloomhaven 1**, **Wingspan 22**,
+Splendor 183. So 8 of 10 drop, but Gloomhaven (BGG #1) and Wingspan (#22) don't. Also, rank 58 to 432 out of
+about 21,900 games is still the top 2%: "low" is relative to the very top, not to all games.
+**Decision (user, 2026-11-29): use the 9 gateway games** for the spin-down, not the top 10 most recommended.
+All 9 drop (BGG rank 58 Azul to 484 Sushi Go!). Graph 1 still shows the most recommended games, with the
+gateway games highlighted. Methods must note the period mismatch (Reddit 2015 to Nov 2026, BGG ranks 2021).
+
+**Earlier note:** "Stats will be displayed". Which stats and which chart: TODO (the user will decide later). Data (Claude, 2021, duplicates excluded):
 | Game | User ratings | Most-rated rank | BGG rank (Bayesian) | Weight |
 |---|---|---|---|---|
 | Pandemic | 108,101 | 1 | 107 | 2.41 |

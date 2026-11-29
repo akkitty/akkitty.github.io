@@ -60,8 +60,12 @@ export async function createBox(canvas, { url, size, reduced }) {
 
 	// ---- size: fit the spinning box (its widest turn is the width/depth diagonal) in the canvas
 	const tan = Math.tan(((FOV / 2) * Math.PI) / 180);
-	const needH = size.height * 1.22;
+	// Height gets room for the tilt (rotation.x up to ~0.19) and the bob. The camera distance is measured from
+	// the nearest a corner can swing (half the width/depth diagonal), because perspective enlarges that near
+	// edge when the box turns edge-on; measuring from depth/2 cut the box's bottom off.
+	const needH = size.height * 1.3;
 	const needW = Math.hypot(size.width, size.depth) * 1.12;
+	const nearest = Math.hypot(size.width, size.depth) / 2;
 	function resize() {
 		const w = canvas.clientWidth;
 		const h = canvas.clientHeight;
@@ -69,7 +73,7 @@ export async function createBox(canvas, { url, size, reduced }) {
 		renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
 		renderer.setSize(w, h, false);
 		camera.aspect = w / h;
-		camera.position.z = Math.max(needH / (2 * tan), needW / (2 * tan * camera.aspect)) + size.depth / 2;
+		camera.position.z = Math.max(needH / (2 * tan), needW / (2 * tan * camera.aspect)) + nearest;
 		camera.updateProjectionMatrix();
 		draw();
 	}
