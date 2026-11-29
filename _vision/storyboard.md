@@ -374,6 +374,32 @@ shrink, swirl and turn into gems on the stone archway.
 Catan enlarges and the story explores this one game: briefly its popularity and some stats, then asks the
 reader "what do you like most about catan? the mechanics, themes, complexity, or length?"
 
+**Details (user, 2026-11-29):**
+- **Text (as written):** "Catan has taken the world by storm, the quintessential modern board game even my
+  parents have heard about. But if you've actually played catan, and been victim to one-too-many games when
+  you could have played something else... what kept you coming back? Choose a category and pull on the thread
+  to find what else might match your tastes. If you've never played Catan, feel free to choose randomly."
+- **Categories shown:** mechanics, themes, complexity, length.
+- **Stats:** the user will decide later. TODO.
+- **Box photos:** `%USERPROFILE%\Downloads\catan all sides\` (back, bottom, left, right, top; PNG, 19 MB).
+- **Question screen:** a 3D version of the Catan board floats, with the options around it, each with an
+  appropriate icon. The reader picks **one at a time** (not a ranking of all 4).
+- **After a pick (leads into section 6):** the other categories disappear and the chosen one splits into its
+  options (its mechanics, or its themes, and so on). Under each option is a graph with a little exposition.
+  When the reader picks an option, the others disappear and flowchart lines branch to the next category
+  (to mechanics if theme was chosen first, to theme if mechanics was first, and so on) until the reader has
+  chosen all their preferences and a game is allocated to them.
+- **Question line (user, 2026-11-29):** both appear for now (the paragraph and "what do you like most about
+  catan? ..."); the user will decide before finalising.
+- **3D (user, 2026-11-29):** a rotating Catan **box**, not a board. The user will photograph the box from all
+  angles; a 3D library animates it. TODO: the photos; library choice (add only when the section needs it).
+- **Flowchart scope (user, 2026-11-29):** the reader goes through only the mechanics and themes **Catan
+  has**, not every one that exists. Data (2021): 10 mechanics (Dice Rolling, Hexagon Grid, Modular Board,
+  Network and Route Building, Negotiation, Trading, Income, Race, Random Production, Variable Set-up); only
+  **1 theme tag, Economic** (bubble map: main theme economic, sub-theme nature).
+- **Open (TODO):** icons per category; phone layout; the theme branch has one option in the data (see the
+  interview questions).
+
 ### 6. Exploration flowchart
 A simplified flowchart, not yet fully shown, follows the reader as they choose what they like about Catan,
 in their order of preference. Example: theme first, then which mechanics, then whether the length could be
@@ -381,16 +407,57 @@ longer or shorter. Each choice shows statistics about that category, for example
 increased in complexity over the years, or how the popularity of dice rolling has gone down although it is
 a quintessential board game trait.
 
+**Details (user, 2026-11-29):**
+- **Themes:** if the reader picks theme first, show a couple of themes, not just Economic. Which themes is the
+  user's editorial choice (Catan has only one theme tag in the data). **User's list: economic, negotiation.**
+  (In the BGG data, Negotiation is a mechanic of Catan, not a theme.)
+- **Complexity:** options relative to Catan (e.g. lighter / about the same / heavier; Catan's weight is 2.31
+  of 5). TODO: exact labels and cut-offs.
+- **Length:** Catan's length highlighted, with a couple of other options nearby, such as "30 minutes or less"
+  and "more than an hour". TODO: the full option list (Catan's publisher playtime is 120 min).
+- **Mechanics:** the reader sees only a few of Catan's mechanics. **User's list: dice rolling, hand
+  management, trading, route/network building, variable setup.** (Data check: Hand Management is not one of
+  Catan's 10 mechanics in the 2021 BGG data; the other four are. Kept as the user's editorial choice.)
+- **Graphs under each option:** the user will add them later. TODO.
+- **Layout and scroll:** the flowchart grows down the page; each choice adds the next step below.
+- **Later effects (user will add):** faint lines in the background showing the other branches of the
+  flowchart; an effect showing games being culled as options are chosen.
+- **End view:** zoom out to show every path if possible. The user expects that to be a tangled mess, so it
+  needs streamlining. TODO: how.
+- **Phone (360 px):** options stack as full-width buttons for now.
+
 ### 7. Recommendation
 Based on the choices, a game recommendation "from the games I know are popular", plus one totally opposite
 recommendation to broaden their horizons. Then zoom out to show the whole flowchart they followed and let
 them explore the other potential games.
 
+**Details (user, 2026-11-29):**
+- **How a game is picked:** the data picks a game for each end point of the flowchart; the user vets all of
+  them. TODO: the matching rule (e.g. reputable games that fit every choice, most popular first; what to do
+  when nothing fits) and the list of picks for the user to vet.
+- **Opposite game:** inverts complexity and length, but not too drastically, and has a different theme.
+  TODO: what "not too drastically" means in numbers; which theme counts as different.
+- **How it is shown:** the meeple from the opening picks the game out and brings it over to the reader.
+  TODO: what is on screen with it (name, image, details, link), and the opposite game's presentation.
+
 ### 8. Conclusion
-TODO
+**Details (user, 2026-11-29):**
+- **Text (as written):** "I deeply hope this has inspired someone out there to try a boardgame that ISN'T
+  catan. And if Catan was never your jam you can pick a different gateway game to explore. Just say the word."
+- **Button:** labelled "The Word", in fancy fantasy lettering. It "teleports the reader back to another tab
+  that only has the gateway leading into the options" (leads into section 9).
+- **"Another tab" (user, 2026-11-29):** a real new browser tab, a separate page.
+- **TODO:** the teleport effect; the font; the visual around the text.
 
 ### 9. Return to choicemaking
 The reader picks a different gateway game and redoes their choicemaking to get more suggestions.
+
+**Replay page (user, 2026-11-29):** opens in a new browser tab from the conclusion's "The Word" button. The
+replay is just a version of the flowchart with variable gateway games: no data, graphs or exposition ("I
+don't want them to be searching for data in this replay"). The gateway games offered are the section 4 list
+(Catan, Carcassonne, Ticket to Ride: Europe, Pandemic, Splendor, Azul, Codenames, Sushi Go!, Love Letter).
+The user will choose each game's main themes and mechanics, as for Catan. TODO: those lists, and each game's
+complexity and length options.
 
 **Gems (user, 2026-11-29):** bring the reader to the archway again and open up all the gems into the gateway
 games, and let them choose another. The rest turn back into gems.
@@ -422,8 +489,9 @@ games, and let them choose another. The rest turn back into gems.
 
 ## Interview handoff (for the next session)
 
-Last updated 2026-11-29. The interview stopped at the start of **section 5**. Sections 1–4 (with 3b) and the
-gem behaviour of section 9 are done. Pick up with the questions under "Next questions" below.
+Last updated 2026-11-29. Sections 1–4 (with 3b), section 5 (stats deferred) and the gem behaviour of
+section 9 are done. **The interview is finished (2026-11-29)**; see "Interview finished" below for what's
+left and the build order.
 
 ### How to run the interview (the user's rules)
 - Ask at most 3 questions per message, one section at a time. For each section cover: visual (sketch or
@@ -444,7 +512,17 @@ gem behaviour of section 9 are done. Pick up with the questions under "Next ques
 - Python: `%USERPROFILE%\Downloads\Pudding Cup\.venv\Scripts\python.exe -I`. Keep scripts in the
   scratchpad, not the repo.
 
-### Next questions (section 5, Catan), deferred by the user to ask later
+### Reddit data (section 3b X and Y)
+Counts are in `_analysis/reddit/` (pushed 2026-11-29). **The user has not analysed them yet: don't put X or Y
+numbers into the story or storyboard until they do.**
+Counting unit (user, 2026-11-29): repeat mentions count repeatedly, **once per comment**: use the
+`rec_comments` column (each top-level answer naming a game counts once), not `rec_threads`.
+**User's finding (2026-11-29, as written):** "the top 2.8% of "reputable" games holds 50% of all
+recommendations (from 2015 to 2021)." Claude check: by `rec_comments` over all 2,789 reputable games, 78
+games (2.8%) hold 50%, which matches. That check used every thread (2015 to Nov 2026); the user's "2015 to
+2021" period was not rechecked. TODO: confirm the period. Wording for the story is the user's.
+
+### Section 5 questions (answered 2026-11-29; kept for reference)
 1. **Text:** the user's exact wording for the part on Catan's popularity.
 2. **Stats:** which ones appear, or decide later as in section 4? Available (2021 data): 107,141 ratings (3rd
    most rated), BGG rank 432, weight 2.31, publisher playtime 120 min, 10 mechanics (Dice Rolling, Hexagon
@@ -455,16 +533,45 @@ gem behaviour of section 9 are done. Pick up with the questions under "Next ques
    all 4 in order or picks one at a time (section 6 says they choose "in the order they prefer").
 
 ### Then, still to ask
-- **Section 6 (flowchart):** the branches and choices per category (which themes, which mechanics, length
+- **Section 6 (flowchart):** answered 2026-11-29 (see section 6, "Details"); open items are TODOs there.
+  Original note:
+  the branches and choices per category (which themes, which mechanics, length
   options, complexity options); the stats shown per choice; how the flowchart is drawn and revealed. The two
   example stats need care: complexity and dice rolling both dipped and then recovered (see "Data checks").
-- **Section 7 (recommendation):** the mapping from choices to a recommended game and an "opposite" game.
+- **Section 7 (recommendation):** answered 2026-11-29 (see section 7, "Details"); open items are TODOs
+  there. Original note: the mapping from choices to a recommended game and an "opposite" game.
   It comes from the user ("from the games I know are popular") and does not exist yet. Also what "opposite"
   means, and the zoomed-out flowchart's interaction.
-- **Section 8 (conclusion):** everything.
-- **Section 9:** anything beyond the gem behaviour (does the reader redo section 6 only, or 5 and 6).
-- **Methods section** and **AI-use note** (must; CLAUDE.md asks for an honest AI-use note).
+- **Section 8 (conclusion):** answered 2026-11-29 (effect and font TODO).
+- **Section 9:** answered 2026-11-29: new tab, flowchart only, variable gateway games.
+- **Methods section** and **AI-use note** (must; CLAUDE.md asks for an honest AI-use note). The user will
+  write both later (2026-11-29).
 - **One-line finding** (skipped so far).
+
+### Interview finished (2026-11-29): what's left, and a build order
+All sections are covered. Methods and the AI-use note the user will write later; the one-line finding is
+still skipped.
+
+**Waiting on the user** (Claude can't do these):
+- 3b: analysis of the Reddit counts for X and Y (unit: `rec_comments`).
+- 4: which stats and chart.
+- 5: Catan box photos from all angles; which stats.
+- 6: Catan's themes (editorial) and the few mechanics; complexity and length option labels; graphs per option.
+- 7: vet the data's picks (Claude prepares the list).
+- 9: themes and mechanics for each of the 9 gateway games.
+- Effects and fonts marked TODO (title style, teleport, "The Word" lettering); Methods; AI-use note.
+
+**Build order** (Claude can start each part before the user's content arrives, with placeholders):
+1. 5: question screen with the paragraph and question line, 4 category buttons picked one at a time; a
+   placeholder box until the photos and 3D library come in.
+2. 6: the flowchart that grows down the page, with stacked full-width buttons on phones; it reads its options
+   from one data file the user fills in.
+3. 7: the matching rule and a table of picks (and opposite picks) for the user to vet; then the meeple
+   bringing the game over.
+4. 8: the user's text and "The Word" button opening the replay page in a new tab.
+5. 9: the replay page: gateway, gems, then the flowchart with the chosen game's lists.
+6. 3b and 4: charts once the user decides the stats and X/Y.
+7. Methods, AI-use note, image credits; then the built-site check and submission clean-up (NEXT.md step 4).
 
 ### Open TODOs collected so far
 - **1 Opening:** the meeple's short description of each of the 20 shelf games; "catan" vs "Catan" casing in
