@@ -473,6 +473,12 @@
 		top: 0;
 		transform-origin: 0 0;
 	}
+	/* The world has no width of its own (everything in it is absolute), so the global
+	   `svg, img { max-width: 100% }` reset would shrink the art to 0 px wide. */
+	.world :global(svg),
+	.world :global(img) {
+		max-width: none;
+	}
 	.el {
 		position: absolute;
 		left: 0;

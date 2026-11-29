@@ -23,8 +23,19 @@ Read this, then `CLAUDE.md` in this folder, then `../../_vision/storyboard.md` (
   `git checkout -- board-games && git clean -fd board-games`. Rebuild it from `main` after merging, in one
   session only.
 
+## Mobile/desktop check (done 2026-11-29)
+Checked at 360×740 (touch, DPR 1 and 2), 1280×800, and with reduced motion. Fixed: the opening's game
+boxes were 0 px wide (global `svg { max-width: 100% }` inside the width-less `.world`), so the shelf
+looked empty everywhere. Everything else passed: six beats, picking, auto-advance (waits for Next under
+reduced motion), Replay; title fits; map has no sideways scroll, `touch-action: pan-y`, tap pop-up and
+desktop hover work; all scroll steps fire; step text sits on paper over the graphic on mobile and beside it
+on desktop; focus rings show; no console errors.
+Not tested: two-finger pinch (the DevTools tools can't send multi-touch; test on a real phone).
+Open points for the user: all 200 bubbles are tab stops (keyboard users tab 200 times to get past the map);
+on desktop the map is taller than an 800 px screen; an open pop-up covers the zoom buttons on mobile.
+
 ## Next steps, in order
-1. **Check the combined page at 360 px and desktop** (the user asked for this; it is not yet done).
+1. ~~Check the combined page at 360 px and desktop~~ (done, see above; original checklist kept for re-checks).
    Run `npm run dev`, open the page in Chrome (DevTools device mode 360×740, touch on, and 1280×800), scroll
    through every section and check:
    - Opening: all six beats, picking 4 games, auto-play and click-through, Replay.
