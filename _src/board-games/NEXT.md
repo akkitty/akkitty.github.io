@@ -49,7 +49,8 @@ on desktop the map is taller than an 800 px screen; an open pop-up covers the zo
    BoardGameGeek or shop images). Download into a new empty temp folder, then run
    `scripts/process_game_images.py` (320 px JPEG, metadata stripped, credits written), rerun
    `scripts/build_bubble_data.py`, check the pop-ups.
-3. **Wire the hand-offs between sections** (built separately, not yet connected):
+3. ~~Wire the hand-offs between sections~~ (done 2026-11-29: `src/lib/handoff.js`, wired in `+page.svelte`;
+   scroll-linked, nothing moves under reduced motion; checked at 360 px and desktop). Original notes:
    - Opening → Title: `Opening` fires `onfinish({chosen, text, rect, element})` with the final line
      " I don't want to play catan again" and its position. The storyboard says those words transition into the
      title.
@@ -89,6 +90,11 @@ on desktop the map is taller than an 800 px screen; an open pop-up covers the zo
 - Title: the shake style (per-letter jitter plus a red/teal glitch every 3 s); system fonts; provisional tokens.
 - Overchoice: each text block is its own scroll step.
 - Catan question: four toggle buttons that record picks in order.
+
+- Hand-offs (`src/lib/handoff.js`): after the opening ends, scrolling fades the opening picture out while the
+  title grows from the last line's spot; the line and title cross-fade. "Catan" then cross-fades into a red
+  lowercase "catan" (heading typeface) and drops into "If not catan, then what?", landing a little below
+  where it sat; the rest of that heading fades in. The page now draws that heading (`showHeading={false}`).
 
 ## Waiting on the user
 - Opening: the shelf games' descriptions (`DESCRIPTIONS` in `opening/script.js`); auto-play default (now

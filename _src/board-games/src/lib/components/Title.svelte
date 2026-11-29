@@ -4,6 +4,9 @@
 	crooked. Style (scrapbook or not) and the phone layout are still TODO in the storyboard.
 -->
 <script>
+	// The page binds these to animate the hand-offs from the opening and into the map (#lib/handoff.js).
+	let { h1El = $bindable(), catanEl = $bindable() } = $props();
+
 	const catan = 'Catan'.split('');
 	// Fixed per-letter tilt and timing, so each letter shakes out of step with the others.
 	const tilts = [-6, 4, -3, 7, -5];
@@ -11,9 +14,9 @@
 </script>
 
 <header class="title full-height wrap">
-	<h1>
+	<h1 bind:this={h1El}>
 		I don't want to play
-		<span class="catan">
+		<span class="catan" bind:this={catanEl}>
 			<span class="sr-only">Catan</span>
 			<span class="glitch" aria-hidden="true">
 				{#each catan as letter, i}
@@ -37,6 +40,8 @@
 	}
 
 	h1 {
+		position: relative;
+		z-index: 5; /* above the opening while its last line turns into the title */
 		font-family: var(--font-display);
 		font-size: var(--step-4);
 		line-height: 1.02;
