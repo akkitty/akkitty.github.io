@@ -213,3 +213,6 @@ is reportedly true of 99.7% of all games.
 ## Updating the page
 Edit `eda_template.html` (never `eda.html`), run `build_eda_page.py`, then publish `eda.html`
 to the URL above. Update this file and the README change log after each change.
+
+## Reddit recommendations
+`reddit\` holds counts of how often the 2,789 reputable games are recommended on r/boardgames (21,894 threads, 2015 to Nov 2026), for the section 3b claim. Read `reddit\README.md` first (X and Y numbers, fields, quirks; raw data with usernames is not in the repo).

@@ -1,0 +1,712 @@
+bgg_id,name
+3,Samurai
+5,Acquire
+7,Cathedral
+22,Magic Realm
+28,Illuminati
+30,Dark Tower
+41,Can't Stop
+46,Medici
+47,Chinatown
+50,Lost Cities
+60,Vinci
+70,Big City
+71,Civilization
+73,Show Manager
+88,Torres
+93,El Grande
+94,Union Pacific
+99,Fortress America
+103,Titan
+105,Colossal Arena
+116,Guillotine
+118,Modern Art
+119,Kingdoms
+121,Dune
+124,Primordial Soup
+130,Iron Dragon
+140,Pit
+141,Andromeda
+168,Empire Builder
+169,En Garde
+170,Family Business
+171,Chess
+172,For Sale
+196,Kremlin
+199,Manhattan
+220,High Society
+222,Space Beans
+223,Expedition
+240,Britannia
+242,Junta
+244,Circus Maximus
+256,Mississippi Queen
+265,Intrigue
+287,Bazaar
+296,Medieval Merchant
+320,Scrabble
+340,Frank's Zoo
+354,Stick 'Em
+380,Polarity
+392,Brawl
+398,Wildlife Safari
+403,Elk Fest
+420,Rail Baron
+427,Grass
+433,Shark
+437,Master Labyrinth
+438,Scotland Yard
+475,Taj Mahal
+483,Diplomacy
+494,Ave Caesar
+551,Battle Cry
+552,Bus
+559,Metro
+568,Rage
+586,Up Front
+592,Spades
+634,River Dragons
+655,Castle
+670,Starship Troopers
+692,Wizard Kings
+700,Battle Masters
+713,Nuclear War
+714,Talisman
+760,Battle Line
+770,Loot
+814,Aquarius
+847,Feudal
+855,Java
+904,Dream Factory
+925,Werewolf
+932,Top Race
+938,Enchanted Forest
+941,Turbo Taxi
+1035,Squad Leader
+1041,San Marco
+1042,Dragon's Gold
+1111,Taboo
+1115,Poker
+1155,Capitol
+1159,Evo
+1194,Speed Circuit
+1197,Blink
+1198,SET
+1219,Labyrinth
+1260,Rook
+1261,Medina
+1294,Clue
+1315,Africa
+1345,Genoa
+1382,Winner's Circle
+1459,Sharp Shooters
+1465,Wizard
+1472,Five Crowns
+1475,Careers
+1491,Outpost
+1501,Masterpiece
+1568,Space Crusade
+1597,Streetcar
+1768,Fireball Island
+1822,Wilderness War
+1860,Dragon Dice
+2163,Space Hulk
+2181,Bridge
+2375,Sequence
+2476,Industrial Waste
+2570,Atlantic Star
+2604,Compatibility
+2633,DOG
+2651,Power Grid
+2655,Hive
+2795,Car Wars
+3076,Puerto Rico
+3228,Pueblo
+3236,WildLife
+3452,Emerald
+3818,Alias
+4174,Lifeboat
+4491,Cave Troll
+4553,Attribute
+4636,Clans
+5206,Ogre
+5406,New England
+5534,Light Speed
+5716,Balloon Cup
+5767,Mammoth Hunters
+5825,Paris Paris
+6068,Queen's Necklace
+6263,King's Breakfast
+6887,Hearts
+7804,Dracula
+7805,Fearsome Floors
+8095,Prophecy
+8098,Jungle Speed
+8125,Santiago
+8172,Coyote
+8217,San Juan
+8481,Crusader Rex
+8790,Activity
+8924,Dancing Eggs
+9027,Oasis
+9202,Saga
+9216,Goa
+9217,Saint Petersburg
+9341,Lost Valley
+9446,Blue Moon
+9674,Ingenious
+11634,Mexican Train
+11971,Cockroach Poker
+12333,Twilight Struggle
+12346,Spooky Stairs
+12692,Gloom
+12891,Friedrich
+12962,Reef Encounter
+12995,Dungeon Twister
+13122,Antiquity
+13301,Caribbean
+13308,Niagara
+13642,Louis XIV
+13823,Fairy Tale
+14808,Marvel Heroes
+15033,Australia
+15363,Nexus Ops
+15364,Vegas Showdown
+15817,Manila
+15987,Arkham Horror
+16267,Trans Europa
+16366,Funny Friends
+16496,Roma
+16497,Rat Hot
+17053,Sleeping Queens
+17396,Manoeuvre
+17557,Super Farmer
+18100,China
+18745,Sun Tzu
+18803,Black Stories
+18866,Shear Panic
+18946,Just Desserts
+19777,Indonesia
+19947,Ark
+19989,Robber Knights
+19995,Canal Mania
+20022,Terra Nova
+21464,California
+21754,Nottingham
+21791,Masons
+22038,Warrior Knights
+22245,Royal Visit
+22497,Straw
+23094,Planet Steam
+23451,Space Dealer
+23686,Gift Trap
+24068,Shadow Hunters
+24181,Imperial
+24304,Unspeakable Words
+24417,Factory Fun
+24509,Gambit Royale
+24565,Magical Athlete
+25554,Notre Dame
+26990,Container
+27173,Vikings
+27385,Alchemist
+27463,Galactic Emperor
+27833,Steam
+28023,Jamaica
+28086,Risk Express
+29109,Dust
+29581,Tomb
+29773,Cheeky Monkey
+29839,Key Harvest
+29903,Chang Cheng
+30380,Cuba
+30549,Pandemic
+31133,Ice Flow
+31497,Oregon
+31730,Chicago Express
+32341,Cockroach Salad
+33160,Endeavor
+33604,Say Anything
+34297,The Climbers
+34599,Toledo
+34635,Stone Age
+35497,Fauna
+36218,Dominion
+36235,The Duke
+36739,Black Sheep
+36946,Red November
+37046,Ghost Stories
+37358,Founding Fathers
+37387,Steel Driver
+37904,Formula D
+37907,Diamonds Club
+37919,Ascending Empires
+38054,Snow Tails
+38343,Ad Astra
+38453,Space Alert
+38657,Cities
+38765,Ground Floor
+38862,Giants
+38984,Mow
+38992,Royal Palace
+38996,Washington's War
+39242,Black Friday
+39339,Android
+39351,Automobile
+39463,Cosmic Encounter
+39938,Carson City
+40214,Bombay
+40237,Long Shot
+40354,Maria
+40393,FITS
+40425,Maori
+40444,Livingstone
+40692,Small World
+40793,Dice Town
+41066,Virgin Queen
+41114,The Resistance
+41302,First Orchard
+41636,Abandon Ship
+42215,Tobago
+42743,Opera
+43443,Castle Panic
+43570,Friday
+45315,Dungeon Lords
+45986,Stronghold
+46807,Infinite City
+47055,High Frontier
+48726,Alien Frontiers
+54043,Jaipur
+54137,Battle Sheep
+54307,Chronicle
+55253,Atlantis
+55600,Shipyard
+55697,Power Struggle
+56692,Parade
+56933,Penguin Party
+57925,Havana
+58110,Horse Fever
+58602,Cable Car
+62219,Dominant Species
+62871,Zombie Dice
+63740,Hotel Samoa
+63888,Innovation
+65244,Forbidden Island
+65781,London
+65907,Mystery Express
+66188,Fresco
+66362,Glen More
+66424,Dungeon Run
+67928,Puzzle Strike
+68425,Eminent Domain
+69552,Panic Station
+70512,Luna
+72125,Eclipse
+72321,The Networks
+73070,Olympus
+73171,Earth Reborn
+73316,Magnum Sal
+75358,Paris Connection
+75476,Inca Empire
+76150,Revolver
+76417,Poseidon
+76674,String Railway
+80771,Dungeon Raiders
+83195,Ghost Blitz
+83629,The Hobbit
+85005,The Boss
+86246,Drum Roll
+88408,Nightfall
+90305,Cargo Noir
+90419,Airlines Europe
+90870,Pelican Cove
+91514,Rhino Hero
+91873,Strasbourg
+92415,Skull
+93538,Battleship Galaxies
+93724,Black Gold
+94362,Rune Age
+94480,Pantheon
+96913,Lancaster
+97357,Sunrise City
+97842,Last Will
+98085,Seven Dragons
+98351,Core Worlds
+99875,Martian Dice
+100423,Elder Sign
+102548,Dungeon Fighter
+103185,Walnut Grove
+103649,The City
+104006,Village
+105134,Risk Legacy
+105551,Archipelago
+105593,Cheating Moth
+106217,Hawaii
+107529,Kingdom Builder
+108044,Nefarious
+108745,Seasons
+108906,Thunder Alley
+109779,Garden Dice
+111124,Dark Moon
+113289,Snake Oil
+113636,Edo
+116858,Noah
+116954,Indigo
+117914,Milestones
+117959,Las Vegas
+118174,Compounded
+118247,Lucky Numbers
+118410,Dirty Pig
+118536,Police Precinct
+118610,Santa Cruz
+119012,The Capitals
+120523,Nothing Personal
+121073,Panic Lab
+121297,Fleet
+121408,Trains
+121410,Steam Park
+121423,Skyline
+122522,Smash Up
+123096,Space Cadets
+123570,Strike
+124361,Concordia
+125548,Pixel Tactics
+126042,Nations
+126996,King's Forge
+127060,Bora Bora
+127095,Origin
+127784,Suspend
+127997,Qin
+128442,Relic
+128664,Timeline
+128667,Samurai Sword
+128721,Crisis
+128898,New Amsterdam
+129351,The Cave
+129622,Love Letter
+130877,Blood Bound
+131357,Coup
+131891,Lost Legends
+132018,Churchill
+133437,Dead Panic
+134253,Hostage Negotiator
+136063,Forbidden Desert
+136280,La Boca
+136594,Dragon's Hoard
+137330,Cube Quest
+138431,Galaxy Defenders
+138788,Dungeon Roll
+140519,Myth
+140603,Francis Drake
+140933,Blueprints
+141572,Paperback
+141932,The Agents
+142039,Lost Legacy
+142379,Escape Plan
+143157,SOS Titanic
+143176,Steam Works
+143515,Coal Baron
+143519,Quantum
+143693,Glass Road
+144239,Impulse
+144270,Relic Runners
+144733,Russian Railroads
+145203,Prosperity
+145588,Citrus
+146130,Coin Age
+146149,Quick Cups
+146221,Forge War
+147020,Star Realms
+147151,Concept
+147370,Robot Turtles
+147768,Five Cucumbers
+148203,Dutch Blitz
+148228,Splendor
+148949,Istanbul
+150145,Skull King
+150783,Antidote
+151247,Greed
+151347,Millennium Blades
+152237,Pairs
+153097,Heroes Wanted
+153318,Dimension
+153425,North Wind
+153507,Terra
+153737,Ships
+153938,Camel Up
+154086,Gold West
+154203,Imperial Settlers
+154246,La Isla
+154259,Province
+154386,Medieval Academy
+154443,Madame Ching
+154597,Hive Pocket
+154880,Voodoo
+155068,Arcadia Quest
+155173,Subdivision
+155624,Specter Ops
+155703,Evolution
+155969,Harbour
+155987,Abyss
+156009,Port Royal
+156138,Happy Pigs
+156501,Greenland
+156858,Black Orchestra
+157354,Five Tribes
+157403,Black Fleet
+157413,New Bedford
+157526,Viceroy
+158899,Colt Express
+158900,Samurai Spirit
+159473,Quartermaster General
+160010,Conan
+161614,Stockpile
+161882,Irish Gauge
+162082,Deus
+162886,Spirit Island
+163412,Patchwork
+163805,Transatlantic
+164265,Witness
+164840,Monopoly Deal
+165986,Royals
+166158,Dark Tales
+167355,Nemesis
+168679,Flip City
+169147,Letter Tycoon
+169426,Roll Player
+169704,Vault Wars
+170216,Blood Rage
+170604,Renegade
+171131,Captain Sonar
+171273,FUSE
+172047,The Others
+172225,Exploding Kittens
+172308,Broom Service
+172381,My Village
+172547,Queen's Architect
+172971,Crossing
+173064,Leaving Earth
+173090,The Game
+173156,Timeline Challenge
+175155,Forbidden Stars
+176565,Ninja Camp
+177639,Raptor
+178570,Unusual Suspects
+179172,Unfair
+179572,Dice City
+180198,Rolling America
+180511,Shakespeare
+180592,Steam Time
+180680,Automobiles
+180974,Potion Explosion
+181293,Alien Artifacts
+181819,Sorcerer
+182189,Treasure Hunter
+183231,Adventure Land
+184267,On Mars
+184522,Dead Last
+184921,Bunny Kingdom
+187653,Covert
+188547,Maximum Apocalypse
+188834,Secret Hitler
+188866,Awkward Guests
+189067,Cavern Tavern
+190082,Whitehall Mystery
+191231,Via Nebula
+191538,Leo
+191894,Imagine
+191982,Knit Wit
+192457,Cry Havoc
+192836,The Colonists
+192927,Last Friday
+192934,Colony
+193042,Junk Art
+193210,Dice Stars
+193621,Joking Hazard
+194523,HMS Dolores
+194594,Dice Forge
+194607,Mystic Vale
+194626,Happy Salmon
+194690,Viral
+194879,Not Alone
+194880,Dream Home
+196340,Yokohama
+197070,Massive Darkness
+197405,Tak
+197443,Fugitive
+198525,Lotus
+198953,Pax Renaissance
+198994,Hero Realms
+200057,Pioneer Days
+200077,Mint Works
+200785,Legendary Inventors
+200847,Secrets
+200853,Habitats
+200890,Pixie Queen
+202077,Deep Madness
+202408,Adrenaline
+203430,Fuji Flush
+204027,Cottage Garden
+204472,Sub Terra
+204505,Museum
+205045,Avenue
+205046,Capital Lux
+205597,Jump Drive
+205716,New Angeles
+205896,Rising Sun
+206051,Insider
+206480,Imperial Struggle
+207691,Railroad Revolution
+209001,Monster Lands
+209778,Magic Maze
+211716,John Company
+212281,Village Attacks
+215463,Tokyo Highway
+216201,Robo Rally
+216439,Trash Pandas
+216600,Fantastic Factories
+217861,Paper Tales
+218121,Dice Hospital
+218421,Street Masters
+218603,Photosynthesis
+220308,Gaia Project
+220632,Monster Slaughter
+220780,Fairy Tile
+221194,Dinosaur Island
+221318,Whistle Stop
+223040,Fantasy Realms
+223049,Custom Heroes
+223215,Flip Ships
+223740,Bargain Quest
+223770,Startups
+223779,Pocket Mars
+223855,Sentient
+223953,Kitchen Rush
+225818,Mini Rails
+225885,Unbroken
+227072,The Chameleon
+228411,Iron Curtain
+228504,Cat Lady
+229220,Santa Maria
+230244,Black Angel
+230251,Mint Delivery
+230267,Dice Settlers
+230408,Monopoly Gamer
+230933,Merlin
+231218,Black Sonata
+231280,Harvest Dice
+231567,Now Boarding
+231733,Obsession
+231819,Sonar
+232219,Dragon Castle
+232405,Western Legends
+232414,Oceans
+232918,Fallout
+233678,Indian Summer
+233955,Montana
+233961,Claim
+234190,Unstable Unicorns
+234396,Muse
+235014,Sorcerer City
+235655,Dragon's Breath
+235817,Space Explorers
+237182,Root
+239464,Palm Island
+240196,Betrayal Legacy
+240567,Chocolate Factory
+241266,Little Town
+241724,Villagers
+242302,Space Base
+242529,Medium
+242639,Treasure Island
+244228,Reef
+244331,Blue Lagoon
+244711,Newton
+244916,Drop It
+244992,The Mind
+244995,Illusion
+245271,Forbidden Sky
+247763,Underwater Cities
+248125,Monumental
+248861,Metro X
+248900,Ceylon
+249259,War Chest
+249381,The Estates
+250442,Crypt
+251247,Barrage
+251412,On Tour
+252153,Tang Garden
+252446,Key Flow
+252929,Planet
+253684,Spring Meadow
+254386,Raccoon Tycoon
+254640,Just One
+255692,New Frontiers
+255984,Sleeping Gods
+256320,Fertility
+256730,Pipeline
+256788,Detective Club
+256877,Hail Hydra
+256916,Concordia Venus
+257066,Sierra West
+257759,The River
+258308,Fuji
+258444,Gingerbread House
+260180,Project L
+260300,Dungeon Mayhem
+262208,Dungeon Drop
+262543,Wavelength
+264239,Patchwork Doodle
+265256,PUSH
+265683,Second Chance
+265736,Tiny Towns
+266524,PARKS
+267319,Roam
+267378,Chakra
+269511,Cooper Island
+269595,Copenhagen
+270138,Terror Below
+271785,Slide Quest
+271869,Sushi Roll
+272738,Jaws
+274364,Watergate
+274960,Point Salad
+275467,Letter Jam
+277700,Merchants Cove
+278553,Silver
+280136,Paranormal Detectives
+280480,Crystal Palace
+281946,Aftermath
+282524,Horrified
+282954,Paris
+283294,Yukon Airways
+283649,Deep Blue
+283863,The Magnificent
+284108,Pictures
+284435,Nova Luna
+284742,Honey Buzz
+285265,Rune Stones
+285984,Last Bastion
+286096,Tapestry
+287589,Red Outpost
+290236,Canvas
+295486,My City
+296912,Fort
+298047,Marvel United
+298065,Santa Monica
+298371,Wild Space
+299169,Spicy
+299960,Alma Mater
+300531,Paleo
+300753,Cross Clues
+301255,Whistle Mountain
+301716,Glasgow
+302723,Forgotten Waters
+303057,Pan Am
+304420,Bonfire
+310873,Carnegie
+312251,Curious Cargo
+312804,Pendulum
+314491,Meadow
+318084,Furnace
+329465,Red Rising
