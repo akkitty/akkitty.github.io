@@ -206,7 +206,7 @@ the user, by hand (game list and themes: see "Game list file" below). Image sour
 - Mobile: the same happens when the game is tapped. The reader can enlarge the bubbles (zoom) and scroll
   around a little.
 - **Pop-up contents:** description, image, name, year, player count, playtime, link to BoardGameGeek.
-  Descriptions: the user will get one for each game (TODO). Link: `https://boardgamegeek.com/boardgame/<bgg_id>`.
+  Descriptions: in the user's updated CSV. Link: the CSV's `bgg_url`, else `https://boardgamegeek.com/boardgame/<bgg_id>`.
 
 **Libraries / motion:** D3 force (`d3-force`), plus zoom and pan on mobile (`d3-zoom` or similar).
 Reduced motion (stop the "breathing"): TODO.
@@ -235,12 +235,23 @@ Reduced motion (stop the "breathing"): TODO.
 - 200 games means 200 images and 200 descriptions to collect. Status: TODO.
 
 **Game list file:** `Downloads\board_game_themes.csv` (outside git, user's file): 200 rows, columns
-`rank, game, main_theme, sub_theme`. Checked 2026-11-29:
+`rank, game, main_theme, sub_theme`.
+
+**Update (user, 2026-11-29):** new version with columns `rank, game, main_theme, sub_theme, description,
+bgg_id, bgg_url, link_checked`. The bubble map branch copies it to `_src/board-games/scripts/data/`. Checked:
+- Every row has a description (40–144 characters, the user's text, used as written) and a `bgg_id`.
+  Join on `bgg_id`.
+- `link_checked`: 100 yes, 100 no.
+- **Row 134, "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases", has `bgg_id` 204305,
+  which the data names "…Jack the Ripper & West End Adventures" (2016). The Thames Murders is 2511.**
+  TODO: user to confirm which.
+
+Checks of the first version, 2026-11-29:
 - All 200 names match a game in the data, and all themes are among the 9.
 - Main themes: fantasy 34, history 27, scifi 26, nature 24, economic 24, party 22, war 18, horror 13, art 12.
-- **No description column.** The user will provide an updated file with descriptions later (TODO).
-- Four names match more than one game in the data: Eclipse, Trajan, Samurai, Port Royal. Which edition:
-  TODO (default: the most rated).
+- No description column (fixed in the update above).
+- Four names matched more than one game: Eclipse, Trajan, Samurai, Port Royal. Settled by the update's
+  `bgg_id` (72125, 102680, 3, 156009).
 - Bubble colour = `main_theme`. The pull towards `sub_theme` is weaker. Weights: TODO in build.
 
 **Anchors** (user's list, 2026-11-29; per theme, the first game is the first choice and the second the backup)
@@ -449,10 +460,9 @@ gem behaviour of section 9 are done. Pick up with the questions under "Next ques
 - **1 Opening:** the meeple's short description of each of the 20 shelf games; "catan" vs "Catan" casing in
   beat 6; image sources and permission; shelf of 20 at 360 px.
 - **2 Title:** style (scrapbook or not), phone layout, reduced-motion version of the shake.
-- **3 Bubble map:** updated CSV with descriptions (user will send); image sources for 200 games; anchors:
+- **3 Bubble map:** Sherlock Holmes row 134 id (204305 vs 2511); image sources for 200 games; anchors:
   Cascadia and Wavelength are not in the CSV, and 7 Wonders (history anchor) and War of the Ring (war
-  anchor) have other main themes in the CSV; Through the Ages edition; editions for Eclipse, Trajan,
-  Samurai, Port Royal; exact colour shades (war red vs fantasy dark red, horror black on the background);
+  anchor) have other main themes in the CSV; Through the Ages edition; exact colour shades (war red vs fantasy dark red, horror black on the background);
   further scroll steps in the map; reduced motion.
 - **3b Overchoice:** Reddit scrape for X and Y (user will give details); which charts; scroll steps; phone;
   sketch. Source note: the study is about websites, not board games (see section 3b).
