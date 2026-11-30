@@ -457,3 +457,170 @@ tbody tr:nth-child(odd) {
 		transform: none;
 	}
 }
+
+/* ---- round 2: the user's structure ---- */
+
+/* sketches: the original storyboard and the whiteboard, big, side by side; notebook pages below;
+   then the thumbnails and the long note next to each other */
+.lead-pair {
+	display: grid;
+	gap: 1.25rem;
+	align-items: start;
+}
+@media (min-width: 800px) {
+	.lead-pair {
+		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+	}
+}
+.pair-cols {
+	display: grid;
+	gap: 0 2rem;
+	align-items: start;
+}
+@media (min-width: 900px) {
+	.pair-cols {
+		grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+	}
+}
+.note-scroll {
+	max-height: 80svh;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border: 2px solid var(--ink);
+	background: #fff;
+}
+.note-scroll .chart .zoom {
+	border: 0;
+	padding: 0;
+}
+.note-scroll .chart figcaption {
+	padding: 0.5rem 0.6rem 0.7rem;
+}
+
+/* raw data: the CSV snapshot scrolls sideways; the record structure and the code in two windows */
+.csv-scroll {
+	overflow-x: auto;
+	border: 2px solid var(--ink);
+	background: #fff;
+}
+.csv-scroll img {
+	max-width: none;
+	width: auto;
+	height: auto;
+}
+.csv-scroll .zoom {
+	display: block;
+	width: max-content;
+}
+.raw-pair {
+	display: grid;
+	gap: 1.25rem;
+	align-items: start;
+}
+@media (min-width: 900px) {
+	.raw-pair {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+	}
+}
+.code-window {
+	max-height: 75svh;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 0.9rem 1rem 1rem;
+	background: var(--ink);
+	color: #ece7de;
+}
+.window-label {
+	margin: 0 0 0.5rem;
+	font-size: 0.875rem;
+	font-weight: 600;
+	color: var(--label);
+}
+.window-label a {
+	color: inherit;
+}
+.code-window pre {
+	margin: 0 0 1.2rem;
+	font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace;
+	font-stretch: normal;
+	font-size: 0.8125rem;
+	line-height: 1.5;
+	white-space: pre;
+	tab-size: 4;
+}
+
+/* placeholder notice */
+.placeholder {
+	display: inline-block;
+	margin-bottom: 1.4rem;
+	padding: 0.4rem 0.7rem;
+	background: #fdeef6;
+	color: #a3155f;
+	font-weight: 600;
+	font-size: 0.9375rem;
+}
+
+/* analysis: each finding is its graphs with Akash's caption under them */
+.finding {
+	margin-top: clamp(40px, 6vw, 72px);
+}
+.said {
+	max-width: 46rem;
+	margin-top: 1.1rem;
+	padding: 1rem 1.2rem 1.1rem;
+	font-size: clamp(1.1rem, 1rem + 0.35vw, 1.3rem);
+	line-height: 1.5;
+	background: var(--card);
+}
+.grid-1 {
+	display: grid;
+	max-width: 980px;
+}
+.grid-small {
+	display: grid;
+	gap: 0.9rem;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin-top: 1rem;
+}
+@media (min-width: 700px) {
+	.grid-small {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+@media (min-width: 1100px) {
+	.grid-small {
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+	}
+}
+.grid-small .chart .zoom {
+	padding: 0.25rem;
+}
+.grid-small .chart figcaption {
+	font-size: 0.8125rem;
+	line-height: 1.3;
+}
+.chart-list {
+	display: grid;
+	gap: 1.25rem;
+	align-items: start;
+}
+@media (min-width: 900px) {
+	.chart-list {
+		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+	}
+}
+.list-scroll {
+	max-height: 520px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0.8rem 1rem 1rem;
+	background: var(--card);
+}
+.list-scroll caption {
+	font-size: 1.3rem;
+}
+.list-scroll thead th {
+	position: sticky;
+	top: -0.8rem;
+	background: var(--card);
+}

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Pudding Cup raw materials</title>
-<meta name="description" content="The sketches, data, cleaning, charts and methods behind “I don’t want to play Catan again”.">
+<meta name="description" content="The sketches, raw data, analysis and methods behind “I don’t want to play Catan again”.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Instrument+Serif:ital@0;1&display=swap">
@@ -16,179 +16,513 @@
 <!--
   Pudding Cup raw materials. Plain HTML, no build step: edit this file directly.
   To add a chart: put the image in media/charts/ and copy a <figure class="chart"> block (keep width and height).
+  A caption in Akash's own words goes in a <div class="said"> block.
   To add a section: copy a <section> block, give it an id, and add it to the contents list below.
 -->
 <a class="skip" href="#main">Skip to the contents</a>
 <header class="top">
 <h1 class="title">Pudding Cup raw materials</h1>
 <p class="byline">By Akash Chindam</p>
-<p class="intro">Everything behind <a href="../catan-again/">I don’t want to play Catan again</a>: the sketches, the data and how it was cleaned, the charts that didn’t make the story, and how it was built.</p>
-<nav aria-label="Contents"><ol class="toc"><li><a href="#sketches">The sketches</a></li><li><a href="#data">The data</a></li><li><a href="#ratings">Ratings and attention</a></li><li><a href="#over-time">Games over time</a></li><li><a href="#mechanics">Mechanics</a></li><li><a href="#themes">Themes</a></li><li><a href="#designers">One designer</a></li><li><a href="#reddit">The Reddit count</a></li><li><a href="#flowchart">The flowchart</a></li><li><a href="#versions">Earlier versions</a></li><li><a href="#how">How it was made</a></li></ol></nav>
+<p class="intro">Everything behind <a href="../catan-again/">I don’t want to play Catan again</a>: the sketches, the raw data, every graph I made, and how it was built.</p>
+<nav aria-label="Contents"><ol class="toc"><li><a href="#sketches">Sketches</a></li><li><a href="#raw-data">Raw data</a></li><li><a href="#cleaning">Cleaning and data acquisition</a></li><li><a href="#analysis">Analysis</a></li><li><a href="#flowchart">The flowchart</a></li><li><a href="#versions">Earlier versions</a></li><li><a href="#how">How it was made</a></li></ol></nav>
 </header>
 <main id="main">
 <section id="sketches" aria-labelledby="sketches-h">
-<h2 class="plate" id="sketches-h">The sketches</h2>
-<div class="split">
-<div class="prose">
-<p>The story started as a one-page storyboard, drawn by hand: a meeple person at a shelf of games, a hand offering them round the table, friends who only want one game, and the line that became the title.</p>
-<p>The full plan, section by section, with the wording and the data checks behind each part, is in the <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_vision/storyboard.md">storyboard notes</a>.</p>
+<h2 class="plate" id="sketches-h">Sketches</h2>
+<div class="lead-pair">
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/storyboard-opening.webp"><img src="media/sketches/storyboard-opening.webp" alt="The original storyboard: the opening in six panels." width="1260" height="1280" loading="lazy" decoding="async"></a><figcaption>The original storyboard: the opening in six panels.</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/whiteboard.webp"><img src="media/sketches/whiteboard.webp" alt="The whiteboard sketch." width="811" height="1280" loading="lazy" decoding="async"></a><figcaption>The whiteboard sketch.</figcaption></figure>
 </div>
-<figure class="chart is-sketch"><a class="zoom" href="media/sketches/storyboard-opening.webp"><img src="media/sketches/storyboard-opening.webp" alt="The opening, sketched in six panels: shelf, hand, table, friends, “why don’t we just play Catan”, and “I don’t want to play Catan again”." width="1260" height="1280" loading="lazy" decoding="async"></a><figcaption>The opening, sketched in six panels: shelf, hand, table, friends, “why don’t we just play Catan”, and “I don’t want to play Catan again”.</figcaption></figure>
-</div>
-</section>
-<section id="data" aria-labelledby="data-h">
-<h2 class="plate" id="data-h">The data</h2>
-<div class="prose">
-<p>Every game figure comes from BoardGameGeek, through the Kaggle dataset <a href="https://www.kaggle.com/datasets/threnjen/board-games-database-from-boardgamegeek">threnjen / board games database from BoardGameGeek</a>, version 4 (data up to 2021). Three other Kaggle sets were looked at and not used: they lack best player counts, split playtimes and specific themes.</p>
-</div>
-<dl class="facts">
-<div><dt>Games</dt><dd>21,866</dd><p>after removing 59 duplicate editions from 21,925</p></div>
-<div><dt>Mechanics</dt><dd>157</dd><p>68,080 game–mechanic pairs</p></div>
-<div><dt>Themes</dt><dd>217</dd><p>32,379 game–theme pairs</p></div>
-<div><dt>Ratings floor</dt><dd>30</dd><p>every game has at least 30 user ratings; the median is 123</p></div>
-</dl>
-<div class="prose">
-<h3>Cleaning</h3>
-<p><strong>Duplicate editions.</strong> Games with the same name and at least one designer in common are one game: the most rated copy is kept and the others are flagged and left out (not deleted). Same-name games by different designers stay separate. Near matches (“Second Edition”, subtitles, translations) are not caught.</p>
-<p><strong>Unknowns.</strong> Zeros in the source meant “unknown” and are treated as missing: best player count is missing for 91% of games, a theme for 20%, a mechanic for 5%.</p>
-<p><strong>Flags for the stricter views.</strong> 10 or more weight (complexity) votes, at least one mechanic, and 40 or more ratings. 10,413 games pass all three; charts marked “flagged” use only those.</p>
-<h3>Known limits</h3>
-<ul>
-<li>The data stops in 2021, and 2021 itself may be incomplete.</li>
-<li>Many complexity weights rest on very few votes and pile up at exactly 1 and 2.</li>
-<li>“User ratings” are counts of ratings, not written reviews.</li>
-<li>A kept edition’s year stands for the game (Santorini counts in 2016, not 2004).</li>
-</ul>
-<p>The scripts and the full notes: <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/README.md">analysis README</a> and <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/CLAUDE.md">working notes</a>.</p>
-</div>
-</section>
-<section id="ratings" aria-labelledby="ratings-h">
-<h2 class="plate" id="ratings-h">Ratings and attention</h2>
-<p class="lede">Who gets rated, how much, and how ratings relate to rank.</p>
-<div class="grid-2">
-<figure class="chart"><a class="zoom" href="media/charts/ratings_per_year_share_by_rank.webp"><img src="media/charts/ratings_per_year_share_by_rank.webp" alt="Share of ratings per year since release held by the top X% of games, ranked by BGG’s adjusted (Bayesian) rating." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Share of ratings per year since release held by the top X% of games, ranked by BGG’s adjusted (Bayesian) rating.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/ratings_share_by_rank.webp"><img src="media/charts/ratings_share_by_rank.webp" alt="Share of all user ratings held by the top X% of games, ranked by BGG’s adjusted rating." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Share of all user ratings held by the top X% of games, ranked by BGG’s adjusted rating.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/ratings_lorenz.webp"><img src="media/charts/ratings_lorenz.webp" alt="Lorenz curve of user ratings per game, with the Gini coefficient." width="1500" height="1500" loading="lazy" decoding="async"></a><figcaption>Lorenz curve of user ratings per game, with the Gini coefficient.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/ratings_per_year_lorenz.webp"><img src="media/charts/ratings_per_year_lorenz.webp" alt="The same, on ratings per year since release (games with no year left out)." width="1500" height="1500" loading="lazy" decoding="async"></a><figcaption>The same, on ratings per year since release (games with no year left out).</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/ratings_per_game_log.webp"><img src="media/charts/ratings_per_game_log.webp" alt="How many games have how many user ratings (log scale)." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>How many games have how many user ratings (log scale).</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/ratings_per_game_linear.webp"><img src="media/charts/ratings_per_game_linear.webp" alt="The same on a linear scale." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>The same on a linear scale.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/rating_distribution.webp"><img src="media/charts/rating_distribution.webp" alt="Distribution of games’ average user rating, with mean, median, standard deviation and a normal curve." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Distribution of games’ average user rating, with mean, median, standard deviation and a normal curve.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/ratings_vs_bayes.webp"><img src="media/charts/ratings_vs_bayes.webp" alt="Number of user ratings against BGG’s adjusted average rating, one dot per game." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Number of user ratings against BGG’s adjusted average rating, one dot per game.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/rating_by_year.webp"><img src="media/charts/rating_by_year.webp" alt="Average user rating by publication year, with Reiner Knizia’s games for comparison." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Average user rating by publication year, with Reiner Knizia’s games for comparison.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/weight_vs_rating.webp"><img src="media/charts/weight_vs_rating.webp" alt="Complexity (weight) against average user rating, games with 10+ weight votes." width="1600" height="850" loading="lazy" decoding="async"></a><figcaption>Complexity (weight) against average user rating, games with 10+ weight votes.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/mechanic_rating_difference.webp"><img src="media/charts/mechanic_rating_difference.webp" alt="Rating difference for games with each mechanic: against all other games, and against games of the same year and weight." width="1600" height="974" loading="lazy" decoding="async"></a><figcaption>Rating difference for games with each mechanic: against all other games, and against games of the same year and weight.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/most_rated_games.webp"><img src="media/charts/most_rated_games.webp" alt="The 100 games with the most user ratings." width="1210" height="3080" loading="lazy" decoding="async"></a><figcaption>The 100 games with the most user ratings.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/most_rated_per_year.webp"><img src="media/charts/most_rated_per_year.webp" alt="The 100 games with the most user ratings per year since release." width="1210" height="3080" loading="lazy" decoding="async"></a><figcaption>The 100 games with the most user ratings per year since release.</figcaption></figure>
-</div>
-</section>
-<section id="over-time" aria-labelledby="over-time-h">
-<h2 class="plate" id="over-time-h">Games over time</h2>
-<p class="lede">How releases have changed by year, 1980 to 2021.</p>
-<div class="grid-2">
-<figure class="chart"><a class="zoom" href="media/charts/average_mechanics_by_year.webp"><img src="media/charts/average_mechanics_by_year.webp" alt="Average mechanics per game by publication year, with bars of one standard deviation." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Average mechanics per game by publication year, with bars of one standard deviation.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/weight_by_year.webp"><img src="media/charts/weight_by_year.webp" alt="Average complexity (weight) by publication year: all games with a weight, and games with 10+ weight votes." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Average complexity (weight) by publication year: all games with a weight, and games with 10+ weight votes.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/playtime_by_year.webp"><img src="media/charts/playtime_by_year.webp" alt="Publisher playtime by publication year: body = middle half of the year’s games, wick = 10th to 90th percentile, tick = median." width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Publisher playtime by publication year: body = middle half of the year’s games, wick = 10th to 90th percentile, tick = median.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/mechanic_introductions_per_year.webp"><img src="media/charts/mechanic_introductions_per_year.webp" alt="New mechanic introductions: the first year a mechanic had 5 or more games released." width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>New mechanic introductions: the first year a mechanic had 5 or more games released.</figcaption></figure>
-</div>
-</section>
-<section id="mechanics" aria-labelledby="mechanics-h">
-<h2 class="plate" id="mechanics-h">Mechanics</h2>
-<p class="lede">Which mechanics rose and fell, and which travel together.</p>
-<div class="grid-2">
-<figure class="chart"><a class="zoom" href="media/charts/mechanic_share_by_year.webp"><img src="media/charts/mechanic_share_by_year.webp" alt="Share of each year’s games with each of the top 20 mechanics." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Share of each year’s games with each of the top 20 mechanics.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/mechanic_share_by_year_flagged.webp"><img src="media/charts/mechanic_share_by_year_flagged.webp" alt="The same, flagged games only." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>The same, flagged games only.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/mechanic_share_by_year_top10_flagged.webp"><img src="media/charts/mechanic_share_by_year_top10_flagged.webp" alt="The top 10 of them, flagged games only." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>The top 10 of them, flagged games only.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/mechanic_pairs.webp"><img src="media/charts/mechanic_pairs.webp" alt="Mechanic pairs that appear together more or less often than chance (mechanics shuffled between games, keeping each game’s and each mechanic’s count)." width="1600" height="1300" loading="lazy" decoding="async"></a><figcaption>Mechanic pairs that appear together more or less often than chance (mechanics shuffled between games, keeping each game’s and each mechanic’s count).</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/mechanic_pairs_by_period.webp"><img src="media/charts/mechanic_pairs_by_period.webp" alt="The same, by period." width="1600" height="1511" loading="lazy" decoding="async"></a><figcaption>The same, by period.</figcaption></figure>
-</div>
-<h3>One mechanic at a time</h3>
-<p class="note">Share of each year’s games with the mechanic, usually with one well-known game marked.</p>
+<h3>Notebook pages</h3>
 <div class="grid-4">
-<figure class="chart"><a class="zoom" href="media/charts/area_majority_by_year.webp"><img src="media/charts/area_majority_by_year.webp" alt="Area majority / influence" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Area majority / influence</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/betting_bluffing_by_year.webp"><img src="media/charts/betting_bluffing_by_year.webp" alt="Betting and bluffing" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Betting and bluffing</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/cooperative_by_year.webp"><img src="media/charts/cooperative_by_year.webp" alt="Cooperative play" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Cooperative play</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/deckbuilding_by_year.webp"><img src="media/charts/deckbuilding_by_year.webp" alt="Deck, bag and pool building" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Deck, bag and pool building</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/drafting_by_year.webp"><img src="media/charts/drafting_by_year.webp" alt="Drafting" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Drafting</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/hand_management_by_year.webp"><img src="media/charts/hand_management_by_year.webp" alt="Hand management" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Hand management</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/hex_grid_by_year.webp"><img src="media/charts/hex_grid_by_year.webp" alt="Hex grid" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Hex grid</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/modular_board_by_year.webp"><img src="media/charts/modular_board_by_year.webp" alt="Modular board" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Modular board</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/negotiation_trading_by_year.webp"><img src="media/charts/negotiation_trading_by_year.webp" alt="Negotiation and trading" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Negotiation and trading</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/push_your_luck_by_year.webp"><img src="media/charts/push_your_luck_by_year.webp" alt="Push your luck" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Push your luck</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/set_collection_by_year.webp"><img src="media/charts/set_collection_by_year.webp" alt="Set collection" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Set collection</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/simultaneous_action_by_year.webp"><img src="media/charts/simultaneous_action_by_year.webp" alt="Simultaneous action selection" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Simultaneous action selection</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/solo_by_year.webp"><img src="media/charts/solo_by_year.webp" alt="Solo play" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Solo play</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/tableau_building_by_year.webp"><img src="media/charts/tableau_building_by_year.webp" alt="Tableau building" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Tableau building</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/take_that_by_year.webp"><img src="media/charts/take_that_by_year.webp" alt="Take that" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Take that</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/tile_placement_by_year.webp"><img src="media/charts/tile_placement_by_year.webp" alt="Tile placement" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Tile placement</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/variable_player_powers_by_year.webp"><img src="media/charts/variable_player_powers_by_year.webp" alt="Variable player powers" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Variable player powers</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/variable_setup_by_year.webp"><img src="media/charts/variable_setup_by_year.webp" alt="Variable set-up" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Variable set-up</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/worker_placement_by_year.webp"><img src="media/charts/worker_placement_by_year.webp" alt="Worker placement" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Worker placement</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/draft-1.webp"><img src="media/sketches/draft-1.webp" alt="Original draft, page 1" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Original draft, page 1</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/draft-2.webp"><img src="media/sketches/draft-2.webp" alt="Original draft, page 2" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Original draft, page 2</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/draft-3.webp"><img src="media/sketches/draft-3.webp" alt="Original draft, page 3" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Original draft, page 3</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/ideating.webp"><img src="media/sketches/ideating.webp" alt="Ideating" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Ideating</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/ideating-2.webp"><img src="media/sketches/ideating-2.webp" alt="Ideating 2" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Ideating 2</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/pudding-tenets.webp"><img src="media/sketches/pudding-tenets.webp" alt="Pudding tenets" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Pudding tenets</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/story.webp"><img src="media/sketches/story.webp" alt="Story" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Story</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/titles.webp"><img src="media/sketches/titles.webp" alt="Titles" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Titles</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/gateway-games.webp"><img src="media/sketches/gateway-games.webp" alt="Gateway games" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Gateway games</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/data-exploration.webp"><img src="media/sketches/data-exploration.webp" alt="Data exploration" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Data exploration</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/data-cleaning.webp"><img src="media/sketches/data-cleaning.webp" alt="Data cleaning" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>Data cleaning</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/flowchart.webp"><img src="media/sketches/flowchart.webp" alt="End: flowchart" width="960" height="1280" loading="lazy" decoding="async"></a><figcaption>End: flowchart</figcaption></figure>
 </div>
-<h3>With their ten highest-rated games</h3>
-<p class="note">Orange lines mark each mechanic’s 10 highest-rated games (BGG adjusted rating), labelled with their overall BGG rank up to 2021.</p>
+<div class="pair-cols">
+<div>
+<h3>Thumbnails</h3>
 <div class="grid-3">
-<figure class="chart"><a class="zoom" href="media/charts/top_cooperative.webp"><img src="media/charts/top_cooperative.webp" alt="Cooperative play" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Cooperative play</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/top_deckbuilding.webp"><img src="media/charts/top_deckbuilding.webp" alt="Deck, bag and pool building" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Deck, bag and pool building</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/top_push_your_luck.webp"><img src="media/charts/top_push_your_luck.webp" alt="Push your luck" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Push your luck</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/top_solo.webp"><img src="media/charts/top_solo.webp" alt="Solo play" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Solo play</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/top_tableau_building.webp"><img src="media/charts/top_tableau_building.webp" alt="Tableau building" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Tableau building</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/top_take_that.webp"><img src="media/charts/top_take_that.webp" alt="Take that" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Take that</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/top_variable_player_powers.webp"><img src="media/charts/top_variable_player_powers.webp" alt="Variable player powers" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Variable player powers</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/top_variable_setup.webp"><img src="media/charts/top_variable_setup.webp" alt="Variable set-up" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Variable set-up</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/top_worker_placement.webp"><img src="media/charts/top_worker_placement.webp" alt="Worker placement" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Worker placement</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/01_intro.webp"><img src="media/sketches/thumbs/01_intro.webp" alt="Intro" width="644" height="709" loading="lazy" decoding="async"></a><figcaption>Intro</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/02_reddit_findings_header.webp"><img src="media/sketches/thumbs/02_reddit_findings_header.webp" alt="Reddit findings header" width="644" height="201" loading="lazy" decoding="async"></a><figcaption>Reddit findings header</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/03_finding_1.webp"><img src="media/sketches/thumbs/03_finding_1.webp" alt="Finding 1" width="644" height="356" loading="lazy" decoding="async"></a><figcaption>Finding 1</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/04_finding_2.webp"><img src="media/sketches/thumbs/04_finding_2.webp" alt="Finding 2" width="644" height="384" loading="lazy" decoding="async"></a><figcaption>Finding 2</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/05_finding_3.webp"><img src="media/sketches/thumbs/05_finding_3.webp" alt="Finding 3" width="644" height="619" loading="lazy" decoding="async"></a><figcaption>Finding 3</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/06_finding_4.webp"><img src="media/sketches/thumbs/06_finding_4.webp" alt="Finding 4" width="644" height="184" loading="lazy" decoding="async"></a><figcaption>Finding 4</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/07_gateway_games.webp"><img src="media/sketches/thumbs/07_gateway_games.webp" alt="Gateway games" width="644" height="549" loading="lazy" decoding="async"></a><figcaption>Gateway games</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/8-game-details.webp"><img src="media/sketches/thumbs/8-game-details.webp" alt="Game details" width="1100" height="1275" loading="lazy" decoding="async"></a><figcaption>Game details</figcaption></figure>
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/thumbs/9-flowchart.webp"><img src="media/sketches/thumbs/9-flowchart.webp" alt="Flowchart" width="1100" height="1263" loading="lazy" decoding="async"></a><figcaption>Flowchart</figcaption></figure>
 </div>
-<h3>Every mechanic</h3>
-<div class="grid-2">
-<figure class="chart"><a class="zoom" href="media/charts/all_mechanics_sheet1.webp"><img src="media/charts/all_mechanics_sheet1.webp" alt="Every mechanic, sheet 1 of 4: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every mechanic, sheet 1 of 4: share of each year’s games, most common first.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/all_mechanics_sheet2.webp"><img src="media/charts/all_mechanics_sheet2.webp" alt="Every mechanic, sheet 2 of 4: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every mechanic, sheet 2 of 4: share of each year’s games, most common first.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/all_mechanics_sheet3.webp"><img src="media/charts/all_mechanics_sheet3.webp" alt="Every mechanic, sheet 3 of 4: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every mechanic, sheet 3 of 4: share of each year’s games, most common first.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/all_mechanics_sheet4.webp"><img src="media/charts/all_mechanics_sheet4.webp" alt="Every mechanic, sheet 4 of 4: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every mechanic, sheet 4 of 4: share of each year’s games, most common first.</figcaption></figure>
 </div>
-</section>
-<section id="themes" aria-labelledby="themes-h">
-<h2 class="plate" id="themes-h">Themes</h2>
-<p class="lede">The same view for themes.</p>
-<div class="grid-2">
-<figure class="chart"><a class="zoom" href="media/charts/theme_share_by_year.webp"><img src="media/charts/theme_share_by_year.webp" alt="Share of each year’s games with each of the top 20 themes." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Share of each year’s games with each of the top 20 themes.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/theme_share_by_year_top10.webp"><img src="media/charts/theme_share_by_year_top10.webp" alt="The top 10 of them." width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>The top 10 of them.</figcaption></figure>
+<div>
+<h3>Note</h3>
+<div class="note-scroll" tabindex="0" aria-label="The story note, scrollable">
+<figure class="chart is-sketch"><a class="zoom" href="media/sketches/story-note.webp"><img src="media/sketches/story-note.webp" alt="The story written out with its graphics, top to bottom." width="640" height="3076" loading="lazy" decoding="async"></a><figcaption>The story written out with its graphics, top to bottom.</figcaption></figure>
 </div>
-<h3>Every theme</h3>
-<div class="grid-3">
-<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet1.webp"><img src="media/charts/all_themes_sheet1.webp" alt="Every theme, sheet 1 of 6: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 1 of 6: share of each year’s games, most common first.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet2.webp"><img src="media/charts/all_themes_sheet2.webp" alt="Every theme, sheet 2 of 6: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 2 of 6: share of each year’s games, most common first.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet3.webp"><img src="media/charts/all_themes_sheet3.webp" alt="Every theme, sheet 3 of 6: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 3 of 6: share of each year’s games, most common first.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet4.webp"><img src="media/charts/all_themes_sheet4.webp" alt="Every theme, sheet 4 of 6: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 4 of 6: share of each year’s games, most common first.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet5.webp"><img src="media/charts/all_themes_sheet5.webp" alt="Every theme, sheet 5 of 6: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 5 of 6: share of each year’s games, most common first.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet6.webp"><img src="media/charts/all_themes_sheet6.webp" alt="Every theme, sheet 6 of 6: share of each year’s games, most common first." width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 6 of 6: share of each year’s games, most common first.</figcaption></figure>
+</div>
 </div>
 </section>
-<section id="designers" aria-labelledby="designers-h">
-<h2 class="plate" id="designers-h">One designer</h2>
-<div class="grid-2">
-<figure class="chart"><a class="zoom" href="media/charts/knizia_games_per_year.webp"><img src="media/charts/knizia_games_per_year.webp" alt="Reiner Knizia: games published per year." width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Reiner Knizia: games published per year.</figcaption></figure>
-<figure class="chart"><a class="zoom" href="media/charts/knizia_ratings_by_year.webp"><img src="media/charts/knizia_ratings_by_year.webp" alt="Reiner Knizia: each game’s average rating, by publication year." width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Reiner Knizia: each game’s average rating, by publication year.</figcaption></figure>
+<section id="raw-data" aria-labelledby="raw-data-h">
+<h2 class="plate" id="raw-data-h">Raw data</h2>
+<h3>games.csv</h3>
+<p class="note">The first 30 of 21,925 rows from BoardGameGeek via Kaggle (threnjen, version 4), all 48 columns; long text cut short. Scroll sideways.</p>
+<div class="csv-scroll" tabindex="0" aria-label="First 30 rows of games.csv, scrollable">
+<a class="zoom" href="media/data/games-csv-top30.webp"><img src="media/data/games-csv-top30.webp" alt="The first 30 rows of games.csv: BGGId, Name, Description, YearPublished, GameWeight, AvgRating and 42 more columns." width="5300" height="714" loading="lazy" decoding="async"></a>
+</div>
+<h3>Reddit comments</h3>
+<p class="note">21,894 recommendation threads and 671,974 comments from r/boardgames, 2015 to November 2026. The raw files stay offline because every comment carries a username, so here is what one record looks like, with placeholders in place of the text, next to the code that collected and counted them.</p>
+<div class="raw-pair">
+<div class="code-window" tabindex="0" aria-label="Record structure, scrollable">
+<p class="window-label">posts.jsonl: one line per thread</p>
+<pre><code>{
+  &quot;id&quot;:           &quot;&lt;thread id&gt;&quot;,
+  &quot;created_utc&quot;:  &lt;posting time, unix seconds&gt;,
+  &quot;subreddit&quot;:    &quot;boardgames&quot;,
+  &quot;title&quot;:        &quot;&lt;thread title asking for a recommendation&gt;&quot;,
+  &quot;selftext&quot;:     &quot;&lt;the post&#x27;s text&gt;&quot;,
+  &quot;score&quot;:        &lt;upvotes&gt;,
+  &quot;num_comments&quot;: &lt;number of comments&gt;
+}</code></pre>
+<p class="window-label">comments.jsonl: one line per comment</p>
+<pre><code>{
+  &quot;id&quot;:          &quot;&lt;comment id&gt;&quot;,
+  &quot;link_id&quot;:     &quot;t3_&lt;thread id&gt;&quot;,
+  &quot;parent_id&quot;:   &quot;t3_&lt;thread id&gt;  (top-level)  or  t1_&lt;comment id&gt;  (a reply)&quot;,
+  &quot;body&quot;:        &quot;&lt;comment text&gt;&quot;,
+  &quot;score&quot;:       &lt;upvotes&gt;,
+  &quot;author&quot;:      &quot;&lt;username: never published&gt;&quot;,
+  &quot;created_utc&quot;: &lt;posting time, unix seconds&gt;
+}</code></pre>
+</div>
+<div class="code-window" tabindex="0" aria-label="reddit_recs.py, scrollable">
+<p class="window-label">reddit_recs.py · <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/reddit/reddit_recs.py">on GitHub</a></p>
+<pre><code>&quot;&quot;&quot;
+Count how often each board game is RECOMMENDED on Reddit.
+
+Pipeline (each stage resumable, writes to ./data/):
+  1. posts     - find recommendation-request posts by title keywords
+  2. comments  - download every comment on those posts
+  3. match     - find game names in comments, count recommendations per game
+
+Usage (put names.txt next to this script, one game name per line):
+  pip install requests pandas wordfreq
+  python reddit_recs.py                       # runs everything
+  python reddit_recs.py --names games.csv --name-col Name   # or use a CSV
+
+Output: reddit_recommendations.csv next to this script.
+Safe to stop (Ctrl+C) and re-run: it picks up where it left off.
+
+Data source: Arctic Shift (https://arctic-shift.photon-reddit.com), a free
+archive of Reddit. Be polite: it&#x27;s run by one person. For very large pulls,
+use their monthly dumps instead.
+&quot;&quot;&quot;
+import argparse, json, os, re, time, unicodedata
+from collections import defaultdict
+from datetime import datetime, timezone
+
+import requests
+
+API = &quot;https://arctic-shift.photon-reddit.com/api&quot;
+DATA = &quot;data&quot;
+POSTS_FILE = os.path.join(DATA, &quot;posts.jsonl&quot;)
+COMMENTS_FILE = os.path.join(DATA, &quot;comments.jsonl&quot;)
+
+# ---- config: edit these ----------------------------------------------------
+SUBREDDITS = [&quot;boardgames&quot;]
+TITLE_KEYWORDS = [
+    &quot;recommend&quot;, &quot;recommendation&quot;, &quot;suggest&quot;, &quot;suggestion&quot;,
+    &quot;what should i buy&quot;, &quot;what to buy&quot;, &quot;which game&quot;, &quot;looking for a game&quot;,
+    &quot;looking for games&quot;, &quot;games like&quot;, &quot;first game&quot;, &quot;gateway&quot;,
+    &quot;games for&quot;, &quot;need a game&quot;, &quot;help me choose&quot;, &quot;help me pick&quot;,
+]
+START = &quot;2015-01-01&quot;          # how far back to go
+END = None                    # None = now
+# ---------------------------------------------------------------------------
+
+session = requests.Session()
+session.headers[&quot;User-Agent&quot;] = &quot;boardgame-rec-research/0.1&quot;
+
+
+def get(path, params):
+    &quot;&quot;&quot;GET with retry, rate-limit handling and back-off when the archive is busy.&quot;&quot;&quot;
+    for attempt in range(12):
+        try:
+            r = session.get(f&quot;{API}{path}&quot;, params=params, timeout=90)
+        except requests.RequestException as e:
+            wait = min(2 ** attempt, 120)
+            print(f&quot;  network error ({type(e).__name__}); retry in {wait}s&quot;)
+            time.sleep(wait)
+            continue
+        if r.status_code == 429:
+            wait = float(r.headers.get(&quot;X-RateLimit-Reset&quot;, 10)) + 1
+            print(f&quot;  rate limited; sleeping {wait:.0f}s&quot;)
+            time.sleep(wait)
+            continue
+        busy = r.status_code == 422 and (&quot;timeout&quot; in r.text.lower() or &quot;timed out&quot; in r.text.lower())
+        if busy or r.status_code &gt;= 500:
+            wait = min(10 * (attempt + 1), 180)
+            print(f&quot;  archive busy ({r.status_code}); waiting {wait}s then retrying&quot;)
+            time.sleep(wait)
+            continue
+        if r.status_code &gt;= 400:
+            print(f&quot;  server said {r.status_code}: {r.text[:300]}&quot;)
+        r.raise_for_status()
+        return r.json()
+    raise RuntimeError(f&quot;archive kept failing for {path}&quot;)
+
+
+def to_epoch(d):
+    return int(datetime.fromisoformat(d).replace(tzinfo=timezone.utc).timestamp())
+
+
+def read_jsonl(path):
+    if not os.path.exists(path):
+        return []
+    with open(path, encoding=&quot;utf-8&quot;) as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+# ---- stage 1: posts --------------------------------------------------------
+CURSOR_FILE = os.path.join(DATA, &quot;posts_cursor.txt&quot;)
+
+
+def collect_posts():
+    &quot;&quot;&quot;
+    Page through EVERY post in each subreddit by date and keep the ones whose
+    title contains a keyword. (The archive&#x27;s own title search refuses very
+    active subreddits like r/boardgames, so the filtering happens here.)
+    Resumable: the last date reached is saved in data/posts_cursor.txt.
+    &quot;&quot;&quot;
+    os.makedirs(DATA, exist_ok=True)
+    seen = {p[&quot;id&quot;] for p in read_jsonl(POSTS_FILE)}
+    cursors = {}
+    if os.path.exists(CURSOR_FILE):
+        with open(CURSOR_FILE) as f:
+            cursors = json.load(f)
+    fields = &quot;id,title,selftext,created_utc,score,num_comments,subreddit&quot;
+    end = to_epoch(END) if END else int(time.time())
+
+    with open(POSTS_FILE, &quot;a&quot;, encoding=&quot;utf-8&quot;) as out:
+        for sub in SUBREDDITS:
+            after = cursors.get(sub, to_epoch(START))
+            scanned = kept = 0
+            WINDOW = 30 * 86400              # ask for at most 30 days at a time
+            while after &lt; end:
+                window_end = min(after + WINDOW, end)
+                params = {&quot;subreddit&quot;: sub, &quot;after&quot;: after, &quot;before&quot;: window_end,
+                          &quot;sort&quot;: &quot;asc&quot;, &quot;limit&quot;: 100, &quot;fields&quot;: fields}
+                try:
+                    batch = get(&quot;/posts/search&quot;, params).get(&quot;data&quot;) or []
+                except RuntimeError as e:
+                    print(f&quot;  {e}; pausing 5 minutes, then continuing&quot;)
+                    time.sleep(300)
+                    continue
+                if not batch:                 # nothing left in this window
+                    after = window_end
+                    cursors[sub] = after
+                    with open(CURSOR_FILE, &quot;w&quot;) as f:
+                        json.dump(cursors, f)
+                    continue
+                for p in batch:
+                    scanned += 1
+                    t = (p.get(&quot;title&quot;) or &quot;&quot;).lower()
+                    if p[&quot;id&quot;] in seen or (p.get(&quot;num_comments&quot;) or 0) == 0:
+                        continue
+                    if any(kw in t for kw in TITLE_KEYWORDS):
+                        seen.add(p[&quot;id&quot;])
+                        out.write(json.dumps(p) + &quot;\n&quot;)
+                        kept += 1
+                last = int(batch[-1][&quot;created_utc&quot;])
+                after = last if last &gt; after else after + 1
+                out.flush()
+                cursors[sub] = after
+                with open(CURSOR_FILE, &quot;w&quot;) as f:
+                    json.dump(cursors, f)
+                day = datetime.fromtimestamp(after, timezone.utc).strftime(&quot;%Y-%m-%d&quot;)
+                print(f&quot;r/{sub}: up to {day} | scanned {scanned:,} | &quot;
+                      f&quot;recommendation threads {kept:,} (total {len(seen):,})&quot;)
+                time.sleep(1.5)
+
+
+# ---- stage 2: comments -----------------------------------------------------
+def flatten(node, out):
+    &quot;&quot;&quot;Walk Arctic Shift&#x27;s comment tree (Reddit-style nesting) into a flat list.&quot;&quot;&quot;
+    if isinstance(node, list):
+        for x in node:
+            flatten(x, out)
+    elif isinstance(node, dict):
+        d = node.get(&quot;data&quot;, node) if node.get(&quot;kind&quot;) in (&quot;t1&quot;, &quot;Listing&quot;, &quot;more&quot;) or &quot;data&quot; in node else node
+        if isinstance(d, dict) and &quot;body&quot; in d:
+            out.append({k: d.get(k) for k in
+                        (&quot;id&quot;, &quot;link_id&quot;, &quot;parent_id&quot;, &quot;body&quot;, &quot;score&quot;, &quot;author&quot;, &quot;created_utc&quot;)})
+        for v in (d.values() if isinstance(d, dict) else []):
+            if isinstance(v, (list, dict)):
+                flatten(v, out)
+
+
+def collect_comments():
+    posts = read_jsonl(POSTS_FILE)
+    done = {c[&quot;link_id&quot;] for c in read_jsonl(COMMENTS_FILE)}
+    done = {x.replace(&quot;t3_&quot;, &quot;&quot;) for x in done if x}
+    todo = [p for p in posts if p[&quot;id&quot;] not in done]
+    print(f&quot;{len(posts)} posts, {len(todo)} still need comments&quot;)
+
+    with open(COMMENTS_FILE, &quot;a&quot;, encoding=&quot;utf-8&quot;) as out:
+        for i, p in enumerate(todo, 1):
+            try:
+                res = get(&quot;/comments/tree&quot;, {&quot;link_id&quot;: p[&quot;id&quot;], &quot;limit&quot;: 25000})
+            except RuntimeError as e:
+                print(f&quot;  {e}; pausing 5 minutes, will retry this thread on next run&quot;)
+                time.sleep(300)
+                continue
+            rows = []
+            flatten(res.get(&quot;data&quot;, res), rows)
+            uniq = {r[&quot;id&quot;]: r for r in rows if r.get(&quot;id&quot;)}
+            if not uniq:  # mark as done even if empty, so we don&#x27;t re-fetch
+                uniq = {&quot;_&quot;: {&quot;id&quot;: None, &quot;link_id&quot;: f&quot;t3_{p[&#x27;id&#x27;]}&quot;, &quot;body&quot;: &quot;&quot;,
+                              &quot;parent_id&quot;: None, &quot;score&quot;: 0}}
+            for r in uniq.values():
+                r[&quot;link_id&quot;] = r.get(&quot;link_id&quot;) or f&quot;t3_{p[&#x27;id&#x27;]}&quot;
+                out.write(json.dumps(r) + &quot;\n&quot;)
+            if i % 50 == 0:
+                out.flush()
+                print(f&quot;  {i}/{len(todo)}&quot;)
+            time.sleep(1.0)
+
+
+# ---- stage 3: matching -----------------------------------------------------
+def norm(text):
+    &quot;&quot;&quot;Lowercase and strip accents/odd letter variants, so &#x27;RİNG&#x27; == &#x27;ring&#x27;.&quot;&quot;&quot;
+    t = unicodedata.normalize(&quot;NFKD&quot;, text.casefold())
+    return &quot;&quot;.join(ch for ch in t if not unicodedata.combining(ch))
+
+
+def build_matchers(names, aliases):
+    &quot;&quot;&quot;
+    Two regexes:
+      - safe names (multi-word or not a common English word): case-insensitive
+      - ambiguous names (&#x27;Root&#x27;, &#x27;Azul&#x27;, &#x27;Coup&#x27;, &#x27;Risk&#x27;...): must be Capitalised
+        exactly as written, and not the first word of a sentence
+    &quot;&quot;&quot;
+    try:
+        from wordfreq import zipf_frequency
+        def common(w): return zipf_frequency(w.lower(), &quot;en&quot;) &gt;= 3.0
+    except ImportError:
+        print(&quot;wordfreq not installed: treating every single-word name as ambiguous&quot;)
+        def common(w): return True
+
+    canon = {}                      # surface form -&gt; canonical name
+    for n in names:
+        canon[n] = n
+        # &quot;Catan: Cities &amp; Knights&quot; also matchable without punctuation quirks
+        stripped = re.sub(r&quot;\s*\(.*?\)\s*$&quot;, &quot;&quot;, n).strip()
+        if stripped and stripped not in canon:
+            canon[stripped] = n
+    for alias, n in aliases.items():
+        canon[alias] = n
+
+    safe, ambiguous = [], []
+    for form in canon:
+        if len(form) &lt; 3:
+            continue
+        # one or two plain words, all of them common English words -&gt; ambiguous
+        plain = re.fullmatch(r&quot;[A-Za-z&#x27;]+( [A-Za-z&#x27;]+)?&quot;, form) is not None
+        (ambiguous if plain and all(common(w) for w in form.split()) else safe).append(form)
+
+    def compile_(forms, flags):
+        # prefix-tree regex (fast with thousands of names); longest match wins
+        trie = {}
+        for f in forms:
+            t = trie
+            for ch in f:
+                t = t.setdefault(ch, {})
+            t[&quot;&quot;] = {}
+
+        def to_re(t):
+            alts = [re.escape(ch) + to_re(sub) for ch, sub in t.items() if ch]
+            if not alts:
+                return &quot;&quot;
+            body = alts[0] if len(alts) == 1 else &quot;(?:&quot; + &quot;|&quot;.join(alts) + &quot;)&quot;
+            return &quot;(?:&quot; + body + &quot;)?&quot; if &quot;&quot; in t else body
+        pat = r&quot;(?&lt;![\w])(&quot; + to_re(trie) + r&quot;)(?![\w])&quot;
+        return re.compile(pat, flags) if forms else None
+
+    safe_re = compile_(safe, re.IGNORECASE)
+    amb_re = compile_(ambiguous, 0)
+    lower_canon = {norm(k): v for k, v in canon.items()}
+    return safe_re, amb_re, canon, lower_canon
+
+
+def find_games(text, safe_re, amb_re, canon, lower_canon):
+    # Collect matches from both regexes, then keep the longest non-overlapping
+    # ones, so &quot;Nottingham&quot; inside &quot;Sheriff of Nottingham&quot; is not counted twice.
+    spans = []
+    if safe_re:
+        for m in safe_re.finditer(text):
+            g = lower_canon.get(norm(m.group(1)))
+            if g:
+                spans.append((m.start(), m.end(), g))
+    if amb_re:
+        for m in amb_re.finditer(text):
+            before = text[:m.start()].rstrip()
+            if before == &quot;&quot; or before[-1] in &quot;.!?\n&quot;:   # sentence start: unreliable
+                continue
+            g = canon.get(m.group(1))
+            if g:
+                spans.append((m.start(), m.end(), g))
+    spans.sort(key=lambda s: (s[0], s[0] - s[1]))
+    found, end = set(), -1
+    for a, b, g in spans:
+        if a &gt;= end:
+            found.add(g)
+            end = b
+    return found
+
+
+def load_names(path, name_col):
+    &quot;&quot;&quot;Accept a .txt (one name per line) or a .csv (use name_col).&quot;&quot;&quot;
+    import pandas as pd
+    if path.lower().endswith(&quot;.txt&quot;):
+        with open(path, encoding=&quot;utf-8-sig&quot;) as f:
+            names = [l.strip() for l in f if l.strip()]
+        return pd.DataFrame({&quot;name&quot;: names}), &quot;name&quot;
+    df = pd.read_csv(path)
+    if name_col not in df.columns:
+        raise SystemExit(f&quot;Column &#x27;{name_col}&#x27; not found. Columns are: {list(df.columns)}&quot;)
+    return df, name_col
+
+
+def match(names_path, name_col, aliases_csv, out_path):
+    import pandas as pd
+    games, name_col = load_names(names_path, name_col)
+    names = games[name_col].dropna().astype(str).str.strip().unique().tolist()
+    aliases = {}
+    if aliases_csv and os.path.exists(aliases_csv):
+        a = pd.read_csv(aliases_csv)          # columns: alias,name
+        aliases = dict(zip(a[&quot;alias&quot;].astype(str), a[&quot;name&quot;].astype(str)))
+    safe_re, amb_re, canon, lower_canon = build_matchers(names, aliases)
+    print(f&quot;matching {len(names)} names ({len(aliases)} aliases)&quot;)
+
+    posts = {p[&quot;id&quot;]: p for p in read_jsonl(POSTS_FILE)}
+    asked_about = {}                    # games named in the QUESTION itself
+    asked_count = defaultdict(int)      # how often a game is the thing asked about
+    for pid, p in posts.items():
+        q = f&quot;{p.get(&#x27;title&#x27;,&#x27;&#x27;)}\n{p.get(&#x27;selftext&#x27;,&#x27;&#x27;)}&quot;
+        asked_about[pid] = find_games(q, safe_re, amb_re, canon, lower_canon)
+        for g in asked_about[pid]:
+            asked_count[g] += 1
+
+    rec_threads = defaultdict(set)      # top-level answers: thread ids
+    rec_comments = defaultdict(int)     # top-level answers: comment count
+    rec_upvotes = defaultdict(int)      # top-level answers: summed score
+    any_threads = defaultdict(set)      # any comment incl. replies: thread ids
+    any_comments = defaultdict(int)     # any comment incl. replies: count
+
+    for c in read_jsonl(COMMENTS_FILE):
+        body = c.get(&quot;body&quot;) or &quot;&quot;
+        if not body or body in (&quot;[deleted]&quot;, &quot;[removed]&quot;):
+            continue
+        pid = (c.get(&quot;link_id&quot;) or &quot;&quot;).replace(&quot;t3_&quot;, &quot;&quot;)
+        top_level = (c.get(&quot;parent_id&quot;) or &quot;&quot;).startswith(&quot;t3_&quot;)
+        for g in find_games(body, safe_re, amb_re, canon, lower_canon):
+            # &quot;I love Catan, what else?&quot; -&gt; Catan in answers isn&#x27;t a recommendation
+            if g in asked_about.get(pid, ()):
+                continue
+            any_threads[g].add(pid)
+            any_comments[g] += 1
+            if top_level:
+                rec_threads[g].add(pid)
+                rec_comments[g] += 1
+                rec_upvotes[g] += max(int(c.get(&quot;score&quot;) or 0), 0)
+
+    def col(d, g, size=False):
+        v = d.get(g)
+        if v is None:
+            return 0
+        return len(v) if size else v
+
+    out = games.copy()
+    key = out[name_col].astype(str).str.strip()
+    out[&quot;rec_threads&quot;] = [col(rec_threads, g, True) for g in key]
+    out[&quot;rec_comments&quot;] = [col(rec_comments, g) for g in key]
+    out[&quot;rec_upvotes&quot;] = [col(rec_upvotes, g) for g in key]
+    out[&quot;mention_threads_incl_replies&quot;] = [col(any_threads, g, True) for g in key]
+    out[&quot;mention_comments_incl_replies&quot;] = [col(any_comments, g) for g in key]
+    out[&quot;times_asked_about&quot;] = [col(asked_count, g) for g in key]
+    out = out.sort_values(&quot;rec_threads&quot;, ascending=False)
+    out.to_csv(out_path, index=False, encoding=&quot;utf-8-sig&quot;)   # utf-8-sig opens cleanly in Excel
+
+    show = [name_col, &quot;rec_threads&quot;, &quot;rec_comments&quot;, &quot;rec_upvotes&quot;, &quot;times_asked_about&quot;]
+    print(out[show].head(30).to_string(index=False))
+    print(f&quot;\n{len(posts)} recommendation threads scanned&quot;)
+    print(f&quot;saved -&gt; {os.path.abspath(out_path)}&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    ap = argparse.ArgumentParser(description=&quot;Count board game recommendations on Reddit&quot;)
+    ap.add_argument(&quot;stage&quot;, nargs=&quot;?&quot;, default=&quot;all&quot;,
+                    choices=[&quot;all&quot;, &quot;posts&quot;, &quot;comments&quot;, &quot;match&quot;],
+                    help=&quot;default &#x27;all&#x27; runs every stage in order&quot;)
+    ap.add_argument(&quot;--names&quot;, &quot;--games&quot;, dest=&quot;names&quot;, default=&quot;names.txt&quot;,
+                    help=&quot;names.txt (one per line) or a CSV (default: names.txt)&quot;)
+    ap.add_argument(&quot;--name-col&quot;, default=&quot;name&quot;, help=&quot;column with names, if a CSV&quot;)
+    ap.add_argument(&quot;--aliases&quot;, default=&quot;aliases.csv&quot;,
+                    help=&quot;optional CSV with columns alias,name (e.g. TTR,Ticket to Ride)&quot;)
+    ap.add_argument(&quot;--out&quot;, default=&quot;reddit_recommendations.csv&quot;)
+    ap.add_argument(&quot;--data&quot;, default=DATA, help=&quot;folder holding posts.jsonl and comments.jsonl&quot;)
+    a = ap.parse_args()
+    DATA = a.data
+    POSTS_FILE = os.path.join(DATA, &quot;posts.jsonl&quot;)
+    COMMENTS_FILE = os.path.join(DATA, &quot;comments.jsonl&quot;)
+    CURSOR_FILE = os.path.join(DATA, &quot;posts_cursor.txt&quot;)
+
+    # run from the script&#x27;s own folder, so double-clicking / any cwd works
+    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+
+    if a.stage in (&quot;all&quot;, &quot;match&quot;) and not os.path.exists(a.names):
+        raise SystemExit(f&quot;Can&#x27;t find &#x27;{a.names}&#x27; in {os.getcwd()}&quot;)
+    if a.stage in (&quot;all&quot;, &quot;posts&quot;):
+        print(&quot;== 1/3 finding recommendation threads ==&quot;)
+        collect_posts()
+    if a.stage in (&quot;all&quot;, &quot;comments&quot;):
+        print(&quot;== 2/3 downloading comments ==&quot;)
+        collect_comments()
+    if a.stage in (&quot;all&quot;, &quot;match&quot;):
+        print(&quot;== 3/3 counting mentions ==&quot;)
+        match(a.names, a.name_col, a.aliases, a.out)
+</code></pre>
+</div>
 </div>
 </section>
-<section id="reddit" aria-labelledby="reddit-h">
-<h2 class="plate" id="reddit-h">The Reddit count</h2>
+<section id="cleaning" aria-labelledby="cleaning-h">
+<h2 class="plate" id="cleaning-h">Cleaning and data acquisition</h2>
+
 <div class="split">
 <div class="prose">
-<p>Recommendation threads on r/boardgames from 2015 to November 2026, from the Arctic Shift archive: every post whose title asks for a recommendation (“recommend”, “what should I buy”, “games like”, “gateway” and similar), and every comment under it.</p>
-<dl class="facts is-compact">
-<div><dt>Threads</dt><dd>21,894</dd></div>
-<div><dt>Comments</dt><dd>671,974</dd></div>
-<div><dt>Games searched</dt><dd>2,787</dd></div>
-</dl>
-<h3>How a game is counted</h3>
+<h3>Board game data</h3>
+<p>BoardGameGeek data through the Kaggle dataset <a href="https://www.kaggle.com/datasets/threnjen/board-games-database-from-boardgamegeek">threnjen / board games database from BoardGameGeek</a>, version 4 (up to 2021).</p>
 <ul>
-<li>Once per comment that names it in a direct answer to the thread (a top-level comment).</li>
-<li>Not when the thread itself asks about it.</li>
-<li>The longest name wins: “Pandemic” inside “Pandemic Legacy: Season 1” counts only for the longer title.</li>
-<li>Names made of common words (Root, Hive, Splendor) count only when capitalised as a title.</li>
-<li>A mention is text, not an endorsement: “don’t buy Monopoly” counts.</li>
+<li>Removed duplicate editions.</li>
+<li>Removed games with less than 30 ratings.</li>
+<li>Any 0 in the data treated as missing.</li>
+<li>For stricter views on specific graphs, for example weight of games, made flags for each game for &gt;10 weight ratings, &gt;0 mechanics, &gt;40 ratings overall, so graphs for weight, mechanics, or ratings, are not skewed by missing data.</li>
 </ul>
-<p>The searched games are the “reputable” ones: more than 1,000 ratings and an adjusted rating at or above the median. One title, Medium, was dropped: almost all its hits were “Complexity: Medium” in request templates.</p>
-<p>Only counts are published. The raw posts and comments stay offline: they carry Reddit usernames. Method, quirks and change log: <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/reddit/README.md">Reddit README</a>; the counts: <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/reddit/data/reddit_recommendations.csv">CSV</a>.</p>
+<h3>Reddit data</h3>
+<ul>
+<li>Every post mentioning “recommendation” since 2015.</li>
+<li>Each game counted once per top level comment.</li>
+<li>Only searched for 2.8k “reputable” games, defined by games with 1000+ ratings.</li>
+</ul>
+<p>Full notes: <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/README.md">analysis README</a>, <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/reddit/README.md">Reddit README</a>.</p>
 </div>
 <div class="table-wrap">
 <table>
@@ -215,37 +549,258 @@
 </div>
 </div>
 </section>
+<section id="analysis" aria-labelledby="analysis-h">
+<h2 class="plate" id="analysis-h">Analysis</h2>
+<p class="lede">Every graph I made with the data, with the interesting bits up top.</p>
+<article class="finding">
+<div class="grid-1">
+<figure class="chart"><a class="zoom" href="media/charts/mechanic_share_by_year_top10_flagged.webp"><img src="media/charts/mechanic_share_by_year_top10_flagged.webp" alt="Share of each year’s games using the top 10 mechanics, 1980 to 2021." width="1600" height="1000" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="said"><p>Share of each games using top 10 mechanics. I know that some mechanics fall out of favour over time (everyone in the hobby hates monopoly for the lack of decision space and the mindless roll-and-move mechanic now), so the first graph I made showed me this pretty clearly. Unfortunately, as the number of mechanics increased over the years (as new mechanics are added) proportion of any one mechanic will reduce anyway. I did not manage to account for that so i only have a visual sense of which mechanics decreased a lot and which shot up.</p></div></article>
+<article class="finding">
+<div class="grid-3">
+<figure class="chart"><a class="zoom" href="media/charts/worker_placement_by_year.webp"><img src="media/charts/worker_placement_by_year.webp" alt="Share of each year’s games with worker placement." width="1600" height="750" loading="lazy" decoding="async"></a></figure>
+<figure class="chart"><a class="zoom" href="media/charts/drafting_by_year.webp"><img src="media/charts/drafting_by_year.webp" alt="Share of each year’s games with drafting." width="1600" height="750" loading="lazy" decoding="async"></a></figure>
+<figure class="chart"><a class="zoom" href="media/charts/deckbuilding_by_year.webp"><img src="media/charts/deckbuilding_by_year.webp" alt="Share of each year’s games with deck, bag and pool building." width="1600" height="750" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="said"><p>Share of each years games with worker placement, drafting, deck bag pool building. These as you can see have notable spikes in certain years when certain games have been released. These games are even now considered the frontrunners of their time in introducing the respective mechanics to the general population. This is pretty undeniable but I wasn’t sure exactly where to go after this.</p></div></article>
+<article class="finding">
+<div class="said"><p>Everything else has no real trend to note of that I could find.</p></div>
+<div class="grid-small">
+<figure class="chart"><a class="zoom" href="media/charts/area_majority_by_year.webp"><img src="media/charts/area_majority_by_year.webp" alt="Area majority" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Area majority</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/betting_bluffing_by_year.webp"><img src="media/charts/betting_bluffing_by_year.webp" alt="Betting bluffing" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Betting bluffing</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/cooperative_by_year.webp"><img src="media/charts/cooperative_by_year.webp" alt="Cooperative" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Cooperative</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/hand_management_by_year.webp"><img src="media/charts/hand_management_by_year.webp" alt="Hand management" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Hand management</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/hex_grid_by_year.webp"><img src="media/charts/hex_grid_by_year.webp" alt="Hex grid" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Hex grid</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/modular_board_by_year.webp"><img src="media/charts/modular_board_by_year.webp" alt="Modular board" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Modular board</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/negotiation_trading_by_year.webp"><img src="media/charts/negotiation_trading_by_year.webp" alt="Negotiation trading" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Negotiation trading</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/push_your_luck_by_year.webp"><img src="media/charts/push_your_luck_by_year.webp" alt="Push your luck" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Push your luck</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/set_collection_by_year.webp"><img src="media/charts/set_collection_by_year.webp" alt="Set collection" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Set collection</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/simultaneous_action_by_year.webp"><img src="media/charts/simultaneous_action_by_year.webp" alt="Simultaneous action" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Simultaneous action</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/solo_by_year.webp"><img src="media/charts/solo_by_year.webp" alt="Solo" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Solo</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/tableau_building_by_year.webp"><img src="media/charts/tableau_building_by_year.webp" alt="Tableau building" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Tableau building</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/take_that_by_year.webp"><img src="media/charts/take_that_by_year.webp" alt="Take that" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Take that</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/tile_placement_by_year.webp"><img src="media/charts/tile_placement_by_year.webp" alt="Tile placement" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Tile placement</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/variable_player_powers_by_year.webp"><img src="media/charts/variable_player_powers_by_year.webp" alt="Variable player powers" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Variable player powers</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/variable_setup_by_year.webp"><img src="media/charts/variable_setup_by_year.webp" alt="Variable set-up" width="1600" height="750" loading="lazy" decoding="async"></a><figcaption>Variable set-up</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_cooperative.webp"><img src="media/charts/top_cooperative.webp" alt="Cooperative, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Cooperative, top 10 marked</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_deckbuilding.webp"><img src="media/charts/top_deckbuilding.webp" alt="Deck, bag and pool building, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Deck, bag and pool building, top 10 marked</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_push_your_luck.webp"><img src="media/charts/top_push_your_luck.webp" alt="Push your luck, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Push your luck, top 10 marked</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_solo.webp"><img src="media/charts/top_solo.webp" alt="Solo, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Solo, top 10 marked</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_tableau_building.webp"><img src="media/charts/top_tableau_building.webp" alt="Tableau building, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Tableau building, top 10 marked</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_take_that.webp"><img src="media/charts/top_take_that.webp" alt="Take that, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Take that, top 10 marked</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_variable_player_powers.webp"><img src="media/charts/top_variable_player_powers.webp" alt="Variable player powers, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Variable player powers, top 10 marked</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_variable_setup.webp"><img src="media/charts/top_variable_setup.webp" alt="Variable set-up, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Variable set-up, top 10 marked</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/top_worker_placement.webp"><img src="media/charts/top_worker_placement.webp" alt="Worker placement, top 10 marked" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Worker placement, top 10 marked</figcaption></figure>
+</div>
+<div class="grid-small">
+<figure class="chart"><a class="zoom" href="media/charts/all_mechanics_sheet1.webp"><img src="media/charts/all_mechanics_sheet1.webp" alt="Every mechanic, sheet 1" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every mechanic, sheet 1</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_mechanics_sheet2.webp"><img src="media/charts/all_mechanics_sheet2.webp" alt="Every mechanic, sheet 2" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every mechanic, sheet 2</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_mechanics_sheet3.webp"><img src="media/charts/all_mechanics_sheet3.webp" alt="Every mechanic, sheet 3" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every mechanic, sheet 3</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_mechanics_sheet4.webp"><img src="media/charts/all_mechanics_sheet4.webp" alt="Every mechanic, sheet 4" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every mechanic, sheet 4</figcaption></figure>
+</div></article>
+<article class="finding"><div class="chart-list">
+<figure class="chart"><a class="zoom" href="media/charts/mechanic_introductions_per_year.webp"><img src="media/charts/mechanic_introductions_per_year.webp" alt="New mechanic introductions per year: the first year a mechanic had 5 or more games released." width="1600" height="750" loading="lazy" decoding="async"></a></figure>
+<div class="list-scroll" tabindex="0" aria-label="New mechanic introductions, scrollable"><table><caption>First year with 5+ games</caption><thead><tr><th scope="col" class="num">Year</th><th scope="col">Mechanic</th><th scope="col" class="num">Games</th></tr></thead><tbody>
+<tr><td class="num">1935</td><td>Roll / Spin and Move</td><td class="num">5</td></tr>
+<tr><td class="num">1959</td><td>Dice Rolling</td><td class="num">5</td></tr>
+<tr><td class="num">1961</td><td>Grid Movement</td><td class="num">5</td></tr>
+<tr><td class="num">1961</td><td>Simulation</td><td class="num">5</td></tr>
+<tr><td class="num">1965</td><td>Dexterity</td><td class="num">8</td></tr>
+<tr><td class="num">1969</td><td>Hexagon Grid</td><td class="num">5</td></tr>
+<tr><td class="num">1971</td><td>Movement Points</td><td class="num">6</td></tr>
+<tr><td class="num">1971</td><td>Ratio / Combat Results Table</td><td class="num">6</td></tr>
+<tr><td class="num">1972</td><td>Deduction</td><td class="num">8</td></tr>
+<tr><td class="num">1972</td><td>Negotiation</td><td class="num">5</td></tr>
+<tr><td class="num">1972</td><td>Paper-and-Pencil</td><td class="num">6</td></tr>
+<tr><td class="num">1972</td><td>Pattern Recognition</td><td class="num">5</td></tr>
+<tr><td class="num">1972</td><td>Point to Point Movement</td><td class="num">5</td></tr>
+<tr><td class="num">1972</td><td>Scenario / Mission / Campaign Game</td><td class="num">6</td></tr>
+<tr><td class="num">1972</td><td>Secret Unit Deployment</td><td class="num">6</td></tr>
+<tr><td class="num">1972</td><td>Simultaneous Action Selection</td><td class="num">5</td></tr>
+<tr><td class="num">1973</td><td>Area Movement</td><td class="num">5</td></tr>
+<tr><td class="num">1973</td><td>Auction/Bidding</td><td class="num">5</td></tr>
+<tr><td class="num">1973</td><td>Betting and Bluffing</td><td class="num">5</td></tr>
+<tr><td class="num">1973</td><td>Set Collection</td><td class="num">5</td></tr>
+<tr><td class="num">1973</td><td>Variable Set-up</td><td class="num">7</td></tr>
+<tr><td class="num">1974</td><td>Commodity Speculation</td><td class="num">5</td></tr>
+<tr><td class="num">1974</td><td>Tile Placement</td><td class="num">7</td></tr>
+<tr><td class="num">1975</td><td>Hand Management</td><td class="num">5</td></tr>
+<tr><td class="num">1975</td><td>Line of Sight</td><td class="num">7</td></tr>
+<tr><td class="num">1975</td><td>Square Grid</td><td class="num">5</td></tr>
+<tr><td class="num">1975</td><td>Zone of Control</td><td class="num">18</td></tr>
+<tr><td class="num">1976</td><td>Variable Player Powers</td><td class="num">5</td></tr>
+<tr><td class="num">1977</td><td>Events</td><td class="num">10</td></tr>
+<tr><td class="num">1978</td><td>Pick-up and Deliver</td><td class="num">5</td></tr>
+<tr><td class="num">1979</td><td>Action Points</td><td class="num">6</td></tr>
+<tr><td class="num">1979</td><td>Area Majority / Influence</td><td class="num">5</td></tr>
+<tr><td class="num">1979</td><td>Modular Board</td><td class="num">7</td></tr>
+<tr><td class="num">1979</td><td>Player Elimination</td><td class="num">7</td></tr>
+<tr><td class="num">1979</td><td>Role Playing</td><td class="num">5</td></tr>
+<tr><td class="num">1979</td><td>Team-Based Game</td><td class="num">5</td></tr>
+<tr><td class="num">1980</td><td>Action Queue</td><td class="num">5</td></tr>
+<tr><td class="num">1980</td><td>Cooperative Game</td><td class="num">6</td></tr>
+<tr><td class="num">1980</td><td>Pattern Building</td><td class="num">7</td></tr>
+<tr><td class="num">1980</td><td>Trading</td><td class="num">5</td></tr>
+<tr><td class="num">1981</td><td>Critical Hits and Failures</td><td class="num">5</td></tr>
+<tr><td class="num">1981</td><td>Stock Holding</td><td class="num">5</td></tr>
+<tr><td class="num">1982</td><td>Memory</td><td class="num">5</td></tr>
+<tr><td class="num">1982</td><td>Take That</td><td class="num">5</td></tr>
+<tr><td class="num">1986</td><td>Chit-Pull System</td><td class="num">5</td></tr>
+<tr><td class="num">1988</td><td>Physical</td><td class="num">5</td></tr>
+<tr><td class="num">1988</td><td>Real-Time</td><td class="num">6</td></tr>
+<tr><td class="num">1989</td><td>Voting</td><td class="num">7</td></tr>
+<tr><td class="num">1990</td><td>Drafting</td><td class="num">5</td></tr>
+<tr><td class="num">1993</td><td>Campaign / Battle Card Driven</td><td class="num">5</td></tr>
+<tr><td class="num">1994</td><td>Network and Route Building</td><td class="num">6</td></tr>
+<tr><td class="num">1995</td><td>Race</td><td class="num">7</td></tr>
+<tr><td class="num">1995</td><td>Trick-taking</td><td class="num">5</td></tr>
+<tr><td class="num">1999</td><td>Push Your Luck</td><td class="num">7</td></tr>
+<tr><td class="num">2001</td><td>Storytelling</td><td class="num">5</td></tr>
+<tr><td class="num">2002</td><td>Enclosure</td><td class="num">9</td></tr>
+<tr><td class="num">2002</td><td>Line Drawing</td><td class="num">6</td></tr>
+<tr><td class="num">2002</td><td>Variable Phase Order</td><td class="num">5</td></tr>
+<tr><td class="num">2004</td><td>Measurement Movement</td><td class="num">7</td></tr>
+<tr><td class="num">2005</td><td>End Game Bonuses</td><td class="num">5</td></tr>
+<tr><td class="num">2005</td><td>Solo / Solitaire Game</td><td class="num">5</td></tr>
+<tr><td class="num">2007</td><td>Market</td><td class="num">5</td></tr>
+<tr><td class="num">2007</td><td>Worker Placement</td><td class="num">7</td></tr>
+<tr><td class="num">2008</td><td>Area-Impulse</td><td class="num">6</td></tr>
+<tr><td class="num">2008</td><td>Time Track</td><td class="num">5</td></tr>
+<tr><td class="num">2009</td><td>Deck, Bag, and Pool Building</td><td class="num">6</td></tr>
+<tr><td class="num">2010</td><td>Hidden Movement</td><td class="num">5</td></tr>
+<tr><td class="num">2010</td><td>Loans</td><td class="num">5</td></tr>
+<tr><td class="num">2010</td><td>TableauBuilding</td><td class="num">8</td></tr>
+<tr><td class="num">2012</td><td>Hidden Roles</td><td class="num">6</td></tr>
+<tr><td class="num">2012</td><td>Re-rolling and Locking</td><td class="num">5</td></tr>
+<tr><td class="num">2013</td><td>Communication Limits</td><td class="num">5</td></tr>
+<tr><td class="num">2014</td><td>Contracts</td><td class="num">10</td></tr>
+<tr><td class="num">2014</td><td>Income</td><td class="num">6</td></tr>
+<tr><td class="num">2014</td><td>Traitor Game</td><td class="num">7</td></tr>
+<tr><td class="num">2014</td><td>Victory Points as a Resource</td><td class="num">6</td></tr>
+<tr><td class="num">2015</td><td>Action Retrieval</td><td class="num">6</td></tr>
+<tr><td class="num">2016</td><td>Bias</td><td class="num">5</td></tr>
+<tr><td class="num">2016</td><td>Connections</td><td class="num">5</td></tr>
+<tr><td class="num">2016</td><td>Die Icon Resolution</td><td class="num">5</td></tr>
+<tr><td class="num">2016</td><td>I Cut, You Choose</td><td class="num">5</td></tr>
+<tr><td class="num">2016</td><td>Programmed Movement</td><td class="num">5</td></tr>
+<tr><td class="num">2016</td><td>Rondel</td><td class="num">6</td></tr>
+<tr><td class="num">2017</td><td>Action Drafting</td><td class="num">5</td></tr>
+<tr><td class="num">2017</td><td>Catch the Leader</td><td class="num">7</td></tr>
+<tr><td class="num">2017</td><td>Deck Construction</td><td class="num">6</td></tr>
+<tr><td class="num">2017</td><td>Elapsed Real Time Ending</td><td class="num">12</td></tr>
+<tr><td class="num">2017</td><td>Follow</td><td class="num">5</td></tr>
+<tr><td class="num">2017</td><td>Highest-Lowest Scoring</td><td class="num">5</td></tr>
+<tr><td class="num">2017</td><td>Increase Value of Unchosen Resources</td><td class="num">5</td></tr>
+<tr><td class="num">2017</td><td>Ladder Climbing</td><td class="num">7</td></tr>
+<tr><td class="num">2017</td><td>Layering</td><td class="num">6</td></tr>
+<tr><td class="num">2017</td><td>Legacy Game</td><td class="num">7</td></tr>
+<tr><td class="num">2017</td><td>Map Addition</td><td class="num">6</td></tr>
+<tr><td class="num">2017</td><td>Once-Per-Game Abilities</td><td class="num">5</td></tr>
+<tr><td class="num">2017</td><td>Tech Trees / Tech Tracks</td><td class="num">5</td></tr>
+<tr><td class="num">2018</td><td>Bingo</td><td class="num">6</td></tr>
+<tr><td class="num">2018</td><td>Card Play Conflict Resolution</td><td class="num">8</td></tr>
+<tr><td class="num">2018</td><td>Semi-Cooperative Game</td><td class="num">8</td></tr>
+<tr><td class="num">2019</td><td>Action/Event</td><td class="num">5</td></tr>
+<tr><td class="num">2019</td><td>Grid Coverage</td><td class="num">13</td></tr>
+<tr><td class="num">2019</td><td>Hidden Victory Points</td><td class="num">9</td></tr>
+<tr><td class="num">2019</td><td>Matching</td><td class="num">5</td></tr>
+<tr><td class="num">2019</td><td>Narrative Choice / Paragraph</td><td class="num">9</td></tr>
+<tr><td class="num">2019</td><td>Player Judge</td><td class="num">6</td></tr>
+<tr><td class="num">2019</td><td>Roles with Asymmetric Information</td><td class="num">6</td></tr>
+<tr><td class="num">2019</td><td>Speed Matching</td><td class="num">6</td></tr>
+<tr><td class="num">2019</td><td>Track Movement</td><td class="num">10</td></tr>
+<tr><td class="num">2020</td><td>Alliances</td><td class="num">6</td></tr>
+<tr><td class="num">2020</td><td>Chaining</td><td class="num">11</td></tr>
+<tr><td class="num">2020</td><td>Finale Ending</td><td class="num">5</td></tr>
+<tr><td class="num">2020</td><td>Interrupts</td><td class="num">5</td></tr>
+<tr><td class="num">2020</td><td>Investment</td><td class="num">7</td></tr>
+<tr><td class="num">2020</td><td>Move Through Deck</td><td class="num">8</td></tr>
+<tr><td class="num">2020</td><td>Multiple Maps</td><td class="num">5</td></tr>
+<tr><td class="num">2020</td><td>Ownership</td><td class="num">10</td></tr>
+<tr><td class="num">2020</td><td>Sudden Death Ending</td><td class="num">6</td></tr>
+<tr><td class="num">2020</td><td>Three Dimensional Movement</td><td class="num">6</td></tr>
+<tr><td class="num">2021</td><td>Command Cards</td><td class="num">7</td></tr>
+<tr><td class="num">2021</td><td>Moving Multiple Units</td><td class="num">6</td></tr>
+<tr><td class="num">2021</td><td>Pieces as Map</td><td class="num">9</td></tr>
+<tr><td class="num">2021</td><td>Random Production</td><td class="num">5</td></tr>
+<tr><td class="num">2021</td><td>Resource to Move</td><td class="num">5</td></tr>
+<tr><td class="num">2021</td><td>Tug of War</td><td class="num">5</td></tr>
+</tbody></table></div></div>
+<div class="said"><p>I wanted to use this graph to see if new mechanic introduction would go down over the years, in which case I might have some credibility in saying that new games are just mashups of old mechanics and people are no longer being innovative. Unfortunately I didn’t get my application approved quick enough to get 2026 data on board games to have this up to date.</p></div></article>
+<article class="finding">
+<div class="grid-1">
+<figure class="chart"><a class="zoom" href="media/charts/theme_share_by_year_top10.webp"><img src="media/charts/theme_share_by_year_top10.webp" alt="Share of each year’s games with the top 10 themes." width="1600" height="1000" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="said"><p>Share of each years games with the top 10 themes. Just obviously shown that fantasy went up a lot. And world war 2 decreased in popularity.</p></div></article>
+<article class="finding">
+<div class="grid-2">
+<figure class="chart"><a class="zoom" href="media/charts/knizia_games_per_year.webp"><img src="media/charts/knizia_games_per_year.webp" alt="Reiner Knizia: games published per year." width="1600" height="750" loading="lazy" decoding="async"></a></figure>
+<figure class="chart"><a class="zoom" href="media/charts/knizia_ratings_by_year.webp"><img src="media/charts/knizia_ratings_by_year.webp" alt="Reiner Knizia: each game’s average rating by publication year." width="1600" height="750" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="said"><p>Reiner Knizia graphs. I even briefly considered having my article unpack the distribution of the games that this specific designer has output over the years, because this guy really does a LOT of games constantly. However I haven’t played a majority of them (how could I, a majority would be over 130 games just by the one guy) so I thought it wouldn’t be as personal and scrapped it.</p></div></article>
+<article class="finding">
+<div class="grid-1">
+<figure class="chart"><a class="zoom" href="media/charts/weight_vs_rating.webp"><img src="media/charts/weight_vs_rating.webp" alt="Weight (complexity) against average user rating, games with 10+ weight votes." width="1600" height="850" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="said"><p>Weight against average user rating. Just to see if I could prove that BGG users prefer more complex games. Kind of true but nowhere to tell the reader this.</p></div></article>
+<article class="finding">
+<div class="grid-2">
+<figure class="chart"><a class="zoom" href="media/charts/ratings_per_game_linear.webp"><img src="media/charts/ratings_per_game_linear.webp" alt="Games by number of user ratings, linear scale." width="1600" height="800" loading="lazy" decoding="async"></a></figure>
+<figure class="chart"><a class="zoom" href="media/charts/ratings_per_game_log.webp"><img src="media/charts/ratings_per_game_log.webp" alt="Games by number of user ratings, log scale." width="1600" height="800" loading="lazy" decoding="async"></a></figure>
+<figure class="chart"><a class="zoom" href="media/charts/rating_distribution.webp"><img src="media/charts/rating_distribution.webp" alt="Distribution of games’ average user rating." width="1600" height="800" loading="lazy" decoding="async"></a></figure>
+<figure class="chart"><a class="zoom" href="media/charts/ratings_lorenz.webp"><img src="media/charts/ratings_lorenz.webp" alt="Lorenz curve of user ratings per game." width="1500" height="1500" loading="lazy" decoding="async"></a></figure>
+</div>
+<div class="said"><p>Games by number of user ratings, linear and log scales. Distribution of games average user rating. Lorenz curve of user rating per game. Realising that the most popular games are disproportionately represented over the reviews.</p></div></article>
+<h3>Graphs with no real caption because I got no real use out of them</h3>
+<div class="grid-small">
+<figure class="chart"><a class="zoom" href="media/charts/mechanic_pairs.webp"><img src="media/charts/mechanic_pairs.webp" alt="Heatmap: mechanic pairs against chance" width="1600" height="1300" loading="lazy" decoding="async"></a><figcaption>Heatmap: mechanic pairs against chance</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/mechanic_pairs_by_period.webp"><img src="media/charts/mechanic_pairs_by_period.webp" alt="Heatmaps: mechanic pairs by period" width="1600" height="1511" loading="lazy" decoding="async"></a><figcaption>Heatmaps: mechanic pairs by period</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/mechanic_rating_difference.webp"><img src="media/charts/mechanic_rating_difference.webp" alt="Rating difference for games with each mechanic" width="1600" height="974" loading="lazy" decoding="async"></a><figcaption>Rating difference for games with each mechanic</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/average_mechanics_by_year.webp"><img src="media/charts/average_mechanics_by_year.webp" alt="Average mechanics per game by publication year" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Average mechanics per game by publication year</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/weight_by_year.webp"><img src="media/charts/weight_by_year.webp" alt="Average game weight by year" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Average game weight by year</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/playtime_by_year.webp"><img src="media/charts/playtime_by_year.webp" alt="Playtime by publication year" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Playtime by publication year</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/mechanic_share_by_year.webp"><img src="media/charts/mechanic_share_by_year.webp" alt="Share of each year’s games with the top 20 mechanics" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Share of each year’s games with the top 20 mechanics</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/mechanic_share_by_year_flagged.webp"><img src="media/charts/mechanic_share_by_year_flagged.webp" alt="The same, flagged games only" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>The same, flagged games only</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/theme_share_by_year.webp"><img src="media/charts/theme_share_by_year.webp" alt="Share of each year’s games with the top 20 themes" width="1600" height="1000" loading="lazy" decoding="async"></a><figcaption>Share of each year’s games with the top 20 themes</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/rating_by_year.webp"><img src="media/charts/rating_by_year.webp" alt="Average user rating by year" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Average user rating by year</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/ratings_vs_bayes.webp"><img src="media/charts/ratings_vs_bayes.webp" alt="Number of ratings against adjusted rating" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Number of ratings against adjusted rating</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/ratings_share_by_rank.webp"><img src="media/charts/ratings_share_by_rank.webp" alt="Share of all ratings held by the top-ranked games" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Share of all ratings held by the top-ranked games</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/ratings_per_year_share_by_rank.webp"><img src="media/charts/ratings_per_year_share_by_rank.webp" alt="Share of ratings per year held by the top-ranked games" width="1600" height="800" loading="lazy" decoding="async"></a><figcaption>Share of ratings per year held by the top-ranked games</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/ratings_per_year_lorenz.webp"><img src="media/charts/ratings_per_year_lorenz.webp" alt="Lorenz curve of ratings per year" width="1500" height="1500" loading="lazy" decoding="async"></a><figcaption>Lorenz curve of ratings per year</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/most_rated_games.webp"><img src="media/charts/most_rated_games.webp" alt="The 100 most rated games" width="1210" height="3080" loading="lazy" decoding="async"></a><figcaption>The 100 most rated games</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/most_rated_per_year.webp"><img src="media/charts/most_rated_per_year.webp" alt="The 100 most rated games per year since release" width="1210" height="3080" loading="lazy" decoding="async"></a><figcaption>The 100 most rated games per year since release</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet1.webp"><img src="media/charts/all_themes_sheet1.webp" alt="Every theme, sheet 1" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 1</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet2.webp"><img src="media/charts/all_themes_sheet2.webp" alt="Every theme, sheet 2" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 2</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet3.webp"><img src="media/charts/all_themes_sheet3.webp" alt="Every theme, sheet 3" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 3</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet4.webp"><img src="media/charts/all_themes_sheet4.webp" alt="Every theme, sheet 4" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 4</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet5.webp"><img src="media/charts/all_themes_sheet5.webp" alt="Every theme, sheet 5" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 5</figcaption></figure>
+<figure class="chart"><a class="zoom" href="media/charts/all_themes_sheet6.webp"><img src="media/charts/all_themes_sheet6.webp" alt="Every theme, sheet 6" width="2000" height="2312" loading="lazy" decoding="async"></a><figcaption>Every theme, sheet 6</figcaption></figure>
+</div>
+</section>
 <section id="flowchart" aria-labelledby="flowchart-h">
 <h2 class="plate" id="flowchart-h">The flowchart</h2>
-<div class="prose">
-<p>The “Exploring” chapter turns a reader’s choices into three games and one opposite. It starts from the gateway game the reader picked (one of nine), asks about theme, mechanics, complexity, length and players in an order set by their first choice, scores the 500 most-rated games against the answers, and returns the best three plus a deliberately different fourth.</p>
-<ul>
-<li>Dotted options are mechanics or themes the starting game doesn’t have.</li>
-<li>Gateway games and their spin-offs are never recommended, and neither are a few games ruled out by hand (Pit, Sherlock Holmes Consulting Detective, Chronicles of Crime, Las Vegas, The Game).</li>
-<li>Every path through each gateway was enumerated with the site’s own scoring code to check what comes out.</li>
-</ul>
-<p>The rules, scoring and change log: <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/flowchart/README.md">flowchart README</a>.</p>
-</div>
+<div class="said"><p>In the end the best way to use the data I had was for good filtering. So I whipped up an easy weighted model and looked at a bunch of games, and went through a couple iterations to get to a dynamic flowchart for readers to click through and be recommended a game. I also made sure all the games it recommends were games I’ve heard of and are reputable, and also reasonable to buy in this day and age.</p></div>
+<p class="note">The rules and scoring: <a href="https://github.com/akkitty/akkitty.github.io/blob/main/_analysis/flowchart/README.md">flowchart README</a>.</p>
 </section>
 <section id="versions" aria-labelledby="versions-h">
 <h2 class="plate" id="versions-h">Earlier versions</h2>
 <ul class="links">
 <li><a href="../board-games/">The first build</a><span>A longer SvelteKit version of the story: the shelf opening, the full bubble map of 200 games, the stone gateway. Still a work in progress.</span></li>
-<li><a href="../catan-again/">I don’t want to play Catan again</a><span>The finished story.</span></li>
-<li><a href="https://github.com/akkitty/akkitty.github.io/blob/main/_src/catan-again/STYLE-NOTES.md">Style notes</a><span>The two thesis sites the final look borrows from, and what it takes from each.</span></li>
+<li><a href="../catan-again/">I don’t want to play Catan again</a><span>The final story.</span></li>
 </ul>
 </section>
 <section id="how" aria-labelledby="how-h">
 <h2 class="plate" id="how-h">How it was made</h2>
 <div class="prose">
 <p><strong>Tools.</strong> Python (pandas, Parquet, matplotlib) for the data and charts; React, Vite, GSAP, Lenis, three.js and Vanta for the story; this page is plain HTML and CSS.</p>
-<p><strong>AI use.</strong> The data processing, the charts and the site’s code were written with Claude Code (Anthropic), directed and checked by Akash at each step. The question, the sketches, the story’s words and the editorial choices are Akash’s.</p>
+<p><strong>AI use.</strong> Code for data processing was written by AI (Claude Code), as well as the code for the final website. All steps were directed and checked by me extensively. All story, written text on the final site, sketches, questions, and editorial choices are all mine.</p>
 <p>Everything here is in the public repository: <a href="https://github.com/akkitty/akkitty.github.io">akkitty/akkitty.github.io</a>.</p>
 </div>
 </section>
 </main>
 <footer class="end"><p>Pudding Cup 2026 · <a href="../catan-again/">Read the story</a></p></footer>
-<dialog class="viewer" aria-label="Chart, full size">
+<dialog class="viewer" aria-label="Full size">
 <form method="dialog"><button class="close">Close</button></form>
 <img alt="">
 <p class="viewer-cap"></p>
