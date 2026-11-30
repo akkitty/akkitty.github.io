@@ -1,0 +1,1 @@
+import{X as e}from"./ZRIadWMI.js";var t=e({width:0,height:0});function n(){let e=document.documentElement;function n(n=!1){let r=window.innerWidth;(n||r!==t.width)&&(t.width=r,t.height=window.innerHeight,e.style.setProperty(`--viewport-height`,`${t.height}px`))}let r=()=>n();return n(!0),window.addEventListener(`resize`,r),()=>window.removeEventListener(`resize`,r)}export{n,t};
