@@ -51,6 +51,7 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 
 	const [vals, setVals] = useState({});
 	const [draft, setDraft] = useState({ theme: [], mechanic: [] });
+	const [openCard, setOpenCard] = useState(null); // the suggestion whose full card is open
 	const moved = useRef(false); // the reader just answered: move focus and scroll to the new node
 
 	const firstCat = given ?? normaliseCategory(vals.first);
@@ -89,6 +90,13 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 		const finals = top.slice(0, FINAL_OPTIONS);
 		return { finals, opp: opposite(games, c, steps, gw, top[0], finals) };
 	}, [current, pool, choicesFrom, vals, games, steps, gw]);
+	// the results as small tiles (image, name, radar); a tile opens the full card
+	const tiles = result
+		? [
+				...result.finals.map((best, i) => ({ id: String(best.game.bgg_id), best, label: `${i + 1} of ${result.finals.length}` })),
+				...(result.opp ? [{ id: `opp-${result.opp.game.bgg_id}`, best: result.opp, label: 'Something different', opp: true }] : [])
+			]
+		: [];
 
 	// ---- answers (same rules as the draft)
 	const dropFrom = (key) => {
@@ -172,8 +180,11 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 				const qEl = n.querySelector('[data-q]');
 				if (!qEl || n.matches('[data-start]')) continue;
 				const a = box(qEl);
+				let row = null; // the result tiles wrap on narrow screens: branch only to the first row
 				for (const opt of n.querySelectorAll('[data-opt]')) {
 					const b = box(opt);
+					row ??= b.top;
+					if (b.top - row > 4) continue;
 					const mid = a.bottom + (b.top - a.bottom) / 2;
 					paths.push({
 						key: `b|${n.dataset.nodeId}|${opt.dataset.optId}`,
@@ -358,60 +369,31 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 						Your games
 					</h3>
 					<ol className="fc-finals">
-						{result.finals.map((best, rank) => (
-							<li key={best.game.bgg_id} className="fc-card" data-opt data-opt-id={best.game.bgg_id} data-card data-picked="false">
-								<p className="fc-small">
-									{rank + 1} of {result.finals.length}
-								</p>
-								<GameHead g={best.game} />
-								<h5 className="fc-why-h">Why it matched</h5>
-								<ul className="fc-why">
-									<li>
-										Themes:{' '}
-										{best.matched.theme.length
-											? best.matched.theme.join(', ')
-											: best.matched.near.length
-												? best.matched.near.map((t) => `not tagged ${t}, but close: ${nearVia(best.game, t, gw)}`).join('; ')
-												: 'none of yours'}
-									</li>
-									<li>Mechanics: {best.matched.mechanic.length ? best.matched.mechanic.join(', ') : 'none of yours'}</li>
-									<li>
-										Players:{' '}
-										{best.parts.players >= 7 ? 'fits' : best.parts.players > 0 ? 'fits, not a favourite count' : 'does not fit'}
-									</li>
-									<li>
-										Weight:{' '}
-										{best.parts.complexity >= POINTS.complexity + (firstCat === 'complexity' ? POINTS.first : 0)
-											? 'in your range'
-											: best.parts.complexity > 0
-												? 'close to your range'
-												: 'outside your range'}
-									</li>
-									<li>
-										Time:{' '}
-										{best.parts.time >= POINTS.time + (firstCat === 'time' ? POINTS.first : 0)
-											? 'in your range'
-											: best.parts.time > 0
-												? 'close to your range'
-												: 'outside your range'}
-									</li>
-								</ul>
-								<RadarChart game={best.game} reference={gwGame} />
+						{tiles.map((t) => (
+							<li key={t.id} className={`fc-tile${t.opp ? ' is-opposite' : ''}`} data-opt data-opt-id={t.id} data-card data-picked="false">
+								<button type="button" className="fc-tile-btn" onClick={() => setOpenCard(t)} aria-haspopup="dialog">
+									<span className="fc-small">{t.label}</span>
+									<BoxImg g={t.best.game} />
+									<span className="fc-tile-name">{t.best.game.name}</span>
+									<RadarChart game={t.best.game} reference={gwGame} size={150} legend={false} />
+									<span className="fc-tile-more">More details</span>
+								</button>
 							</li>
 						))}
-						{result.opp && (
-							<li className="fc-card is-opposite" data-opt data-opt-id={`opp-${result.opp.game.bgg_id}`} data-card data-picked="false">
-								<p className="fc-small">Something different</p>
-								<GameHead g={result.opp.game} />
-								<p className="fc-small fc-aimed">
-									Aimed at: weight {result.opp.target.complexity.lo.toFixed(1)}–{result.opp.target.complexity.hi.toFixed(1)},{' '}
-									{result.opp.target.time.label.toLowerCase()}; a different theme ({result.opp.game.story_themes.join(', ')})
-									{result.opp.matched.mechanic.length ? `; shares ${result.opp.matched.mechanic.join(', ')}` : ''}.
-								</p>
-								<RadarChart game={result.opp.game} reference={gwGame} />
-							</li>
-						)}
 					</ol>
+					{gwGame && (
+						<p className="fc-legend fc-finals-key">
+							<span>
+								<i className="fc-key" aria-hidden="true" />
+								Suggested game
+							</span>
+							<span>
+								<i className="fc-key is-ref" aria-hidden="true" />
+								{gwGame.name}
+							</span>
+						</p>
+					)}
+					<GameCard tile={openCard} gw={gw} gwGame={gwGame} firstCat={firstCat} onClose={() => setOpenCard(null)} />
 					<div className="fc-end">
 						<button type="button" className="fc-next" onClick={restart}>
 							Go again?
@@ -429,29 +411,133 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 	);
 }
 
-/** Box image (links to BGG), name, a facts line and the BGG link. */
-function GameHead({ g }) {
+/** The box image, or a coloured placeholder with the name when there is none. */
+function BoxImg({ g }) {
 	const [broken, setBroken] = useState(false);
 	return (
-		<div className="fc-game">
-			<a className="fc-box" href={bgg(g)} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-				{g.box && !broken ? (
-					<img src={asset(g.box)} width={g.box_w} height={g.box_h} alt="" loading="lazy" onError={() => setBroken(true)} />
-				) : (
-					<span className="fc-ph" style={{ background: themeVar(g.story_themes?.[0]) }}>
-						<span>{g.name}</span>
-					</span>
-				)}
-			</a>
-			<div className="fc-game-text">
-				<h4 className="fc-game-name">{g.name}</h4>
-				<p className="fc-facts">
-					{fmtPlayers(g)} players · {fmtTime(g)} · weight {g.weight.toFixed(1)}
-				</p>
-				<a className="fc-bgg" href={bgg(g)} target="_blank" rel="noopener noreferrer">
-					{g.name} on BoardGameGeek<span className="sr-only"> (opens in a new tab)</span>
-				</a>
-			</div>
-		</div>
+		<span className="fc-box" aria-hidden="true">
+			{g.box && !broken ? (
+				<img src={asset(g.box)} width={g.box_w} height={g.box_h} alt="" loading="lazy" onError={() => setBroken(true)} />
+			) : (
+				<span className="fc-ph" style={{ background: themeVar(g.story_themes?.[0]) }}>
+					<span>{g.name}</span>
+				</span>
+			)}
+		</span>
+	);
+}
+
+const fmtN = (n) => (n == null ? '–' : Number(n).toLocaleString('en-GB'));
+
+/** The full card for one suggestion, opened from its tile: BGG facts, why it matched, the radar. */
+function GameCard({ tile, gw, gwGame, firstCat, onClose }) {
+	const dlg = useRef(null);
+	useEffect(() => {
+		const d = dlg.current;
+		if (!d) return;
+		if (tile && !d.open) d.showModal();
+		if (!tile && d.open) d.close();
+	}, [tile]);
+	const g = tile?.best.game;
+	const best = tile?.best;
+	return (
+		<dialog
+			ref={dlg}
+			className="fc-dialog"
+			data-native-scroll
+			aria-labelledby="fc-dialog-name"
+			onClose={onClose}
+			onClick={(e) => e.target === e.currentTarget && onClose()}
+		>
+			{g && (
+				<div className={`fc-card${tile.opp ? ' is-opposite' : ''}`}>
+					<button type="button" className="fc-close" onClick={onClose} aria-label="Close">
+						×
+					</button>
+					<p className="fc-small">{tile.label}</p>
+					<div className="fc-game">
+						<BoxImg g={g} />
+						<div>
+							<h4 className="fc-game-name" id="fc-dialog-name" translate="no">
+								{g.name}
+							</h4>
+							<p className="fc-facts">
+								{g.year ? `${g.year} · ` : ''}
+								{fmtPlayers(g)} players{g.best_players ? ` (best ${g.best_players})` : ''} · {fmtTime(g)} · weight {g.weight.toFixed(2)} / 5
+							</p>
+						</div>
+					</div>
+					<dl className="fc-bggdata">
+						<div>
+							<dt>BGG rank</dt>
+							<dd>#{fmtN(g.bgg_rank)}</dd>
+						</div>
+						<div>
+							<dt>Average rating</dt>
+							<dd>{g.bayes ? g.bayes.toFixed(2) : '–'}</dd>
+						</div>
+						<div>
+							<dt>Ratings</dt>
+							<dd>{fmtN(g.num_user_ratings)}</dd>
+						</div>
+					</dl>
+					{g.mechanics?.length > 0 && (
+						<p className="fc-small fc-taglist">
+							<strong>Mechanics:</strong> {g.mechanics.join(', ')}
+						</p>
+					)}
+					{g.themes?.length > 0 && (
+						<p className="fc-small fc-taglist">
+							<strong>Themes:</strong> {g.themes.join(', ')}
+						</p>
+					)}
+					{tile.opp ? (
+						<p className="fc-small fc-aimed">
+							Aimed at: weight {best.target.complexity.lo.toFixed(1)}–{best.target.complexity.hi.toFixed(1)},{' '}
+							{best.target.time.label.toLowerCase()}; a different theme ({g.story_themes.join(', ')})
+							{best.matched.mechanic.length ? `; shares ${best.matched.mechanic.join(', ')}` : ''}.
+						</p>
+					) : (
+						<>
+							<h5 className="fc-why-h">Why it matched</h5>
+							<ul className="fc-why">
+								<li>
+									Themes:{' '}
+									{best.matched.theme.length
+										? best.matched.theme.join(', ')
+										: best.matched.near.length
+											? best.matched.near.map((t) => `not tagged ${t}, but close: ${nearVia(g, t, gw)}`).join('; ')
+											: 'none of yours'}
+								</li>
+								<li>Mechanics: {best.matched.mechanic.length ? best.matched.mechanic.join(', ') : 'none of yours'}</li>
+								<li>
+									Players: {best.parts.players >= 7 ? 'fits' : best.parts.players > 0 ? 'fits, not a favourite count' : 'does not fit'}
+								</li>
+								<li>
+									Weight:{' '}
+									{best.parts.complexity >= POINTS.complexity + (firstCat === 'complexity' ? POINTS.first : 0)
+										? 'in your range'
+										: best.parts.complexity > 0
+											? 'close to your range'
+											: 'outside your range'}
+								</li>
+								<li>
+									Time:{' '}
+									{best.parts.time >= POINTS.time + (firstCat === 'time' ? POINTS.first : 0)
+										? 'in your range'
+										: best.parts.time > 0
+											? 'close to your range'
+											: 'outside your range'}
+								</li>
+							</ul>
+						</>
+					)}
+					<RadarChart game={g} reference={gwGame} />
+					<a className="fc-bgg" href={bgg(g)} target="_blank" rel="noopener noreferrer">
+						{g.name} on BoardGameGeek<span className="sr-only"> (opens in a new tab)</span>
+					</a>
+				</div>
+			)}
+		</dialog>
 	);
 }

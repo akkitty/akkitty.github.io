@@ -157,6 +157,10 @@
 	border: 0;
 	border-radius: 50%;
 	background: var(--fill);
+	/* an ink outline with a paper ring, so light and green bubbles stand out from the grass */
+	box-shadow:
+		0 0 0 2.5px var(--ink),
+		0 0 0 4.5px var(--card);
 	cursor: pointer;
 	touch-action: manipulation;
 	-webkit-tap-highlight-color: transparent;

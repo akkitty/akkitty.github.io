@@ -6,8 +6,8 @@
 // <RadarChart game={gatewayRow} />                    the gateway on its own
 import { radarGrid, radarShape, radarSummary } from '../../reuse/flowchart/radar.js';
 
-export default function RadarChart({ game, reference = null, size = 200 }) {
-	const opts = { size, pad: 44 };
+export default function RadarChart({ game, reference = null, size = 200, legend = true }) {
+	const opts = { size, pad: size < 170 ? 36 : 44 };
 	const grid = radarGrid(opts);
 	const shape = radarShape(game, opts);
 	const ref = reference && reference.bgg_id !== game.bgg_id ? radarShape(reference, opts) : null;
@@ -37,7 +37,7 @@ export default function RadarChart({ game, reference = null, size = 200 }) {
 					</g>
 				))}
 			</svg>
-			{ref && (
+			{ref && legend && (
 				<figcaption className="fc-legend">
 					<span>
 						<i className="fc-key" aria-hidden="true" />
