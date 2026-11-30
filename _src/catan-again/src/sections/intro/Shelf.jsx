@@ -35,7 +35,7 @@ function Shelf({ boxes, W, H, mode }) {
 						}}
 					>
 						{b.kind === 'drawn' ? (
-							<span className="is-drawn" style={{ fontSize: Math.max(7, Math.min(13, b.h * 0.12, b.w * 0.15)) }}>
+							<span className="is-drawn" style={{ fontSize: 13 }}>
 								{b.name}
 							</span>
 						) : (

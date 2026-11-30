@@ -50,7 +50,7 @@
 	}
 }
 .step-box {
-	max-width: var(--measure);
+	width: 100%; /* phone/tablet: gutter to gutter, so both margins match */
 	background: var(--box);
 	color: var(--box-ink);
 	padding: 1.1rem 1.25rem;
@@ -95,6 +95,8 @@
 		padding: 30svh 0 30svh;
 	}
 	.step-box {
+		width: auto;
+		max-width: var(--measure);
 		padding: 1.4rem 1.6rem;
 	}
 }

@@ -97,7 +97,7 @@ function IntroGraphic({ step, data }) {
 	}
 
 	return (
-		<div className={`ig ig-step-${step}${entered ? ' ig-entered' : ''}${phone ? ' ig-phone' : ''}`}>
+		<div className={`ig ig-step-${step}${entered || reduced ? ' ig-entered' : ''}${phone ? ' ig-phone' : ''}`}>
 			<div className="ig-body" ref={bodyRef}>
 				<header className="ig-head" ref={headRef}>
 					<Title onEntered={onEntered} />

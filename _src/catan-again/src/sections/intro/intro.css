@@ -640,3 +640,11 @@
 		opacity: 0;
 	}
 }
+
+/* Desktop: the first text box sits beside the title instead of leaving the right column empty on the
+   first screen (taste inspector: "hero-void"). */
+@media (min-width: 860px) {
+	#intro .chapter-text {
+		padding-top: 4svh;
+	}
+}

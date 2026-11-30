@@ -57,7 +57,7 @@
 /* The sketch's 1 / 2 / 3 boxes under a red "Reddit findings" box. 1 starts there; 2 and 3 slide up. */
 .reddit-findings {
 	position: absolute;
-	left: 0;
+	left: var(--gutter);
 	margin: 0;
 	padding: 0;
 	list-style: none;
@@ -68,7 +68,7 @@
 	width: 124px;
 }
 .reddit-findings.is-phone {
-	left: 16px;
+	left: var(--gutter);
 	flex-direction: row;
 	align-items: stretch;
 	width: auto;
