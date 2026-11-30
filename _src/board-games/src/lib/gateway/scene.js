@@ -3,8 +3,12 @@
 // bundle. The arch (archway.js) and the landscape (environment.js) are separate modules (see BRIEF.md);
 // until they exist, simple stand-ins below are used so this file works on its own.
 //
-// createGatewayScene(canvas, { reduced, quality }) ->
-//   Promise<{ setProgress(p), setActive(bool), setReduced(bool), setGems(colors), resize(), destroy() }>
+// createGatewayScene(canvas, { reduced, quality, games }) ->
+//   Promise<{ setProgress(p), setActive(bool), setReduced(bool), setGems(colors), setArrive(bool), resize(),
+//             destroy() }>
+// games (optional): the nine gateway games as floating bubbles (floaters.js), Catan first. setArrive(true)
+// lets them fall in from above; near the end of the turn Catan settles in the archway and the other eight
+// swirl into the sockets as gems (reversed on scroll back).
 // Throws if WebGL is unavailable; the caller then shows the CSS fallback.
 
 import {
@@ -29,6 +33,7 @@ import {
 	WebGLRenderer
 } from 'three';
 import { gsap } from 'gsap';
+import { createFloaters } from './floaters.js';
 
 // The real modules, if they exist yet (an empty object otherwise, so a missing file is not an error).
 const modules = import.meta.glob(['./archway.js', './environment.js']);
@@ -50,6 +55,14 @@ export function pickQuality() {
 /** Wide screens put the arch on the left; tall ones put it at the top. Same rule as Gateway.svelte's CSS. */
 export const isWide = (w, h) => w >= h;
 
+/**
+ * Fetch the arch and landscape modules ahead of time (Archway.svelte calls this when the browser is idle),
+ * so createGatewayScene only has to build. Safe to call more than once.
+ */
+export function preload() {
+	return Promise.all([load('./archway.js', 'createArchway'), load('./environment.js', 'createEnvironment')]);
+}
+
 async function load(path, name) {
 	const loader = modules[path];
 	if (!loader) return null;
@@ -66,11 +79,8 @@ async function load(path, name) {
  * @param {HTMLCanvasElement} canvas
  * @param {{ reduced?: boolean, quality?: 'high' | 'low' }} options
  */
-export async function createGatewayScene(canvas, { reduced = false, quality = pickQuality() } = {}) {
-	const [createArchway, createEnvironment] = await Promise.all([
-		load('./archway.js', 'createArchway'),
-		load('./environment.js', 'createEnvironment')
-	]);
+export async function createGatewayScene(canvas, { reduced = false, quality = pickQuality(), games = [] } = {}) {
+	const [createArchway, createEnvironment] = await preload();
 
 	// Throws without WebGL; the caller catches it.
 	const renderer = new WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -89,12 +99,22 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 
 	let env;
 	let arch;
+	let floaters = null;
 	try {
 		env = createEnvironment ? safe(() => createEnvironment(scene, { quality, renderer }), 'environment') : null;
 		env ??= standInEnvironment(scene, quality);
 		arch = createArchway ? safe(() => createArchway({ quality }), 'archway') : null;
 		arch ??= standInArchway();
 		scene.add(arch.group);
+		if (games.length) {
+			arch.group.updateMatrixWorld(true);
+			const sockets = arch.sockets.map((s) => arch.group.localToWorld(s.clone()));
+			floaters = safe(
+				() => createFloaters({ games, quality, sockets, onChange: () => !frame && still() }),
+				'floaters'
+			);
+			if (floaters) scene.add(floaters.group);
+		}
 	} catch (e) {
 		renderer.dispose();
 		throw e;
@@ -129,15 +149,21 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 	function placeCamera() {
 		const wide = isWide(width, height);
 		// Start: centred, facing, ~60% of the height (narrower on phones so the sides fit).
-		const d0 = fit(0.6, 0.78, ARCH.width);
+		// With the floating games, tall screens also fit the ring's width (about 5.8 m, floaters.js), so the
+		// bubbles at the sides of the ring aren't cut off by the screen edge.
+		const d0 = floaters && !wide ? fit(0.6, 0.96, 5.8) : fit(0.6, 0.78, ARCH.width);
 		// End: 3/4 view, smaller. Desktop: in the left third. Phone: in the top third.
-		const angle = (35 * Math.PI) / 180;
-		const turned = ARCH.width * Math.cos(angle) + ARCH.depth * Math.sin(angle);
+		// Desktop orbits to the left (negative angle) so the arch's front face turns towards screen-right,
+		// towards the charts (user, 2026-11-29: "arch on desktop should face right not left"). From there the
+		// camera is on the sun's side, so the visible side face is sunlit. Phones keep the original turn.
+		const angle = ((wide ? -35 : 35) * Math.PI) / 180;
+		const turned = ARCH.width * Math.cos(angle) + ARCH.depth * Math.abs(Math.sin(angle));
 		// Tall screens end with a wider lens (from closer, so the arch keeps its size): the distant hills then
 		// take fewer pixels, which leaves the top ~quarter of the screen as sky above the top-third arch.
 		const fov1 = wide ? FOV : TALL_END_FOV;
-		const d1 = wide ? Math.max(16, fit(0.4, 0.27, turned)) : fit(0.26, 0.62, turned, fov1);
-		const end = wide ? { x: 0.2, y: 0.5 } : { x: 0.5, y: 0.22 };
+		// Wide end: small and on the left (user, 2026-11-29: "smaller and on the left on desktop").
+		const d1 = wide ? Math.max(16, fit(0.28, 0.19, turned)) : fit(0.26, 0.62, turned, fov1);
+		const end = wide ? { x: 0.15, y: 0.5 } : { x: 0.5, y: 0.22 };
 
 		const a = angle * mix.turn;
 		const d = d0 + (d1 - d0) * mix.pull;
@@ -158,20 +184,54 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 		camera.updateProjectionMatrix();
 	}
 
-	function draw() {
+	// ---- the floating games: arrival is time-based (they fall in once the section is on screen), the
+	// gem swirl is scrubbed by the scroll near the end of the turn (so it reverses on scroll back).
+	const ARRIVE_S = 2.2; // seconds for the whole staggered fall
+	let arriveTarget = 0;
+	let arrive = 0;
+	let lastT = 0;
+	let gemsOuter = Array(8).fill(null); // Archway's `gems` prop
+	let gemsShown = '';
+
+	function updateFloaters(t, dt) {
+		if (!floaters) return;
+		if (reduced) arrive = 1;
+		else if (arrive !== arriveTarget) {
+			const step = dt / ARRIVE_S;
+			arrive = arriveTarget > arrive ? Math.min(arriveTarget, arrive + step) : Math.max(arriveTarget, arrive - step * 1.6);
+		}
+		// Catan to the archway and the others to the sockets between progress 0.7 and 0.94 (the turn ends at 0.85;
+		// the charts appear after 0.95).
+		const g = reduced ? 1 : Math.min(1, Math.max(0, (progress - 0.7) / 0.24));
+		camera.updateMatrixWorld();
+		const fromFloaters = floaters.update(t, { arrive, gem: g, wide: isWide(width, height), camera });
+		const merged = gemsOuter.map((c, i) => fromFloaters[i] ?? c ?? null);
+		const key = merged.join('|');
+		if (key !== gemsShown) {
+			gemsShown = key;
+			arch.setGems?.(merged);
+		}
+	}
+
+	function draw(t = lastT, dt = 0) {
 		if (!width || !height) return;
+		lastT = t;
 		timeline.progress(progress);
 		placeCamera();
+		updateFloaters(t, dt);
 		renderer.render(scene, camera);
 	}
 
+	let prevNow = 0;
 	function tick(now) {
 		frame = 0;
 		if (!active || reduced) return;
 		const t = (now - start) / 1000;
+		const dt = prevNow ? Math.min(0.1, (now - prevNow) / 1000) : 0;
+		prevNow = now;
 		env.update?.(t, false);
 		arch.update?.(t);
-		draw();
+		draw(t, dt);
 		frame = requestAnimationFrame(tick);
 	}
 
@@ -183,12 +243,13 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 	function stop() {
 		if (frame) cancelAnimationFrame(frame);
 		frame = 0;
+		prevNow = 0;
 	}
 
 	/** Draw one still frame (reduced motion, or a change while the loop isn't running). */
 	function still() {
 		env.update?.(0, true);
-		draw();
+		draw(reduced ? 0 : lastT);
 	}
 
 	function resize() {
@@ -202,15 +263,18 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 		if (!frame) still();
 	}
 
-	// Compile every material now (three otherwise compiles each one the first time it comes into view, which
-	// stalls the scroll as the camera turns).
+	// Compile every material before the canvas is shown (three otherwise compiles each one the first time it
+	// comes into view, which stalls the scroll as the camera turns). compileAsync waits for the driver's
+	// parallel shader compile where available, so the first visible frame doesn't hitch.
 	try {
-		renderer.compile(scene, camera);
+		placeCamera();
+		await renderer.compileAsync(scene, camera);
 	} catch (e) {
 		destroyAll();
 		throw e;
 	}
 	function destroyAll() {
+		floaters?.dispose();
 		arch.dispose?.();
 		env.dispose?.();
 		renderer.dispose();
@@ -239,13 +303,28 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 			} else if (active) loop();
 		},
 		setGems(colors) {
+			gemsOuter = Array.from({ length: 8 }, (_, i) => colors?.[i] ?? null);
+			gemsShown = '';
+			if (floaters) {
+				if (!frame) still();
+				return;
+			}
 			arch.setGems?.(colors);
 			if (!frame) still();
+		},
+		setArrive(on) {
+			arriveTarget = on ? 1 : 0;
+			if (active && !reduced) loop();
+			else if (!frame) {
+				arrive = arriveTarget;
+				still();
+			}
 		},
 		resize,
 		destroy() {
 			stop();
 			timeline.kill();
+			floaters?.dispose();
 			arch.dispose?.();
 			env.dispose?.();
 			scene.remove(arch.group);

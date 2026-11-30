@@ -12,14 +12,17 @@
 	import Conclusion from '#lib/components/Conclusion.svelte';
 	import Replay from '#lib/components/Replay.svelte';
 	import Methods from '#lib/components/Methods.svelte';
+	import NextButton from '#lib/components/NextButton.svelte';
 
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { handoffs } from '#lib/handoff.js';
+	import { attachPager } from '#lib/pager.svelte.js';
 
 	// Hand-offs 1 → 2 → 3 (see #lib/handoff.js).
 	let openingSlot = $state();
 	let openingLine = $state(null); // the opening's last line, only while it is on screen
+	let openingArt = []; // the opening's picture and controls, dissolved under the title
 	let titleH1 = $state();
 	let titleCatan = $state();
 	let heading = $state();
@@ -30,6 +33,7 @@
 	onMount(() => {
 		h = handoffs(() => ({
 			openingLine,
+			openingArt,
 			openingTop: openingSlot,
 			title: titleH1,
 			titleCatan,
@@ -38,16 +42,23 @@
 			headingRest: headingRest.filter(Boolean),
 			reduced: prefersReducedMotion.current
 		}));
-		return () => h.destroy();
+		// Wheel, swipe and paging keys move from stop to stop (#lib/pager.svelte.js).
+		const detach = attachPager();
+		return () => {
+			detach();
+			h.destroy();
+		};
 	});
 	$effect(() => {
 		prefersReducedMotion.current;
 		h?.update();
 	});
 
-	function finished({ element }) {
+	function finished({ element, art }) {
 		openingLine = element;
-		h?.update();
+		openingArt = art ?? [];
+		// measure after the title has switched to its joined layout
+		tick().then(() => h?.update());
 	}
 	function stepped() {
 		// Back or Replay: the last line is gone, so the title goes back to normal.
@@ -55,7 +66,7 @@
 		openingLine.style.opacity = '';
 		openingLine.style.transform = '';
 		openingLine = null;
-		h?.update();
+		tick().then(() => h?.update());
 	}
 </script>
 
@@ -65,22 +76,26 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<main>
+<!-- Skip links (Claude's wording): hidden until focused. The second jumps past the opening's shelf. -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#title">Skip the opening</a>
+
+<main id="main">
 	<!-- 1 Opening -->
 	<div class="slot" id="opening" bind:this={openingSlot}>
 		<Opening onfinish={finished} onstep={stepped} />
 	</div>
 
 	<!-- 2 Title -->
-	<Title bind:h1El={titleH1} bind:catanEl={titleCatan} />
+	<Title bind:h1El={titleH1} bind:catanEl={titleCatan} joined={!!openingLine && !prefersReducedMotion.current} />
 
 	<!-- 3 Landscape (bubble map). The page draws the heading so "catan" can fall into it. -->
 	<div class="slot" id="landscape">
 		<div class="heading-wrap">
 			<h2 id="landscape-heading" bind:this={heading}
-				><span bind:this={headingRest[0]}>If not</span>{' '}<span class="word" bind:this={headingCatan}>catan</span><span
-					bind:this={headingRest[1]}>, then what?</span
-				></h2
+				><span bind:this={headingRest[0]}>If not</span>{' '}<span class="nowrap"
+					><span class="word" bind:this={headingCatan}>catan</span><span bind:this={headingRest[1]}>,</span></span
+				>{' '}<span bind:this={headingRest[2]}>then what?</span></h2
 			>
 		</div>
 		<Landscape showHeading={false} />
@@ -111,10 +126,19 @@
 	<Methods />
 </main>
 
+<!-- Click to continue: scrolls to the next stop in the story (#lib/stops.js). Hidden while the
+     unfinished opening is on screen (it has its own Next). -->
+<NextButton hold={!openingLine} />
+
 <style>
 	/* Full-screen-tall slot for sections built on other branches. */
 	.slot {
 		min-height: var(--viewport-height);
+	}
+	/* The map ends where its key ends, then the normal section gap (no dead band on a phone). */
+	#landscape {
+		min-height: 0;
+		padding-bottom: calc(var(--section-gap) / 2);
 	}
 
 	/* Same look as Landscape's own heading. */
@@ -123,15 +147,22 @@
 		margin: 0 auto;
 		padding: 0 1rem;
 	}
+	/* Set in the title's type, so "catan" keeps its letterforms as it falls into this line. */
 	h2 {
+		font-family: var(--font-display);
 		font-size: clamp(1.6rem, 6.5vw, 2.75rem);
 		line-height: 1.1;
+		letter-spacing: -0.01em;
 		margin: 0 0 0.75rem;
 		text-align: center;
-		color: #1a1a1a;
+		color: var(--ink);
 	}
 	h2 span {
 		display: inline-block; /* so each part can be moved and faded */
+	}
+	/* keep the comma with "catan" when the line wraps on a phone */
+	h2 .nowrap {
+		white-space: nowrap;
 	}
 	/* "catan" keeps the title's red as it falls (Claude's choice; the user may change it). */
 	.word {

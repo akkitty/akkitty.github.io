@@ -38,28 +38,71 @@ export const RING = ['art', 'economic', 'history', 'war', 'scifi', 'horror', 'fa
 const PULL_MAIN = 0.06;
 const PULL_SUB = 0.03;
 
-/** Where each theme's invisible anchor sits, for a width x height box. */
+/**
+ * Small fixed nudges (fractions of width, height) so the 8 clusters don't sit on a perfect ellipse.
+ * Claude's choice, for a looser, hand-placed look.
+ */
+const NUDGE = {
+	art: [0.02, 0.03],
+	economic: [0.03, -0.04],
+	history: [-0.01, 0.05],
+	war: [0.04, 0.02],
+	scifi: [-0.02, -0.03],
+	horror: [-0.04, 0.03],
+	fantasy: [0.01, -0.05],
+	nature: [-0.03, 0.02]
+};
+
+/** Where each theme's invisible anchor sits, for a width x height stage. */
 export function anchorPoints(width, height) {
 	const cx = width / 2;
 	const cy = height / 2;
-	const rx = width * (width < 560 ? 0.3 : 0.33);
-	const ry = height * 0.33;
+	const narrow = width < 560;
+	// Wide screens spread the ring across the width; phones stack it in a tall oval.
+	const rx = width * (narrow ? 0.3 : 0.4);
+	const ry = height * (narrow ? 0.35 : 0.33);
 	/** @type {Record<string, {x:number,y:number}>} */
 	const pts = { party: { x: cx, y: cy } };
 	RING.forEach((t, i) => {
 		const a = -Math.PI / 2 + (i / RING.length) * Math.PI * 2;
-		pts[t] = { x: cx + rx * Math.cos(a), y: cy + ry * Math.sin(a) };
+		const [nx, ny] = NUDGE[t] ?? [0, 0];
+		pts[t] = {
+			x: cx + rx * Math.cos(a) + nx * width * (narrow ? 0.5 : 1),
+			y: cy + ry * Math.sin(a) + ny * height * (narrow ? 0.5 : 1)
+		};
 	});
 	return pts;
 }
 
-/** Radius scale: area proportional to number of user ratings, sized so the bubbles fill ~half the ellipse. */
+/**
+ * Radius scale: area proportional to number of user ratings. The bubbles together cover FILL of the
+ * stage's central oval, so the map looks equally full at any screen size.
+ */
 export function radiusScale(games, width, height) {
+	const FILL = width < 560 ? 0.7 : 0.56;
 	const total = games.reduce((s, g) => s + g.num_user_ratings, 0);
-	const area = Math.PI * (width * 0.46) * (height * 0.46) * 0.55;
+	const area = Math.PI * (width * 0.47) * (height * 0.46) * FILL;
 	const k = Math.sqrt(area / (Math.PI * total));
 	const max = Math.max(...games.map((g) => g.num_user_ratings));
 	return scaleSqrt().domain([0, max]).range([0, k * Math.sqrt(max)]);
+}
+
+/** Soft walls: nudge bubbles back when they drift past the stage edge (they may still poke over). */
+function softBounds(width, height, pad) {
+	/** @type {any[]} */
+	let nodes = [];
+	function force(alpha) {
+		for (const n of nodes) {
+			const l = pad + n.r * 0.5;
+			if (n.x < l) n.vx += (l - n.x) * 0.08 * alpha;
+			else if (n.x > width - l) n.vx += (width - l - n.x) * 0.08 * alpha;
+			const t = pad + n.r;
+			if (n.y < t) n.vy += (t - n.y) * 0.12 * alpha;
+			else if (n.y > height - t) n.vy += (height - t - n.y) * 0.12 * alpha;
+		}
+	}
+	force.initialize = (/** @type {any[]} */ n) => (nodes = n);
+	return force;
 }
 
 /** Custom force: pull each node to its main and sub theme anchors, plus a slow "breathing" wobble. */
@@ -125,6 +168,7 @@ export function createLayout(games, width, height) {
 		.force('theme', pull)
 		.force('charge', forceManyBody().strength((d) => -d.r * 0.35).distanceMax(width * 0.25))
 		.force('collide', forceCollide((d) => d.r + 1.2).strength(0.9).iterations(2))
+		.force('bounds', softBounds(width, height, Math.min(width, height) * 0.04))
 		.velocityDecay(0.35)
 		.stop();
 	return { nodes, sim, anchors, pull, r };

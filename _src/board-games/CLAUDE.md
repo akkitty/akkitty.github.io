@@ -11,7 +11,11 @@ npm run build      # writes ../../board-games
 
 - Components: `src/lib/components/`, one per story section. Charts: `src/lib/charts/`.
   Small JSON data files: `static/data/`.
-- Add Scrollama, D3 or GSAP only when a section needs them. No scroll smoothing (Lenis).
+- Add Scrollama, D3 or GSAP only when a section needs them. No Lenis.
+- **Paged scrolling (the user's decision, 2026-11-30; replaces the old "no scroll hijacking" rule):** a wheel,
+  trackpad or swipe gesture, or ArrowUp/Down, PageUp/Down, Space, moves one stop (`src/lib/stops.js`) with
+  GSAP ScrollTo (`src/lib/pager.svelte.js`). New sections add stops with `data-stop`; a part that needs
+  native scrolling gets `data-native-scroll` (scrollable boxes and the zoomed map already do).
 - `appDir` is `app` because GitHub Pages skips folders starting with `_`. Keep it.
 - The page is `noindex` and says "work in progress". Remove both before submitting.
 - **Start with `NEXT.md`**: current state, next steps, the user's decisions and what Claude added.

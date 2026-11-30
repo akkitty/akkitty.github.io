@@ -7,13 +7,18 @@
 	back" (when the stats step is reached): to the left third on wide screens, the top third on tall ones.
 	That frees the chart area (right two-thirds / lower 60%), which appears on the stats step.
 
-	Still TODO: the two stats graphs; games flying in from the map; Catan enlarging; the other 8 turning
-	into gems on the arch (Archway takes `gems`, 8 × colour | null).
+	The two graphs (#lib/charts/GatewayCharts.svelte) show on the stats steps: graph 1 (most recommended) on
+	the first; on the second the same bar chart re-sorts to the BGG ranking (graph 2): the BGG top 10 rise
+	from below while the 6 most recommended sink to their real ranks.
+
+	The nine gateway games float around the arch (#lib/gateway/floaters.js); near the end of the turn Catan
+	settles in the archway and the other 8 become gems. Still TODO: the hand-off of Catan to section 5.
+	(Archway still takes `gems`, 8 × colour | null; the floating games fill the sockets over it.)
 -->
 <script>
 	import { onMount } from 'svelte';
 	import Scrolly from './Scrolly.svelte';
-	import Todo from './Todo.svelte';
+	import GatewayCharts from '#lib/charts/GatewayCharts.svelte';
 	import Archway from '#lib/gateway/Archway.svelte';
 
 	let section = $state();
@@ -22,9 +27,10 @@
 	let progress = $state(0);
 	let gems = $state(Array(8).fill(null));
 
-	const STATS = 2; // index of the stats step
+	const STATS = 2; // index of the first stats step (graph 1); STATS + 1 = graph 2
 	// Also gated on the scroll progress: after a fast jump back up, Scrolly can leave `active` on the last step.
-	let charts = $derived(active === STATS && progress > 0.95);
+	let charts = $derived((active === STATS || active === STATS + 1) && progress > 0.95);
+	let chartStage = $derived(active === STATS + 1 ? 1 : 0);
 
 	onMount(() => {
 		let killed = false;
@@ -69,22 +75,14 @@
 	});
 </script>
 
-<section class="gateway" id="gateway" bind:this={section}>
+<section class="gateway" id="gateway" bind:this={section} aria-labelledby="gateway-heading">
+	<h2 class="sr-only" id="gateway-heading">Gateway games</h2>
 	<div class="stage">
 		<Archway {progress} {gems} />
 
 		<!-- Where the arch makes room for the two graphs (Claude's layout). -->
 		<div class="chart-area" class:shown={charts} aria-hidden={!charts}>
-			<Todo title="Gateway stats: two graphs (user, 2026-11-29)" fill>
-				<p>
-					<strong>Graph 1:</strong> the most recommended games (Reddit <code>rec_comments</code>), with
-					the 9 gateway games highlighted.
-				</p>
-				<p>
-					<strong>Graph 2:</strong> the 9 gateway games spin down to their overall BGG rank (Azul 58 …
-					Sushi Go! 484).
-				</p>
-			</Todo>
+			<GatewayCharts stage={chartStage} />
 		</div>
 	</div>
 
@@ -103,15 +101,16 @@
 						<p>
 							gateway games are the games most recommended frequently for beginners. appealing theme,
 							approachable mechanics (not too complex for beginners). it is a game that works to make
-							people who don't enjoy board games realize that there's more to this hobby than just
-							monopoly (we don't speak of monopoly). Gateway games are frequently very popular, but not
+							people who don’t enjoy board games realize that there’s more to this hobby than just
+							monopoly (we don’t speak of monopoly). Gateway games are frequently very popular, but not
 							always the best in the genre.
 						</p>
 					</div>
 				</div>
 			</div>
-			<!-- Stats step: no card; the chart area shows while it is active. -->
+			<!-- Stats steps: no cards; the chart area shows while either is active. 1st: graph 1, 2nd: graph 2. -->
 			<div class="step stats" data-step bind:this={statsStep}></div>
+			<div class="step stats-2" data-step></div>
 		</Scrolly>
 	</div>
 </section>
@@ -122,6 +121,33 @@
 		width: 100%;
 		/* Clip the full-bleed stage sideways only (overflow: clip keeps position: sticky working). */
 		overflow-x: clip;
+	}
+
+	/* The page's paper is torn open onto the meadow: a ragged paper edge over the top and bottom of
+	   the scene instead of a straight cut from paper to sky and from grass to paper. */
+	.gateway::before,
+	.gateway::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		height: 22px;
+		z-index: 2;
+		pointer-events: none;
+		background-color: var(--paper);
+		background-image: var(--paper-grain);
+	}
+	.gateway::before {
+		top: -1px;
+		transform: scaleY(-1); /* the same edge, upside down: paper above, ragged bottom */
+	}
+	.gateway::after {
+		bottom: -1px;
+	}
+	.gateway::before,
+	.gateway::after {
+		-webkit-mask: var(--tear-edge) 0 0 / 300px 100% repeat-x;
+		mask: var(--tear-edge) 0 0 / 300px 100% repeat-x;
 	}
 
 	.stage {
@@ -148,11 +174,14 @@
 		padding-inline: var(--gutter);
 	}
 
-	/* Long enough for the graphs to stay on screen a while before the section scrolls away. */
+	/* Each graph stays on screen a while: graph 1 for one screen, graph 2 until the section scrolls away. */
 	.step.stats {
-		min-height: calc(var(--viewport-height) * 1.4);
+		min-height: calc(var(--viewport-height) * 1.1);
 		/* A gap first, so the definition card has left the screen before the chart area appears. */
 		margin-top: calc(var(--viewport-height) * 0.55);
+	}
+	.step.stats-2 {
+		min-height: calc(var(--viewport-height) * 1.4);
 	}
 
 	.step-card {
@@ -172,8 +201,8 @@
 	/* ---- chart area: phone (tall) = lower 60% of the screen */
 	.chart-area {
 		position: absolute;
-		left: var(--gutter);
-		right: var(--gutter);
+		left: max(var(--gutter), env(safe-area-inset-left, 0px));
+		right: max(var(--gutter), env(safe-area-inset-right, 0px));
 		top: 40%;
 		bottom: var(--gutter);
 		display: flex;
@@ -193,24 +222,22 @@
 			opacity 400ms ease,
 			transform 400ms ease;
 	}
-	.chart-area :global(.todo) {
-		overflow: auto;
-	}
 
 	/* ---- wide screens (same rule as scene.js isWide): arch on the left, cards and charts on the right */
 	@media (min-aspect-ratio: 1/1) {
 		.step {
 			justify-content: flex-end;
-			padding-inline: var(--gutter) max(var(--gutter), 5vw);
+			padding-inline: var(--gutter) max(var(--gutter), 5vw, env(safe-area-inset-right, 0px));
 		}
 		.step-card {
 			max-width: min(28rem, 40vw);
 		}
+		/* The arch ends in the left ~24% (scene.js); the panel starts just clear of it. */
 		.chart-area {
-			left: 36%;
-			right: max(var(--gutter), 4vw);
-			top: 12%;
-			bottom: 12%;
+			left: 27%;
+			right: max(var(--gutter), 4vw, env(safe-area-inset-right, 0px));
+			top: 9%;
+			bottom: 9%;
 		}
 	}
 

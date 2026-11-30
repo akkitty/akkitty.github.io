@@ -20,6 +20,9 @@ import {
 const FACES = ['right', 'left', 'top', 'bottom', 'front', 'back']; // BoxGeometry's material order: +x -x +y -y +z -z
 const SPIN = 0.32; // auto-rotation, radians per second
 const REST = { y: -0.62, x: 0.16 }; // the still 3/4 view (front and right side) for reduced motion
+// It spins only while on screen, and after SPIN_FOR seconds there it eases into the 3/4 view and rests
+// (WCAG 2.2.2: no endless motion next to reading). Coming back on screen starts it again.
+const SPIN_FOR = 14;
 const FOV = 30;
 
 /**
@@ -88,6 +91,10 @@ export async function createBox(canvas, { url, size, reduced }) {
 	let t = 0;
 	let angle = still ? REST.y : 0.35;
 	let velocity = 0; // extra spin from a drag, decays back to the auto speed
+	let spinT = 0; // seconds spun during this visit
+	let settle = null; // { from, to, t0, d } while easing into the rest view
+	let settled = false;
+	let wob = 1; // bob and wobble amount, 0 once settled
 
 	function pose() {
 		box.rotation.y = angle;
@@ -95,9 +102,9 @@ export async function createBox(canvas, { url, size, reduced }) {
 			box.rotation.x = REST.x;
 			box.position.y = 0;
 		} else {
-			box.rotation.x = 0.14 + Math.sin(t * 0.6) * 0.05;
-			box.rotation.z = Math.sin(t * 0.45) * 0.025;
-			box.position.y = Math.sin(t * 1.1) * 0.035;
+			box.rotation.x = REST.x + (0.14 + Math.sin(t * 0.6) * 0.05 - REST.x) * wob;
+			box.rotation.z = Math.sin(t * 0.45) * 0.025 * wob;
+			box.position.y = Math.sin(t * 1.1) * 0.035 * wob;
 		}
 	}
 	function draw() {
@@ -111,14 +118,32 @@ export async function createBox(canvas, { url, size, reduced }) {
 		last = now;
 		t += dt;
 		if (!dragging) {
-			angle += (SPIN + velocity) * dt;
-			velocity *= Math.pow(0.04, dt); // drag spin fades within a second or two
+			spinT += dt;
+			if (!settle && spinT > SPIN_FOR && Math.abs(velocity) < 0.05) {
+				// start easing once the rest view is less than a second of spin ahead, so the speed matches
+				const rem = (((REST.y - angle) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+				if (rem <= SPIN) settle = { from: angle, to: angle + rem, t0: t, d: Math.max(0.4, (3 * rem) / SPIN) };
+			}
+			if (settle) {
+				const u = Math.min(1, (t - settle.t0) / settle.d);
+				const e = 1 - (1 - u) ** 3; // ease out (cubic): starts at the spin speed
+				angle = settle.from + (settle.to - settle.from) * e;
+				wob = 1 - e;
+				if (u >= 1) {
+					settle = null;
+					settled = true;
+				}
+			} else {
+				wob = Math.min(1, wob + dt); // after a rest, the bob comes back over a second
+				angle += (SPIN + velocity) * dt;
+				velocity *= Math.pow(0.04, dt); // drag spin fades within a second or two
+			}
 		}
 		draw();
 		loop();
 	}
 	function loop() {
-		if (raf || still || !active || document.hidden) return;
+		if (raf || still || settled || !active || document.hidden) return;
 		raf = requestAnimationFrame(frame);
 	}
 	function stop() {
@@ -165,6 +190,12 @@ export async function createBox(canvas, { url, size, reduced }) {
 	return {
 		/** Run the animation only while the box is on screen. */
 		setActive(on) {
+			if (on && !active) {
+				// a new visit: spin again, then settle
+				spinT = 0;
+				settled = false;
+				settle = null;
+			}
 			active = on;
 			if (on) loop();
 			else stop();

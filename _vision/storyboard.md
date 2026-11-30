@@ -147,6 +147,12 @@ obvious who speaks. Main meeple (akki): blue. The other two meeples: green and r
 The user: the shelf games only need a short description in the opening, which the user will write, so the
 exact editions do not matter. They are not tied to the data.
 
+**Shelf photos (user, 2026-11-29):** front and side photos of each box, cut out with no background, in
+`%USERPROFILE%\Downloads\board games labelled no background\`. The digital boxes may be a little imperfect,
+not perfect rectangles. Box sizes come from the real boxes' dimensions (looked up online).
+**Decision (user, 2026-11-29): the shelf uses the photographed games.** Race for the Galaxy replaces Roll for
+the Galaxy and Codenames replaces WordARound. Sushi Go Party! stays: the "sushi go" photo is the Party tin.
+
 **Open points**
 - The meeple's short description of each shelf game: TODO (the user will write them)
 - Data: none needed in the opening.
@@ -284,6 +290,12 @@ art → economic → history → war → scifi → horror → fantasy → nature
 This keeps fantasy beside horror and history beside war, and puts the most shared pair, economic–history
 (38 games), together.
 
+**Bubble map update (user, 2026-11-29):** each bubble shows an image of the actual game box, and the bubbles
+get interesting decorations (designed with the downloaded skills). **Decision (user, 2026-11-29): box images
+are BGG box thumbnails, downloaded into the repo.** This replaces the earlier "free licences only, never BGG"
+rule for the bubbles; the user was told box art is publishers' copyright and against BGG's image terms.
+Methods must credit BoardGameGeek and the publishers for box images.
+
 ### 3b. Overchoice
 New section after the bubble map, labelled "overchoice" (added by the user, 2026-11-29). **must**.
 Includes some statistics and some findings.
@@ -353,6 +365,9 @@ non-duplicate games, 2021): the top 10 most recommended and their BGG rank are C
 Pandemic 107, Carcassonne 190, Codenames 103, Azul 58, 7 Wonders 74, **Gloomhaven 1**, **Wingspan 22**,
 Splendor 183. So 8 of 10 drop, but Gloomhaven (BGG #1) and Wingspan (#22) don't. Also, rank 58 to 432 out of
 about 21,900 games is still the top 2%: "low" is relative to the very top, not to all games.
+**Decision (user, 2026-11-29): Ticket to Ride in both graphs is plain Ticket to Ride (bgg 9209)**, not
+Ticket to Ride: Europe: Reddit posts almost always say just "Ticket to Ride" (#2, 7,043 comments, BGG rank
+191; Europe is #144, 485 comments, BGG rank 130).
 **Decision (user, 2026-11-29): use the 9 gateway games** for the spin-down, not the top 10 most recommended.
 All 9 drop (BGG rank 58 Azul to 484 Sushi Go!). Graph 1 still shows the most recommended games, with the
 gateway games highlighted. Methods must note the period mismatch (Reddit 2015 to Nov 2026, BGG ranks 2021).
@@ -441,6 +456,11 @@ a quintessential board game trait.
 - **End view:** zoom out to show every path if possible. The user expects that to be a tangled mess, so it
   needs streamlining. TODO: how.
 - **Phone (360 px):** options stack as full-width buttons for now.
+
+**Flowchart draft vetted (user, 2026-11-29):** draft at /dev/flowchart (src/lib/flowchart, _analysis/flowchart).
+Cut the final setting step. Exclude the gateway games (and their spin-offs). Ticket to Ride = plain Ticket to
+Ride (bgg 9209), not Europe. Pit and Istanbul are acceptable picks. The result shows a link to the game's BGG
+page and an image of the game at the side. Then roll the flow out to all 9 gateway games.
 
 ### 7. Recommendation
 Based on the choices, a game recommendation "from the games I know are popular", plus one totally opposite
