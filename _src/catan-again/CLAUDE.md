@@ -28,3 +28,8 @@ in the right column. The user's words live in `src/copy.js` only. Use them as wr
   Pudding Cup .venv python): mentions per game (2,787 games, most first), the top 30 with BGG rank.
 - Reddit counts: top-level comments naming a game, once per comment, 2015 to Nov 2026. 78 of 2,787
   games (2.8%) hold 50% of mentions.
+- `public/data/collection.json`: the user's BGG collection (39 standalone games, ids and names only; the
+  export's private fields are never copied). Built by `scripts/build_collection.py <collection.csv>`
+  (the CSV stays in the user's Downloads, outside git). `played` is the user's requested approximation:
+  random 50%, Catan always in (seed 2026), not real play data.
+- The old board-games site stays live alongside this one (user, 2026-11-30).

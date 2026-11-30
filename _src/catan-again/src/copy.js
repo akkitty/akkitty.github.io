@@ -1,15 +1,16 @@
 // The user's words, from their sketch (2026-11-30). Use them as written; do not edit wording here
 // without the user's say-so. `todo` marks a gap the user still has to fill (shown in pink on the page).
-// Only change made: "28%" -> "2.8%" (the user's decision, 2026-11-30, to match the data).
+// Changes, all the user's decisions (2026-11-30): "28%" -> "2.8%" (to match the data); "x games" = the
+// standalone games in the user's BGG collection (39 distinct ids, public/data/collection.json); the first
+// "...." = the threads and comments in the Reddit data (_analysis/reddit/README.md); "gems like ...." =
+// Parks and Courtisans ("and" added by Claude to join the two names).
 
 export const TITLE = { before: "I don't want to play ", catan: 'Catan', after: ' again.' };
 
 export const INTRO = [
 	[{ t: 'There are thousands of board games out there, and yet my friends love to beg to play Catan.' }],
 	[
-		{ t: 'My shelf holds ' },
-		{ todo: 'x' },
-		{ t: ' games but we’ve only ever played a fraction of them.' }
+		{ t: 'My shelf holds 39 games but we’ve only ever played a fraction of them.' }
 	],
 	[{ t: 'Ungrateful friends. I even buy games with mechanics they’ll enjoy!' }],
 	[
@@ -18,11 +19,9 @@ export const INTRO = [
 		}
 	],
 	[
-		{ t: 'I scraped Reddit for ' },
-		{ todo: '....' },
-		{ t: ' to find out who the heck is still recommending Catan to beginners with gems like ' },
-		{ todo: '....' },
-		{ t: ' easily accessible now.' }
+		{
+			t: 'I scraped Reddit for 21,894 threads and 671,974 comments to find out who the heck is still recommending Catan to beginners with gems like Parks and Courtisans easily accessible now.'
+		}
 	]
 ];
 
