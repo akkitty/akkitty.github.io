@@ -1,6 +1,7 @@
 """Lorenz curve of the number of user ratings per game, with the Gini coefficient: all games."""
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -8,7 +9,9 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, OUT  # noqa: E402
+DATA = TABLES
 
 games = pd.read_parquet(DATA / "games.parquet")
 flags = pd.read_parquet(DATA / "game_flags.parquet")
@@ -49,7 +52,7 @@ ax.set_ylabel("Cumulative share of all user ratings", color=MUTED, fontsize=12)
 ax.set_title("Lorenz curve of user ratings per game", loc="left", color=INK, fontsize=16, pad=14)
 ax.legend(frameon=False, loc="upper left", fontsize=11)
 fig.tight_layout()
-fig.savefig(HERE / "ratings_lorenz.png", facecolor=SURFACE)
+fig.savefig(OUT / "ratings_lorenz.png", facecolor=SURFACE)
 
 print("games:", n, "| ratings:", int(x.sum()), "| min:", int(x[0]), "| median:", np.median(x), "| Gini:", round(gini, 4))
 for p in (50, 80, 90, 99):

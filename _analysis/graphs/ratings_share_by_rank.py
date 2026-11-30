@@ -1,6 +1,7 @@
 """Share of all user ratings held by the top X% of games, ranked by Bayesian average rating."""
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -8,7 +9,9 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, OUT  # noqa: E402
+DATA = TABLES
 MARKS = (1, 5, 10, 20, 50)
 
 games = pd.read_parquet(DATA / "games.parquet")
@@ -55,4 +58,4 @@ ax.set_ylabel("Cumulative share of all user ratings (%)", color=MUTED, fontsize=
 ax.set_title("Share of all user ratings held by the top-ranked games", loc="left", color=INK, fontsize=16, pad=14)
 ax.legend(frameon=False, loc="lower right", fontsize=11)
 fig.tight_layout()
-fig.savefig(HERE / "ratings_share_by_rank.png", facecolor=SURFACE)
+fig.savefig(OUT / "ratings_share_by_rank.png", facecolor=SURFACE)

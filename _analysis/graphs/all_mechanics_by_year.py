@@ -11,14 +11,16 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+DATA = TABLES
 FIRST_YEAR, COLS, ROWS = 1980, 5, 8
 KIND = "theme" if "--themes" in sys.argv[1:] else "mechanic"
 
 games = pd.read_parquet(DATA / "games.parquet")
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
-shown = games[games.year_published >= FIRST_YEAR]
+shown = games[games.year_published.between(FIRST_YEAR, PLOT_LAST_YEAR)]
 per_year = shown.groupby("year_published").size()
 pairs = (pd.read_parquet(DATA / f"{KIND}s_long.parquet").drop_duplicates()
          .merge(shown[["bgg_id", "year_published"]], on="bgg_id"))
@@ -33,7 +35,7 @@ LINE, INK, MUTED, GRID, SURFACE = "#2a78d6", "#0b0b0b", "#52514e", "#e4e3df", "#
 plt.rcParams["font.family"] = "Segoe UI"
 size = COLS * ROWS
 sheets = [order[i:i + size] for i in range(0, len(order), size)]
-for old in HERE.glob(f"all_{KIND}s_sheet*.png"):
+for old in OUT.glob(f"all_{KIND}s_sheet*.png"):
     old.unlink()
 for n, names in enumerate(sheets, 1):
     fig, axes = plt.subplots(ROWS, COLS, figsize=(16, 18.5), dpi=130, facecolor=SURFACE)
@@ -59,7 +61,7 @@ for n, names in enumerate(sheets, 1):
     fig.suptitle(f"Share of each year's games with each {KIND}, {FIRST_YEAR}–{last}. Sheet {n} of {len(sheets)}. "
                  "Each graph has its own scale.", x=0.01, ha="left", color=INK, fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.985), h_pad=1.6)
-    fig.savefig(HERE / f"all_{KIND}s_sheet{n}.png", facecolor=SURFACE)
+    fig.savefig(OUT / f"all_{KIND}s_sheet{n}.png", facecolor=SURFACE)
     plt.close(fig)
 
 print(f"{KIND}s:", len(order), "| sheets:", len(sheets), "| games:", len(shown), "of", len(games),

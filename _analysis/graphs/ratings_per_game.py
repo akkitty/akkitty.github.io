@@ -5,6 +5,7 @@ comparable within a graph but not between the two.
 """
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -13,7 +14,9 @@ import pandas as pd
 from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, OUT  # noqa: E402
+DATA = TABLES
 BLUE, INK, MUTED, GRID, SURFACE = "#2a78d6", "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 WIDTH = 100  # ratings per bin on the linear graph
 CAP = 10_000  # most ratings shown on either graph (user's choice)
@@ -59,7 +62,7 @@ def draw(name, x, y, title, xlabel, ylabel, log):
     note += f"\n{(ratings >= CAP).sum():,} games with {CAP:,} or more ratings are {where}"
     ax.text(0.99, 0.97, note, transform=ax.transAxes, ha="right", va="top", fontsize=12, color=INK)
     fig.tight_layout()
-    fig.savefig(HERE / name, facecolor=SURFACE)
+    fig.savefig(OUT / name, facecolor=SURFACE)
     plt.close(fig)
 
 

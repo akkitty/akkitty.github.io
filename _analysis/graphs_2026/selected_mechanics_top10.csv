@@ -1,0 +1,81 @@
+﻿mechanic,place,game,year,adjusted_rating,bgg_rank
+Solo / Solitaire Game,1,Ark Nova,2021,8.36,#2
+Solo / Solitaire Game,2,Gloomhaven,2017,8.29,#4
+Solo / Solitaire Game,3,Dune: Imperium,2020,8.22,#6
+Solo / Solitaire Game,4,Terraforming Mars,2016,8.18,#9
+Solo / Solitaire Game,5,Spirit Island,2017,8.14,#11
+Solo / Solitaire Game,6,Gloomhaven: Jaws of the Lion,2020,8.08,#12
+Solo / Solitaire Game,7,Gaia Project,2017,8.08,#13
+Solo / Solitaire Game,8,Mage Knight: Ultimate Edition,2018,7.99,"#21,885"
+Solo / Solitaire Game,9,Nemesis,2018,7.94,#25
+Solo / Solitaire Game,10,A Feast for Odin,2016,7.94,#26
+Cooperative Game,1,Pandemic Legacy: Season 1,2015,8.34,#3
+Cooperative Game,2,Gloomhaven,2017,8.29,#4
+Cooperative Game,3,Spirit Island,2017,8.14,#11
+Cooperative Game,4,Gloomhaven: Jaws of the Lion,2020,8.08,#12
+Cooperative Game,5,Mage Knight: Ultimate Edition,2018,7.99,"#21,885"
+Cooperative Game,6,Nemesis,2018,7.94,#25
+Cooperative Game,7,Arkham Horror: The Card Game,2016,7.89,#33
+Cooperative Game,8,Too Many Bones,2017,7.84,#37
+Cooperative Game,9,Mage Knight Board Game,2011,7.84,#40
+Cooperative Game,10,The Crew: Mission Deep Sea,2021,7.8,#48
+Take That,1,Dune: Imperium,2020,8.22,#6
+Take That,2,Terraforming Mars,2016,8.18,#9
+Take That,3,Star Wars: Rebellion,2016,8.17,#10
+Take That,4,Through the Ages: A New Story of Civilization,2015,8.0,#19
+Take That,5,Scythe,2016,7.94,#27
+Take That,6,Root,2018,7.88,#34
+Take That,7,Pax Pamir: Second Edition,2019,7.76,#56
+Take That,8,Blood Rage,2015,7.71,#70
+Take That,9,Hansa Teutonica: Big Box,2020,7.68,"#21,885"
+Take That,10,Android: Netrunner,2012,7.65,#85
+"Deck, Bag, and Pool Building",1,Dune: Imperium,2020,8.22,#6
+"Deck, Bag, and Pool Building",2,Spirit Island,2017,8.14,#11
+"Deck, Bag, and Pool Building",3,Mage Knight: Ultimate Edition,2018,7.99,"#21,885"
+"Deck, Bag, and Pool Building",4,Great Western Trail,2016,7.96,#21
+"Deck, Bag, and Pool Building",5,Clank! Legacy: Acquisitions Incorporated,2019,7.93,#28
+"Deck, Bag, and Pool Building",6,Lost Ruins of Arnak,2020,7.92,#29
+"Deck, Bag, and Pool Building",7,Concordia,2013,7.92,#30
+"Deck, Bag, and Pool Building",8,Great Western Trail: Second Edition,2021,7.9,#31
+"Deck, Bag, and Pool Building",9,Orléans,2014,7.86,#35
+"Deck, Bag, and Pool Building",10,Mage Knight Board Game,2011,7.84,#40
+Worker Placement,1,Dune: Imperium,2020,8.22,#6
+Worker Placement,2,Star Wars: Rebellion,2016,8.17,#10
+Worker Placement,3,A Feast for Odin,2016,7.94,#26
+Worker Placement,4,Lost Ruins of Arnak,2020,7.92,#29
+Worker Placement,5,Orléans,2014,7.86,#35
+Worker Placement,6,Barrage,2019,7.84,#38
+Worker Placement,7,Kanban EV,2020,7.81,#42
+Worker Placement,8,Viticulture Essential Edition,2015,7.8,#46
+Worker Placement,9,Everdell,2018,7.8,#49
+Worker Placement,10,Underwater Cities,2018,7.77,#54
+Variable Player Powers,1,Ark Nova,2021,8.36,#2
+Variable Player Powers,2,Pandemic Legacy: Season 1,2015,8.34,#3
+Variable Player Powers,3,Gloomhaven,2017,8.29,#4
+Variable Player Powers,4,Dune: Imperium,2020,8.22,#6
+Variable Player Powers,5,Twilight Imperium: Fourth Edition,2017,8.22,#7
+Variable Player Powers,6,War of the Ring: Second Edition,2011,8.2,#8
+Variable Player Powers,7,Terraforming Mars,2016,8.18,#9
+Variable Player Powers,8,Star Wars: Rebellion,2016,8.17,#10
+Variable Player Powers,9,Spirit Island,2017,8.14,#11
+Variable Player Powers,10,Gloomhaven: Jaws of the Lion,2020,8.08,#12
+Push Your Luck,1,A Feast for Odin,2016,7.94,#26
+Push Your Luck,2,Clank! Legacy: Acquisitions Incorporated,2019,7.93,#28
+Push Your Luck,3,Arkham Horror: The Card Game,2016,7.89,#33
+Push Your Luck,4,Oathsworn: Into the Deepwood,2022,7.72,#66
+Push Your Luck,5,Sleeping Gods,2021,7.68,#78
+Push Your Luck,6,Quacks,2018,7.66,#82
+Push Your Luck,7,Final Girl Core Box,2021,7.62,#93
+Push Your Luck,8,Clank!: A Deck-Building Adventure,2016,7.59,#106
+Push Your Luck,9,Ra,1999,7.57,#113
+Push Your Luck,10,Clank! In! Space!: A Deck-Building Adventure,2017,7.42,#165
+Variable Set-up,1,Brass: Birmingham,2018,8.39,#1
+Variable Set-up,2,Ark Nova,2021,8.36,#2
+Variable Set-up,3,Twilight Imperium: Fourth Edition,2017,8.22,#7
+Variable Set-up,4,War of the Ring: Second Edition,2011,8.2,#8
+Variable Set-up,5,Terraforming Mars,2016,8.18,#9
+Variable Set-up,6,Star Wars: Rebellion,2016,8.17,#10
+Variable Set-up,7,Spirit Island,2017,8.14,#11
+Variable Set-up,8,Gaia Project,2017,8.08,#13
+Variable Set-up,9,Twilight Struggle,2005,8.03,#16
+Variable Set-up,10,The Castles of Burgundy,2011,8.03,#17

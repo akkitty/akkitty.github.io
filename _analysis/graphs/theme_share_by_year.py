@@ -11,7 +11,9 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+DATA = TABLES
 FIRST_YEAR = 1980
 TOP_N = 10 if "--top10" in sys.argv[1:] else 20
 
@@ -24,7 +26,7 @@ themes = themes[themes.bgg_id.isin(games.bgg_id)].drop_duplicates()
 # Top themes are ranked over all remaining games, whatever their year.
 top = themes.theme.value_counts().head(TOP_N).index.tolist()
 
-shown = games[games.year_published >= FIRST_YEAR]
+shown = games[games.year_published.between(FIRST_YEAR, PLOT_LAST_YEAR)]
 per_year = shown.groupby("year_published").size()
 pairs = themes.merge(shown[["bgg_id", "year_published"]], on="bgg_id")
 share = (pairs[pairs.theme.isin(top)]
@@ -65,7 +67,7 @@ for name, y_label in zip(order, pos):
     ax.text(last + 3.5, y_label, f"{name}  {y_end:.0f}%", va="center",
             fontsize=10.5, color=INK, clip_on=False)
 
-ax.set_xticks(list(range(FIRST_YEAR, 2020, 5)) + [last])
+ax.set_xticks(list(range(FIRST_YEAR, PLOT_LAST_YEAR - 1, 5)) + [last])
 ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}%")
 ax.grid(axis="y", color=GRID, lw=0.8)
 ax.set_axisbelow(True)
@@ -77,6 +79,6 @@ ax.set_xlabel("Year published", color=MUTED, fontsize=11)
 ax.set_title(f"Share of each year's games with the top {TOP_N} themes, {FIRST_YEAR}–{last}",
              loc="left", color=INK, fontsize=15, pad=16)
 fig.subplots_adjust(left=0.045, right=0.78, top=0.93, bottom=0.07)
-fig.savefig(HERE / ("theme_share_by_year" + ("_top10" if TOP_N == 10 else "") + ".png"), facecolor=SURFACE)
+fig.savefig(OUT / ("theme_share_by_year" + ("_top10" if TOP_N == 10 else "") + ".png"), facecolor=SURFACE)
 no_theme = int((~shown.bgg_id.isin(themes.bgg_id)).sum())
 print("games:", len(shown), "of", len(games), "| no theme:", no_theme, f"({no_theme / len(shown):.1%})")
