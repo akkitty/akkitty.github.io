@@ -1,0 +1,74 @@
+.chapter {
+	position: relative;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 100svh;
+	color: var(--chapter-ink);
+	background: var(--chapter-field);
+}
+.field-intro { --chapter-field: var(--field-intro); --chapter-ink: var(--field-intro-ink); --box: var(--card); --box-ink: var(--ink); }
+.field-reddit { --chapter-field: var(--field-reddit); --chapter-ink: var(--field-reddit-ink); --box: var(--card); --box-ink: var(--ink); }
+.field-gateway { --chapter-field: var(--field-gateway); --chapter-ink: var(--field-gateway-ink); --box: var(--card); --box-ink: var(--ink); }
+.field-chosen { --chapter-field: var(--field-chosen); --chapter-ink: var(--field-chosen-ink); --box: #24352a; --box-ink: var(--field-chosen-ink); }
+
+/* Phone: graphic is a full-screen sticky layer, text boxes scroll over it. */
+.chapter-graphic {
+	grid-area: 1 / 1;
+	position: sticky;
+	top: 0;
+	height: 100svh;
+	z-index: 0;
+}
+.chapter-graphic-inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.chapter-text {
+	grid-area: 1 / 1;
+	position: relative;
+	z-index: 1;
+	padding: 60svh var(--gutter) 40svh;
+	pointer-events: none;
+}
+.chapter-heading,
+.step-box {
+	pointer-events: auto;
+}
+.chapter-heading {
+	margin-bottom: 2rem;
+}
+.step {
+	display: flex;
+	align-items: center;
+}
+.step-box {
+	max-width: var(--measure);
+	background: var(--box);
+	color: var(--box-ink);
+	padding: 1.1rem 1.25rem;
+	font-size: var(--step-0);
+	line-height: 1.55;
+}
+.step-box p + p {
+	margin-top: 0.8em;
+}
+
+/* Desktop: the sketch's two columns, graphic left (sticky), text right. */
+@media (min-width: 860px) {
+	.chapter {
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		column-gap: var(--gutter);
+		padding: 0 var(--gutter);
+	}
+	.chapter-graphic {
+		grid-area: 1 / 1;
+	}
+	.chapter-text {
+		grid-area: 1 / 2;
+		padding: 30svh 0 30svh;
+	}
+	.step-box {
+		padding: 1.4rem 1.6rem;
+	}
+}
