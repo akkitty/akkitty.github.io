@@ -34,6 +34,16 @@ export function startSmoothScroll() {
 }
 
 export const getLenis = () => lenis;
+
+/** Resolves once the web fonts are in (or after `cap` ms, so a slow font never holds the page back). */
+export const fontsReady = (cap = 1500) =>
+	typeof document === 'undefined' || !document.fonts
+		? Promise.resolve()
+		: Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, cap))]);
+
+// The serif and the wide grotesk load from Google Fonts after the first layout. Every trigger measured before
+// then is off by the text's change in height, so measure again once they are in (GSAP: refresh after fonts).
+if (typeof document !== 'undefined' && document.fonts) document.fonts.ready.then(() => ScrollTrigger.refresh());
 export { gsap, ScrollTrigger };
 
 if (import.meta.env.DEV && typeof window !== 'undefined') window.__ST = ScrollTrigger; // debugging aid (dev only)

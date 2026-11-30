@@ -68,6 +68,11 @@
 .ig-entered .it-byline {
 	opacity: 0.8;
 }
+/* each line rises out of its own mask (SplitText): give the masks room below for the descenders */
+.it-line-mask {
+	padding-bottom: 0.2em;
+	margin-bottom: -0.2em;
+}
 .it-catan {
 	display: inline-block;
 	color: var(--signal);
