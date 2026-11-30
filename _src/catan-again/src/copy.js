@@ -66,6 +66,3 @@ export const DETAILS = {
 	},
 	handover: 'let’s find your new favorite. Pick your favorite part of the game you’ve chosen'
 };
-
-// Old placeholder, kept only until Chosen.jsx is rebuilt on DETAILS (then delete).
-export const CHOSEN = [[{ todo: 'yet to do' }]];

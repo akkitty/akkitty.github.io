@@ -1,9 +1,19 @@
-/* Chapter 4: the chosen game over flat dark hills. */
+/* Chapter 4: the chosen game's details. Flat colours only; the box tone (--box) steps up from the field. */
 
 .ch-graphic {
 	position: absolute;
 	inset: 0;
 	overflow: hidden;
+}
+
+/* ---- the band: hills, the bubble and its name box (sketch: top of the left column) */
+.ch-band {
+	position: absolute;
+	inset: 0;
+}
+/* the stat boxes step up from the far hill's tone */
+#chosen.chapter {
+	--box: #2c4234;
 }
 .ch-hills {
 	position: absolute;
@@ -12,16 +22,19 @@
 	height: 100%;
 	max-width: none;
 }
-
-/* The bubble: settles just above the near hills (desktop: middle of the column; phone: upper part, clear
-   of the text boxes). */
-.ch-bubble {
+.ch-top {
 	position: absolute;
-	left: 50%;
-	top: 50%;
-	width: clamp(150px, 38%, 300px);
+	left: 6%;
+	right: 4%;
+	top: 12%;
+	display: flex;
+	align-items: center;
+	gap: clamp(12px, 3%, 28px);
+}
+.ch-bubble {
+	flex: none;
+	width: clamp(150px, 40%, 260px);
 	margin: 0;
-	transform: translate(-50%, -62%);
 }
 .ch-bubble-float {
 	opacity: 0;
@@ -51,27 +64,257 @@
 	width: 100%;
 	height: auto;
 }
-
+.ch-namebox {
+	flex: 1 1 auto;
+	min-width: 0;
+	padding: 1rem 1.3rem;
+	background: var(--box);
+}
 .ch-heading {
-	font-size: var(--step-3);
+	font-size: var(--step-2);
+	color: var(--field-chosen-ink);
 }
 
-@media (max-width: 859px) {
-	.ch-bubble {
-		top: 34svh;
-		width: clamp(140px, 46vw, 220px);
+/* ---- hand-over (desktop): the buttons' box over the hills, the user's line below the band, an arrow up */
+.ch-handover-wrap {
+	position: absolute;
+	left: 6%;
+	right: 4%;
+	bottom: 7%;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) clamp(40px, 7%, 60px) minmax(0, 1.25fr);
+	grid-template-areas:
+		'.    .     box'
+		'text arrow .';
+	align-items: start;
+	column-gap: 0.4rem;
+	pointer-events: none;
+	opacity: 0;
+	transform: translateY(16px);
+	visibility: hidden;
+	transition:
+		opacity 300ms var(--ease-out),
+		transform 400ms var(--ease-out),
+		visibility 0s linear 400ms;
+}
+.ch-handover-wrap.is-shown {
+	opacity: 1;
+	transform: none;
+	visibility: visible;
+	transition:
+		opacity 300ms var(--ease-out),
+		transform 400ms var(--ease-out);
+}
+.ch-handover-wrap > * {
+	pointer-events: auto;
+}
+.ch-partbox {
+	grid-area: box;
+	padding: 1rem 1.1rem 0.6rem;
+	background: var(--box);
+}
+.ch-arrow {
+	grid-area: arrow;
+	width: 100%;
+	height: auto;
+	margin-top: -0.2rem;
+	fill: none;
+	stroke: var(--highlight);
+	stroke-width: 3;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+	pointer-events: none;
+}
+.ch-handover-wrap .ch-handover {
+	grid-area: text;
+	padding-top: 2.4rem;
+	color: var(--field-chosen-ink);
+	font-size: var(--step-1);
+	line-height: 1.35;
+}
+
+/* ---- the favourite-part buttons */
+.ch-parts-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.5rem;
+}
+.ch-part {
+	min-height: 44px;
+	padding: 0.6rem 0.8rem;
+	border: 0;
+	border-radius: 10px;
+	background: #34503f;
+	color: var(--field-chosen-ink);
+	font-family: var(--font-ui);
+	font-size: 1rem;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease,
+		transform 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+	.ch-part:hover {
+		background: #416450;
 	}
 }
-
-@media (prefers-reduced-motion: reduce) {
-	.ch-bubble-float {
-		transform: none;
-		transition: opacity 300ms ease;
-	}
+.ch-part:active {
+	transform: scale(0.97);
+}
+.ch-part[aria-pressed='true'] {
+	background: var(--highlight);
+	color: var(--ink);
+}
+.ch-part:focus-visible {
+	outline-color: var(--highlight);
+}
+.ch-next {
+	min-height: 1.6em;
+	margin-top: 0.55rem;
+	font-size: var(--step-small);
+}
+.cap {
+	display: inline-block;
+}
+.cap::first-letter {
+	text-transform: uppercase;
 }
 
-/* Desktop: the hills run the whole field, under the text column too (the Chapter grid is 7fr / 5fr with
-   gutter padding and gap, so this width is exact); the bubble stays in the graphic column. */
+/* ---- the stat boxes (text column) */
+.ch-lead {
+	font-size: var(--step-1);
+	line-height: 1.3;
+}
+.ch-label {
+	font-family: var(--font-ui);
+	font-size: var(--step-small);
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.3;
+	margin-bottom: 0.4rem;
+}
+.ch-num {
+	font-family: var(--font-ui);
+	font-size: 1.25rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.2;
+}
+.ch-cap {
+	font-family: var(--font-ui);
+	font-size: 0.8125rem;
+	font-weight: 400;
+	opacity: 0.85;
+}
+.ch-figs {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem 0.9rem;
+}
+.ch-fig .ic-row {
+	margin-bottom: 0.3rem;
+}
+.ic-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 2px;
+}
+.ic-meeple {
+	width: 22px;
+	height: 22px;
+}
+.ic-meeple.is-on {
+	fill: var(--field-chosen-ink);
+}
+.ic-meeple.is-off {
+	fill: #3e5847;
+}
+.ic-meeple.is-best {
+	fill: var(--meeple-red);
+}
+.ic-brain .ic-empty,
+.ic-clock .ic-empty {
+	fill: #3e5847;
+}
+.ic-brain .ic-full,
+.ic-clock .ic-full {
+	fill: var(--theme-art);
+}
+.ic-clock .ic-full {
+	fill: var(--highlight);
+}
+.ic-brain .ic-folds,
+.ic-clock .ic-hands {
+	fill: none;
+	stroke: var(--box);
+	stroke-width: 1.4;
+	stroke-linecap: round;
+}
+.ic-clock .ic-hands {
+	stroke: var(--ink);
+	stroke-width: 1.8;
+}
+.ic-globe-on {
+	fill: var(--field-chosen-ink);
+}
+.ic-globe-off {
+	fill: #3e5847;
+}
+.ch-desc {
+	font-size: var(--step-0);
+}
+.ch-counts {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.9rem 1rem;
+}
+.ch-count {
+	display: flex;
+	align-items: center;
+	gap: 0.6rem;
+	min-width: 0;
+}
+.ch-count svg {
+	flex: none;
+}
+.ch-count p {
+	display: grid;
+	min-width: 0;
+}
+.ch-owners {
+	grid-column: 1 / -1;
+}
+.ch-chipsets {
+	display: grid;
+	gap: 0.9rem;
+}
+.ch-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.35rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.ch-chips li {
+	padding: 0.25rem 0.65rem;
+	border-radius: 999px;
+	background: #34503f;
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	line-height: 1.35;
+}
+.ch-chips.is-theme li {
+	background: var(--field-chosen-ink);
+	color: var(--ink);
+}
+
+/* Desktop: the hills run the whole field, under the text column too (Chapter's grid is 7fr / 5fr with
+   gutter padding and gap, so this width is exact); the stat boxes are a little more compact so the stack
+   fits one screen. */
 @media (min-width: 860px) {
 	.ch-graphic {
 		overflow-x: visible;
@@ -80,5 +323,59 @@
 	.ch-hills {
 		left: calc(-1 * var(--gutter));
 		width: calc(100% * 12 / 7 + 3 * var(--gutter));
+	}
+	#chosen .step-box {
+		padding: 1rem 1.3rem;
+		font-size: 1.0625rem;
+	}
+	#chosen .stack-item {
+		margin-top: 10px;
+	}
+}
+
+/* Phone: the band is the top part of the full-screen layer; the text boxes show in the lower half. The
+   hand-over is the last text box instead. */
+@media (max-width: 859px) {
+	.ch-top {
+		left: var(--gutter);
+		right: var(--gutter);
+		top: 9svh;
+	}
+	.ch-bubble {
+		width: clamp(120px, 40vw, 190px);
+	}
+	.ch-namebox {
+		padding: 0.7rem 0.9rem;
+	}
+	.ch-heading {
+		font-size: var(--step-1);
+	}
+	.ch-handover-wrap {
+		display: none;
+	}
+	.ch-figs {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.ch-handover {
+		font-size: var(--step-1);
+		line-height: 1.35;
+		margin-bottom: 0.9rem;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ch-bubble-float,
+	.ch-handover-wrap,
+	.ch-handover-wrap.is-shown {
+		transform: none;
+	}
+	.ch-bubble-float {
+		transition: opacity 300ms ease;
+	}
+	.ch-part {
+		transition: background-color 160ms ease, color 160ms ease;
+	}
+	.ch-part:active {
+		transform: none;
 	}
 }

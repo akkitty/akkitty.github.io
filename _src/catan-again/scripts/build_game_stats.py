@@ -18,6 +18,9 @@ RAW = D / 'boardgames_threnjen/datasets/threnjen/board-games-database-from-board
 GATEWAY = {13: 'catan', 822: 'carcassonne', 9209: 'ticket-to-ride', 30549: 'pandemic', 148228: 'splendor',
            230802: 'azul', 178900: 'codenames', 133473: 'sushi-go', 129622: 'love-letter'}
 
+# Theme names cut short in the source table (display fix only).
+THEME_FIX = {'Love / Romanc': 'Love / Romance'}
+
 g = pd.read_parquet(P / 'games.parquet')
 fl = pd.read_parquet(P / 'game_flags.parquet')
 g = g[g.bgg_id.isin(fl.bgg_id[~fl.duplicate_edition])].copy()
@@ -56,7 +59,7 @@ for i, key in GATEWAY.items():
         'owners_scale': max(1, math.ceil(10 * r.num_owned / max_owned)),
         'rec_comments': int(rr.rec_comments), 'rec_rank': int(rr.rec_rank),
         'mechanics': sorted(mech[mech.bgg_id == i].iloc[:, 1].tolist()),
-        'themes': sorted(them[them.bgg_id == i].iloc[:, 1].tolist()),
+        'themes': sorted(THEME_FIX.get(t, t) for t in them[them.bgg_id == i].iloc[:, 1].tolist()),
         'description': bub[i].get('description'), 'box': bub[i].get('box'), 'bgg_url': bub[i].get('bgg_url'),
     }
 json.dump(out, open('public/data/game-stats.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
