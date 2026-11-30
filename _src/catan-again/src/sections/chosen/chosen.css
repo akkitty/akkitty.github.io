@@ -1,0 +1,84 @@
+/* Chapter 4: the chosen game over flat dark hills. */
+
+.ch-graphic {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+}
+.ch-hills {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+}
+
+/* The bubble: settles just above the near hills (desktop: middle of the column; phone: upper part, clear
+   of the text boxes). */
+.ch-bubble {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: clamp(150px, 38%, 300px);
+	margin: 0;
+	transform: translate(-50%, -62%);
+}
+.ch-bubble-float {
+	opacity: 0;
+	transform: translateY(-75svh);
+	transition:
+		opacity 500ms var(--ease-out),
+		transform 1600ms var(--ease-out);
+}
+.is-arrived .ch-bubble-float {
+	opacity: 1;
+	transform: none;
+}
+.ch-disc {
+	aspect-ratio: 1;
+	border-radius: 50%;
+	display: grid;
+	place-items: center;
+}
+.ch-sticker {
+	display: block;
+	width: 58%;
+	padding: 6px;
+	background: var(--card);
+	border-radius: 4px;
+}
+.ch-sticker img {
+	width: 100%;
+	height: auto;
+}
+
+.ch-heading {
+	font-size: var(--step-3);
+}
+
+@media (max-width: 859px) {
+	.ch-bubble {
+		top: 34svh;
+		width: clamp(140px, 46vw, 220px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.ch-bubble-float {
+		transform: none;
+		transition: opacity 300ms ease;
+	}
+}
+
+/* Desktop: the hills run the whole field, under the text column too (the Chapter grid is 7fr / 5fr with
+   gutter padding and gap, so this width is exact); the bubble stays in the graphic column. */
+@media (min-width: 860px) {
+	.ch-graphic {
+		overflow-x: visible;
+		overflow-y: clip; /* the bubble starts above; keep it out of the chapter before */
+	}
+	.ch-hills {
+		left: calc(-1 * var(--gutter));
+		width: calc(100% * 12 / 7 + 3 * var(--gutter));
+	}
+}

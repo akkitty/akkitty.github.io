@@ -10,6 +10,14 @@
 // lets them fall in from above; near the end of the turn Catan settles in the archway and the other eight
 // swirl into the sockets as gems (reversed on scroll back).
 // Throws if WebGL is unavailable; the caller then shows the CSS fallback.
+//
+// catan-again additions (kept small; the original behaviour is unchanged unless these are used):
+// - option layout: 'column' frames the arch for a graphic column (centred, turned towards the text on the
+//   right) instead of the old full-bleed section; portrait screens keep the old top-third framing.
+// - setChosen(bgg_id | null): the reader's pick. Switches the gem swirl from scroll-driven to time-driven:
+//   the chosen game settles in the archway and the other eight become gems; a new pick first sends the
+//   gems back out to bubbles, then settles the new one.
+// - setHover(bgg_id | null) grows that bubble a little; pickAt(x, y) -> bgg_id | null (canvas CSS pixels).
 
 import {
 	ACESFilmicToneMapping,
@@ -25,10 +33,12 @@ import {
 	MeshStandardMaterial,
 	PCFShadowMap,
 	PerspectiveCamera,
+	Raycaster,
 	Scene,
 	SphereGeometry,
 	SRGBColorSpace,
 	TorusGeometry,
+	Vector2,
 	Vector3,
 	WebGLRenderer
 } from 'three';
@@ -79,7 +89,10 @@ async function load(path, name) {
  * @param {HTMLCanvasElement} canvas
  * @param {{ reduced?: boolean, quality?: 'high' | 'low' }} options
  */
-export async function createGatewayScene(canvas, { reduced = false, quality = pickQuality(), games = [] } = {}) {
+export async function createGatewayScene(
+	canvas,
+	{ reduced = false, quality = pickQuality(), games = [], layout = 'full' } = {}
+) {
 	const [createArchway, createEnvironment] = await preload();
 
 	// Throws without WebGL; the caller catches it.
@@ -136,6 +149,8 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 	let frame = 0;
 	const start = performance.now();
 	const target = new Vector3();
+	const ray = new Raycaster();
+	const ndc = new Vector2();
 
 	// Camera distance that makes the arch take `frac` of the screen height (and at most `wFrac` of its width).
 	function fit(frac, wFrac, archWidth, fov = FOV) {
@@ -147,6 +162,7 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 	}
 
 	function placeCamera() {
+		if (layout === 'column' && width / height >= 0.7) return placeColumnCamera();
 		const wide = isWide(width, height);
 		// Start: centred, facing, ~60% of the height (narrower on phones so the sides fit).
 		// With the floating games, tall screens also fit the ring's width (about 5.8 m, floaters.js), so the
@@ -184,6 +200,24 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 		camera.updateProjectionMatrix();
 	}
 
+	// Graphic column (catan-again, desktop and landscape): the ring of bubbles fits the column at both ends;
+	// the camera orbits ~30 degrees so the arch's face turns towards the text on the right, and rises a little.
+	function placeColumnCamera() {
+		const angle = (-30 * Math.PI) / 180;
+		const d0 = fit(0.5, 0.92, floaters ? 5.8 : ARCH.width);
+		const d1 = fit(0.46, 0.92, floaters ? 5.8 : ARCH.width);
+		const a = angle * mix.turn;
+		const d = d0 + (d1 - d0) * mix.pull;
+		camera.position.set(Math.sin(a) * d, 1.55 + 0.9 * mix.pull, Math.cos(a) * d);
+		target.set(0, CENTRE_Y, 0);
+		camera.lookAt(target);
+		const fy = 0.5 + (0.46 - 0.5) * mix.slide;
+		camera.aspect = width / height;
+		camera.fov = FOV;
+		camera.setViewOffset(width, height, 0, (0.5 - fy) * height, width, height);
+		camera.updateProjectionMatrix();
+	}
+
 	// ---- the floating games: arrival is time-based (they fall in once the section is on screen), the
 	// gem swirl is scrubbed by the scroll near the end of the turn (so it reverses on scroll back).
 	const ARRIVE_S = 2.2; // seconds for the whole staggered fall
@@ -193,7 +227,27 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 	let gemsOuter = Array(8).fill(null); // Archway's `gems` prop
 	let gemsShown = '';
 
-	function updateFloaters(t, dt) {
+	// The reader's pick (setChosen): time-driven swirl. -1 = none yet (bubbles keep floating).
+	const GEM_IN_S = 1.8;
+	const GEM_OUT_S = 0.7;
+	let choice = false;
+	let pending = -1;
+	let current = -1;
+	let gem = 0;
+	function stepGem(dt, instant) {
+		if (pending !== current && (gem <= 0 || instant)) {
+			gem = 0;
+			current = pending;
+			if (current >= 0) floaters.setChosen(current);
+		}
+		const goal = pending === current && current >= 0 ? 1 : 0;
+		if (instant) gem = goal;
+		else if (gem < goal) gem = Math.min(goal, gem + dt / GEM_IN_S);
+		else if (gem > goal) gem = Math.max(goal, gem - dt / GEM_OUT_S);
+		return gem;
+	}
+
+	function updateFloaters(t, dt, instant = false) {
 		if (!floaters) return;
 		if (reduced) arrive = 1;
 		else if (arrive !== arriveTarget) {
@@ -202,7 +256,11 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 		}
 		// Catan to the archway and the others to the sockets between progress 0.7 and 0.94 (the turn ends at 0.85;
 		// the charts appear after 0.95).
-		const g = reduced ? 1 : Math.min(1, Math.max(0, (progress - 0.7) / 0.24));
+		const g = choice
+			? stepGem(dt, instant || reduced)
+			: reduced
+				? 1
+				: Math.min(1, Math.max(0, (progress - 0.7) / 0.24));
 		camera.updateMatrixWorld();
 		const fromFloaters = floaters.update(t, { arrive, gem: g, wide: isWide(width, height), camera });
 		const merged = gemsOuter.map((c, i) => fromFloaters[i] ?? c ?? null);
@@ -213,12 +271,12 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 		}
 	}
 
-	function draw(t = lastT, dt = 0) {
+	function draw(t = lastT, dt = 0, instant = false) {
 		if (!width || !height) return;
 		lastT = t;
 		timeline.progress(progress);
 		placeCamera();
-		updateFloaters(t, dt);
+		updateFloaters(t, dt, instant);
 		renderer.render(scene, camera);
 	}
 
@@ -249,7 +307,7 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 	/** Draw one still frame (reduced motion, or a change while the loop isn't running). */
 	function still() {
 		env.update?.(0, true);
-		draw(reduced ? 0 : lastT);
+		draw(reduced ? 0 : lastT, 0, true);
 	}
 
 	function resize() {
@@ -284,6 +342,28 @@ export async function createGatewayScene(canvas, { reduced = false, quality = pi
 	if (reduced) still();
 
 	return {
+		setChosen(id) {
+			if (!floaters) return;
+			choice = true;
+			pending = id == null ? -1 : games.findIndex((g) => g.id === id);
+			if (active && !reduced) loop();
+			else if (!frame) still();
+		},
+		setHover(id) {
+			floaters?.setHover(id == null ? null : games.findIndex((g) => g.id === id));
+			if (!frame) still();
+		},
+		pickAt(x, y) {
+			if (!floaters || !width || !height) return null;
+			ray.camera = camera;
+			ray.setFromCamera(ndc.set((x / width) * 2 - 1, -(y / height) * 2 + 1), camera);
+			const hits = ray.intersectObjects(
+				floaters.group.children.filter((o) => o.visible && o.material.opacity > 0.5),
+				false
+			);
+			const name = hits[0]?.object.name;
+			return games.find((g) => g.name === name)?.id ?? null;
+		},
 		setProgress(p) {
 			if (reduced) return; // reduced motion holds the end composition
 			progress = Math.min(1, Math.max(0, p));

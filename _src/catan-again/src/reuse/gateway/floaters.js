@@ -6,10 +6,14 @@
 // createFloaters({ games, quality, sockets, onChange }) -> {
 //   group,                                 // add to the scene
 //   update(time, { arrive, gem, wide, camera }) -> (8 × colour | null) gem colours for the arch's sockets
+//   setChosen(index),                      // which game settles in the archway (default 0); call while gem = 0
+//   setHover(index | null),                // that bubble grows a little (picker hover)
 //   dispose()
 // }
-//   games:   [{ id, name, src, aspect, fill: string | string[] (gradient stops), gem: string }], Catan first.
-//   sockets: 8 world-space Vector3 (the arch's socket centres); game i + 1 turns into the gem in socket i.
+//   games:   [{ id, name, src, aspect, fill: string | string[] (gradient stops), gem: string }].
+//   sockets: 8 world-space Vector3 (the arch's socket centres); the other eight games, in order, turn into
+//            the gems in sockets 0..7.
+//   (catan-again: setChosen/setHover added so any of the nine can be the chosen one; was Catan-first only.)
 //   arrive:  0..1, the fall from above (time-based, driven by scene.js)
 //   gem:     0..1, Catan grows into the archway and the other eight swirl into the sockets (scroll-based)
 
@@ -151,9 +155,29 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 			radial: 1 + 0.07 * Math.sin(i * 2.3),
 			lift: 0.28 * Math.sin(i * 1.9 + 0.6),
 			bob: i * 1.27,
-			socket: i === 0 ? null : sockets[i - 1] ?? null
+			socket: null,
+			k: -1
 		};
 	});
+
+	let chosen = 0;
+	let hover = null;
+	const hoverScale = items.map(() => 1);
+	function setChosen(index) {
+		chosen = index >= 0 && index < items.length ? index : 0;
+		let k = 0;
+		items.forEach((it, i) => {
+			if (i === chosen) {
+				it.socket = null;
+				it.k = -1;
+			} else {
+				it.k = k;
+				it.socket = sockets[k] ?? null;
+				k++;
+			}
+		});
+	}
+	setChosen(0);
 
 	const ring = new Vector3();
 	const pos = new Vector3();
@@ -190,8 +214,8 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 			let scale = r;
 			let opacity = Math.min(1, a * 3);
 
-			if (i === 0) {
-				// ---- Catan: grows a little and settles in the archway
+			if (i === chosen) {
+				// ---- the chosen game: grows a little and settles in the archway
 				const e = easeInOut(clamp01(gem));
 				const home = pos.copy(CATAN_HOME);
 				home.y += bob * 0.6;
@@ -199,7 +223,7 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 				scale = r * (1 + 0.45 * e);
 			} else if (it.socket) {
 				// ---- the other eight: shrink, swirl and become gems (staggered)
-				const k = i - 1;
+				const k = it.k;
 				const e = clamp01((gem - k * 0.035) / (1 - 7 * 0.035));
 				if (e > 0) {
 					const m = easeInOut(e);
@@ -212,6 +236,11 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 					if (e > 0.9) colors[k] = it.game.gem;
 				}
 			}
+
+			// picker hover: a small, eased swell (only while it is still a bubble)
+			const want = hover === i && (i === chosen || gem < 0.05) ? 1.14 : 1;
+			hoverScale[i] += (want - hoverScale[i]) * 0.2;
+			scale *= hoverScale[i];
 
 			it.sprite.visible = opacity > 0.01;
 			it.material.opacity = opacity;
@@ -230,5 +259,13 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 		}
 	}
 
-	return { group, update, dispose };
+	return {
+		group,
+		update,
+		setChosen,
+		setHover(index) {
+			hover = index == null || index < 0 ? null : index;
+		},
+		dispose
+	};
 }
