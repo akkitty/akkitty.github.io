@@ -33,3 +33,5 @@ in the right column. The user's words live in `src/copy.js` only. Use them as wr
   (the CSV stays in the user's Downloads, outside git). `played` is the user's requested approximation:
   random 50%, Catan always in (seed 2026), not real play data.
 - The old board-games site stays live alongside this one (user, 2026-11-30).
+- User decisions 2026-11-30: keep "top 2000 games" in the Reddit copy (the count actually covers 2,787
+  reputable BGG games); keep "8 of those we've played" in the intro key (played = the requested random 50%).
