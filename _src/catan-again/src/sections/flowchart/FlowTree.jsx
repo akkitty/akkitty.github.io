@@ -17,7 +17,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import { start, CATEGORIES } from '../../reuse/flowchart/flow.js';
 import { gameRange, stepOrder, normaliseCategory, singleTheme } from '../../reuse/flowchart/options.js';
 import { recommend, opposite, eligible, FINAL_OPTIONS } from '../../reuse/flowchart/score.js';
-import { ScrollTrigger, getLenis, reducedMotion } from '../../lib/smooth.js';
+import { gsap, ScrollTrigger, getLenis, reducedMotion } from '../../lib/smooth.js';
 import { registerStep } from '../../lib/pager.js';
 import RadarChart from './RadarChart.jsx';
 import { asset } from './data.js';
@@ -281,6 +281,34 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 		const r = (q ?? node).getBoundingClientRect();
 		scrollToY(r.top + window.scrollY + r.height / 2 - window.innerHeight * Q_AT);
 	}, [current, result]);
+
+	// ---- the results arrive: the tiles are dealt in one after another, after the connector has drawn to them.
+	// Each rises and settles from a slight tilt; the delays tighten as they go (a deal, not a metronome).
+	// Reduced motion: a short fade, together. Cleanup reverts every inline style (gsap.context).
+	const dealKey = tiles.map((t) => t.id).join(',');
+	useLayoutEffect(() => {
+		if (!dealKey) return undefined;
+		const ctx = gsap.context(() => {
+			const items = gsap.utils.toArray('.fc-finals .fc-tile');
+			if (reducedMotion()) {
+				gsap.from(items, { autoAlpha: 0, duration: 0.25, ease: 'none', clearProps: 'all' });
+				return;
+			}
+			const at = [0, 0.09, 0.16, 0.22, 0.27];
+			gsap.from(items, {
+				autoAlpha: 0,
+				y: 36,
+				rotation: (i) => (i % 2 ? 2.5 : -2.5),
+				transformOrigin: '50% 100%',
+				duration: 0.8,
+				ease: 'expo.out',
+				delay: 0.25,
+				stagger: (i) => at[i] ?? 0.27 + i * 0.04,
+				clearProps: 'all'
+			});
+		}, tree);
+		return () => ctx.revert();
+	}, [dealKey]);
 
 	// ---- pager: one stop per node (and per result card), so Next / Back walk the tree
 	useEffect(() => {

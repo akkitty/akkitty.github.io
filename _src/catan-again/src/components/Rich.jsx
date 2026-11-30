@@ -1,5 +1,7 @@
 // Renders a run of the user's copy from copy.js: { t } plain, { u } underlined, { n } a key figure (set in the
 // display serif, in the field's figure colour: the references' red numbers), { br } a line break, { todo } a gap.
+import Fig from './Fig.jsx';
+
 export default function Rich({ parts }) {
 	return parts.map((p, i) =>
 		p.br ? (
@@ -9,9 +11,7 @@ export default function Rich({ parts }) {
 				{p.todo}
 			</span>
 		) : p.n ? (
-			<strong key={i} className="fig">
-				{p.n}
-			</strong>
+			<Fig key={i} text={p.n} />
 		) : p.u ? (
 			<u key={i}>{p.u}</u>
 		) : (
