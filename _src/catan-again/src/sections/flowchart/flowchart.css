@@ -364,10 +364,32 @@
 .fc-tile .fc-axis {
 	font-size: 12px;
 }
+/* the cue that a tile opens: a small pill with a plus, filled on hover */
 .fc-tile-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: 0.2rem;
+	padding: 0.3rem 0.7rem;
+	border: 1.5px solid var(--ink);
+	border-radius: 999px;
 	font-size: 0.8125rem;
 	font-weight: 600;
-	color: var(--focus);
+	transition:
+		background-color 160ms ease,
+		color 160ms ease;
+}
+.fc-tile-more svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+@media (hover: hover) and (pointer: fine) {
+	.fc-tile-btn:hover .fc-tile-more {
+		background: var(--ink);
+		color: var(--card);
+	}
 }
 
 /* the full card, opened from a tile */
@@ -381,11 +403,51 @@
 	color: var(--ink);
 	overscroll-behavior: contain;
 }
-.fc-dialog::backdrop {
-	background: rgb(20 20 20 / 0.55);
+/* opens out of its tile and closes back into it */
+.fc-dialog {
+	opacity: 0;
+	transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.35);
+	transition:
+		opacity 220ms ease,
+		transform 420ms var(--ease-out),
+		overlay 420ms allow-discrete,
+		display 420ms allow-discrete;
 }
 .fc-dialog[open] {
-	animation: fc-in 260ms var(--ease-out) both;
+	opacity: 1;
+	transform: none;
+}
+@starting-style {
+	.fc-dialog[open] {
+		opacity: 0;
+		transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.35);
+	}
+}
+.fc-dialog::backdrop {
+	background: rgb(20 20 20 / 0);
+	transition:
+		background-color 320ms ease,
+		overlay 420ms allow-discrete,
+		display 420ms allow-discrete;
+}
+.fc-dialog[open]::backdrop {
+	background: rgb(20 20 20 / 0.55);
+}
+@starting-style {
+	.fc-dialog[open]::backdrop {
+		background: rgb(20 20 20 / 0);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.fc-dialog,
+	.fc-dialog[open] {
+		transform: none;
+	}
+	@starting-style {
+		.fc-dialog[open] {
+			transform: none;
+		}
+	}
 }
 .fc-dialog .fc-card {
 	position: relative;

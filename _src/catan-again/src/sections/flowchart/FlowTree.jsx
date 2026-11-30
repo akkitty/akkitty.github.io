@@ -367,16 +367,22 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 				<section className="fc-node fc-results" data-node="done" data-node-id={nodeId('done')}>
 					<h3 className="fc-q" data-q tabIndex={-1}>
 						Your games
+						<span className="fc-q-note">Click a game to see more about it</span>
 					</h3>
 					<ol className="fc-finals">
 						{tiles.map((t) => (
 							<li key={t.id} className={`fc-tile${t.opp ? ' is-opposite' : ''}`} data-opt data-opt-id={t.id} data-card data-picked="false">
-								<button type="button" className="fc-tile-btn" onClick={() => setOpenCard(t)} aria-haspopup="dialog">
+								<button type="button" className="fc-tile-btn" onClick={(e) => setOpenCard({ ...t, from: e.currentTarget.getBoundingClientRect() })} aria-haspopup="dialog">
 									<span className="fc-small">{t.label}</span>
 									<BoxImg g={t.best.game} />
 									<span className="fc-tile-name">{t.best.game.name}</span>
 									<RadarChart game={t.best.game} reference={gwGame} size={150} legend={false} />
-									<span className="fc-tile-more">More details</span>
+									<span className="fc-tile-more">
+										More details
+										<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+											<path d="M8 3v10M3 8h10" />
+										</svg>
+									</span>
 								</button>
 							</li>
 						))}
@@ -430,14 +436,26 @@ function BoxImg({ g }) {
 const fmtN = (n) => (n == null ? '–' : Number(n).toLocaleString('en-GB'));
 
 /** The full card for one suggestion, opened from its tile: BGG facts, why it matched, the radar. */
-function GameCard({ tile, gw, gwGame, firstCat, onClose }) {
+// It grows out of the tile that opened it and shrinks back into it (CSS transitions on [open], with
+// @starting-style; the tile's offset from the screen centre is passed as --dx / --dy).
+function GameCard({ tile: open, gw, gwGame, firstCat, onClose }) {
 	const dlg = useRef(null);
+	const last = useRef(null);
+	if (open) last.current = open; // keep the content while it animates closed
+	const tile = open ?? last.current;
 	useEffect(() => {
 		const d = dlg.current;
 		if (!d) return;
-		if (tile && !d.open) d.showModal();
-		if (!tile && d.open) d.close();
-	}, [tile]);
+		if (open && !d.open) {
+			const r = open.from;
+			if (r) {
+				d.style.setProperty('--dx', `${Math.round(r.left + r.width / 2 - window.innerWidth / 2)}px`);
+				d.style.setProperty('--dy', `${Math.round(r.top + r.height / 2 - window.innerHeight / 2)}px`);
+			}
+			d.showModal();
+		}
+		if (!open && d.open) d.close();
+	}, [open]);
 	const g = tile?.best.game;
 	const best = tile?.best;
 	return (

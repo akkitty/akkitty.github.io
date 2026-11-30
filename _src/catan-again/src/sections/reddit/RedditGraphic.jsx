@@ -65,6 +65,14 @@ function useSize(ref) {
 // Which of the three findings (text boxes 1, 2, 3; boxes 4 and 5 continue the third) the phase is in.
 const findingOf = (phase) => (phase === 'pre' || phase === 0 ? 0 : phase === 1 ? 1 : 2);
 
+/** A smooth S-curve from a bar's end to the game's rank on the axis (the user: "more fluid, not just straight"). */
+function curve(x0, y0, x1, y1) {
+	const dx = x1 - x0;
+	const c0 = x0 + dx * 0.55;
+	const c1 = x1 - dx * 0.45;
+	return `M${x0.toFixed(1)},${y0.toFixed(1)} C${c0.toFixed(1)},${y0.toFixed(1)} ${c1.toFixed(1)},${y1.toFixed(1)} ${x1.toFixed(1)},${y1.toFixed(1)}`;
+}
+
 function star(cx, cy, r) {
 	let d = '';
 	for (let i = 0; i < 10; i++) {
@@ -130,9 +138,16 @@ export default function RedditGraphic({ phase }) {
 		const back = ORDER.indexOf(phase) < ORDER.indexOf(from);
 		const t = gsap.timeline({ onUpdate: () => setL({ ...proxy.current }) });
 		const sum = keys.reduce((a, p) => a + (DUR[p] ?? 0.8), 0);
-		const squeeze = Math.min(back ? 0.6 : 1, (back ? 1.4 : 2.2) / sum);
-		keys.forEach((p) => {
-			t.to(proxy.current, { ...layoutFor(p, D, F), duration: (DUR[p] ?? 0.8) * squeeze, ease: EASE[p] ?? 'power3.inOut' });
+		// Going forward into the ranking (box 3) the axis, zoom and lines play at full length with a short
+		// hold between them, so each reads; other long jumps (and going back) are compressed.
+		const story = !back && keys.includes(4);
+		const squeeze = story ? 1 : Math.min(back ? 0.6 : 1, (back ? 1.4 : 2.2) / sum);
+		keys.forEach((p, k) => {
+			t.to(
+				proxy.current,
+				{ ...layoutFor(p, D, F), duration: (DUR[p] ?? 0.8) * squeeze, ease: EASE[p] ?? 'power3.inOut' },
+				story && k > 0 && (p === 3 || p === 4) ? '+=0.45' : undefined
+			);
 		});
 		tl.current = t;
 		return undefined;
@@ -327,12 +342,9 @@ function Scene({ D, F, L, phase, look }) {
 				{/* Yellow lines: each top game to its BGG rank; then the games gather */}
 				<g clipPath="url(#reddit-area-clip)">
 					{games.map((o) => (
-						<line
+						<path
 							key={`l${o.i}`}
-							x1={o.x0}
-							y1={o.y0}
-							x2={o.ax}
-							y2={o.ay}
+							d={curve(o.x0, o.y0, o.ax, o.ay)}
 							pathLength={1}
 							strokeDasharray="1 1"
 							strokeDashoffset={1 - o.l}

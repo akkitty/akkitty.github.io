@@ -7,7 +7,7 @@
 // phones = bubble, lines and buttons, then the panel, in one column. One entrance when the chapter arrives
 // (Emil: one entrance per container): the bubble floats down, the lines draw, the buttons and panel rise.
 // Not a Chapter (no steps): it registers one pager stop at its top. No pick in chapter 3: Catan.
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useStory } from '../lib/story.jsx';
 import { ScrollTrigger } from '../lib/smooth.js';
 import { registerStep } from '../lib/pager.js';
@@ -18,6 +18,9 @@ import { PartButtons } from './chosen/Handover.jsx';
 import './chosen/chosen.css';
 
 const tiltOf = (id) => ((id * 37) % 13) - 6; // degrees, the same rule as the bubble map's stickers
+const WIRE_H = 48; // px between the name and the buttons
+/** A smooth S-curve from the top centre down to a button's centre. */
+const wire = (cx, x) => `M${cx} 0 C${cx} ${WIRE_H * 0.6}, ${x} ${WIRE_H * 0.4}, ${x} ${WIRE_H}`;
 
 export default function Chosen() {
 	const { chosen } = useStory();
@@ -25,6 +28,25 @@ export default function Chosen() {
 	const [stats, setStats] = useState(null);
 	const [arrived, setArrived] = useState(false);
 	const root = useRef(null);
+	const hang = useRef(null);
+	const [wires, setWires] = useState({ w: 0, xs: [] });
+
+	// the buttons' centres, measured (one row of 4 on desktop, two rows of 2 on phones: wire the top row)
+	useLayoutEffect(() => {
+		const el = hang.current;
+		if (!el) return undefined;
+		const measure = () => {
+			const o = el.getBoundingClientRect();
+			const rs = [...el.querySelectorAll('.ch-part')].map((b) => b.getBoundingClientRect());
+			const top = rs.length ? Math.min(...rs.map((r) => r.top)) : 0;
+			const xs = rs.filter((r) => r.top - top < 4).map((r) => Math.round(r.left - o.left + r.width / 2));
+			setWires((w) => (w.w === Math.round(o.width) && w.xs.join() === xs.join() ? w : { w: Math.round(o.width), xs }));
+		};
+		measure();
+		const ro = new ResizeObserver(measure);
+		ro.observe(el);
+		return () => ro.disconnect();
+	}, []);
 
 	useEffect(() => {
 		let on = true;
@@ -90,16 +112,12 @@ export default function Chosen() {
 							{game?.name ?? 'Catan'}
 						</h2>
 					</figure>
-					<div className="ch-hang">
-						{/* lines from the bubble down to each button (2 columns on phones, 4 on desktop) */}
-						<svg className="ch-lines is-four" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
-							{[50, 150, 250, 350].map((x) => (
-								<path key={x} d={`M200 0 V30 H${x} V60`} pathLength="1" />
-							))}
-						</svg>
-						<svg className="ch-lines is-two" viewBox="0 0 400 60" preserveAspectRatio="none" aria-hidden="true">
-							{[100, 300].map((x) => (
-								<path key={x} d={`M200 0 V30 H${x} V60`} pathLength="1" />
+					<div className="ch-hang" ref={hang}>
+						{/* curved lines from the bubble's name down to each button, drawn from the buttons' real
+						    positions (a stretched viewBox broke the drawing of the outer two at some widths) */}
+						<svg className="ch-lines" width={wires.w} height={WIRE_H} aria-hidden="true">
+							{wires.xs.map((x) => (
+								<path key={x} d={wire(wires.w / 2, x)} pathLength="1" />
 							))}
 						</svg>
 						<PartButtons />

@@ -1,7 +1,6 @@
 // Chapter 2: Reddit findings (field: blue). Text boxes on the left, stacking up as you scroll (the user:
 // "have the textboxes rise to meet the I scraped reddit textbox"); the graph on the right morphs through
-// the phases in reddit/layout.js. The phase comes from where the reader is inside each step, so box 3
-// shows the ranking axis, then zooms out, then draws the yellow lines.
+// the phases in reddit/layout.js. Box 3 plays the ranking axis, the zoom out and the yellow lines by itself.
 import { useEffect, useState } from 'react';
 import Chapter from '../components/Chapter.jsx';
 import Rich from '../components/Rich.jsx';
@@ -13,12 +12,13 @@ import './reddit/reddit.css';
 
 const PHONE = '(max-width: 859px)'; // Chapter's breakpoint
 
-// Step i, progress p through its trigger window -> phase. Box 3 ("However...") plays in thirds:
-// ranking axis, zoom out, yellow lines. Box 4 is the hand-off.
-function phaseOf(i, p) {
+// Step i -> phase. Box 3 ("However...") is one stop: arriving at it plays the ranking axis, the zoom
+// out and the yellow lines on their own, in order (the user, 2026-11-30: "should happen automatically
+// after I click to the ... textbox"); RedditGraphic plays every phase in between. Box 4 is the hand-off.
+function phaseOf(i) {
 	if (i === 0) return 0;
 	if (i === 1) return 1;
-	if (i === 2) return p < 1 / 3 ? 2 : p < 2 / 3 ? 3 : 4;
+	if (i === 2) return 4;
 	return 5;
 }
 
@@ -42,8 +42,8 @@ export default function Reddit() {
 				trigger: phone ? el.firstElementChild || el : el,
 				start: phone ? 'center 88%' : 'top 60%',
 				end: phone ? 'center 50%' : 'bottom 60%',
-				onUpdate: (self) => self.isActive && setPhase(phaseOf(i, self.progress)),
-				onToggle: (self) => self.isActive && setPhase(phaseOf(i, self.progress)),
+				onUpdate: (self) => self.isActive && setPhase(phaseOf(i)),
+				onToggle: (self) => self.isActive && setPhase(phaseOf(i)),
 				onLeave: i === steps.length - 1 ? () => setPhase(5) : undefined,
 				onLeaveBack: i === 0 ? () => setPhase('pre') : undefined
 			})
@@ -69,7 +69,7 @@ export default function Reddit() {
 			label="Reddit findings"
 			layout="reverse"
 			stack
-			beats={[1, 1, 3, 1]}
+			beats={[1, 1, 1, 1]}
 			heading={<h2 className="reddit-heading">{REDDIT_HEADING}</h2>}
 			steps={REDDIT.map((p, i) => (
 				<p key={i}>

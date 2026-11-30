@@ -89,8 +89,6 @@
 }
 .ch-lines {
 	display: block;
-	width: 100%;
-	height: 44px;
 	overflow: visible;
 	fill: none;
 	stroke: var(--field-chosen-ink);
@@ -99,16 +97,12 @@
 	stroke-linejoin: round;
 }
 .ch-lines path {
-	vector-effect: non-scaling-stroke;
 	stroke-dasharray: 1;
 	stroke-dashoffset: 1;
 	transition: stroke-dashoffset 500ms var(--ease-out) 550ms;
 }
 .is-arrived .ch-lines path {
 	stroke-dashoffset: 0;
-}
-.ch-lines.is-two {
-	display: none;
 }
 .ch-hang .ch-parts-grid {
 	grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -187,12 +181,6 @@
 	}
 }
 @media (max-width: 859px) {
-	.ch-lines.is-four {
-		display: none;
-	}
-	.ch-lines.is-two {
-		display: block;
-	}
 	.ch-hang .ch-parts-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
