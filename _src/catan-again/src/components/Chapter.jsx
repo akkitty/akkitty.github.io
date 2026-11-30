@@ -9,6 +9,7 @@
 //   'overlay' (the graphic takes the full width; the text boxes float over it, on the right)
 // - stack (desktop only): the boxes don't scroll away; each new box rises to sit under the ones before
 //   it, so several are on screen at once (the scroll length still comes from one spacer per step)
+// - keepLast (phones): the last box stays shown after it is scrolled past (for the page's last chapter)
 // Phones (< 860px): the graphic sticks behind as a full screen and the text boxes scroll over it, one at
 // a time, shown only in the lower half (whatever the layout or stack).
 import { useEffect, useRef, useState } from 'react';
@@ -24,7 +25,8 @@ export default function Chapter({
 	label,
 	stepMinHeight = '85svh',
 	layout = 'split',
-	stack = false
+	stack = false,
+	keepLast = false
 }) {
 	const root = useRef(null);
 	const [step, setStep] = useState(0);
@@ -54,6 +56,8 @@ export default function Chapter({
 					if (self.isActive) {
 						setStep(i);
 						setShown(i);
+					} else if (keepLast && i === boxes.length - 1 && self.direction === 1) {
+						// the last box stays once reached (e.g. the page's last chapter, whose buttons must stay usable)
 					} else setShown((v) => (v === i ? -1 : v));
 				}
 			})
@@ -69,7 +73,7 @@ export default function Chapter({
 		return () => {
 			triggers.forEach((t) => t.kill());
 		};
-	}, [steps.length, phone]);
+	}, [steps.length, phone, keepLast]);
 
 	const stacked = stack && !phone;
 

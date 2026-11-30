@@ -60,6 +60,7 @@ export default function Chosen() {
 			label={game ? `${game.name}: details` : 'Chosen game'}
 			steps={steps}
 			stack
+			keepLast
 			stepMinHeight="60svh"
 			graphic={(step) => (
 				<ChosenGraphic game={game} desktopHandover={!phone} showHandover={!!g && step >= steps.length - 1} />

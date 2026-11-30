@@ -379,3 +379,11 @@
 		transform: none;
 	}
 }
+
+/* Phones: little room under the last box, so at the page's end it rests in the lower half (clear of the
+   bubble) instead of rising over it. */
+@media (max-width: 859px) {
+	#chosen .chapter-text {
+		padding-bottom: 6svh;
+	}
+}
