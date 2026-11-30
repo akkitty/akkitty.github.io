@@ -30,7 +30,8 @@
 		opacity 200ms var(--ease-out),
 		background-color 160ms var(--ease-out);
 }
-/* Dogs with Jobs' "Click to Continue": the forward button in the signal red */
+/* the forward button in the signal red (Dogs with Jobs' red "Click to Continue"; labelled Next so it is never
+   confused with the flowchart's own Continue) */
 .pager-btn.is-next {
 	padding: 0 14px 0 16px;
 	background: var(--signal);
@@ -40,7 +41,7 @@
 		background: var(--meeple-blue);
 	}
 	.pager-btn.is-next:hover {
-		background: #b8160f;
+		background: color-mix(in srgb, var(--signal) 82%, #000);
 	}
 }
 .pager-btn:active {

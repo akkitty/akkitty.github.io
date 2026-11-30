@@ -25,7 +25,7 @@ export default function Pager() {
 				</svg>
 			</button>
 			<button type="button" className={`pager-btn is-next${busy ? ' is-busy' : ''}`} onClick={next} aria-label="Next step">
-				<span>Continue</span>
+				<span>Next</span>
 				<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
 					<path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
 				</svg>

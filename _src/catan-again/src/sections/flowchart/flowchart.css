@@ -347,16 +347,16 @@
 	border: 2px dashed var(--ink-muted);
 }
 @media (hover: hover) and (pointer: fine) {
-	/* the sign lifts off the page: it moves up-left and leaves a hard ink edge behind (no blur) */
+	/* the card lifts off the page: up a little, with a real (offset, soft) shadow under it */
 	.fc-tile-btn:hover {
-		transform: translate(-3px, -3px);
-		box-shadow: 3px 3px 0 var(--ink);
+		transform: translateY(-4px);
+		box-shadow: 0 12px 22px -12px rgb(20 18 16 / 0.45);
 	}
 }
 /* pressed: the sign goes back down onto the page */
 .fc-tile-btn:active {
 	transform: none;
-	box-shadow: 0 0 0 var(--ink);
+	box-shadow: 0 0 0 rgb(20 18 16 / 0);
 	transition-duration: 100ms;
 }
 .fc-tile-btn:focus-visible {
@@ -758,7 +758,7 @@
 	.fc-opt:active {
 		transform: none;
 	}
-	/* no lift: the hard edge alone says "this is pressable" */
+	/* no lift: the shadow alone says "this is pressable" */
 	.fc-tile-btn,
 	.fc-tile-btn:hover,
 	.fc-tile-btn:active {

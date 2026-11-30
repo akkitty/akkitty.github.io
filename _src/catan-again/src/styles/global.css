@@ -61,6 +61,23 @@ button {
 	outline: 3px solid var(--focus);
 	outline-offset: 3px;
 }
+/* the browser's own surfaces, in the page's colours (impeccable craft floor) */
+::selection {
+	background: var(--label);
+	color: var(--label-ink);
+}
+html {
+	scrollbar-color: color-mix(in srgb, var(--ink) 45%, transparent) var(--paper-deep);
+	caret-color: var(--signal);
+}
+a {
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.18em;
+}
+u {
+	text-decoration-thickness: 0.08em;
+	text-underline-offset: 0.16em;
+}
 .sr-only {
 	position: absolute;
 	width: 1px;

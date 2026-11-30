@@ -13,7 +13,7 @@
 	--meeple-blue: #2f6db5;
 	--meeple-green: #3d8b4f;
 	--meeple-red: #c8412f;
-	--catan-red: #e3231b; /* the red "Catan" in the title */
+	--catan-red: #d01c14; /* the red "Catan" in the title; 4.75:1 on paper, so it also works as small text */
 	--signal: var(--catan-red); /* one signal red: the title word, key figures, the call to continue */
 	--label: #8ccbe4; /* flat label plates (Dogs with Jobs' sky blue) */
 	--label-ink: #141210;
