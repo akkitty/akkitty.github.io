@@ -20,11 +20,14 @@
 	right: 0;
 	z-index: 2;
 	transform-origin: 50% 0;
-	transition: transform 700ms var(--ease-in-out);
+	transition:
+		transform 700ms var(--ease-in-out),
+		opacity 500ms ease;
 }
-.ig-step-2 .ig-head,
-.ig-step-3 .ig-head {
-	transform: scale(0.5);
+/* past the first screen: a small, quieter header */
+.is-compact .ig-head {
+	transform: scale(0.42);
+	opacity: 0.72;
 }
 .ig-scene {
 	position: absolute;
@@ -36,9 +39,10 @@
 
 /* ---------- the title ---------- */
 .it-title {
-	max-width: 15ch;
 	margin: 0 auto;
-	font-size: var(--step-4);
+	/* one line on desktop */
+	font-size: clamp(2.4rem, 5.2vw, 8.5rem);
+	white-space: nowrap;
 	line-height: 0.92;
 	letter-spacing: -0.035em;
 	text-align: center;
@@ -71,6 +75,7 @@
 	position: absolute;
 	left: 0;
 	right: 0;
+	transition: transform 700ms var(--ease-in-out);
 	display: grid;
 	justify-items: center;
 	text-align: center;
@@ -122,6 +127,8 @@
 	position: absolute;
 	left: 0;
 	right: 0;
+	transform-origin: 50% 0;
+	transition: transform 700ms var(--ease-in-out);
 }
 .ib-stage {
 	position: relative;
@@ -273,37 +280,6 @@
 	letter-spacing: -0.02em;
 	font-variant-numeric: tabular-nums;
 }
-/* the gems named in the text: Parks and Courtisans, a glint across each */
-.ig-gems {
-	list-style: none;
-	margin: 1.5rem 0 0;
-	padding: 0;
-	display: flex;
-	align-items: flex-end;
-	gap: 14px;
-}
-.ig-gem {
-	opacity: 0;
-	translate: 0 14px;
-	transition:
-		opacity 300ms ease calc(260ms + var(--i) * 90ms),
-		translate 600ms var(--ease-out) calc(260ms + var(--i) * 90ms);
-}
-.is-counted .ig-gem {
-	opacity: 1;
-	translate: 0 0;
-}
-.ig-gem-box {
-	position: relative;
-	display: block;
-	height: clamp(84px, 14svh, 150px);
-	overflow: hidden;
-}
-.ig-gem-box img {
-	width: 100%;
-	height: 100%;
-	object-fit: cover;
-}
 .ig-glint {
 	position: absolute;
 	top: -20%;
@@ -314,7 +290,8 @@
 	opacity: 0.55;
 	transform: translateX(-160%) skewX(-18deg);
 }
-.is-counted .ig-glint {
+.step.is-active .ig-glint,
+.step.is-shown .ig-glint {
 	animation: ig-glint 5200ms var(--ease-in-out) calc(900ms + var(--i) * 260ms) infinite;
 }
 @keyframes ig-glint {
@@ -441,19 +418,9 @@
 	}
 }
 
-/* ---------- the shelf box: blue dashed bracket, and a pile of the user's boxes on its top edge ---------- */
-#intro .step-box:has(> .intro-bracket) {
+/* ---------- boxes with things on them: the pile (shelf box) and the gems (last box) ---------- */
+#intro .step-box:has(> .intro-holder) {
 	position: relative;
-}
-.intro-bracket::before {
-	content: '';
-	position: absolute;
-	top: 6px;
-	bottom: 6px;
-	left: -11px;
-	width: 7px;
-	border: 3px dashed var(--meeple-blue);
-	border-right: 0;
 }
 .intro-pile {
 	--cm: clamp(4.4px, 0.45vw, 6.4px);
@@ -491,11 +458,47 @@
 	opacity: 1;
 	translate: 0 0;
 }
+/* the gems: the two lids standing on the box's top edge, at the right */
+.intro-gems {
+	--cm: clamp(4.6px, 0.5vw, 7px);
+	position: absolute;
+	right: 1.25rem;
+	bottom: 100%;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	display: flex;
+	align-items: flex-end;
+	gap: 10px;
+	pointer-events: none;
+}
+.ig-gem {
+	position: relative;
+	flex: none;
+	overflow: hidden;
+	opacity: 0;
+	translate: 0 24px;
+	transition:
+		opacity 260ms ease calc(120ms + var(--i) * 100ms),
+		translate 560ms var(--ease-out) calc(120ms + var(--i) * 100ms);
+}
+.ig-gem img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+#intro .step.is-active .ig-gem,
+#intro .step.is-shown .ig-gem {
+	opacity: 1;
+	translate: 0 0;
+}
 
 /* ---------- desktop: boxes over the map, low and right; they fade before reaching the title ---------- */
 @media (min-width: 860px) {
 	#intro .chapter-text {
-		padding-top: 20svh;
+		/* the first screen is the title and the map only */
+		padding-top: 100svh;
 	}
 	#intro .step {
 		align-items: flex-end;
@@ -518,12 +521,20 @@
 		padding: max(16px, env(safe-area-inset-top)) var(--gutter) 16px;
 	}
 	.it-title {
-		/* the title must read at the top of the first screen */
-		font-size: clamp(2.6rem, 1.2rem + 8vw, 4.2rem);
+		/* as few lines as fit: two on a phone */
+		font-size: clamp(1.9rem, 9vw, 3.4rem);
+		white-space: normal;
+		text-wrap: balance;
 	}
-	.ig-step-2 .ig-head,
-	.ig-step-3 .ig-head {
-		transform: scale(0.62);
+	.is-compact .ig-head {
+		transform: scale(0.6);
+	}
+	#intro .chapter-text {
+		padding-top: 100svh;
+	}
+	.intro-gems {
+		--cm: 4.4px;
+		right: 1rem;
 	}
 	.ig-reddit {
 		right: 0;
@@ -575,16 +586,6 @@
 	.ig-stats div:nth-child(3) dd {
 		font-size: var(--step-0);
 	}
-	.ig-gems {
-		grid-column: 2;
-		grid-row: 1 / span 2;
-		margin: 0;
-		gap: 6px;
-		align-self: center;
-	}
-	.ig-gem-box {
-		height: 64px;
-	}
 	.intro-pile {
 		--cm: 4.2px;
 		left: 1rem;
@@ -610,7 +611,8 @@
 	.ip-box {
 		translate: none;
 	}
-	.ip-box {
+	.ip-box,
+	.ig-gem {
 		transition: opacity 200ms ease;
 	}
 	.ig-glint {

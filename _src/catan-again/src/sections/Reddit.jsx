@@ -1,7 +1,7 @@
 // Chapter 2: Reddit findings (field: blue). Text boxes on the left, stacking up as you scroll (the user:
 // "have the textboxes rise to meet the I scraped reddit textbox"); the graph on the right morphs through
 // the phases in reddit/layout.js. The phase comes from where the reader is inside each step, so box 3
-// shows the pair first and then zooms out.
+// shows the ranking axis, then zooms out, then draws the yellow lines.
 import { useEffect, useState } from 'react';
 import Chapter from '../components/Chapter.jsx';
 import Rich from '../components/Rich.jsx';
@@ -13,12 +13,12 @@ import './reddit/reddit.css';
 
 const PHONE = '(max-width: 859px)'; // Chapter's breakpoint
 
-// Step i, progress p through its trigger window -> phase.
+// Step i, progress p through its trigger window -> phase. Box 3 ("However...") plays in thirds:
+// ranking axis, zoom out, yellow lines. Box 4 is the hand-off.
 function phaseOf(i, p) {
 	if (i === 0) return 0;
 	if (i === 1) return 1;
-	if (i === 2) return p < 0.5 ? 2 : 3;
-	if (i === 3) return 4;
+	if (i === 2) return p < 1 / 3 ? 2 : p < 2 / 3 ? 3 : 4;
 	return 5;
 }
 
@@ -69,6 +69,7 @@ export default function Reddit() {
 			label="Reddit findings"
 			layout="reverse"
 			stack
+			beats={[1, 1, 3, 1]}
 			heading={<h2 className="reddit-heading">{REDDIT_HEADING}</h2>}
 			steps={REDDIT.map((p, i) => (
 				<p key={i}>

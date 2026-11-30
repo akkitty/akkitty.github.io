@@ -24,8 +24,9 @@ let target = null; // stop we are moving to
 let gesture = { acc: 0, used: false, timer: 0 };
 const listeners = new Set();
 
-export function registerStep(trigger, kind) {
-	const s = { trigger, kind };
+/** beats: how many stops this step holds (a step whose graphic plays several states, e.g. 3 thirds). */
+export function registerStep(trigger, kind, beats = 1) {
+	const s = { trigger, kind, beats };
 	steps.add(s);
 	return () => steps.delete(s);
 }
@@ -34,9 +35,14 @@ export function registerStep(trigger, kind) {
 export function stops() {
 	const vh = window.innerHeight;
 	const list = [0];
-	for (const { trigger, kind } of steps) {
+	for (const { trigger, kind, beats } of steps) {
 		const { start, end } = trigger;
 		if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+		if (beats > 1) {
+			// one stop in the middle of each beat's share of the step
+			for (let k = 0; k < beats; k++) list.push(Math.round(start + ((end - start) * (k + 0.55)) / beats));
+			continue;
+		}
 		// block (desktop): the step block's middle crosses 60% at start+50%; +10vh puts it at mid-screen.
 		// box (phone): the box centre runs 88% -> 50%; 60% of the way puts it at about two thirds down.
 		const y = kind === 'box' ? start + (end - start) * 0.6 : start + (end - start) * 0.5 + 0.1 * vh;

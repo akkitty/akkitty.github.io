@@ -9,6 +9,7 @@ import { INTRO } from '../copy.js';
 import { ScrollTrigger } from '../lib/smooth.js';
 import IntroGraphic from './intro/IntroGraphic.jsx';
 import Pile from './intro/Pile.jsx';
+import Gems from './intro/Gems.jsx';
 import './intro/intro.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -53,8 +54,9 @@ function useClearTitle(ready) {
 			const limit = (box) => {
 				const g = inner.getBoundingClientRect();
 				const h = head.getBoundingClientRect();
-				const pile = box.querySelector('.intro-pile');
-				return Math.round(h.top - g.top + head.offsetHeight + 16 + (pile ? pile.offsetHeight : 0));
+				const k = Number(head.dataset.k) || 1; // boxes only show once the title is compact
+				const extra = box.querySelector('.intro-pile, .intro-gems');
+				return Math.round(h.top - g.top + head.offsetHeight * k + 16 + (extra ? extra.offsetHeight : 0));
 			};
 			triggers = [...root.querySelectorAll('.step-box')].map((box) =>
 				ScrollTrigger.create({
@@ -81,9 +83,9 @@ export default function Intro() {
 	const steps = useMemo(
 		() =>
 			INTRO.map((parts, i) =>
-				i === 1 ? (
-					<div key={i} className="intro-bracket">
-						<Pile shelf={data.shelf} />
+				i === 1 || i === INTRO.length - 1 ? (
+					<div key={i} className="intro-holder">
+						{i === 1 ? <Pile shelf={data.shelf} /> : <Gems shelf={data.shelf} />}
 						<p>
 							<Rich parts={parts} />
 						</p>

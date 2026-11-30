@@ -6,7 +6,7 @@
 import { useEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 
-export default function CountUp({ to, from = 0, decimals = 0, duration = 1.1, delay = 0, start = true, prefix = '', suffix = '', className = '' }) {
+export default function CountUp({ to, from = 0, decimals = 0, duration = 1.1, delay = 0, start = true, prefix = '', suffix = '', className = '', style }) {
 	const ref = useRef(null);
 	const fmt = (v) => `${prefix}${v.toFixed(decimals)}${suffix}`;
 
@@ -36,7 +36,7 @@ export default function CountUp({ to, from = 0, decimals = 0, duration = 1.1, de
 	}, [start, to, from, decimals, duration, delay]);
 
 	return (
-		<span className={className} style={{ fontVariantNumeric: 'tabular-nums' }}>
+		<span className={className} style={{ fontVariantNumeric: 'tabular-nums', ...style }}>
 			<span ref={ref} aria-hidden="true">
 				{fmt(start ? to : from)}
 			</span>

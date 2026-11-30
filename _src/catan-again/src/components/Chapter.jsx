@@ -9,6 +9,7 @@
 //   'overlay' (the graphic takes the full width; the text boxes float over it, on the right)
 // - stack (desktop only): the boxes don't scroll away; each new box rises to sit under the ones before
 //   it, so several are on screen at once (the scroll length still comes from one spacer per step)
+// - beats: stops per step for the pager, e.g. [1, 1, 3, 1] when step 2's graphic plays three states
 // - keepLast (phones): the last box stays shown after it is scrolled past (for the page's last chapter)
 // Phones (< 860px): the graphic sticks behind as a full screen and the text boxes scroll over it, one at
 // a time, shown only in the lower half (whatever the layout or stack).
@@ -27,7 +28,8 @@ export default function Chapter({
 	stepMinHeight = '85svh',
 	layout = 'split',
 	stack = false,
-	keepLast = false
+	keepLast = false,
+	beats = null
 }) {
 	const root = useRef(null);
 	const [step, setStep] = useState(0);
@@ -64,7 +66,7 @@ export default function Chapter({
 			})
 		);
 		// every step is a stop for the pager (paged scrolling and the Next / Back buttons)
-		const unregister = triggers.map((t) => registerStep(t, phone ? 'box' : 'block'));
+		const unregister = triggers.map((t, i) => registerStep(t, phone ? 'box' : 'block', beats?.[i] ?? 1));
 		triggers.push(
 			ScrollTrigger.create({
 				trigger: el,
@@ -77,7 +79,7 @@ export default function Chapter({
 			unregister.forEach((u) => u());
 			triggers.forEach((t) => t.kill());
 		};
-	}, [steps.length, phone, keepLast]);
+	}, [steps.length, phone, keepLast, beats?.join()]);
 
 	const stacked = stack && !phone;
 

@@ -7,7 +7,7 @@
 }
 
 .reddit-heading {
-	font-size: var(--step-3);
+	font-size: clamp(2rem, 1.3rem + 2.4vw, 3.4rem);
 	color: var(--rd-ink);
 }
 /* Phone: the heading would scroll over the chart, so it shows only in the lower part (Reddit.jsx) */

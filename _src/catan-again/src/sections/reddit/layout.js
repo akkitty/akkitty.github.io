@@ -6,16 +6,17 @@
 //   'pre'  before the chapter: the bars at zero length
 //   0 bars   box 1: the five most mentioned games, bars build in
 //   1 share  box 2: two strips, all 2,787 games and all mentions; the top 78 games (2.8%) hold 50%
-//   2 pair   box 3: bars narrow, BGG overall ranking axis appears, zoomed in on ranks 1 to 12
-//   3 out    box 3, later: the ranking axis zooms out to rank 460
-//   4 lines  box 4 ("and then"): yellow lines from each bar to the game's BGG rank
-//   5 gather box 5: the five games gather as circles, a hand-off to the gateway chapter
+//   2 pair   box 3, first third: bars narrow, BGG overall ranking axis appears, ranks 1 to 12
+//   3 out    box 3, second third: the ranking axis zooms out to rank 460
+//   4 lines  box 3, last third: yellow lines from each bar to the game's BGG rank
+//   5 gather box 4: the five games gather as circles, a hand-off to the gateway chapter
 
 export const N_TOP = 5;
 export const ZOOM_RMAX = 12;
 export const OUT_RMAX = 460;
 export const LINE_DELAYS = [0, 0.2, 0.34, 0.44, 0.5]; // uneven on purpose (Emil: no uniform stagger)
 export const ORDER = ['pre', 0, 1, 2, 3, 4, 5];
+const MIN_ROW = 46; // a bar row: name (15px) + gap + bar + air
 
 export function prepare(data) {
 	const desc = data.mentions; // most mentioned first
@@ -56,12 +57,12 @@ export function frame(W, H) {
 		const y = rowTop + 38 + 26;
 		const bottom = Math.round(H * 0.54);
 		const A = { x: 16, y, w: W - 32, h: bottom - y - 22 };
-		return { phone, W, H, rowTop, A, source: A.y + A.h + 8 };
+		return { phone, W, H, rowTop, A, big: 30, source: A.y + A.h + 8 };
 	}
 	const rowTop = Math.round(H * 0.1);
 	const y = rowTop + 52 + 40;
 	const A = { x: 0, y, w: W - 8, h: Math.round(H * 0.86) - y - 24 };
-	return { phone, W, H, rowTop, A, source: A.y + A.h + 22 };
+	return { phone, W, H, rowTop, A, big: H < 820 ? 38 : 46, source: A.y + A.h + 22 };
 }
 
 // The bar chart rows inside a band (top, h); wide (values beside) or narrow (pair).
@@ -83,13 +84,17 @@ export function barRects(D, F, { narrow = false, top, h }) {
 // The labels sit outside the pair so the wedge between the strips never runs under text.
 export function strips(F, y) {
 	const { phone } = F;
-	const labelH = phone ? 42 : 56;
+	const labelH = F.big + (phone ? 12 : 14);
 	const stripH = phone ? 12 : 16;
-	const gap = phone ? 34 : 46;
+	const gap = phone ? 34 : stripGap(F);
 	const r0 = { labelY: y, y: y + labelH };
 	const s1 = r0.y + stripH + gap;
 	const r1 = { y: s1, labelY: s1 + stripH + 8 };
 	return { stripH, block: r1.labelY + labelH - y, rows: [r0, r1] };
+}
+
+function stripGap(F) {
+	return F.H < 820 ? 36 : 46;
 }
 
 // The BGG ranking axis.
@@ -160,11 +165,15 @@ export function layoutFor(phase, D, F) {
 		case 0:
 			break;
 		case 1:
-			// phone: the strips alone, centred in the chart area; desktop: the bars move down under them
-			Object.assign(L, { stripO: 1, stripY: phone ? A.y + Math.max(0, (A.h - S.block) / 2 - 16) : A.y, stripFill: 1 });
-			if (phone) Object.assign(L, { barO: 0, nameO: 0, valO: 0, capO: 0 });
+		{
+			// The bars move down under the strips where each row still fits its name; otherwise (phones,
+			// short screens) the strips stand alone, centred in the chart area.
+			const alone = phone || below.h / N_TOP < MIN_ROW;
+			Object.assign(L, { stripO: 1, stripY: alone ? A.y + Math.max(0, (A.h - S.block) / 2 - 16) : A.y, stripFill: 1 });
+			if (alone) Object.assign(L, { barO: 0, nameO: 0, valO: 0, capO: 0 });
 			else setBars(barRects(D, F, below));
 			break;
+		}
 		case 2:
 			setBars(narrow);
 			Object.assign(L, { valO: 0, rankO: 1, starLabO: 1 });

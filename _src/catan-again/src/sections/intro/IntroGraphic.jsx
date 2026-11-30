@@ -3,16 +3,14 @@
 // 1 "My shelf holds 39 games...": the user's games that are among the 200 light up, the rest step
 //   back; after a beat the played ones (collection.json `played`) are picked out more strongly.
 // 2, 3 "shift side" + "visual for reddit scraping": the map slides aside for a feed of Reddit
-//   comments being scraped; on 3 the real counts come in and the two "gems" (Parks, Courtisans) glint.
+//   comments being scraped; on 3 the real counts come in. (The two gems sit with the last text box.)
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Title from './Title.jsx';
 import Bubbles from './Bubbles.jsx';
 import RedditFeed from './RedditFeed.jsx';
 import IntroCountUp from '../../bits/IntroCountUp.jsx';
-import { reducedMotion } from '../../lib/smooth.js';
+import { reducedMotion, ScrollTrigger } from '../../lib/smooth.js';
 
-const BASE = import.meta.env.BASE_URL;
-const GEMS = ['parks', 'courtisans']; // named in the user's copy (last box); both are on the shelf
 const PLAYED_BEAT = 1300; // ms after the owned games light up, the played ones are picked out
 const norm = (s) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
 
@@ -57,14 +55,30 @@ function IntroGraphic({ step, data }) {
 	}, [step]);
 	const playedOn = step === 1 && beat;
 
+	// the first screen is the title and the map only; once the reader scrolls on, the title shrinks to a
+	// small, quieter header and the map grows into the room it leaves (reversible)
+	const [compact, setCompact] = useState(false);
+	useEffect(() => {
+		const st = ScrollTrigger.create({
+			trigger: '#intro',
+			start: 'top -8%',
+			onToggle: (self) => setCompact(self.isActive)
+		});
+		return () => st.kill();
+	}, []);
+
 	const phone = body.w > 0 && body.w < 620;
 	const W = body.w;
 	const Hb = body.h;
 	const gap = phone ? 10 : 22;
-	const bubblesTop = head.h + gap + cap.h + gap;
-	const bubblesH = Math.max(0, Hb - bubblesTop);
-	const kTitle = phone ? 0.62 : 0.5; // the title's size in the Reddit scene
-	const top1 = Math.round(head.h * kTitle + gap * 2);
+	const k = phone ? 0.6 : 0.42; // the title's size once compact
+	const lift = Math.round(head.h * (1 - k)); // the room the compact title gives back
+	const capTop = Math.round(head.h * k + gap); // caption under the compact title
+	const bubblesTop = capTop + cap.h + gap;
+	const bubblesH = Math.max(0, Hb - bubblesTop); // the map is laid out for the compact state...
+	const s0 = bubblesH ? Math.max(0.3, (bubblesH - lift) / bubblesH) : 1; // ...and drawn smaller under the big title
+	const mapT = compact ? 'translate3d(0, 0, 0) scale(1)' : `translate3d(0, ${lift}px, 0) scale(${s0.toFixed(3)})`;
+	const top1 = Math.round(head.h * k + gap * 2);
 
 	const owned = useMemo(() => {
 		if (!data.games || !data.collection) return { all: new Set(), played: new Set() };
@@ -79,21 +93,20 @@ function IntroGraphic({ step, data }) {
 		}
 		return { all, played };
 	}, [data.games, data.collection]);
-	const gems = useMemo(() => (data.shelf ? data.shelf.filter((b) => GEMS.includes(b.slug)) : []), [data.shelf]);
 
 	const map = step <= 1;
 	const lit = step === 1;
 	const nCollection = data.collection?.length ?? 0;
 
 	return (
-		<div className={`ig ig-step-${step}${entered || reduced ? ' ig-entered' : ''}${phone ? ' ig-phone' : ''}`}>
+		<div className={`ig ig-step-${step}${entered || reduced ? ' ig-entered' : ''}${phone ? ' ig-phone' : ''}${compact ? ' is-compact' : ''}`}>
 			<div className="ig-body" ref={bodyRef}>
-				<header className="ig-head" ref={headRef}>
+				<header className="ig-head" ref={headRef} data-k={k}>
 					<Title onEntered={onEntered} />
 				</header>
 
 				<div className={`ig-scene ig-map${map ? ' is-on' : ''}`} aria-hidden={!map}>
-					<div className="ig-caption" ref={capRef} style={{ top: head.h + gap }}>
+					<div className="ig-caption" ref={capRef} style={{ top: capTop, transform: compact ? 'none' : `translate3d(0, ${lift}px, 0)` }}>
 						<p className={`ig-cap${step === 0 ? ' is-on' : ''}`}>
 							The 200 most-rated of{' '}
 							<IntroCountUp to={data.bggGames ?? 21866} duration={1.8} delay={0.6} startWhen={!!data.bggGames} /> games on
@@ -110,7 +123,7 @@ function IntroGraphic({ step, data }) {
 					</div>
 					<div
 						className={`ig-bubbles${lit ? ' is-lit' : ''}${lit && playedOn ? ' is-played' : ''}`}
-						style={{ top: bubblesTop }}
+						style={{ top: bubblesTop, transform: mapT }}
 						aria-hidden="true"
 					>
 						<Bubbles games={data.games} W={W} H={bubblesH} owned={owned} live={map} reduced={reduced} />
@@ -147,16 +160,6 @@ function IntroGraphic({ step, data }) {
 								<dd>2015 to Nov 2026</dd>
 							</div>
 						</dl>
-						<ul className="ig-gems" aria-label="Gems named in the text">
-							{gems.map((g, i) => (
-								<li key={g.slug} className="ig-gem" style={{ '--i': i }}>
-									<span className="ig-gem-box" style={{ aspectRatio: g.front.aspect }}>
-										<img src={BASE + g.front.src} alt={`${g.name} box`} width={g.front.w} height={g.front.h} loading="lazy" decoding="async" />
-										<span className="ig-glint" aria-hidden="true" />
-									</span>
-								</li>
-							))}
-						</ul>
 					</div>
 				</div>
 			</div>

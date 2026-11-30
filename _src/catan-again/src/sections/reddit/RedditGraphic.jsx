@@ -356,13 +356,13 @@ function StripLabels({ F, D, ST, on, phase }) {
 	return (
 		<div className="rd-mark" style={{ opacity: on, visibility: on > 0.01 ? 'visible' : 'hidden' }} aria-hidden="true">
 			<div className="rd-mark-item" style={{ left: F.A.x, top: r0.labelY }}>
-				<CountUp to={D.gameShare * 100} decimals={1} suffix="%" start={active} className="rd-big" />
+				<CountUp to={D.gameShare * 100} decimals={1} suffix="%" start={active} className="rd-big" style={{ fontSize: F.big }} />
 				<span className="rd-mark-note">
 					of games: the top {D.half} of {fmt.format(D.n)}
 				</span>
 			</div>
 			<div className="rd-mark-item" style={{ left: F.A.x, top: r1.labelY }}>
-				<CountUp to={Math.round(D.mentionShare * 100)} suffix="%" start={active} delay={0.3} className="rd-big" />
+				<CountUp to={Math.round(D.mentionShare * 100)} suffix="%" start={active} delay={0.3} className="rd-big" style={{ fontSize: F.big }} />
 				<span className="rd-mark-note">of all {fmt.format(D.total)} mentions</span>
 			</div>
 		</div>
