@@ -7,9 +7,14 @@ export const asset = (path) => `${base}${String(path).replace(/^\//, '')}`;
 
 let cache = null;
 export function loadFlowGames() {
-	cache ??= fetch(asset('data/flowchart-top500.json'))
-		.then((r) => (r.ok ? r.json() : Promise.reject(new Error(`flowchart-top500.json: ${r.status}`))))
-		.then((d) => d.games);
+	const json = (f) => fetch(asset(`data/${f}`)).then((r) => (r.ok ? r.json() : Promise.reject(new Error(`${f}: ${r.status}`))));
+	// the short one-line descriptions written for the bubble map (200 of the 500 games have one)
+	const blurbs = json('bubble-games.json')
+		.then((b) => new Map((Array.isArray(b) ? b : (b.games ?? [])).map((g) => [g.bgg_id, g.description])))
+		.catch(() => new Map());
+	cache ??= Promise.all([json('flowchart-top500.json'), blurbs]).then(([d, desc]) =>
+		d.games.map((g) => ({ ...g, blurb: desc.get(g.bgg_id) ?? null }))
+	);
 	cache.catch(() => (cache = null));
 	return cache;
 }
