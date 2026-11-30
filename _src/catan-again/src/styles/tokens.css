@@ -4,16 +4,19 @@
   Every component uses these, never raw colours.
 */
 :root {
-	--paper: #f5efe4;
-	--paper-deep: #ebe2d2;
-	--card: #fffdf8;
-	--ink: #211c17;
+	--paper: #f2efea; /* Dogs with Jobs' warm off-white */
+	--paper-deep: #e6e1d8;
+	--card: #fbf9f5;
+	--ink: #141210;
 	--ink-muted: #5f564c;
 
 	--meeple-blue: #2f6db5;
 	--meeple-green: #3d8b4f;
 	--meeple-red: #c8412f;
-	--catan-red: #b3261e; /* the red "Catan" in the title */
+	--catan-red: #e3231b; /* the red "Catan" in the title */
+	--signal: var(--catan-red); /* one signal red: the title word, key figures, the call to continue */
+	--label: #8ccbe4; /* flat label plates (Dogs with Jobs' sky blue) */
+	--label-ink: #141210;
 	--highlight: #f2c230; /* the sketch's yellow: lines, highlights */
 	--focus: #1c4f9c;
 
@@ -40,16 +43,17 @@
 	--theme-horror: #141414;
 	--theme-party-solid: #8a52c4;
 
-	--font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
-	--font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-	--font-display: 'Arial Black', 'Helvetica Neue', Impact, system-ui, sans-serif;
+	--font-body: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif; /* wide grotesk, set at font-stretch 115% */
+	--font-ui: 'Archivo', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--font-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif; /* high-contrast serif, weight 400 */
+	--wide: 115%; /* Archivo's width for text */
 
 	/* Five sizes (taste: five is the ceiling) */
-	--step-0: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); /* body, 17-20px */
-	--step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
-	--step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
-	--step-3: clamp(2.4rem, 1.4rem + 4vw, 5rem);
-	--step-4: clamp(3rem, 1.5rem + 7vw, 8.5rem); /* the title */
+	--step-0: clamp(1.05rem, 0.98rem + 0.35vw, 1.3rem); /* body, 17-21px */
+	--step-1: clamp(1.2rem, 1.05rem + 0.6vw, 1.5rem); /* text boxes */
+	--step-2: clamp(2rem, 1.3rem + 2.4vw, 3.4rem); /* serif headings */
+	--step-3: clamp(2.8rem, 1.4rem + 5vw, 6rem);
+	--step-4: clamp(3.4rem, 1rem + 10vw, 11rem); /* the title */
 	--step-small: 0.9375rem; /* 15px: captions, credits */
 
 	--gutter: clamp(16px, 3vw, 40px);

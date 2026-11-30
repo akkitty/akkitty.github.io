@@ -26,7 +26,8 @@ body {
 	color: var(--ink);
 	font-family: var(--font-body);
 	font-size: var(--step-0);
-	line-height: 1.55;
+	font-stretch: var(--wide);
+	line-height: 1.5;
 	overflow-x: clip;
 	-webkit-font-smoothing: antialiased;
 }
@@ -35,7 +36,9 @@ h2,
 h3 {
 	margin: 0;
 	font-family: var(--font-display);
-	letter-spacing: -0.03em;
+	font-weight: 400;
+	font-stretch: normal;
+	letter-spacing: -0.01em;
 	line-height: 0.95;
 	text-wrap: balance;
 }
@@ -51,6 +54,7 @@ canvas {
 }
 button {
 	font: inherit;
+	font-stretch: inherit;
 	color: inherit;
 }
 :focus-visible {

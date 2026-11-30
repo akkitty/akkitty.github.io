@@ -70,7 +70,7 @@ export default function Reddit() {
 			layout="reverse"
 			stack
 			beats={[1, 1, 1, 1]}
-			heading={<h2 className="reddit-heading">{REDDIT_HEADING}</h2>}
+			heading={<h2 className="reddit-heading plate">{REDDIT_HEADING}</h2>}
 			steps={REDDIT.map((p, i) => (
 				<p key={i}>
 					<Rich parts={p} />

@@ -49,7 +49,7 @@ export default function Flowchart() {
 		// tree freely and go back to any earlier choice
 		<section id="flowchart" ref={el} className="fc-chapter" aria-labelledby="fc-heading" data-native-scroll>
 			<div className="fc-aside">
-				<h2 id="fc-heading" className="fc-heading" tabIndex={-1}>
+				<h2 id="fc-heading" className="fc-heading plate" tabIndex={-1}>
 					{FLOWCHART.heading}
 				</h2>
 				<p className="fc-note">{FLOWCHART.note}</p>
