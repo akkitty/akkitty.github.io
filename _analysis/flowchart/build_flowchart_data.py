@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+from PIL import Image
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -19,6 +20,8 @@ RAW = Path.home() / ("Downloads/Pudding Cup/Data/boardgames_threnjen/datasets/th
                       "board-games-database-from-boardgamegeek/versions/4/games.csv")
 # The user's hand-themed bubble-map list (storyboard section 3): main and sub theme for 200 games.
 USER_THEMES = HERE.parents[1] / "_src/board-games/scripts/data/board_game_themes.csv"
+# Box thumbnails (bubble map's 200 plus the flowchart's picks, see process_flowchart_boxes.py).
+BOXES = HERE.parents[1] / "_src/board-games/static/images/boxes"
 TOP_N = 500
 
 # Step 8 ("finally ask for a theme", draft reading): the 9 story themes of the bubble map. Games on the
@@ -114,6 +117,11 @@ for r in top.itertuples():
         "mechanics": sorted(m_by.get(r.bgg_id, [])),
     })
     rows[-1]["story_themes"], rows[-1]["story_src"] = story_themes(int(r.bgg_id), rows[-1]["themes"])
+    box = BOXES / f"{int(r.bgg_id)}.webp"
+    if box.exists():
+        with Image.open(box) as im:
+            rows[-1]["box"] = f"images/boxes/{box.name}"
+            rows[-1]["box_w"], rows[-1]["box_h"] = im.size
 
 out = {
     "source": "BoardGameGeek via Kaggle (threnjen, v4, 2021); duplicate editions excluded",
@@ -139,13 +147,14 @@ print(f"weight median {top.game_weight.median():.2f}; com_min != pub playtime: "
 
 src = pd.Series([r["story_src"] for r in rows]).value_counts().to_dict()
 cnt = pd.Series([x for r in rows for x in r["story_themes"]]).value_counts().to_dict()
+print(f"box images: {sum(1 for r in rows if 'box' in r)} of {len(rows)}")
 print(f"story themes: source {src}; none: {sum(1 for r in rows if not r['story_themes'])}; per theme {cnt}")
 
 # Curated names from the storyboard gateway table must exist exactly in the data.
 CURATED = {
     "Catan": (["Economic"], ["Dice Rolling", "Negotiation", "Network and Route Building", "Trading", "Variable Set-up"]),
     "Carcassonne": (["City Building", "Medieval"], ["Area Majority / Influence", "Map Addition", "Tile Placement"]),
-    "Ticket to Ride: Europe": (["Trains"], ["End Game Bonuses", "Hand Management", "Network and Route Building", "Push Your Luck"]),
+    "Ticket to Ride": (["Trains"], ["End Game Bonuses", "Hand Management", "Network and Route Building", "Push Your Luck"]),
     "Pandemic": (["Medical"], ["Action Points", "Cooperative Game", "Hand Management", "Variable Player Powers"]),
     "Splendor": (["Economic"], ["Race", "Set Collection", "TableauBuilding"]),
     "Azul": (["Art"], ["Pattern Building", "Set Collection", "Tile Placement"]),

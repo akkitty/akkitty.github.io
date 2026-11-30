@@ -10,7 +10,7 @@
 	the live-region and screen-reader sentences (UI below), the thread line under the pick.
 -->
 <script>
-	import Todo from './Todo.svelte';
+	import CatanStats from '#lib/catan/CatanStats.svelte';
 	import CatanBox from '#lib/catan/CatanBox.svelte';
 	import CategoryIcon from '#lib/catan/CategoryIcon.svelte';
 	import { CATEGORIES } from '#lib/catan/categories.js';
@@ -39,26 +39,22 @@
 	}
 </script>
 
-<section class="catan" id="catan">
+<section class="catan" id="catan" aria-labelledby="catan-heading">
+	<h2 class="sr-only" id="catan-heading">Catan</h2>
 	<div class="intro wrap">
 		<div class="paper-shadow">
 			<div class="paper torn">
 				<p>
 					Catan has taken the world by storm, the quintessential modern board game even my parents
-					have heard about. But if you've actually played catan, and been victim to one-too-many games
-					when you could have played something else... what kept you coming back? Choose a category
-					and pull on the thread to find what else might match your tastes. If you've never played
+					have heard about. But if you’ve actually played catan, and been victim to one-too-many games
+					when you could have played something else… what kept you coming back? Choose a category
+					and pull on the thread to find what else might match your tastes. If you’ve never played
 					Catan, feel free to choose randomly.
 				</p>
 			</div>
 		</div>
 
-		<Todo title="Catan stats">
-			<p>
-				Which stats appear (the user decides). Available (2021 data): 107,141 ratings (3rd most
-				rated), BGG rank 432, weight 2.31, publisher playtime 120 min, 10 mechanics.
-			</p>
-		</Todo>
+		<CatanStats />
 	</div>
 
 	<div class="stage">
@@ -176,18 +172,19 @@
 			opacity 250ms ease,
 			transform 250ms ease,
 			background-color 150ms ease,
-			left 450ms cubic-bezier(0.3, 0.7, 0.2, 1),
-			top 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
+			translate 450ms cubic-bezier(0.3, 0.7, 0.2, 1);
 	}
-	.option:hover {
-		background: var(--paper-deep);
+	@media (hover: hover) {
+		.option:hover {
+			background: var(--paper-deep);
+		}
 	}
 	.option:active {
 		transform: translateY(1px);
 		box-shadow: 0 1px 0 var(--ink);
 	}
 	.option:focus-visible {
-		outline: 3px solid var(--meeple-blue);
+		outline: 3px solid var(--focus);
 		outline-offset: 3px;
 	}
 	.option[aria-pressed='true'] {
@@ -209,14 +206,17 @@
 		gap: 0.5rem;
 		min-height: 3.5rem;
 	}
+	/* The thread unrolls downwards (scaleY, so only the compositor works). */
 	.thread {
 		width: 0;
-		height: 0;
+		height: 3rem;
 		border-left: 3px dashed var(--catan-red);
-		transition: height 400ms ease;
+		transform: scaleY(0);
+		transform-origin: top;
+		transition: transform 400ms ease;
 	}
 	.after.shown .thread {
-		height: 3rem;
+		transform: none;
 	}
 	.change {
 		min-height: 44px;
@@ -231,8 +231,10 @@
 		text-underline-offset: 0.2em;
 		cursor: pointer;
 	}
-	.change:hover {
-		color: var(--ink);
+	@media (hover: hover) {
+		.change:hover {
+			color: var(--ink);
+		}
 	}
 
 	/* ---------- wider screens: the options sit around the box ---------- */
@@ -245,6 +247,9 @@
 			position: relative;
 			display: block;
 			height: clamp(380px, calc(var(--viewport-height) * 0.6), 560px);
+			/* the options are placed in arena units (cqw / cqh) with `translate`, so moving one is a
+			   transform, not a layout change */
+			container-type: size;
 		}
 
 		.box-slot {
@@ -259,38 +264,41 @@
 
 		.option {
 			position: absolute;
+			left: 0;
+			top: 0;
 			width: 13.5rem;
 			min-height: 56px;
+			translate: var(--x) var(--y);
 			transform: translate(-50%, -50%);
 		}
 		.option:active {
 			transform: translate(-50%, calc(-50% + 1px));
 		}
 		.pos-0 {
-			left: 13%;
-			top: 28%;
+			--x: 13cqw;
+			--y: 28cqh;
 			rotate: -2deg;
 		}
 		.pos-1 {
-			left: 87%;
-			top: 28%;
+			--x: 87cqw;
+			--y: 28cqh;
 			rotate: 2deg;
 		}
 		.pos-2 {
-			left: 13%;
-			top: 72%;
+			--x: 13cqw;
+			--y: 72cqh;
 			rotate: 1.5deg;
 		}
 		.pos-3 {
-			left: 87%;
-			top: 72%;
+			--x: 87cqw;
+			--y: 72cqh;
 			rotate: -1.5deg;
 		}
 
 		/* The pick slides to the bottom centre, where the thread to the flowchart begins. */
 		.option.chosen {
-			left: 50%;
-			top: calc(100% - 1.5rem);
+			--x: 50cqw;
+			--y: calc(100cqh - 1.5rem);
 			rotate: 0deg;
 			z-index: 1;
 		}

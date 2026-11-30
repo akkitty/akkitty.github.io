@@ -4,6 +4,9 @@
 
 /** Half-width of the "about the same" weight band, in BGG weight points (1 to 5). */
 export const SAME_WEIGHT = 0.3;
+/** How far "lighter" / "heavier" reach beyond the "about the same" band, in weight points (closeness rule:
+ *  "heavier than Sushi Go!" means up to about 2.8, not Agricola at 3.6). Claude's choice, for the user to vet. */
+export const STEP_SPAN = 1.2;
 
 /** Playtime ladders, minutes, as (lo, hi] bands. A game's time is its range on BGG: community minimum to
  *  publisher's time (e.g. Catan 60-120). See timeDistance(). */
@@ -29,8 +32,30 @@ const PLAYERS = [
 	{ id: 'p5', label: '5 or more players', counts: [5] }
 ];
 
-/** Step 8 draft reading: the bubble map's 9 themes (the user's words) plus "no preference". */
-const SETTINGS = ['fantasy', 'scifi', 'history', 'war', 'economic', 'nature', 'horror', 'art', 'party'];
+/**
+ * The four categories the reader can start from (section 5 asks "the mechanics, themes, complexity, or
+ * length?"). After the first one comes its partner (theme <-> mechanic, complexity <-> time), then the other
+ * pair in the same order, then players. Claude's order, for the user to vet.
+ */
+export const CATEGORIES = ['theme', 'mechanic', 'complexity', 'time'];
+const PARTNER = { theme: 'mechanic', mechanic: 'theme', complexity: 'time', time: 'complexity' };
+
+/** Section 5's category ids (#lib/catan/categories.js) and other spellings -> the flowchart's. */
+const ALIASES = { themes: 'theme', mechanics: 'mechanic', length: 'time', playtime: 'time', weight: 'complexity' };
+
+/** @param {string | null | undefined} id  e.g. 'themes' (section 5) or 'theme'. Unknown -> null. */
+export function normaliseCategory(id) {
+	const k = id ? (ALIASES[id] ?? id) : null;
+	return k && CATEGORIES.includes(k) ? k : null;
+}
+
+/** The order of the question steps after the reader picks a first category. */
+export function stepOrder(first) {
+	const f = normaliseCategory(first);
+	if (!f) return [];
+	const rest = CATEGORIES.filter((c) => c !== f && c !== PARTNER[f]);
+	return [f, PARTNER[f], ...rest, 'players'];
+}
 
 /** A game's play time range [a, b]: community minimum to publisher's time. */
 export function gameRange(g) {
@@ -58,9 +83,9 @@ export function buildSteps(gw) {
 	const owner = name.endsWith('s') ? `${name}'` : `${name}'s`;
 
 	const complexity = [
-		{ id: 'lighter', label: `Lighter than ${name}`, lo: 1, hi: w - SAME_WEIGHT, highlight: false },
+		{ id: 'lighter', label: `Lighter than ${name}`, lo: Math.max(1, w - SAME_WEIGHT - STEP_SPAN), hi: w - SAME_WEIGHT, highlight: false },
 		{ id: 'same', label: `About the same as ${name}`, lo: w - SAME_WEIGHT, hi: w + SAME_WEIGHT, highlight: true },
-		{ id: 'heavier', label: `Heavier than ${name}`, lo: w + SAME_WEIGHT, hi: 5, highlight: false }
+		{ id: 'heavier', label: `Heavier than ${name}`, lo: w + SAME_WEIGHT, hi: Math.min(5, w + SAME_WEIGHT + STEP_SPAN), highlight: false }
 	].filter((o) => o.hi - o.lo >= 0.15); // no "lighter" when the gateway is already near weight 1
 
 	const ladder = TIME_LADDERS[gw.timeBands ?? 'default'];
@@ -75,24 +100,13 @@ export function buildSteps(gw) {
 		note: p.counts.every((n) => n >= gw.players.min && n <= gw.players.max) ? `${name} plays this` : ''
 	}));
 
-	const setting = [
-		...SETTINGS.map((s) => ({
-			id: s,
-			label: s,
-			highlight: gw.storyThemes.includes(s),
-			note: gw.storyThemes.includes(s) ? owner : ''
-		})),
-		{ id: 'any', label: 'No preference', highlight: false, note: '' }
-	];
-
 	return {
 		owner,
 		theme: gw.themes.map((t) => ({ id: t, label: t })),
 		mechanic: gw.mechanics.map((m) => ({ id: m, label: m })),
 		players,
 		complexity,
-		time,
-		setting
+		time
 	};
 }
 

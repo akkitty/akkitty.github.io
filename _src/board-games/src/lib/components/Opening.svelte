@@ -9,8 +9,9 @@
 	      the last line is on screen. text is the line exactly as written; rect is its
 	      getBoundingClientRect() (viewport px) plus pageX/pageY (document px) and fontSize, so the
 	      title section can take the words over from there. element is the line's DOM node; art is
-	      [picture, controls], the parts the page dissolves as they scroll under the title (each
-	      takes a --cut px custom property: everything above it is masked out).
+	      [picture, controls]: the page keeps the picture as the title's picture and fades the
+	      controls (handoff.js, transforms only). Each still takes an optional --cut px property
+	      (everything above it is masked out; not used by the page now).
 	- autoplay      start with auto-play on (default false: the reader clicks through). Auto-play
 	                also fills the 4 picks (one at a time, after a pause) if the reader doesn't.
 	- reducedMotion true/false to force; default follows the reader's system setting
@@ -20,7 +21,7 @@
 	right arrow go on; the left arrow or Back goes back.
 -->
 <script>
-	import { onDestroy, tick } from 'svelte';
+	import { onDestroy, tick, untrack } from 'svelte';
 	import { Tween, prefersReducedMotion } from 'svelte/motion';
 	import { cubicInOut } from 'svelte/easing';
 	import ScrapDefs from '#lib/art/ScrapDefs.svelte';
@@ -47,8 +48,13 @@
 		TABLE,
 		FRIENDS,
 		HAND_SIZE,
-		CATAN_BOX
+		CATAN_BOX,
+		photoFor,
+		isNarrow,
+		panToShow,
+		PAN_MAX
 	} from './opening/timeline.js';
+	import { shelfPan } from './opening/pan.js';
 
 	let { onchoose, onstep, onfinish, autoplay = false, reducedMotion = null, height = null } = $props();
 
@@ -68,7 +74,9 @@
 	let doneAt = 0; // when the current step finished, so auto-play counts reading time from then
 	// svelte-ignore state_referenced_locally
 	let auto = $state(autoplay);
-	let steps = $derived(buildSteps(chosen));
+	// phone: the meeple stands in front of the shelf in beat 1 and the shelf pans sideways
+	let narrow = $derived(isNarrow(stageW));
+	let steps = $derived(buildSteps(chosen, { narrow }));
 	let step = $derived(steps[idx]);
 	let last = $derived(steps.length - 1);
 
@@ -79,6 +87,7 @@
 	const mainT = new Tween(pickXY(s0.main), ease);
 	const handT = new Tween(pickXY(s0.hand), ease);
 	const gameT = Object.fromEntries(GAMES.map((g) => [g, new Tween(box(s0.games[g]), ease)]));
+	const panT = new Tween(0, { easing: cubicInOut }); // phone shelf pan, world px (pan.js)
 	let mainPose = $state(s0.main.pose);
 	let handPose = $state(s0.hand.pose);
 	let where = $state(Object.fromEntries(GAMES.map((g) => [g, 'shelf'])));
@@ -170,22 +179,38 @@
 		clearTimeout(pickTimer);
 		chosen = [];
 		idx = 0;
-		apply(initialState(), {}, 0, true);
+		apply(initialState(narrow), {}, 0, true);
 		finished();
 		onstep?.({ index: 0, id: 'pick', beat: 1 });
 	}
 
+	// phone or desktop layout of beat 1 (the stage width is only known after mount); the shelf pan
+	// eases back to 0 once the story leaves beat 1
+	$effect(() => {
+		const n = narrow;
+		untrack(() => {
+			if (idx === 0 && done) apply(initialState(n), {}, 0, true);
+		});
+	});
+	$effect(() => {
+		if (idx !== 0 || !narrow) untrack(() => panT.set(0, { duration: reduced ? 0 : 900 }));
+	});
+	let panOn = $derived(narrow && idx === 0);
+
 	const photo = (src) => (src ? asset(src) : null);
 
-	// Fetch a picked game's lid photo now, so it doesn't pop in when the hand lifts it (beat 2).
+	// Fetch a picked game's photos now (lid for the table, spine for carrying a face-out box), so
+	// they don't pop in later.
 	const preloaded = new Map();
 	function preloadFront(g) {
-		const src = frontSrc(g);
-		if (!src || preloaded.has(g) || typeof Image === 'undefined') return;
-		const img = new Image();
-		img.decoding = 'async';
-		img.src = asset(src);
-		preloaded.set(g, img);
+		if (preloaded.has(g) || typeof Image === 'undefined') return;
+		const imgs = [frontSrc(g), sideSrc(g)].filter(Boolean).map((src) => {
+			const img = new Image();
+			img.decoding = 'async';
+			img.src = asset(src);
+			return img;
+		});
+		preloaded.set(g, imgs);
 	}
 
 	let pickTimer;
@@ -285,7 +310,8 @@
 
 	// ---- camera: fit the camera rect into the stage ----
 	let k = $derived(stageW && stageH ? Math.min(stageW / camT.current.w, stageH / camT.current.h) : 1);
-	let tx = $derived(stageW / 2 - (camT.current.x + camT.current.w / 2) * k);
+	// (minus the phone shelf pan; the meeple adds it back, so it stays put while the shelf slides)
+	let tx = $derived(stageW / 2 - (camT.current.x + camT.current.w / 2 + panT.current) * k);
 	let ty = $derived(stageH / 2 - (camT.current.y + camT.current.h / 2) * k);
 
 	// ---- speech ----
@@ -294,13 +320,17 @@
 	let speech = $derived(step.speech && (done || idx === 0) ? step.speech : null);
 	let speakerX = $derived.by(() => {
 		if (!speech) return 50;
-		const wx = speech.who === 'main' ? mainT.current.x : FRIENDS[speech.who].x;
+		const wx = speech.who === 'main' ? mainT.current.x + panT.current : FRIENDS[speech.who].x;
 		return stageW ? ((tx + wx * k) / stageW) * 100 : 50;
 	});
 	let live = $derived(
 		step.sr + (speech && idx > 0 ? ` ${SPEAKER[speech.who]} says: ${speech.text}` : idx === 0 ? ` ${speech?.text ?? ''}` : '')
 	);
 	let selectedCount = $derived(chosen.length);
+	// Tab order follows the shelf as it looks: top tier to bottom, left to right, a stack top to bottom.
+	// (a stack counts as one place along the tier, at its leftmost box)
+	const colX = (g) => (SHELF[g].stack ? Math.min(...GAMES.filter((o) => SHELF[o].stack === SHELF[g].stack).map((o) => SHELF[o].x)) : SHELF[g].x);
+	const SHELF_ORDER = [...GAMES].sort((a, b) => SHELF[a].tier - SHELF[b].tier || colX(a) - colX(b) || SHELF[a].y - SHELF[b].y);
 
 	function meepleStyle(m, s = m.s) {
 		const w = s * MEEPLE_ASPECT;
@@ -338,13 +368,14 @@
 				     title's red. The text is the line exactly as written. -->
 				{@const parts = speech.text.split('catan')}
 				<p class="final" bind:this={finalEl} id="opening-final-line">
-					{#each parts as part, i (i)}{part}{#if i < parts.length - 1}<span class="catan-word">catan</span>{/if}{/each}
+					{#each parts as part, i (i)}<span class="part">{part}</span>{#if i < parts.length - 1}<span class="catan-word">catan</span>{/if}{/each}
 				</p>
 			{:else}
 				{#key idx}
 					<SpeechBubble color={TEXT_COLOR[speech.who]} tailX={speakerX} seed={idx + 2}>
 						{#if speech.spooky}
-							<p class="line spooky" aria-label={speech.text}>
+							<p class="line spooky">
+								<span class="sr-only">{speech.text}</span>
 								{#each speech.text.split('') as ch, i (i)}
 									<span class="shake" style:animation-delay="{-i * 83}ms" aria-hidden="true">{ch}</span>
 								{/each}
@@ -359,13 +390,29 @@
 	</div>
 
 	<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
-	<div class="stage" bind:this={stageEl} bind:clientWidth={stageW} bind:clientHeight={stageH} onclick={() => idx > 0 && next()}>
+	<!-- data-pan-x: on a phone in beat 1, sideways swipes here pan the shelf (pan.js), not the page -->
+	<div
+		class="stage"
+		bind:this={stageEl}
+		bind:clientWidth={stageW}
+		bind:clientHeight={stageH}
+		onclick={() => idx > 0 && next()}
+		data-pan-x={panOn ? '' : undefined}
+		use:shelfPan={{
+			enabled: panOn,
+			max: PAN_MAX,
+			scale: k,
+			get: () => panT.current,
+			set: (v, ms) => panT.set(v, { duration: reduced ? 0 : ms }),
+			reveal: (el) => (el.getAttribute?.('aria-label') in SHELF ? panToShow(el.getAttribute('aria-label'), panT.current, k, stageW) : null)
+		}}
+	>
 		<div class="world" aria-hidden={idx === 0 ? undefined : 'true'} style:transform="translate({tx}px, {ty}px) scale({k})">
 			<div class="el" style:z-index="1"><Shelf width={SHELF_W} height={SHELF_H} /></div>
 			<div class="el" style:z-index="1" style:transform="translate({TABLE.x}px, {TABLE.y}px)">
 				<Table width={TABLE.w} height={TABLE.h} layer="back" />
 			</div>
-			<div class="el" style:z-index="3" style={meepleStyle(mainT.current)}>
+			<div class="el" style:z-index="3" style={meepleStyle({ ...mainT.current, x: mainT.current.x + panT.current })}>
 				<Meeple color="blue" pose={mainPose} size={mainT.current.s} />
 			</div>
 			<div class="el" style:z-index="4" style:transform="translate({TABLE.x}px, {TABLE.y}px)">
@@ -378,7 +425,7 @@
 				</div>
 			{/each}
 
-			{#each GAMES as g (g)}
+			{#each SHELF_ORDER as g (g)}
 				{@const t = gameT[g].current}
 				{@const n = chosen.indexOf(g)}
 				{@const picked = n >= 0 && idx === 0}
@@ -401,16 +448,18 @@
 						toggle(g);
 					}}
 				>
-					<!-- On the shelf: the side (spine) photo, turned to read like a real spine. Picked up and
-					     on the table: the lid photo. The drawn box shows if a photo fails to load. -->
+					<!-- On the shelf: the spine photo (turned to read like a real spine), or the lid for the
+					     face-out boxes. Carried: the spine. On the table: the lid, turned over as it is put
+					     down. The drawn box shows if a photo fails to load. -->
 					<span class="art">
 						<BoxPhoto
-							src={photo(onShelf ? sideSrc(g) : frontSrc(g))}
+							src={photo(photoFor(g, where[g]).front ? frontSrc(g) : sideSrc(g))}
 							width={t.w}
 							height={t.h}
-							rotate={onShelf ? sh.photoRot : 0}
+							rotate={photoFor(g, where[g]).rot}
 							name={g}
 							color={sh.color}
+							turn={!reduced}
 						/>
 					</span>
 					{#if picked}<span class="badge" aria-hidden="true">{n + 1}</span>{/if}
@@ -439,7 +488,7 @@
 	</div>
 
 	<div class="controls" bind:this={controlsEl}>
-		<button type="button" class="ctl" onclick={back} disabled={idx === 0}>‹ {UI.back}</button>
+		<button type="button" class="ctl" onclick={back} disabled={idx === 0}><span aria-hidden="true">‹</span> {UI.back}</button>
 		<label class="auto">
 			<input type="checkbox" role="switch" bind:checked={auto} />
 			<span>{UI.auto}</span>
@@ -454,7 +503,7 @@
 				onclick={next}
 				disabled={idx === 0 && selectedCount < PICKS}
 			>
-				{UI.next} ›
+				{UI.next} <span aria-hidden="true">›</span>
 			</button>
 		{/if}
 	</div>
@@ -470,7 +519,9 @@
 		width: 100%;
 		max-width: calc(52rem + 2 * var(--gutter));
 		margin: 0 auto;
-		overflow: hidden;
+		/* sideways only: after the story ends, the page eases the picture down under the title
+		   (handoff.js), past the bottom of this box */
+		overflow-x: clip;
 		box-sizing: border-box;
 	}
 
@@ -519,6 +570,10 @@
 		color: var(--ink);
 		animation: rise 700ms ease-out both;
 	}
+	/* the words after "catan" slide over to where they sit in the title (handoff.js sets left) */
+	.part {
+		position: relative;
+	}
 	.catan-word {
 		color: var(--catan-red);
 	}
@@ -551,6 +606,8 @@
 		min-height: 0;
 		overflow: hidden;
 		cursor: pointer;
+		/* the page still scrolls vertically; sideways drags pan the phone shelf (pan.js) */
+		touch-action: pan-y;
 		--edges: linear-gradient(to right, transparent, #000 var(--gutter), #000 calc(100% - var(--gutter)), transparent),
 			linear-gradient(to bottom, transparent, #000 0.75rem, #000 calc(100% - 2.5rem), transparent);
 		-webkit-mask-image: var(--cut-mask), var(--edges);
@@ -600,9 +657,11 @@
 		top: calc(-1 * var(--ht, 0px));
 		bottom: 0;
 	}
+	/* White inner ring plus the focus blue, so it shows on the dark shelf as well as on the paper. */
 	.game:focus-visible {
-		outline: 3px solid #1c4f9c;
-		outline-offset: 3px;
+		outline: 3px solid #fff;
+		outline-offset: 1px;
+		box-shadow: 0 0 0 7px var(--focus);
 	}
 	.art {
 		display: block;
@@ -689,6 +748,18 @@
 		border: 1.5px solid currentColor;
 		border-radius: 999px;
 		cursor: pointer;
+		transition: background-color 140ms ease-out, transform 140ms ease-out;
+	}
+	@media (hover: hover) {
+		.ctl:not(:disabled):hover {
+			background-color: var(--paper-deep);
+		}
+		.ctl.primary.ready:not(:disabled):hover {
+			background-color: #163f7d;
+		}
+	}
+	.ctl:not(:disabled):active {
+		transform: scale(0.97);
 	}
 	.ctl:disabled {
 		opacity: 0.4;

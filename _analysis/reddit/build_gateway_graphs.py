@@ -58,11 +58,37 @@ assert len(hl) == len(HIGHLIGHT)
 highlight = [{"bgg_id": int(r.bgg_id), "name": r["name"], "rec_rank": int(r.rec_rank),
               "bgg_rank": int(r.bgg_rank), "bayes_avg_rating": round(float(r.bayes_avg_rating), 3)}
              for _, r in hl.iterrows()]
+# Graph 2 context (user feedback 2026-11-29: "a game on either side of the highlighted ones"):
+# for each highlighted game, every game at the next BGG rank above and below it (ties: all of them,
+# e.g. two games share rank 430 above Catan 432). A single rank between two shown ranks is filled in,
+# so close highlights (Codenames 103, Pandemic 107) read as one run instead of a "…" for one game.
+ranks = sorted(g.bgg_rank.unique())
+shown = set()
+top_ids = {d["bgg_id"] for d in bgg_top}
+shown |= {int(r) for r in g[g.bgg_id.isin(top_ids)].bgg_rank}
+for h in highlight:
+    i = ranks.index(h["bgg_rank"])
+    shown |= {int(ranks[j]) for j in (i - 1, i, i + 1) if 0 <= j < len(ranks)}
+srt = sorted(shown)
+for a, b in zip(srt, srt[1:]):
+    between = [r for r in ranks if a < r < b]
+    if len(between) == 1:
+        shown.add(int(between[0]))
+hl_ids = {h["bgg_id"] for h in highlight}
+bgg_context = []
+for _, r in g[g.bgg_rank.isin(shown) & ~g.bgg_id.isin(top_ids | hl_ids)].sort_values(["bgg_rank", "name"]).iterrows():
+    d = {"bgg_id": int(r.bgg_id), "name": r["name"], "bgg_rank": int(r.bgg_rank),
+         "bayes_avg_rating": round(float(r.bayes_avg_rating), 3)}
+    if int(r.bgg_id) in recrank:
+        d["rec_rank"] = recrank[int(r.bgg_id)]
+    bgg_context.append(d)
+
 out = {"meta": {
     "reddit": "r/boardgames recommendation threads, 2015 to Nov 2026; count = comments naming the game (once per comment)",
     "bgg": f"BoardGameGeek data 2021 (Kaggle threnjen v4); rank by Bayesian average among {N:,} non-duplicate games",
     "bgg_games": N, "reputable_games": len(rec), "total_rec_comments": total},
-    "recommended": top, "gateway": gw, "bgg_top": bgg_top, "highlight": highlight}
+    "recommended": top, "gateway": gw, "bgg_top": bgg_top, "highlight": highlight,
+    "bgg_context": bgg_context}
 OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(out, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
 print(N, len(rec), total)
@@ -70,3 +96,4 @@ for r in gw: print(r)
 for r in top[:10]: print(r)
 print("BGG top 10"); [print(r) for r in bgg_top]
 print("highlight"); [print(r) for r in highlight]
+print("BGG context"); [print(r) for r in bgg_context]

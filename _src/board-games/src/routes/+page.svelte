@@ -17,6 +17,7 @@
 	import { onMount, tick } from 'svelte';
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { handoffs } from '#lib/handoff.js';
+	import { attachPager } from '#lib/pager.svelte.js';
 
 	// Hand-offs 1 → 2 → 3 (see #lib/handoff.js).
 	let openingSlot = $state();
@@ -41,7 +42,12 @@
 			headingRest: headingRest.filter(Boolean),
 			reduced: prefersReducedMotion.current
 		}));
-		return () => h.destroy();
+		// Wheel, swipe and paging keys move from stop to stop (#lib/pager.svelte.js).
+		const detach = attachPager();
+		return () => {
+			detach();
+			h.destroy();
+		};
 	});
 	$effect(() => {
 		prefersReducedMotion.current;
@@ -70,7 +76,11 @@
 	<meta name="robots" content="noindex" />
 </svelte:head>
 
-<main>
+<!-- Skip links (Claude's wording): hidden until focused. The second jumps past the opening's shelf. -->
+<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#title">Skip the opening</a>
+
+<main id="main">
 	<!-- 1 Opening -->
 	<div class="slot" id="opening" bind:this={openingSlot}>
 		<Opening onfinish={finished} onstep={stepped} />
@@ -116,8 +126,9 @@
 	<Methods />
 </main>
 
-<!-- Click to continue: scrolls to the next stop in the story (#lib/stops.js). -->
-<NextButton />
+<!-- Click to continue: scrolls to the next stop in the story (#lib/stops.js). Hidden while the
+     unfinished opening is on screen (it has its own Next). -->
+<NextButton hold={!openingLine} />
 
 <style>
 	/* Full-screen-tall slot for sections built on other branches. */

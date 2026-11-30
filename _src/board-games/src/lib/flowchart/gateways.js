@@ -8,9 +8,12 @@
 // - `themeStory`: which bubble-map theme each curated theme belongs to (Claude's mapping, same as
 //   TAG_TO_STORY in build_flowchart_data.py). A game without the exact BGG tag but with that bubble-map theme
 //   gets half credit, so e.g. Bohnanza (Farming; user's themes nature + economic) counts half for "Economic".
+// - `themeRelated` (optional): other BGG theme tags close to a curated theme (Claude's choice); a game with one
+//   of them also gets half credit. Used where the curated theme has few or no other games (Medical, Spies,
+//   Food), so the theme step doesn't hand every path to the same handful of games.
 // - `storyThemes`: the user's bubble-map themes for the game (main, sub), from scripts/data/board_game_themes.csv.
-// - `family`: spin-offs and versions of the same game in the top 500. They are never recommended (Claude's
-//   rule, open question for the user). Every gateway game is excluded from every flowchart too.
+// - `family`: spin-offs and versions of the same game in the top 500. They are never recommended
+//   (user, 2026-11-29). Every gateway game is excluded from every flowchart too.
 // - `timeBands` (optional): overrides the default playtime ladder in options.js (used for the short games).
 //
 // Switch the dev page with ?game=<key>, e.g. /dev/flowchart?game=azul.
@@ -40,24 +43,28 @@ export const GATEWAYS = {
 		storyThemes: ['nature', 'history'],
 		family: [4390, 7717] // Hunters and Gatherers, The Castle
 	},
-	'ticket-to-ride-europe': {
-		// The table names Ticket to Ride: Europe; section 4's graphs use plain Ticket to Ride (9209).
-		id: 14996,
-		name: 'Ticket to Ride: Europe',
+	'ticket-to-ride': {
+		// Plain Ticket to Ride (user, 2026-11-29). The curated table names Europe; its themes and mechanics are all
+		// tagged on plain Ticket to Ride too. Europe stays excluded as a spin-off.
+		id: 9209,
+		name: 'Ticket to Ride',
 		themes: ['Trains'],
 		themeStory: { Trains: 'economic' },
+		themeRelated: { Trains: ['Transportation'] },
 		mechanics: ['End Game Bonuses', 'Hand Management', 'Network and Route Building', 'Push Your Luck'],
-		weight: 1.93,
+		weight: 1.84,
 		players: { min: 2, max: 5, best: 4, good: [2, 3, 4, 5] },
 		playtime: { pub: 60, com_min: 30, com_max: 60 },
 		storyThemes: ['history', 'economic'],
-		family: [9209, 31627, 21348] // Ticket to Ride, Nordic Countries, Märklin
+		family: [14996, 31627, 21348] // Europe, Nordic Countries, Märklin
 	},
 	pandemic: {
 		id: 30549,
 		name: 'Pandemic',
 		themes: ['Medical'],
 		themeStory: { Medical: null },
+		// No other top-500 game is tagged Medical, so the nearest tags count half (Claude's choice).
+		themeRelated: { Medical: ['Biology', 'Environmental'] },
 		mechanics: ['Action Points', 'Cooperative Game', 'Hand Management', 'Variable Player Powers'],
 		weight: 2.41,
 		players: { min: 2, max: 4, best: 4, good: [2, 3, 4] },
@@ -95,6 +102,7 @@ export const GATEWAYS = {
 		name: 'Codenames',
 		themes: ['Spies/Secret Agents'],
 		themeStory: { 'Spies/Secret Agents': null },
+		themeRelated: { 'Spies/Secret Agents': ['Murder/Mystery', 'Mystery / Cri', 'Polic', 'Mafia'] },
 		mechanics: ['Communication Limits', 'Deduction', 'Team-Based Game'],
 		weight: 1.28,
 		players: { min: 2, max: 8, best: 6, good: [4, 5, 6, 7, 8] },
@@ -108,6 +116,7 @@ export const GATEWAYS = {
 		name: 'Sushi Go!',
 		themes: ['Food / Cooking'],
 		themeStory: { 'Food / Cooking': null },
+		themeRelated: { 'Food / Cooking': ['Farming', 'Gardening', 'Pub, Bars, Bistros...'] },
 		mechanics: ['Drafting', 'Set Collection', 'Simultaneous Action Selection'],
 		weight: 1.16,
 		players: { min: 2, max: 5, best: 4, good: [3, 4, 5] },

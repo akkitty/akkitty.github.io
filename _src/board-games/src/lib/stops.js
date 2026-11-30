@@ -1,7 +1,8 @@
-// The story's "stops": the scroll positions the Next button (NextButton.svelte) moves between, one per
-// section, scroll step or hand-off. Every stop is a scroll position (document px) where something has
+// The story's "stops": the scroll positions the Next button (NextButton.svelte) and wheel / swipe / key
+// paging (pager.svelte.js) move between, one per section, scroll step or hand-off. Every stop is a scroll position (document px) where something has
 // finished arriving, so a click never lands halfway through an animation:
 //
+//   top          the opening (page top), so paging up returns to it
 //   title        the opening's last line has become the title (handoff.js ends the morph at the
 //                title header's top)
 //   map-heading  "catan" has fallen into "If not catan, then what?" (handoff.js: heading at `dropTo`)
@@ -52,6 +53,7 @@ export function computeStops({ reduced = false } = {}) {
 	const list = [];
 	const add = (name, els, at) => els.forEach((el, i) => el && list.push({ name: els.length > 1 ? `${name}-${i + 1}` : name, y: at(el) }));
 
+	list.push({ name: 'top', y: 0 });
 	add('title', [$('header.title')], (el) => top(el));
 	list.push(...headingLanding(reduced));
 	add('map', [$('#landscape-heading')], (el) => top(el, 16));
@@ -80,4 +82,19 @@ export function computeStops({ reduced = false } = {}) {
 /** The first stop below scroll position `y` (with a small threshold), or null at the end. */
 export function nextStop(stops, y, threshold = 8) {
 	return stops.find((s) => s.y > y + threshold) ?? null;
+}
+
+/** The last stop above scroll position `y` (with a small threshold), or null at the top. */
+export function prevStop(stops, y, threshold = 8) {
+	return stops.findLast((s) => s.y < y - threshold) ?? null;
+}
+
+/**
+ * Where free scrolling starts: from the top of Methods (long text at the end) to the bottom of the
+ * page, wheel, swipe and keys scroll natively instead of paging. Infinity if there is no such part.
+ */
+export function freeScrollStart() {
+	const el = $('#methods');
+	if (!el) return Infinity;
+	return Math.min(document.documentElement.scrollHeight - vh(), pageTop(el));
 }

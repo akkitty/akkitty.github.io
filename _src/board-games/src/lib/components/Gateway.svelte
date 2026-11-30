@@ -11,8 +11,9 @@
 	the first; on the second the same bar chart re-sorts to the BGG ranking (graph 2): the BGG top 10 rise
 	from below while the 6 most recommended sink to their real ranks.
 
-	Still TODO: games flying in from the map; Catan enlarging; the other 8 turning
-	into gems on the arch (Archway takes `gems`, 8 × colour | null).
+	The nine gateway games float around the arch (#lib/gateway/floaters.js); near the end of the turn Catan
+	settles in the archway and the other 8 become gems. Still TODO: the hand-off of Catan to section 5.
+	(Archway still takes `gems`, 8 × colour | null; the floating games fill the sockets over it.)
 -->
 <script>
 	import { onMount } from 'svelte';
@@ -74,7 +75,8 @@
 	});
 </script>
 
-<section class="gateway" id="gateway" bind:this={section}>
+<section class="gateway" id="gateway" bind:this={section} aria-labelledby="gateway-heading">
+	<h2 class="sr-only" id="gateway-heading">Gateway games</h2>
 	<div class="stage">
 		<Archway {progress} {gems} />
 
@@ -99,8 +101,8 @@
 						<p>
 							gateway games are the games most recommended frequently for beginners. appealing theme,
 							approachable mechanics (not too complex for beginners). it is a game that works to make
-							people who don't enjoy board games realize that there's more to this hobby than just
-							monopoly (we don't speak of monopoly). Gateway games are frequently very popular, but not
+							people who don’t enjoy board games realize that there’s more to this hobby than just
+							monopoly (we don’t speak of monopoly). Gateway games are frequently very popular, but not
 							always the best in the genre.
 						</p>
 					</div>
@@ -199,8 +201,8 @@
 	/* ---- chart area: phone (tall) = lower 60% of the screen */
 	.chart-area {
 		position: absolute;
-		left: var(--gutter);
-		right: var(--gutter);
+		left: max(var(--gutter), env(safe-area-inset-left, 0px));
+		right: max(var(--gutter), env(safe-area-inset-right, 0px));
 		top: 40%;
 		bottom: var(--gutter);
 		display: flex;
@@ -225,7 +227,7 @@
 	@media (min-aspect-ratio: 1/1) {
 		.step {
 			justify-content: flex-end;
-			padding-inline: var(--gutter) max(var(--gutter), 5vw);
+			padding-inline: var(--gutter) max(var(--gutter), 5vw, env(safe-area-inset-right, 0px));
 		}
 		.step-card {
 			max-width: min(28rem, 40vw);
@@ -233,7 +235,7 @@
 		/* The arch ends in the left ~24% (scene.js); the panel starts just clear of it. */
 		.chart-area {
 			left: 27%;
-			right: max(var(--gutter), 4vw);
+			right: max(var(--gutter), 4vw, env(safe-area-inset-right, 0px));
 			top: 9%;
 			bottom: 9%;
 		}

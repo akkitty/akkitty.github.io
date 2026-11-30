@@ -9,6 +9,7 @@
 	import BubbleBox from '#lib/charts/BubbleBox.svelte';
 	import BubbleDecor from '#lib/charts/BubbleDecor.svelte';
 	import BubbleDefs from '#lib/charts/BubbleDefs.svelte';
+	import { viewport } from '#lib/viewport.svelte.js';
 
 	/**
 	 * @type {{ games?: any[] | null, heading?: string, showHeading?: boolean }}
@@ -19,8 +20,6 @@
 
 	const BREATHE = 3; // px of slow drift per bubble
 	const MAX_ZOOM = 5;
-	// Box images (BGG thumbnails) sit on each bubble as a small tilted sticker; see BubbleBox.svelte.
-	const LOOK = 'sticker';
 	// A bubble shows its box once its on-screen radius is at least this many px (smaller ones show
 	// the theme colour only, and their images load when the reader zooms in).
 	const MIN_BOX_R = 7;
@@ -29,7 +28,7 @@
 	let wrap = $state(/** @type {HTMLElement | null} */ (null));
 	let svg = $state(/** @type {SVGSVGElement | null} */ (null));
 	let width = $state(0);
-	const height = $derived(width ? sizeFor(width) : 0);
+	let height = $state(0);
 	let nodes = $state.raw(/** @type {any[]} */ ([]));
 	let frame = $state(0);
 	let tz = $state.raw(zoomIdentity);
@@ -38,7 +37,13 @@
 	let overPopup = false;
 	let popH = $state(320);
 	let reduced = $state(false);
+	let touch = $state(false); // no hover (phone, tablet): the hint says tap and pinch
 	let linkEl = $state(/** @type {HTMLAnchorElement | undefined} */ (undefined));
+	let failed = $state(false);
+	// Roving tab stop: the map is one stop in the tab order; the arrow keys move between bubbles.
+	let rovingId = $state(/** @type {number | null} */ (null));
+	// The bubble with keyboard focus (drawn with a focus ring on top, sized for tiny bubbles too).
+	let kbFocus = $state.raw(/** @type {any} */ (null));
 
 	/** @type {any} */ let layout = null;
 	/** @type {any} */ let zoomer = null;
@@ -46,11 +51,21 @@
 	let visible = $state(true);
 
 	const narrow = $derived(width < 560);
+	// Box images (BGG thumbnails), see BubbleBox.svelte. The user's choice: the tilted "sticker" (whole box,
+	// paper edge) on wide screens, the round "coin" (box cropped to a circle in a theme ring) on phones.
+	const LOOK = $derived(width < 700 ? 'coin' : 'sticker');
 	const ordered = ['party', ...RING];
 
-	function sizeFor(w) {
-		return w < 560 ? Math.round(w * 1.15) : Math.round(Math.min(w * 0.72, 760));
+	/**
+	 * Stage height for a full-width stage: taller than wide on a phone, a wide band on desktop
+	 * (kept under ~80% of the screen height so the whole map fits in view).
+	 */
+	function sizeFor(w, vh) {
+		if (w < 560) return Math.round(Math.max(w * 1.1, Math.min(w * 1.45, vh * 0.85)));
+		if (w < 1000) return Math.round(Math.min(w * 0.78, vh * 0.8));
+		return Math.round(Math.max(520, Math.min(w * 0.5, vh * 0.8)));
 	}
+	const zoomed = $derived(tz.k > 1.01);
 
 	function build() {
 		if (!data || !width) return;
@@ -59,11 +74,37 @@
 		// Settle the layout before the first paint, so the map arrives formed.
 		layout.sim.alpha(1);
 		for (let i = 0; i < 320; i++) layout.sim.tick();
+		centre(layout);
 		nodes = layout.nodes;
 		frame++;
 		layout.sim.on('tick', () => frame++);
 		setupZoom();
 		run();
+	}
+
+	/** Shift the settled cloud (and its anchors) so it sits centred on the stage. */
+	function centre(/** @type {any} */ l) {
+		let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+		for (const n of l.nodes) {
+			x0 = Math.min(x0, n.x - n.r);
+			x1 = Math.max(x1, n.x + n.r);
+			y0 = Math.min(y0, n.y - n.r);
+			y1 = Math.max(y1, n.y + n.r);
+		}
+		const dx = width / 2 - (x0 + x1) / 2;
+		const dy = height / 2 - (y0 + y1) / 2;
+		for (const a of Object.values(l.anchors)) {
+			a.x += dx;
+			a.y += dy;
+		}
+		for (const n of l.nodes) {
+			n.x += dx;
+			n.y += dy;
+			if (n.fx != null) {
+				n.fx += dx;
+				n.fy += dy;
+			}
+		}
 	}
 
 	function run() {
@@ -77,6 +118,22 @@
 		}
 	}
 
+	/** Pan limits: the bubbles' extent plus a margin, never smaller than the stage itself. */
+	function panExtent() {
+		let x0 = 0, y0 = 0, x1 = width, y1 = height;
+		for (const n of nodes) {
+			x0 = Math.min(x0, n.x - n.r);
+			y0 = Math.min(y0, n.y - n.r);
+			x1 = Math.max(x1, n.x + n.r);
+			y1 = Math.max(y1, n.y + n.r);
+		}
+		const pad = 24;
+		return [
+			[x0 - pad, y0 - pad],
+			[x1 + pad, y1 + pad]
+		];
+	}
+
 	function setupZoom() {
 		if (!svg) return;
 		zoomer = d3zoom()
@@ -85,14 +142,12 @@
 				[0, 0],
 				[width, height]
 			])
-			.translateExtent([
-				[0, 0],
-				[width, height]
-			])
+			.translateExtent(/** @type {any} */ (panExtent()))
 			.filter((/** @type {any} */ e) => {
 				if (e.type === 'dblclick') return false;
-				// Mouse wheel scrolls the page; ctrl+wheel (and trackpad pinch) zooms the map.
-				if (e.type === 'wheel') return e.ctrlKey;
+				// At normal size the mouse wheel scrolls the page and ctrl+wheel (or a trackpad pinch) zooms.
+				// Once zoomed in, the wheel zooms at the pointer until the map is back to normal size.
+				if (e.type === 'wheel') return e.ctrlKey || tz.k > 1.01;
 				// One finger scrolls the page until the reader has zoomed in; two fingers pinch.
 				if (e.type.startsWith('touch')) return e.touches.length > 1 || tz.k > 1.01;
 				if (e.type === 'mousedown') return tz.k > 1.01 && !e.button;
@@ -113,7 +168,7 @@
 
 	// Touch: let the page scroll at normal size; once zoomed in, one-finger drags pan the map.
 	$effect(() => {
-		if (svg) svg.style.touchAction = tz.k > 1.01 ? 'none' : 'pan-y';
+		if (svg) svg.style.touchAction = zoomed ? 'none' : 'pan-y';
 	});
 
 	/* ---------- pop-up ---------- */
@@ -160,7 +215,44 @@
 			open(n, true);
 		}
 	}
+	/** The nearest bubble from n in an arrow's direction (screen layout), or null. */
+	function neighbour(n, dx, dy) {
+		let best = null;
+		let score = Infinity;
+		for (const m of nodes) {
+			if (m === n) continue;
+			const vx = m.x - n.x;
+			const vy = m.y - n.y;
+			const along = vx * dx + vy * dy;
+			if (along <= 0) continue;
+			const across = Math.abs(vx * dy - vy * dx);
+			const s = along + across * 2;
+			if (s < score) {
+				score = s;
+				best = m;
+			}
+		}
+		return best;
+	}
+	const ARROWS = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] };
+	function moveFocus(m) {
+		if (!m) return;
+		rovingId = m.bgg_id;
+		const el = /** @type {any} */ (wrap?.querySelector(`[data-id="${m.bgg_id}"]`));
+		el?.focus({ preventScroll: true }); // the map is already in view; don't jump the page
+	}
 	async function onKey(e, n) {
+		if (ARROWS[e.key]) {
+			e.preventDefault();
+			const [dx, dy] = ARROWS[e.key];
+			moveFocus(neighbour(n, dx, dy));
+			return;
+		}
+		if (e.key === 'Home' || e.key === 'End') {
+			e.preventDefault();
+			moveFocus(e.key === 'Home' ? nodes[0] : nodes[nodes.length - 1]);
+			return;
+		}
 		if (e.key === 'Enter' || e.key === ' ') {
 			e.preventDefault();
 			pinned = false;
@@ -170,7 +262,9 @@
 		} else if (e.key === 'Escape') close();
 	}
 	let quietFocus = false;
-	function onFocus(n) {
+	function onFocus(e, n) {
+		rovingId = n.bgg_id;
+		kbFocus = e.currentTarget.matches(':focus-visible') ? n : null;
 		if (quietFocus) return void (quietFocus = false);
 		if (!pinned) open(n);
 	}
@@ -186,6 +280,7 @@
 		}
 	}
 	function onBlur() {
+		kbFocus = null;
 		// Keep it open if focus moved into the pop-up.
 		setTimeout(() => {
 			const el = document.activeElement;
@@ -213,6 +308,7 @@
 	onMount(() => {
 		const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
 		reduced = mq.matches;
+		touch = window.matchMedia('(hover: none)').matches;
 		const onMq = () => {
 			reduced = mq.matches;
 			run();
@@ -223,9 +319,15 @@
 		if (games) data = games;
 		else
 			fetch(asset('data/bubble-games.json'))
-				.then((r) => r.json())
+				.then((r) => {
+					if (!r.ok) throw new Error(`bubble-games.json: ${r.status}`);
+					return r.json();
+				})
 				.then((d) => {
 					if (!cancelled) data = d;
+				})
+				.catch(() => {
+					if (!cancelled) failed = true;
 				});
 
 		let lastW = 0;
@@ -238,6 +340,7 @@
 				() => {
 					lastW = w;
 					close();
+					height = sizeFor(w, viewport.height || window.innerHeight);
 					width = w;
 				},
 				lastW ? 200 : 0
@@ -299,7 +402,13 @@
 
 <svelte:window onkeydown={onWindowKey} />
 
-<section class="landscape" aria-labelledby={showHeading ? 'landscape-heading' : undefined}>
+<!-- data-zoomed: present while the reader has zoomed in; the page's wheel paging skips the map then. -->
+<section
+	class="landscape"
+	class:zoomed
+	data-zoomed={zoomed ? '' : undefined}
+	aria-labelledby={showHeading ? 'landscape-heading' : undefined}
+>
 	{#if showHeading}
 		<h2 id="landscape-heading">{heading}</h2>
 	{/if}
@@ -310,7 +419,11 @@
 		{/each}
 	</ul>
 
-	<div class="lsc-popup-host map" bind:this={wrap} style:height={height ? `${height}px` : null}>
+	{#if failed}
+		<p class="failed">The bubble map could not load. Reload the page to try again.</p>
+	{/if}
+
+	<div class="lsc-popup-host map" class:failed bind:this={wrap} style:height={height ? `${height}px` : null}>
 		{#if width && height}
 			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
 			<svg
@@ -319,7 +432,7 @@
 				{height}
 				viewBox="0 0 {width} {height}"
 				role="group"
-				aria-label="Bubble map of {nodes.length} board games, grouped by theme. Bubble size shows the number of ratings on BoardGameGeek."
+				aria-label="Bubble map of {nodes.length} board games, grouped by theme. Bubble size shows the number of ratings on BoardGameGeek. Use the arrow keys to move between bubbles."
 				onclick={close}
 			>
 				<BubbleDefs />
@@ -338,7 +451,7 @@
 							class:dim={active && active !== n}
 							data-id={n.bgg_id}
 							transform={at(n, frame)}
-							tabindex="0"
+							tabindex={n.bgg_id === (rovingId ?? nodes[0]?.bgg_id) ? 0 : -1}
 							role="button"
 							aria-label={label(n)}
 							aria-expanded={active === n}
@@ -346,7 +459,7 @@
 							onpointerleave={onLeave}
 							onclick={(e) => onClick(e, n)}
 							onkeydown={(e) => onKey(e, n)}
-							onfocus={() => onFocus(n)}
+							onfocus={(e) => onFocus(e, n)}
 							onblur={onBlur}
 						>
 							<BubbleBox
@@ -384,13 +497,21 @@
 							</g>
 						</g>
 					{/if}
+					{#if kbFocus}
+						<!-- Keyboard focus ring: white halo under the focus blue, at least 8 px across on screen. -->
+						{@const fr = Math.max(kbFocus.r * (active === kbFocus ? 1.3 : 1) + 5 / tz.k, 8 / tz.k)}
+						<g class="focus-ring" transform={at(kbFocus, frame)} aria-hidden="true">
+							<circle r={fr} vector-effect="non-scaling-stroke" class="halo" />
+							<circle r={fr} vector-effect="non-scaling-stroke" class="blue" />
+						</g>
+					{/if}
 				</g>
 			</svg>
 
 			<div class="controls">
 				<button type="button" onclick={() => zoomBy(1.6)} aria-label="Zoom in">+</button>
-				<button type="button" onclick={() => zoomBy(1 / 1.6)} aria-label="Zoom out" disabled={tz.k <= 1.01}>−</button>
-				{#if tz.k > 1.01}
+				<button type="button" onclick={() => zoomBy(1 / 1.6)} aria-label="Zoom out" disabled={!zoomed}>−</button>
+				{#if zoomed}
 					<button type="button" class="reset" onclick={zoomReset}>Reset</button>
 				{/if}
 			</div>
@@ -415,7 +536,7 @@
 
 	<p class="note">
 		Bubble size: number of ratings on BoardGameGeek. Colour: main theme.
-		<span class="hint">{narrow ? 'Tap a bubble for details. Pinch to zoom.' : 'Hover or select a bubble for details.'}</span>
+		<span class="hint">{narrow || touch ? 'Tap a bubble for details. Pinch to zoom.' : 'Hover or select a bubble for details.'}</span>
 	</p>
 </section>
 
@@ -424,10 +545,8 @@
 		--lsc-bg: #ffffff;
 		--lsc-ink: #1a1a1a;
 		--lsc-muted: #5a554c;
+		/* Full width: the stage runs from screen edge to screen edge (no column, no box). */
 		width: 100%;
-		max-width: 1100px;
-		margin: 0 auto;
-		padding: 0 1rem;
 		box-sizing: border-box;
 		color: var(--lsc-ink);
 	}
@@ -439,8 +558,9 @@
 	}
 	.legend {
 		list-style: none;
+		max-width: 1100px;
 		margin: 0 auto 0.5rem;
-		padding: 0;
+		padding: 0 var(--gutter);
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
@@ -467,10 +587,22 @@
 	}
 	svg {
 		display: block;
-		/* Clip when zoomed in, so bubbles never cover the heading or text around the map. */
+		/* No hard edge: bubbles fade out towards the top and bottom of the stage (so, zoomed in, they
+		   melt away before the heading and legend) and run softly off the screen at the sides. */
 		overflow: hidden;
+		--fade-y: clamp(1.5rem, 6%, 3.5rem);
+		--fade-x: clamp(0.75rem, 3%, 2.5rem);
+		mask-image: linear-gradient(to bottom, transparent, #000 var(--fade-y), #000 calc(100% - var(--fade-y)), transparent),
+			linear-gradient(to right, transparent, #000 var(--fade-x), #000 calc(100% - var(--fade-x)), transparent);
+		mask-composite: intersect;
+		-webkit-mask-composite: source-in;
 		user-select: none;
 		-webkit-user-select: none;
+	}
+	/* Zoomed in, the fade at the top and bottom is deeper, so the bubbles melt away well before the
+	   legend and heading above and the key below. */
+	.zoomed svg {
+		--fade-y: clamp(2.5rem, 12%, 5rem);
 	}
 	.bubble {
 		cursor: pointer;
@@ -491,8 +623,17 @@
 	.bubble:focus-visible {
 		opacity: 1;
 	}
-	.bubble:focus-visible :global(.bb-disc) {
-		stroke: #1a1a1a;
+	/* The ring itself is drawn on top (.focus-ring), so it shows on dark themes and tiny bubbles. */
+	.focus-ring {
+		pointer-events: none;
+		fill: none;
+	}
+	.focus-ring .halo {
+		stroke: #fff;
+		stroke-width: 7;
+	}
+	.focus-ring .blue {
+		stroke: var(--focus);
 		stroke-width: 3;
 	}
 	.lift {
@@ -520,7 +661,8 @@
 	.controls {
 		position: absolute;
 		top: 0.25rem;
-		right: 0;
+		right: max(var(--gutter), env(safe-area-inset-right, 0px));
+		z-index: 2;
 		display: flex;
 		gap: 0.25rem;
 	}
@@ -534,10 +676,17 @@
 		color: var(--ink);
 		font: 600 1.15rem/1 var(--font-ui);
 		cursor: pointer;
-		transition: background-color 150ms ease;
+		transition:
+			background-color 150ms ease,
+			transform 120ms ease;
 	}
-	.controls button:not(:disabled):hover {
-		background: var(--paper-deep);
+	@media (hover: hover) {
+		.controls button:not(:disabled):hover {
+			background: var(--paper-deep);
+		}
+	}
+	.controls button:not(:disabled):active {
+		transform: scale(0.95);
 	}
 	.controls .reset {
 		font-size: 0.875rem;
@@ -554,6 +703,7 @@
 	.note {
 		margin: 0.75rem auto 0;
 		max-width: 34rem;
+		padding: 0 var(--gutter);
 		font-family: var(--font-ui);
 		font-size: 0.875rem;
 		line-height: 1.45;
@@ -562,6 +712,17 @@
 	}
 	.hint {
 		display: block;
+	}
+	.failed {
+		margin: 2rem auto;
+		padding: 0 var(--gutter);
+		font-family: var(--font-ui);
+		font-size: 0.875rem;
+		color: var(--ink-muted);
+		text-align: center;
+	}
+	.map.failed {
+		display: none;
 	}
 	@media (prefers-reduced-motion: reduce) {
 		.lift .grow {

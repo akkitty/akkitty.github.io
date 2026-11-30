@@ -1,8 +1,8 @@
 // Matching, scoring and the "opposite" pick for the flowchart. DRAFT for the user to vet.
 // Pure JS (no Svelte), shared by the dev page and _analysis/flowchart/enumerate_outcomes.mjs.
 //
-// choices = { first: 'theme' | 'mechanic', theme: string[], mechanic: string[], players: id,
-//             complexity: id, time: id, setting: id }   (any of them may still be missing)
+// choices = { first: 'theme' | 'mechanic' | 'complexity' | 'time', theme: string[], mechanic: string[],
+//             players: id, complexity: id, time: id }   (any of them may still be missing)
 //
 // Scoring, not filtering: every game gets points for how well it fits each answered step, so every path
 // ends on a game even when nothing fits every choice. Ties go to the more popular game.
@@ -11,20 +11,45 @@ import { EXCLUDED_IDS } from './gateways.js';
 import { timeDistance, SAME_WEIGHT } from './options.js';
 
 export const POINTS = {
-	first: 25, // the category picked first (theme or mechanic): share of the picked items the game has
-	second: 15, // the other category, same rule
+	theme: 10, // share of the picked themes the game has (see themeFit). Lower than mechanics: on 7 of the 9
+	//   gateways the theme step has one option (a confirmation, not a choice), and with 15 the few games
+	//   carrying that tag won most paths (Point Salad 32% for Sushi Go!)
+	mechanic: 15, // share of the picked mechanics the game has (see listFit)
+	complexity: 20, // inside the weight band = full; fades to 0 at 0.3 weight outside it, negative beyond
+	time: 15, // inside the time band = full; fades to 0 at 1.35x (or 1/1.35) the band edge, negative beyond
 	players: 10, // supports the player count (70%), and it's a "good" count by BGG votes (30%); -5 if unplayable
-	complexity: 20, // inside the weight band = full; fades to 0 at 0.5 weight outside it, -20 at 1.0
-	time: 15, // inside the time band = full; fades to 0 at 1.5x (or 1/1.5) the band edge, -15 at 2.25x
-	setting: 15, // has the chosen story theme (0 for everyone on "No preference")
+	first: 10, // extra weight on whichever category the reader picked first
 	popularity: 10, // 10 for the most rated game, 0 at #500 (log scale): "closest to the top"
 	quality: 5, // BGG rating (Bayesian average): 0 at 6.0, full at 8.0 and above (Claude's addition)
 	lighter: 3 // minus this per weight point above 1: the user's lean towards lower weight
 };
 
+/** Credit for a theme the game lacks but comes close to: a related BGG tag (gateways.js `themeRelated`)
+ *  or the same bubble-map theme (`themeStory`). */
+export const PARTIAL = 0.5;
+
+/**
+ * "Focus": the reader picked some of the gateway's themes or mechanics and left others out. A game that has
+ * the left-out ones as well loses this share per left-out item it has (as a share of the left-out list), so
+ * picking "Deduction" alone and "Communication Limits" alone lead to different games instead of both going
+ * to the one game that has everything.
+ */
+export const FOCUS = 0.75;
+
 /** Quality floor: never recommend games BGG rates below this (Bayesian average). Removes 22 mass-market
  *  classics from the top 500 (Monopoly 4.3, Risk 5.5, UNO, Clue, ...). Claude's rule, for the user to vet. */
 export const MIN_BAYES = 6.0;
+
+/** Weight fit reaches 0 this far outside the chosen band (and -1 at twice the distance). */
+export const WEIGHT_ZERO = 0.3;
+/** Time fit reaches 0 at this ratio outside the chosen band. */
+export const TIME_ZERO = 1.35;
+
+/** The three knobs above in one object, so _analysis/flowchart can try other values. */
+export const TUNE = { focus: FOCUS, weightZero: WEIGHT_ZERO, timeZero: TIME_ZERO };
+
+export const MAX_POINTS =
+	POINTS.theme + POINTS.mechanic + POINTS.complexity + POINTS.time + POINTS.players + POINTS.first + POINTS.popularity + POINTS.quality;
 
 const LOG500 = Math.log(500);
 
@@ -32,20 +57,37 @@ export function eligible(games, gw) {
 	return games.filter((g) => g.bgg_id !== gw.id && !EXCLUDED_IDS.has(g.bgg_id) && g.bayes >= MIN_BAYES);
 }
 
-function share(have, picked) {
-	if (!picked?.length) return 0;
-	return picked.filter((x) => have.includes(x)).length / picked.length;
+const plainShare = (have, picked) => (picked?.length ? picked.filter((x) => have.includes(x)).length / picked.length : 0);
+
+/** Picked share minus FOCUS x the share of the gateway's left-out items the game also has. */
+function focused(pickedShare, have, picked, all) {
+	const left = (all ?? []).filter((x) => !picked.includes(x));
+	const extra = left.length ? left.filter((x) => have.includes(x)).length / left.length : 0;
+	return pickedShare - TUNE.focus * extra;
 }
 
-/** Theme share: 1 per exact BGG tag, 0.5 when only the tag's bubble-map theme matches (gw.themeStory). */
-function themeShare(g, picked, gw) {
+/** What makes a game close to a curated theme it isn't tagged with: the related tag or the bubble-map theme. */
+export function nearVia(g, t, gw) {
+	return gw?.themeRelated?.[t]?.find((x) => g.themes.includes(x)) ?? (gw?.themeStory?.[t] && g.story_themes.includes(gw.themeStory[t]) ? gw.themeStory[t] : null);
+}
+
+/** How close one game's theme tags come to one curated theme: 1, PARTIAL or 0. */
+export function themeCredit(g, t, gw) {
+	if (g.themes.includes(t)) return 1;
+	if (gw?.themeRelated?.[t]?.some((x) => g.themes.includes(x))) return PARTIAL;
+	if (gw?.themeStory?.[t] && g.story_themes.includes(gw.themeStory[t])) return PARTIAL;
+	return 0;
+}
+
+export function themeFit(g, picked, gw) {
 	if (!picked?.length) return 0;
-	let s = 0;
-	for (const t of picked) {
-		if (g.themes.includes(t)) s += 1;
-		else if (gw?.themeStory?.[t] && g.story_themes.includes(gw.themeStory[t])) s += 0.5;
-	}
-	return s / picked.length;
+	const s = picked.reduce((a, t) => a + themeCredit(g, t, gw), 0) / picked.length;
+	return focused(s, g.themes, picked, gw?.themes);
+}
+
+export function mechanicFit(g, picked, gw) {
+	if (!picked?.length) return 0;
+	return focused(plainShare(g.mechanics, picked), g.mechanics, picked, gw?.mechanics);
 }
 
 // 1 inside the band, 0 at `zeroAt` outside it, and down to -1 (a penalty) at twice that distance, so a game
@@ -54,13 +96,13 @@ function fade(dist, zeroAt) {
 	return Math.max(-1, 1 - dist / zeroAt);
 }
 
-export function weightFit(w, band) {
+export function weightFit(w, band, zeroAt = TUNE.weightZero) {
 	const d = w < band.lo ? band.lo - w : w > band.hi ? w - band.hi : 0;
-	return fade(d, 0.5);
+	return fade(d, zeroAt);
 }
 
 export function timeFit(g, band) {
-	return fade(timeDistance(g, band), Math.log(1.5));
+	return fade(timeDistance(g, band), Math.log(TUNE.timeZero));
 }
 
 export function playerFit(g, opt) {
@@ -72,9 +114,11 @@ export function playerFit(g, opt) {
 
 const find = (list, id) => list.find((o) => o.id === id);
 
-/** True when the game meets every answered choice exactly (for the live "still matching" count). */
-export function matchesAll(g, c, steps) {
-	if (c.theme?.length && !c.theme.some((t) => g.themes.includes(t))) return false;
+/** True when the game meets every answered choice exactly (for the live "still matching" count). A related
+ *  theme tag (gateways.js themeRelated) counts, so Pandemic's Medical doesn't drop the count to 0 at once. */
+export function matchesAll(g, c, steps, gw) {
+	if (c.theme?.length && !c.theme.some((t) => g.themes.includes(t) || gw?.themeRelated?.[t]?.some((x) => g.themes.includes(x))))
+		return false;
 	if (c.mechanic?.length && !c.mechanic.some((m) => g.mechanics.includes(m))) return false;
 	if (c.players) {
 		const o = find(steps.players, c.players);
@@ -82,21 +126,19 @@ export function matchesAll(g, c, steps) {
 	}
 	if (c.complexity && weightFit(g.weight, find(steps.complexity, c.complexity)) < 1) return false;
 	if (c.time && timeFit(g, find(steps.time, c.time)) < 1) return false;
-	if (c.setting && c.setting !== 'any' && !g.story_themes.includes(c.setting)) return false;
 	return true;
 }
 
 /** Score one game against the choices; returns the total and each part (for "why it matched"). */
 export function scoreGame(g, c, steps, gw) {
-	const fit = (cat) => (cat === 'theme' ? themeShare(g, c.theme, gw) : share(g.mechanics, c.mechanic));
+	const w = (cat) => POINTS[cat] + (c.first === cat ? POINTS.first : 0);
 	const parts = {
-		first: POINTS.first * fit(c.first),
-		second: POINTS.second * fit(c.first === 'theme' ? 'mechanic' : 'theme'),
+		theme: c.theme?.length ? w('theme') * themeFit(g, c.theme, gw) : 0,
+		mechanic: c.mechanic?.length ? w('mechanic') * mechanicFit(g, c.mechanic, gw) : 0,
+		complexity: c.complexity ? w('complexity') * weightFit(g.weight, find(steps.complexity, c.complexity)) : 0,
+		time: c.time ? w('time') * timeFit(g, find(steps.time, c.time)) : 0,
 		players: c.players ? POINTS.players * playerFit(g, find(steps.players, c.players)) : 0,
-		complexity: c.complexity ? POINTS.complexity * weightFit(g.weight, find(steps.complexity, c.complexity)) : 0,
-		time: c.time ? POINTS.time * timeFit(g, find(steps.time, c.time)) : 0,
-		setting: c.setting && c.setting !== 'any' && g.story_themes.includes(c.setting) ? POINTS.setting : 0,
-		popularity: POINTS.popularity * (1 - Math.log(g.pop_rank) / LOG500),
+		popularity: popularity(g),
 		quality: quality(g),
 		lighter: -POINTS.lighter * (g.weight - 1)
 	};
@@ -107,11 +149,14 @@ export function scoreGame(g, c, steps, gw) {
 		parts,
 		matched: {
 			theme: (c.theme ?? []).filter((t) => g.themes.includes(t)),
+			// curated themes the game only comes close to (a related tag or the same bubble-map theme)
+			near: (c.theme ?? []).filter((t) => themeCredit(g, t, gw) === PARTIAL),
 			mechanic: (c.mechanic ?? []).filter((m) => g.mechanics.includes(m))
 		}
 	};
 }
 
+const popularity = (g) => POINTS.popularity * (1 - Math.log(g.pop_rank) / LOG500);
 const quality = (g) => POINTS.quality * Math.min(1, Math.max(0, (g.bayes - 6) / 2));
 
 const byScore = (a, b) => b.total - a.total || a.game.pop_rank - b.game.pop_rank;
@@ -131,8 +176,9 @@ export function recommend(games, c, steps, gw, n = 3) {
  *   heavier), only its near part (0.3 to 0.9 weight from the gateway; Catan: 2.61-3.21 or 1.41-2.01).
  * - Time target: mirror the reader's band around the gateway's band, at most 2 bands from the reader's
  *   choice; "same as the gateway" -> one band shorter (or longer if there is none).
- * - Different theme (hard rule): none of the reader's picked theme tags or their bubble-map themes, not the
- *   chosen story theme, and no story theme shared with the main pick. Players still have to fit; a mechanic in common earns a little.
+ * - Different theme (hard rule): none of the reader's picked theme tags, their related tags or their
+ *   bubble-map themes, and no story theme shared with the main pick. Players still have to fit; a mechanic in
+ *   common earns a little.
  */
 export function opposite(games, c, steps, gw, pick) {
 	const cx = steps.complexity;
@@ -155,23 +201,23 @@ export function opposite(games, c, steps, gw, pick) {
 	if (tj === ti) tj = ti === tl.length - 1 ? ti - 1 : ti + 1;
 	const tBand = tl[tj];
 
+	const avoidTags = new Set((c.theme ?? []).flatMap((t) => [t, ...(gw.themeRelated?.[t] ?? [])]));
 	const avoidStory = new Set([
 		...(pick?.game.story_themes ?? []),
-		...(c.setting && c.setting !== 'any' ? [c.setting] : []),
 		...(c.theme ?? []).map((t) => gw.themeStory?.[t]).filter(Boolean)
 	]);
 	const pOpt = find(steps.players, c.players);
 	const list = eligible(games, gw)
 		.filter((g) => g.bgg_id !== pick?.game.bgg_id)
-		.filter((g) => !(c.theme ?? []).some((t) => g.themes.includes(t)))
+		.filter((g) => !g.themes.some((t) => avoidTags.has(t)))
 		.filter((g) => g.story_themes.length && !g.story_themes.some((s) => avoidStory.has(s)))
 		.map((g) => {
 			const parts = {
-				complexity: 25 * weightFit(g.weight, wBand),
+				complexity: 25 * weightFit(g.weight, wBand, 0.5),
 				time: 25 * timeFit(g, tBand),
 				players: pOpt ? 15 * playerFit(g, pOpt) : 0,
-				mechanic: 10 * share(g.mechanics, c.mechanic),
-				popularity: POINTS.popularity * (1 - Math.log(g.pop_rank) / LOG500),
+				mechanic: 10 * plainShare(g.mechanics, c.mechanic),
+				popularity: popularity(g),
 				quality: quality(g)
 			};
 			return {
@@ -179,11 +225,9 @@ export function opposite(games, c, steps, gw, pick) {
 				total: Object.values(parts).reduce((a, b) => a + b, 0),
 				parts,
 				target: { complexity: wBand, time: tBand },
-				matched: { theme: [], mechanic: (c.mechanic ?? []).filter((m) => g.mechanics.includes(m)) }
+				matched: { theme: [], near: [], mechanic: (c.mechanic ?? []).filter((m) => g.mechanics.includes(m)) }
 			};
 		})
 		.sort(byScore);
 	return list[0] ?? null;
 }
-
-export const MAX_POINTS = POINTS.first + POINTS.second + POINTS.players + POINTS.complexity + POINTS.time + POINTS.setting + POINTS.popularity + POINTS.quality;

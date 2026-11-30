@@ -10,9 +10,10 @@ import data from '../../../static/data/shelf-boxes.json';
 // The shelf list uses the user's spellings; the photo data uses the box names.
 const ALIAS = { Carcassone: 'Carcassonne', 'Camel Up 2nd Edition': 'Camel Up' };
 
-// Giza: no published size found. Estimate (Claude's): a 30 cm wide lid, its height from the lid
-// photo's aspect (1.23) and its depth from the side photo's aspect (5.07).
-const ESTIMATES = { Giza: { w: 30, h: 24.4, d: 5.9 } };
+// Giza: no published size found. Estimate (Claude's), halved on the user's word ("giza is half the
+// size it is right now"): was 30 x 24.4 x 5.9 cm (a 30 cm wide lid, its height from the lid photo's
+// aspect 1.23, its depth from the side photo's aspect 5.07); now w and h x 0.5 and the depth x 0.56.
+const ESTIMATES = { Giza: { w: 15, h: 12.2, d: 3.3 } };
 
 const byName = new Map(data.map((d) => [d.name, d]));
 

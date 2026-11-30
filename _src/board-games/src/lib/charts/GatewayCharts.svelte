@@ -5,8 +5,9 @@
 	         (once per comment). The top 6 (the JSON's `highlight` list) in blue, the rest grey. As many of
 	         the top 25 as fit the panel.
 	stage 1  "Overall ranking on BoardGameGeek": the same chart, re-sorted by BGG rank. The BGG top 10
-	         (`bgg_top`), then the 6 highlighted games at their real ranks, with a "…" row wherever ranks
-	         are skipped. Bar length = BGG rating (Bayesian average), axis from 0.
+	         (`bgg_top`; top 5 on a small panel), then the 6 highlighted games at their real ranks, each
+	         between its BGG neighbours (`bgg_context`, grey), with a "…" row wherever ranks are skipped.
+	         Bar length = BGG rating (Bayesian average), axis from 0.
 
 	Transition (FLIP-style row reorder, one GSAP timeline played forward / reversed):
 	rows in both graphs slide to their new place (Gloomhaven #8 → #1); graph-1 rows not in graph 2 slide
@@ -32,6 +33,7 @@
 
 	/** @type {any} */
 	let data = $state(null);
+	let failed = $state(false);
 	let W = $state(0);
 	let H = $state(0);
 	let fontFamily = $state('system-ui, sans-serif');
@@ -67,8 +69,8 @@
 
 	/* ---------- layout: both graphs share the x geometry ---------- */
 	const compact = $derived(W < 520);
-	const fs = $derived(compact ? 11.5 : 13);
-	const BRK = $derived(compact ? 0.7 : 0.6); // a "…" row is this fraction of a full row
+	const fs = $derived(compact ? 11 : 13);
+	const BRK = $derived(compact ? 0.5 : 0.6); // a "…" row is this fraction of a full row
 
 	/** Stack rows (and "…" breaks) from the axis down; returns row height. */
 	function stack(list, axisH, maxRow) {
@@ -94,16 +96,50 @@
 		const r1 = recommended.slice(0, K).map((r) => ({ ...r }));
 		const rowH1 = stack(r1, axisH, maxRow);
 
-		// graph 2: BGG top 10, then the highlighted games by BGG rank, "…" wherever ranks are skipped
-		const byRank = [...data.bgg_top];
-		for (const h of data.highlight) if (!byRank.some((g) => g.bgg_id === h.bgg_id)) byRank.push(h);
-		byRank.sort((a, b) => a.bgg_rank - b.bgg_rank);
-		/** @type {any[]} */
-		const r2 = [];
-		byRank.forEach((g, i) => {
-			if (i && g.bgg_rank > byRank[i - 1].bgg_rank + 1) r2.push({ break: true, key: `brk-${g.bgg_rank}` });
-			r2.push({ ...g });
-		});
+		// graph 2: the BGG top N, then each highlighted game between its BGG neighbours (`bgg_context`:
+		// the next rank above and below; close highlights already merged into one run by the generator),
+		// "…" wherever ranks are skipped. Fit on a small panel, in order: top 5 instead of 10, then
+		// tighter rows (down to MIN2), then drop the neighbours around the lowest highlights.
+		const MIN2 = compact ? 10 : 11;
+		const ctxIds = new Set(data.bgg_context.map((g) => g.bgg_id));
+		const hlByRank = [...data.highlight].sort((a, b) => b.bgg_rank - a.bgg_rank); // lowest first
+		const build2 = (topN, dropCtx) => {
+			const keep = [...data.bgg_top].sort((a, b) => a.bgg_rank - b.bgg_rank).slice(0, topN);
+			for (const h of data.highlight) if (!keep.some((g) => g.bgg_id === h.bgg_id)) keep.push(h);
+			for (const c of data.bgg_context) if (!dropCtx(c)) keep.push(c);
+			keep.sort((a, b) => a.bgg_rank - b.bgg_rank || (a.name < b.name ? -1 : 1));
+			/** @type {any[]} */
+			const out = [];
+			keep.forEach((g, i) => {
+				const prev = keep[i - 1];
+				// ties share a rank (two games at 430, then 432): the next rank is prev + games at prev
+				const tied = prev ? keep.filter((q) => q.bgg_rank === prev.bgg_rank).length : 0;
+				if (prev && g.bgg_rank > prev.bgg_rank + tied) out.push({ break: true, key: `brk-${g.bgg_rank}` });
+				out.push({ ...g });
+			});
+			return out;
+		};
+		const units2 = (list) => list.reduce((s, r) => s + (r.break ? BRK : 1), 0);
+		const fits = (list) => (H - axisH) / units2(list) >= MIN2;
+		let topN = data.bgg_top.length;
+		let dropped = 0; // highlights (lowest first) shown without their neighbours
+		const dropFor = (n) => {
+			const ids = new Set(hlByRank.slice(0, n).map((h) => h.bgg_rank));
+			// a context row goes only if every highlight it sits next to has been dropped
+			return (c) => {
+				const near = data.highlight.filter((h) => Math.abs(h.bgg_rank - c.bgg_rank) <= 2);
+				return near.length > 0 && near.every((h) => ids.has(h.bgg_rank));
+			};
+		};
+		let r2 = build2(topN, () => false);
+		if (!fits(r2) && compact) {
+			topN = 5;
+			r2 = build2(topN, () => false);
+		}
+		while (!fits(r2) && dropped < hlByRank.length) {
+			dropped++;
+			r2 = build2(topN, dropFor(dropped));
+		}
 		const rowH2 = stack(r2, axisH, maxRow);
 
 		// shared x geometry
@@ -180,7 +216,9 @@
 			rows: list,
 			breaks: r2.filter((r) => r.break),
 			r1,
-			r2
+			r2,
+			topN,
+			dropped
 		};
 	});
 
@@ -211,10 +249,10 @@
 			.forEach((r, i) => tl.to(p, { [r.key]: 1, duration: 1.15, ease: 'power3.inOut' }, 0.12 + i * 0.05));
 		// games in both lists slide to their new rank
 		by('move').forEach((r) => tl.to(p, { [r.key]: 1, duration: 1.05, ease: 'power3.inOut' }, 0.2));
-		// the BGG top 10 flood up from below, #1 first
-		by('in')
-			.sort((a, b) => a.b.rank - b.b.rank)
-			.forEach((r, i) => tl.to(p, { [r.key]: 1, duration: 1.0, ease: 'power3.out' }, 0.3 + i * 0.045));
+		// the BGG top 10 and the highlights' neighbours flood up from below, #1 first
+		const ins = by('in').sort((a, b) => a.b.y - b.b.y);
+		const gap = Math.min(0.045, 0.8 / Math.max(1, ins.length));
+		ins.forEach((r, i) => tl.to(p, { [r.key]: 1, duration: 1.0, ease: 'power3.out' }, 0.3 + i * gap));
 		tl.to(p, { ax: 1, duration: 0.7, ease: 'power1.inOut' }, 0.3);
 		tl.to(p, { brk: 1, duration: 0.35, ease: 'power1.out' }, 1.1);
 		tl.progress(shownStage);
@@ -294,9 +332,15 @@
 		fontFamily = getComputedStyle(plotEl).fontFamily || fontFamily;
 		let cancelled = false;
 		fetch(asset('data/gateway-graphs.json'))
-			.then((r) => r.json())
+			.then((r) => {
+				if (!r.ok) throw new Error(`gateway-graphs.json: ${r.status}`);
+				return r.json();
+			})
 			.then((d) => {
 				if (!cancelled) data = d;
+			})
+			.catch(() => {
+				if (!cancelled) failed = true;
 			});
 		import('gsap').then((m) => {
 			if (cancelled) return;
@@ -423,6 +467,10 @@
 				</svg>
 			{/if}
 
+			{#if failed}
+				<p class="failed">The chart data could not load. Reload the page to try again.</p>
+			{/if}
+
 			{#if tip}
 				<div class="tip" style={tipStyle} aria-hidden="true">
 					<strong>{tip.lines[0]}</strong>
@@ -432,6 +480,11 @@
 			{/if}
 		</div>
 
+		<!-- Phone: graph 2 shows the BGG top 5 instead of 10. The note keeps its line on both graphs
+		     (hidden on graph 1), so switching graphs doesn't resize the plot. -->
+		{#if data && L && L.topN < data.bgg_top.length}
+			<p class="note" class:on={stage === 1} aria-hidden={stage !== 1}>Top {L.topN} shown</p>
+		{/if}
 		<p class="source">Sources: Reddit r/boardgames, 2015 to Nov 2026; BoardGameGeek ratings, 2021.</p>
 
 		{#if L}
@@ -456,9 +509,9 @@
 			</table>
 			<table id="gw-table-2" class="sr-only">
 				<caption>
-					BoardGameGeek's top 10 games and the overall rank of the 6 most recommended games, out of {fmt(
+					BoardGameGeek's top {L.topN} games and the overall rank of the 6 most recommended games, out of {fmt(
 						data.meta.bgg_games
-					)} games.
+					)} games, with the games ranked just above and below them.
 				</caption>
 				<thead>
 					<tr>
@@ -489,6 +542,9 @@
 		--other: #c9bead;
 		--grid: #ece4d6;
 		width: 100%;
+		/* on very wide screens the bars would run a long way from their labels: cap the panel and centre it */
+		max-width: 68rem;
+		margin-inline: auto;
 		height: 100%;
 		display: flex;
 	}
@@ -639,6 +695,21 @@
 		color: var(--ink);
 	}
 
+	.note {
+		margin: 0.3rem 0 0;
+		font-size: 0.6875rem;
+		line-height: 1.3;
+		color: var(--ink-muted);
+		visibility: hidden;
+	}
+	.note.on {
+		visibility: visible;
+	}
+	.failed {
+		margin: 1rem 0;
+		font-size: 0.875rem;
+		color: var(--ink-muted);
+	}
 	.source {
 		margin: 0.35rem 0 0;
 		font-size: 0.6875rem;

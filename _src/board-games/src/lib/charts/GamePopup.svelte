@@ -20,10 +20,10 @@
 	const players = $derived.by(() => {
 		const { min_players: a, max_players: b } = game;
 		if (a == null && b == null) return null;
-		if (a == null || b == null || a === b) return `${a ?? b} player${(a ?? b) === 1 ? '' : 's'}`;
-		return `${a}–${b} players`;
+		if (a == null || b == null || a === b) return `${a ?? b} player${(a ?? b) === 1 ? '' : 's'}`;
+		return `${a}–${b} players`;
 	});
-	const time = $derived(game.playtime ? `${game.playtime} min` : null);
+	const time = $derived(game.playtime ? `${game.playtime} min` : null);
 	const theme = $derived(THEMES[game.main_theme]);
 </script>
 
@@ -34,6 +34,7 @@
 	{style}
 	{id}
 	role="dialog"
+	tabindex="-1"
 	aria-label={game.name}
 	onpointerenter={() => onhover?.(true)}
 	onpointerleave={() => onhover?.(false)}
@@ -55,7 +56,7 @@
 	{/if}
 	<div class="body">
 		<p class="theme"><span class="dot" style:background={theme.swatch}></span>{theme.label}</p>
-		<h3>{game.name}</h3>
+		<h3 translate="no">{game.name}</h3>
 		<p class="facts">
 			{#if game.year}<span>{game.year}</span>{/if}
 			{#if players}<span>{players}</span>{/if}
@@ -75,7 +76,10 @@
 		color: var(--ink);
 		border-radius: 8px;
 		box-shadow: 0 8px 28px rgb(60 40 20 / 0.24);
-		overflow: hidden;
+		/* never taller than the map; a long description scrolls inside, not the page */
+		max-height: min(30rem, 100%);
+		overflow: hidden auto;
+		overscroll-behavior: contain;
 		font-size: 0.875rem;
 		line-height: 1.4;
 	}
@@ -89,6 +93,7 @@
 		grid-template-columns: auto 1fr;
 		max-height: 80%;
 		overflow-y: auto;
+		overscroll-behavior: contain;
 	}
 	.docked img {
 		width: 4.5rem;
@@ -161,6 +166,7 @@
 		margin: 0.15rem 1.4rem 0.2rem 0;
 		font-size: 1.05rem;
 		line-height: 1.2;
+		overflow-wrap: anywhere;
 	}
 	.facts {
 		margin: 0 0 0.4rem;
@@ -168,6 +174,7 @@
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0 0.6rem;
+		font-variant-numeric: tabular-nums;
 	}
 	.facts span + span::before {
 		content: '·';
@@ -181,6 +188,22 @@
 		color: var(--focus);
 		font-weight: 600;
 		text-underline-offset: 2px;
+		text-decoration-thickness: 1px;
+		transition: text-decoration-thickness 120ms ease;
+	}
+	@media (hover: hover) {
+		a:hover {
+			text-decoration-thickness: 2px;
+		}
+		.close:hover {
+			background: var(--paper-deep);
+		}
+	}
+	.close:active {
+		transform: scale(0.92);
+	}
+	.popup:focus {
+		outline: none;
 	}
 	a:focus-visible,
 	.close:focus-visible {
@@ -201,5 +224,8 @@
 		font-size: 1.2rem;
 		line-height: 1;
 		cursor: pointer;
+		transition:
+			background-color 120ms ease,
+			transform 120ms ease;
 	}
 </style>

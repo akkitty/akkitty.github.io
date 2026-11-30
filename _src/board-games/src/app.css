@@ -86,8 +86,12 @@
 }
 
 html {
+	/* The paper page is light only: no UA auto-dark, light form controls. */
+	color-scheme: light;
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
+	/* Keep focused or scrolled-to content clear of the fixed Next button (bottom) on every screen. */
+	scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
 }
 
 body {
@@ -114,6 +118,7 @@ h2,
 h3 {
 	line-height: 1.15;
 	margin: 0 0 0.5em;
+	text-wrap: balance;
 }
 
 p {
@@ -130,10 +135,44 @@ button {
 	color: inherit;
 }
 
+/* No double-tap-zoom delay on controls; pressed states come from :active, not the grey flash. */
+button,
+a,
+label,
+summary,
+[role='button'] {
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+}
+
 :focus-visible {
 	outline: 3px solid var(--focus);
 	outline-offset: 3px;
-	border-radius: 2px;
+}
+
+/* Skip link: hidden until focused, then a paper tab at the top left. */
+.skip-link {
+	position: fixed;
+	top: calc(0.5rem + env(safe-area-inset-top, 0px));
+	left: calc(0.5rem + env(safe-area-inset-left, 0px));
+	z-index: 100;
+	padding: 0.55rem 0.9rem;
+	font-family: var(--font-ui);
+	font-size: var(--step--1);
+	font-weight: 600;
+	color: var(--ink);
+	background: var(--card);
+	box-shadow: 0 2px 6px rgb(60 40 20 / 0.25);
+	transform: translateY(calc(-100% - 1rem));
+}
+.skip-link:focus-visible,
+.skip-link:focus {
+	transform: none;
+}
+
+/* Numbers in charts and stats line up. */
+.tnum {
+	font-variant-numeric: tabular-nums;
 }
 
 /* ---------- Utilities ---------- */
@@ -243,5 +282,8 @@ button {
 	*::after {
 		scroll-behavior: auto !important;
 		transition-duration: 0.01ms !important;
+		/* Safety net for stray loops; components already stop their own. */
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
 	}
 }

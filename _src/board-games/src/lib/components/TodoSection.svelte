@@ -9,7 +9,7 @@
 </script>
 
 <section class="todo-section wrap" {id}>
-	<Todo {title}>
+	<Todo {title} heading="h2">
 		{@render children()}
 	</Todo>
 </section>

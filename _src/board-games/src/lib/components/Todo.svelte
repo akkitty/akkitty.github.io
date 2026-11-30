@@ -5,11 +5,15 @@
 	<Todo title="Charts">Which charts, and what each shows: TODO</Todo>
 -->
 <script>
-	let { title = '', fill = false, children } = $props();
+	// heading: render the title line as a heading (e.g. 'h2' for a whole TODO section), so the page
+	// outline has an entry for it. Looks the same.
+	let { title = '', fill = false, heading = null, children } = $props();
 </script>
 
 <div class="todo" class:fill role="note">
-	<p class="label"><span class="badge">TODO</span>{#if title}<span>{title}</span>{/if}</p>
+	<svelte:element this={heading ?? 'p'} class="label"
+		><span class="badge">TODO</span>{#if title}<span>{title}</span>{/if}</svelte:element
+	>
 	{#if children}
 		<div class="body">{@render children()}</div>
 	{/if}
@@ -41,6 +45,8 @@
 		align-items: center;
 		gap: 0.5rem;
 		margin: 0 0 0.5rem;
+		font-family: inherit;
+		font-size: inherit;
 		font-weight: 700;
 		line-height: 1.3;
 		color: var(--todo);

@@ -14,12 +14,13 @@
 			class="fn-ref"
 			href="#fn-reputable"
 			id="fnref-reputable"
+			aria-label="Footnote: highly reputable"
 			aria-describedby="fn-reputable">*</a
 		> board games out there, but the same <span class="todo-inline">[X]</span> games get recommended
 		<span class="todo-inline">[Y]</span>% of the time.
 	</p>
 	<p class="small note" id="fn-reputable">
-		* "highly reputable" means &gt;1000 ratings on BGG and in the top 50% of games by bayesian rating.
+		* “highly reputable” means &gt;1000 ratings on BGG and in the top 50% of games by bayesian rating.
 	</p>
 {/snippet}
 
@@ -39,13 +40,14 @@
 {#snippet three()}
 	<p>
 		How many people are missing out on a game they would love because they have too many options
-		scaring them away from trying something new? Too many. Too many I tell you. Let's fix that today.
-		Let's find you a game you'd like. But to get there, we gotta start someplace. And what better
+		scaring them away from trying something new? Too many. Too many I tell you. Let’s fix that today.
+		Let’s find you a game you’d like. But to get there, we gotta start someplace. And what better
 		place to start than the gateway (beginning).
 	</p>
 {/snippet}
 
-<section class="overchoice" id="overchoice">
+<section class="overchoice" id="overchoice" aria-labelledby="overchoice-heading">
+	<h2 class="sr-only" id="overchoice-heading">Overchoice</h2>
 	<StickyScrolly steps={[one, two, three]}>
 		{#snippet graphic(active)}
 			<Todo title="Overchoice graphic (step {active === null ? '–' : active + 1} of 3)" fill>
@@ -74,7 +76,15 @@
 		vertical-align: super;
 		line-height: 0;
 		text-decoration: none;
-		padding: 0 0.1em;
+		/* a bigger tap target than the asterisk itself */
+		display: inline-block;
+		padding: 0.35em 0.4em;
+		margin: -0.35em -0.25em;
+	}
+	@media (hover: hover) {
+		.fn-ref:hover {
+			text-decoration: underline;
+		}
 	}
 
 	.note {

@@ -1,8 +1,9 @@
 <!--
 	Click to continue: a small round button that scrolls to the next stop in the story (#lib/stops.js),
 	so the reader can go through the page without scrolling by hand. It really scrolls (GSAP
-	ScrollToPlugin, ~0.7–1.2 s), so the hand-offs, the section 4 scrub and the scroll steps all play on
-	the way. Reduced motion: it jumps. Scrolling by hand (wheel, touch, keys) stops the glide.
+	ScrollToPlugin, ~0.7–1.1 s, shared with wheel / swipe / key paging in #lib/pager.svelte.js), so the
+	hand-offs, the section 4 scrub and the scroll steps all play on the way. Reduced motion: it jumps.
+	Hidden while the unfinished opening is on screen (the opening has its own Next).
 
 	Bottom-centre on phones, bottom-right from 720 px. It moves up out of the way of the opening's
 	controls and the section 4 chart panel when they are under it, and hides at the end of the page.
@@ -10,37 +11,52 @@
 -->
 <script>
 	import { onMount } from 'svelte';
-	import { prefersReducedMotion } from 'svelte/motion';
-	import { computeStops, nextStop } from '#lib/stops.js';
+	import { nextStop } from '#lib/stops.js';
+	import { pager, page, refreshStops, getStops } from '#lib/pager.svelte.js';
+
+	// hold: the opening is unfinished; while it is on screen the button stays hidden, so phones
+	// don't show two "next"s (the opening has its own Next).
+	let { hold = false } = $props();
 
 	const UI = { label: 'Next part' }; // Claude's wording
 
 	// Things on screen the button must not cover. On wide screens it first tries the bottom-left
 	// corner (free beside the section 4 chart panel); otherwise it moves up just above them.
-	const OBSTACLES = ['#opening .controls', '#gateway .chart-area.shown'];
+	// Also the map's key line and the Catan stats' source line (small text the button would hide on a phone).
+	const OBSTACLES = ['#opening .controls', '#gateway .chart-area.shown', '.landscape > .note', '#catan .stats .source', '.landscape .popup'];
 	const EDGE = 24; // px from the screen edge on wide screens (matches the CSS below)
 
 	let btn = $state();
-	let stops = [];
 	let hasNext = $state(false);
+	let inOpening = $state(true);
 	let lift = $state(0);
 	let dockLeft = $state(false);
-	let gliding = $state(false);
-	let gsap;
-	let tween;
 	let raf = 0;
 
 	function refresh() {
-		stops = computeStops({ reduced: prefersReducedMotion.current });
+		refreshStops();
 		update();
 	}
 
 	/** How far the button at [left, left + w] must move up to clear every obstacle on screen. */
 	function clearance(left, w, bottom, h) {
+		// Moving up past one obstacle can land on another (the map key, then an open pop-up above it):
+		// repeat from the new spot until it is clear.
+		let lift = 0;
+		for (let i = 0; i < 4; i++) {
+			const more = clearOnce(left, w, bottom - lift, h);
+			if (!more) break;
+			lift += more;
+		}
+		return lift;
+	}
+	function clearOnce(left, w, bottom, h) {
 		let need = 0;
 		for (const sel of OBSTACLES) {
-			const o = document.querySelector(sel)?.getBoundingClientRect();
-			if (!o || o.height === 0 || o.bottom <= 0 || o.top >= window.innerHeight) continue;
+			const el = document.querySelector(sel);
+			if (!el || getComputedStyle(el).visibility === 'hidden' || Number(getComputedStyle(el).opacity) < 0.05) continue;
+			const o = el.getBoundingClientRect();
+			if (o.height === 0 || o.bottom <= 0 || o.top >= window.innerHeight) continue;
 			const overlapX = o.left < left + w + 8 && o.right > left - 8;
 			const overlapY = o.top < bottom + 8 && o.bottom > bottom - h - 8;
 			if (overlapX && overlapY) need = Math.max(need, bottom - o.top + 8);
@@ -50,7 +66,9 @@
 
 	function update() {
 		raf = 0;
-		hasNext = !!nextStop(stops, window.scrollY);
+		hasNext = !!nextStop(getStops(), window.scrollY);
+		const op = document.querySelector('#opening')?.getBoundingClientRect();
+		inOpening = !!op && op.bottom > window.innerHeight * 0.5;
 		if (!btn) return;
 		// Its own place, without the lift (offset* ignore transforms; the dock only moves it sideways).
 		const w = btn.offsetWidth;
@@ -72,47 +90,6 @@
 		if (!raf) raf = requestAnimationFrame(update);
 	};
 
-	async function go() {
-		refresh();
-		const to = nextStop(stops, window.scrollY);
-		if (!to) return;
-		if (prefersReducedMotion.current) {
-			window.scrollTo({ top: to.y, behavior: 'instant' });
-			return;
-		}
-		if (!gsap) {
-			const [m, { ScrollToPlugin }] = await Promise.all([import('gsap'), import('gsap/ScrollToPlugin')]);
-			gsap = m.gsap;
-			gsap.registerPlugin(ScrollToPlugin);
-		}
-		tween?.kill();
-		const dist = Math.abs(to.y - window.scrollY) / window.innerHeight;
-		gliding = true;
-		tween = gsap.to(window, {
-			duration: Math.min(1.2, Math.max(0.7, 0.6 + 0.2 * dist)),
-			ease: 'power2.inOut',
-			scrollTo: { y: to.y, autoKill: true },
-			onComplete: settle(to.name),
-			onInterrupt: () => (gliding = false)
-		});
-	}
-
-	// Content above can still change height during the glide (lazy 3D, images): if the stop moved,
-	// finish with a short correction.
-	const settle = (name) => () => {
-		refresh();
-		const s = stops.find((t) => t.name === name);
-		if (s && Math.abs(s.y - window.scrollY) > 2) {
-			tween = gsap.to(window, {
-				duration: 0.3,
-				ease: 'power1.out',
-				scrollTo: { y: s.y, autoKill: true },
-				onComplete: () => (gliding = false),
-				onInterrupt: () => (gliding = false)
-			});
-		} else gliding = false;
-	};
-
 	onMount(() => {
 		refresh();
 		let t;
@@ -124,6 +101,12 @@
 		ro.observe(document.body);
 		window.addEventListener('resize', later);
 		window.addEventListener('scroll', schedule, { passive: true });
+		// pop-ups open and close on taps, clicks and keys without a scroll
+		// (capture: the map's bubbles stop their clicks from bubbling)
+		const cap = { capture: true, passive: true };
+		window.addEventListener('click', schedule, cap);
+		window.addEventListener('keyup', schedule, cap);
+		window.addEventListener('pointerover', schedule, cap);
 		document.fonts?.ready.then(refresh);
 		// The chart panel shows and hides by class (after the scroll that caused it), so watch it too.
 		const mo = new MutationObserver(schedule);
@@ -135,8 +118,10 @@
 			ro.disconnect();
 			window.removeEventListener('resize', later);
 			window.removeEventListener('scroll', schedule);
+			window.removeEventListener('click', schedule, cap);
+			window.removeEventListener('keyup', schedule, cap);
+			window.removeEventListener('pointerover', schedule, cap);
 			cancelAnimationFrame(raf);
-			tween?.kill();
 		};
 	});
 </script>
@@ -144,14 +129,14 @@
 <button
 	type="button"
 	class="next"
-	class:hidden={!hasNext}
-	class:gliding
+	class:hidden={!hasNext || (hold && inOpening)}
+	class:gliding={pager.gliding}
 	class:dock-left={dockLeft}
 	bind:this={btn}
 	style:--lift="{lift}px"
 	aria-label={UI.label}
 	title={UI.label}
-	onclick={go}
+	onclick={() => page(1)}
 >
 	<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
 		<path d="M12 5v13M6 12.5l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" />
@@ -183,8 +168,13 @@
 			visibility 0s linear 0s,
 			background-color 150ms ease;
 	}
-	.next:hover {
-		background: var(--paper-deep);
+	@media (hover: hover) {
+		.next:hover {
+			background: var(--paper-deep);
+		}
+	}
+	.next:active {
+		transform: translateY(calc(-1 * var(--lift, 0px))) scale(0.95);
 	}
 	.next:focus-visible {
 		outline: 3px solid var(--focus);
@@ -208,11 +198,11 @@
 	@media (min-width: 720px) {
 		.next {
 			left: auto;
-			right: 1.5rem;
-			bottom: 1.5rem;
+			right: calc(1.5rem + env(safe-area-inset-right, 0px));
+			bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
 		}
 		.next.dock-left {
-			left: 1.5rem;
+			left: calc(1.5rem + env(safe-area-inset-left, 0px));
 			right: auto;
 		}
 	}

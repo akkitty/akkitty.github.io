@@ -75,7 +75,7 @@
 
 <div class="catan-box" bind:this={el}>
 	{#if description}<p class="sr-only">{description}</p>{/if}
-	<img class="flat" class:hidden={ready} src={url('front')} alt="" aria-hidden="true" width="819" height="1024" />
+	<img class="flat" class:hidden={ready} src={url('front')} alt="" aria-hidden="true" width="819" height="1024" loading="lazy" decoding="async" />
 	{#if !failed}
 		<canvas bind:this={canvas} class:ready aria-hidden="true"></canvas>
 	{/if}

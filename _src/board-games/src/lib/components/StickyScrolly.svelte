@@ -127,7 +127,7 @@
 		}
 
 		.step-card {
-			opacity: 0.5;
+			opacity: 0.7;
 			transition: opacity 300ms ease;
 		}
 

@@ -7,11 +7,13 @@
 // straight on the elements, so nothing re-renders while scrolling. Under reduced motion nothing is
 // touched.
 //
-// 1 → 2 is one scene: the opening's last line is set exactly like the title (same font, size,
-// colour and column), and while it is on screen the title is pulled up (negative margin) so its
-// subtitle follows straight after the opening's picture. As the reader scrolls, the title stays
-// where the line was, the picture slides up under it and dissolves at its lower edge, and the
-// subtitle rises into place. No empty band, no jump.
+// 1 → 2 is one scene, pinned: the opening's last line is set exactly like the title (same font,
+// size, colour and column) and the title's <h1> sits exactly on it. While the reader scrolls from
+// the opening to the title, the whole title is held still on screen (so is the opening's picture):
+// the line cross-fades into the h1 in place (only "catan" → "Catan" and "... pt 1" change), the
+// story's buttons fade away, the picture eases down and a little smaller to become the title's
+// picture, and the subtitle and byline rise into the gap between them. Nothing leaves the screen
+// and nothing jumps; at the end of the range everything scrolls on together, as one title screen.
 
 const clamp = (v) => Math.min(1, Math.max(0, v));
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -29,18 +31,13 @@ function pageBox(el) {
 
 const fontSize = (el) => parseFloat(getComputedStyle(el).fontSize);
 
-/** Mask out the part of each art element above screen y `cut` (see Opening.svelte --cut). */
-function cutArt(art, tops, cut, y, feather) {
-	art.forEach((el, i) => {
-		el.style.setProperty('--cut', `${Math.round(cut - (tops[i] - y))}px`);
-		el.style.setProperty('--feather', `${Math.round(feather)}px`);
-	});
-}
-function clearArt(art) {
-	for (const el of art ?? []) {
-		el.style.removeProperty('--cut');
-		el.style.removeProperty('--feather');
+function clearStyles(els) {
+	for (const el of els ?? []) {
+		if (!el) continue;
+		el.style.transform = '';
+		el.style.transformOrigin = '';
 		el.style.opacity = '';
+		el.style.visibility = '';
 	}
 }
 
@@ -73,6 +70,33 @@ function clear(...els) {
 		el.style.transform = '';
 		el.style.transformOrigin = '';
 		el.style.opacity = '';
+		el.style.pointerEvents = '';
+	}
+}
+
+
+/** Where the picture ends up: under the byline, as large as fits the rest of the screen. */
+function artLayout(g, m) {
+	const header = g.title.closest('header');
+	const rest = header ? [...header.children].filter((c) => c !== g.title) : [];
+	const lastText = rest[rest.length - 1];
+	if (m.stage && lastText) {
+		const textBottom = pageBox(lastText).y + lastText.offsetHeight - m.titleTop; // screen px at the end
+		const to = textBottom + Math.min(24, window.innerHeight * 0.03);
+		// The stage has empty paper above the drawing: line up the drawing itself, not the stage.
+		// (Measured as a share of the stage's on-screen box, so our own transform doesn't matter.)
+		const sr = g.openingArt[0].getBoundingClientRect();
+		let top = Infinity;
+		for (const el of g.openingArt[0].querySelectorAll('.world > .el')) {
+			const r = el.getBoundingClientRect();
+			const inside = r.bottom > sr.top && r.top < sr.bottom && r.right > sr.left && r.left < sr.right;
+			if (r.width && r.height && inside) top = Math.min(top, r.top);
+		}
+		const empty = Number.isFinite(top) && sr.height ? Math.max(0, ((top - sr.top) / sr.height) * m.stage.h) : 0;
+		const room = window.innerHeight - to - 32; // end clear of the next heading
+		m.artScale = Math.max(0.45, Math.min(1, room / Math.max(1, m.stage.h - empty)));
+		// stage top on screen at the start of the range is m.stage.y - m.openingTop
+		m.artDrop = to - empty * m.artScale - (m.stage.y - m.openingTop);
 	}
 }
 
@@ -119,10 +143,21 @@ export function handoffs(get) {
 			titleH: g.title.offsetHeight,
 			// The line is set like the title, so line and title are matched box to box.
 			line: g.openingLine ? pageBox(g.openingLine) : null,
-			lineSize: g.openingLine ? fontSize(g.openingLine) : 0,
-			lineH: g.openingLine ? g.openingLine.offsetHeight : 0,
-			artTops: (g.openingArt ?? []).map((el) => pageBox(el).y)
+			stage: g.openingArt?.[0] ? { ...pageBox(g.openingArt[0]), h: g.openingArt[0].offsetHeight } : null
 		};
+		// "Catan" in the title is wider than "catan" in the line, so the words after it sit a little
+		// further right. While the two cross-fade, both copies of those words meet halfway.
+		m.wordShift = 0;
+		const lc = g.openingLine?.querySelector('.catan-word');
+		const la = g.openingLine?.querySelectorAll('.part')[1];
+		const tc = g.title.querySelector('.catan');
+		if (lc && la && tc && la.getClientRects()[0]) {
+			const sameLine = Math.abs(la.getClientRects()[0].top - lc.getBoundingClientRect().top) < 4;
+			if (sameLine) m.wordShift = tc.offsetWidth - lc.offsetWidth;
+		}
+		// Where the picture ends up: worked out on the first frame of the hand-off (artLayout), when
+		// the opening's last scene has surely settled.
+		m.artDrop = null;
 		// Screen y where the heading lands: just below where "Catan" sat in the title.
 		const catanScreen = m.titleCatan.y - m.titleTop;
 		m.dropTo = Math.min(window.innerHeight * 0.6, catanScreen + window.innerHeight * 0.08);
@@ -132,34 +167,70 @@ export function handoffs(get) {
 		raf = 0;
 		const g = get();
 		if (g.reduced || !m) {
-			clear(g.title, g.openingTop, g.openingLine, g.titleCatan, g.headingCatan, ...g.headingRest);
-			clearArt(g.openingArt);
+			const header = g.title?.closest('header');
+			clear(g.title, g.openingTop, g.openingLine, g.titleCatan, g.headingCatan, header, ...g.headingRest);
+			clearStyles([...(header ? [...header.children] : []), ...(g.openingArt ?? [])]);
+			const ta = g.title?.querySelector('.after');
+			if (ta) ta.style.left = '';
 			return;
 		}
 		const y = window.scrollY;
 
-		// 1 → 2: the opening's last line becomes the title, over the scroll from the opening to the title.
-		if (g.openingLine && m.line) {
+		// 1 → 2: the opening's last line becomes the title in place; the scene is held still from the
+		// opening's top (y0) to the title's top (y1) and plays as the reader scrolls through it.
+		const header = g.title.closest('header');
+		const titleRest = header ? [...header.children].filter((c) => c !== g.title) : [];
+		const [stage, controls] = g.openingArt ?? [];
+		if (g.openingLine && m.line && header) {
 			const [y0, y1] = [m.openingTop, m.titleTop];
-			const top = glide(g.title, m.line, m.title, m.lineSize / m.titleSize, y, y0, y1);
-			// Line and title are set alike, so a short cross-fade only shows the words that differ.
-			const fadeEnd = y0 + 0.12 * (y1 - y0);
-			hold(g.openingLine, y, y0, fadeEnd);
-			const fade = clamp((y - y0) / Math.max(1, fadeEnd - y0));
-			g.title.style.opacity = String(fade);
-			g.openingLine.style.opacity = String(1 - fade);
-			// The picture slides up under the title and dissolves at the title's lower edge, so the
-			// title never sits on top of the meeple (Claude's choice) and nothing leaves a gap.
-			const k = m.lineSize / m.titleSize;
-			const s = k + (1 - k) * ease(clamp((y - y0) / Math.max(1, y1 - y0)));
-			const bottom = top + m.lineH + (m.titleH * s - m.lineH) * fade;
-			cutArt(g.openingArt ?? [], m.artTops, bottom, y, Math.min(48, Math.max(0, y - y0)));
-			// The story's buttons step back early, so no bar sits between the picture and the subtitle.
-			const controls = g.openingArt?.[1];
-			if (controls) controls.style.opacity = String(1 - clamp((y - y0) / Math.max(1, 0.3 * (y1 - y0))));
+			const yc = Math.min(y1, Math.max(y0, y));
+			const p = clamp((yc - y0) / Math.max(1, y1 - y0));
+			const e = ease(p);
+			const held = yc - y0; // how far the opening has scrolled while held still
+			// The title is held at its final place on screen (its top at the screen top).
+			header.style.transform = `translateY(${yc - y1}px)`;
+			// The title lies over the opening while held: let clicks through to the story's buttons.
+			header.style.pointerEvents = p < 1 ? 'none' : '';
+			// The h1 sits on the line (normally a 0 px offset; this covers any rounding or column gap).
+			const dx = (m.line.x - m.title.x) * (1 - e);
+			const dy = (m.line.y - y0 - (m.title.y - y1)) * (1 - e);
+			g.title.style.transform = dx || dy ? `translate(${dx}px, ${dy}px)` : '';
+			// Line → h1: identical words overlap exactly, so a quick cross-fade only shows the changes.
+			// Each stays near full strength in the middle (no dip in ink).
+			const f = clamp(p / 0.18);
+			g.title.style.opacity = String(Math.min(1, 2 * f));
+			g.openingLine.style.opacity = String(Math.min(1, 2 * (1 - f)));
+			g.openingLine.style.transform = `translateY(${held}px)`;
+			const la = g.openingLine.querySelectorAll('.part')[1];
+			const ta = g.title.querySelector('.after');
+			if (la) la.style.left = `${m.wordShift * f}px`;
+			if (ta) ta.style.left = `${-m.wordShift * (1 - f)}px`;
+			// Subtitle and byline rise into place under the h1.
+			const r = clamp((p - 0.3) / 0.5);
+			titleRest.forEach((el, i) => {
+				const ri = clamp(r * 1.15 - i * 0.15);
+				el.style.opacity = String(ri);
+				el.style.transform = `translateY(${(1 - ease(ri)) * 28}px)`;
+			});
+			// The picture eases down (and smaller if needed) to make room, and stays as the title's picture.
+			if (stage && m.artDrop == null && p > 0) artLayout(g, m);
+			if (stage && m.artDrop != null) {
+				const s = 1 + (m.artScale - 1) * e;
+				stage.style.transformOrigin = '50% 0';
+				stage.style.transform = `translateY(${held + m.artDrop * e}px) scale(${s})`;
+			}
+			// The story's buttons step back early.
+			if (controls) {
+				const o = 1 - clamp(p / 0.25);
+				controls.style.transform = `translateY(${held}px)`;
+				controls.style.opacity = String(o);
+				controls.style.visibility = o < 0.02 ? 'hidden' : '';
+			}
 		} else {
-			clear(g.title, g.openingTop);
-			clearArt(g.openingArt);
+			clear(g.title, g.openingTop, header);
+			clearStyles([...titleRest, stage, controls]);
+			const ta = g.title.querySelector('.after');
+			if (ta) ta.style.left = '';
 		}
 
 		// 2 → 3: only "catan" falls from the title into the map's heading; the rest fades in. The
@@ -200,9 +271,9 @@ export function handoffs(get) {
 			ro.disconnect();
 			cancelAnimationFrame(raf);
 			const g = get();
-			clear(g.title, g.openingTop, g.openingLine, g.titleCatan, g.headingCatan, ...g.headingRest);
-			clearArt(g.openingArt);
 			const header = g.title?.closest('header');
+			clear(g.title, g.openingTop, g.openingLine, g.titleCatan, g.headingCatan, header, ...g.headingRest);
+			clearStyles([...(header ? [...header.children] : []), ...(g.openingArt ?? [])]);
 			if (header) header.style.marginTop = '';
 		}
 	};
