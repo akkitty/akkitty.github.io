@@ -12,8 +12,9 @@
 	import { prefersReducedMotion } from 'svelte/motion';
 	import { asset } from '$app/paths';
 	import { start, CATEGORIES } from './flow.js';
-	import { gameRange, stepOrder, normaliseCategory } from './options.js';
-	import { recommend, opposite, matchesAll, eligible, nearVia, MAX_POINTS, POINTS } from './score.js';
+	import { gameRange, stepOrder, normaliseCategory, singleTheme } from './options.js';
+	import { recommend, opposite, matchesAll, eligible, nearVia, MAX_POINTS, POINTS, FINAL_OPTIONS } from './score.js';
+	import RadarChart from './RadarChart.svelte';
 
 	let { gatewayKey = 'catan', first = null, games = [] } = $props();
 
@@ -22,6 +23,8 @@
 	const gw = $derived(flow.gateway);
 	const steps = $derived(flow.steps);
 	const pool = $derived(eligible(games, gw));
+	/** The gateway game's own data row, for its radar chart (it is never in `pool`). */
+	const gwGame = $derived(games.find((g) => g.bgg_id === gw.id) ?? null);
 	const given = $derived(flow.first); // first category handed in by the story (step 1 then skipped)
 
 	const CAT_LABEL = { theme: 'Theme', mechanic: 'Mechanics', complexity: 'Complexity', time: 'Length' };
@@ -34,14 +37,16 @@
 
 	const firstCat = $derived(given ?? normaliseCategory(vals.first));
 	// Step keys in order: 'first' (unless given), then the categories in flow order, players last.
-	const ORDER = $derived([...(given ? [] : ['first']), ...(firstCat ? stepOrder(firstCat) : [])]);
+	// A single-theme gateway has no theme step: its theme is in flow.preset (options.js presetChoices).
+	const ORDER = $derived([...(given ? [] : ['first']), ...(firstCat ? stepOrder(firstCat, gw) : [])]);
+	const catLabel = (id) => (id === 'theme' && singleTheme(gw) ? `Theme: ${gw.themes[0]}` : CAT_LABEL[id]);
 	const answered = (k) => (k === 'first' ? firstCat != null : vals[k] != null);
 	const current = $derived(firstCat ? (ORDER.find((k) => !answered(k)) ?? 'done') : 'first');
 	const shown = $derived(current === 'done' ? ORDER : ORDER.slice(0, ORDER.indexOf(current) + 1));
 
 	const choicesFrom = (v) => ({
 		first: firstCat,
-		theme: v.theme,
+		theme: v.theme ?? flow.preset.theme,
 		mechanic: v.mechanic,
 		players: v.players,
 		complexity: v.complexity,
@@ -67,8 +72,10 @@
 
 	const result = $derived.by(() => {
 		if (current !== 'done' || !pool.length) return null;
-		const top = recommend(games, choices, steps, gw, 4);
-		return { top, opp: opposite(games, choices, steps, gw, top[0]) };
+		// The final branch: FINAL_OPTIONS games, plus the next two as runners-up in the breakdown.
+		const top = recommend(games, choices, steps, gw, FINAL_OPTIONS + 2);
+		const finals = top.slice(0, FINAL_OPTIONS);
+		return { top, finals, opp: opposite(games, choices, steps, gw, top[0], finals) };
 	});
 
 	/** @type {Record<string, HTMLElement>} */
@@ -183,7 +190,8 @@
 				? `${gw.playtime.pub}`
 				: `${gw.playtime.com_min}–${gw.playtime.pub}`} min · themes: {gw.themes.join(', ')} · mechanics: {gw.mechanics.join(', ')}
 		</p>
-		{#if given}<p class="small">Starting from: {CAT_LABEL[given].toLowerCase()}</p>{/if}
+		{#if gwGame}<RadarChart game={gwGame} />{/if}
+		{#if given}<p class="small">Starting from: {catLabel(given).toLowerCase()}</p>{/if}
 	</section>
 
 	{#each shown as key, i (key)}
@@ -194,18 +202,20 @@
 				<h3>What do you want to start from?</h3>
 				<div class="options">
 					{#each CATEGORIES as id (id)}
-						<button class="opt" aria-pressed={firstCat === id} onclick={() => answer('first', id)}>{CAT_LABEL[id]}</button>
+						<button class="opt" aria-pressed={firstCat === id} onclick={() => answer('first', id)}>{catLabel(id)}</button>
 					{/each}
 				</div>
 			{:else if MULTI.includes(key)}
 				{@const list = steps[key]}
-				<h3>{list.length === 1 ? `${steps.owner} ${key}` : `Pick one or two of ${steps.owner} ${plural(key)}`}</h3>
-				{#if list.length === 1}
-					<p class="small note">{gw.name} has only one {key} in the curated table.</p>
+				<h3>Pick one or two {plural(key)}</h3>
+				{#if list.some((o) => o.dotted)}
+					<p class="small note">Solid: {steps.owner} {plural(key)}. Dotted: not in {gw.name}.</p>
 				{/if}
 				<div class="options">
 					{#each list as o (o.id)}
-						<button class="opt" aria-pressed={draft[key].includes(o.id)} onclick={() => toggle(key, o.id)}>{o.label}</button>
+						<button class="opt" class:dotted={o.dotted} aria-pressed={draft[key].includes(o.id)} onclick={() => toggle(key, o.id)}>
+							{o.label}{#if o.dotted}<span class="sr-only"> (not in {gw.name})</span>{/if}
+						</button>
 					{/each}
 				</div>
 				{#if vals[key] == null}
@@ -246,44 +256,56 @@
 	{/each}
 
 	{#if result}
-		{@const best = result.top[0]}
-		{@const p = best.parts}
 		<div class="connector" aria-hidden="true"></div>
 		<section class="step result" bind:this={stepEls.done}>
-			<p class="step-no">Your game</p>
-			<div class="game">
-				{@render box(best.game)}
-				<div class="game-head">
-					<h2 class="pick-name">{best.game.name}</h2>
-					<p class="small">Score {best.total.toFixed(1)} of {MAX_POINTS} ({pct(best.total)}%)</p>
-				</div>
-				<div class="game-body">{@render gameFacts(best.game)}</div>
-			</div>
-			<h4>Why it matched</h4>
-			<ul class="why">
-				<li>
-					Themes: {best.matched.theme.length
-						? best.matched.theme.join(', ')
-						: best.matched.near.length
-							? best.matched.near.map((t) => `not tagged ${t}, but close: ${nearVia(best.game, t, gw)}`).join('; ')
-							: 'none of yours'}
-				</li>
-				<li>Mechanics: {best.matched.mechanic.length ? best.matched.mechanic.join(', ') : 'none of yours'}</li>
-				<li>Players: {p.players >= 7 ? 'fits' : p.players > 0 ? 'fits, not a favourite count' : 'does not fit'}</li>
-				<li>Weight: {p.complexity >= full('complexity') ? 'in your range' : p.complexity > 0 ? 'close to your range' : 'outside your range'}</li>
-				<li>Time: {p.time >= full('time') ? 'in your range' : p.time > 0 ? 'close to your range' : 'outside your range'}</li>
-			</ul>
+			<p class="step-no">Your games</p>
+			<ol class="finals">
+				{#each result.finals as best, rank (best.game.bgg_id)}
+					{@const p = best.parts}
+					<li class="final">
+						<div class="game">
+							{@render box(best.game)}
+							<div class="game-head">
+								<p class="small">{rank + 1} of {result.finals.length}</p>
+								<h2 class="pick-name">{best.game.name}</h2>
+								<p class="small">Score {best.total.toFixed(1)} of {MAX_POINTS} ({pct(best.total)}%)</p>
+							</div>
+							<div class="game-body">
+								{@render gameFacts(best.game)}
+								<RadarChart game={best.game} reference={gwGame} />
+							</div>
+						</div>
+						<h4>Why it matched</h4>
+						<ul class="why">
+							<li>
+								Themes: {best.matched.theme.length
+									? best.matched.theme.join(', ')
+									: best.matched.near.length
+										? best.matched.near.map((t) => `not tagged ${t}, but close: ${nearVia(best.game, t, gw)}`).join('; ')
+										: 'none of yours'}
+							</li>
+							<li>Mechanics: {best.matched.mechanic.length ? best.matched.mechanic.join(', ') : 'none of yours'}</li>
+							<li>Players: {p.players >= 7 ? 'fits' : p.players > 0 ? 'fits, not a favourite count' : 'does not fit'}</li>
+							<li>Weight: {p.complexity >= full('complexity') ? 'in your range' : p.complexity > 0 ? 'close to your range' : 'outside your range'}</li>
+							<li>Time: {p.time >= full('time') ? 'in your range' : p.time > 0 ? 'close to your range' : 'outside your range'}</li>
+						</ul>
+						<details class="parts">
+							<summary>Score breakdown</summary>
+							<table>
+								<tbody>
+									{#each Object.entries(p) as [k, v] (k)}
+										<tr><th scope="row">{k}{k === firstCat ? ' (first)' : ''}</th><td>{v.toFixed(1)}</td></tr>
+									{/each}
+								</tbody>
+							</table>
+						</details>
+					</li>
+				{/each}
+			</ol>
 			<details class="parts">
-				<summary>Score breakdown and runners-up</summary>
-				<table>
-					<tbody>
-						{#each Object.entries(p) as [k, v] (k)}
-							<tr><th scope="row">{k}{k === firstCat ? ' (first)' : ''}</th><td>{v.toFixed(1)}</td></tr>
-						{/each}
-					</tbody>
-				</table>
-				<ol start="2">
-					{#each result.top.slice(1) as r (r.game.bgg_id)}
+				<summary>Runners-up</summary>
+				<ol start={result.finals.length + 1}>
+					{#each result.top.slice(result.finals.length) as r (r.game.bgg_id)}
 						<li>{r.game.name} <span class="small">({r.total.toFixed(1)}, weight {r.game.weight.toFixed(2)}, #{r.game.pop_rank})</span></li>
 					{/each}
 				</ol>
@@ -296,7 +318,10 @@
 					<div class="game">
 						{@render box(o.game)}
 						<div class="game-head"><h3 class="pick-name">{o.game.name}</h3></div>
-						<div class="game-body">{@render gameFacts(o.game)}</div>
+						<div class="game-body">
+							{@render gameFacts(o.game)}
+							<RadarChart game={o.game} reference={gwGame} />
+						</div>
 					</div>
 					<p class="small">
 						Aimed at: weight {o.target.complexity.lo.toFixed(1)}–{o.target.complexity.hi.toFixed(1)}, {o.target.time.label.toLowerCase()}; a different theme
@@ -436,6 +461,12 @@
 	}
 	.opt.gw {
 		border-color: var(--catan-red);
+	}
+	/* Not in the gateway game (the user's sketch: dotted squares). */
+	.opt.dotted {
+		border-style: dotted;
+		border-width: 3px;
+		padding: calc(0.5rem - 1px) calc(0.9rem - 1px);
 	}
 	.opt[aria-pressed='true'] {
 		background: var(--ink);
@@ -579,6 +610,21 @@
 	.parts td {
 		text-align: right;
 		font-variant-numeric: tabular-nums;
+	}
+	.finals {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		display: flex;
+		flex-direction: column;
+		gap: 1.2rem;
+	}
+	.final + .final {
+		padding-top: 1rem;
+		border-top: 1px solid var(--rule);
+	}
+	.game-head .small {
+		margin: 0;
 	}
 	.opposite {
 		margin-top: 1.2rem;

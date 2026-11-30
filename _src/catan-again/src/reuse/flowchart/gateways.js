@@ -140,13 +140,53 @@ export const GATEWAYS = {
 	}
 };
 
+/**
+ * Dotted options (the user's sketch: "dotted squares are mechanics or themes NOT in the chosen game"), offered
+ * after the gateway's own on the mechanics and theme steps. Claude suggested these (the commonest tags the
+ * gateway lacks among eligible games within 0.8 weight of it); the user accepted them as they are (2026-11-30).
+ * Single-theme gateways get no dotted themes (the user's rule): their theme step stays skipped. Spelled
+ * exactly as in the BGG data.
+ */
+export const DOTTED = {
+	catan: { mechanics: ['Drafting', 'Variable Player Powers', 'Cooperative Game'] },
+	carcassonne: { mechanics: ['Dice Rolling', 'Drafting', 'Cooperative Game'], themes: ['Fantasy', 'Animals'] },
+	'ticket-to-ride': { mechanics: ['Set Collection', 'Drafting', 'Dice Rolling'] },
+	pandemic: { mechanics: ['Dice Rolling', 'Drafting', 'Deck, Bag, and Pool Building'] },
+	splendor: { mechanics: ['Hand Management', 'Drafting', 'Dice Rolling'] },
+	azul: { mechanics: ['Drafting', 'Hand Management', 'Push Your Luck'] },
+	codenames: { mechanics: ['Hand Management', 'Betting and Bluffing', 'Push Your Luck'] },
+	'sushi-go': { mechanics: ['Hand Management', 'Betting and Bluffing', 'Push Your Luck'] },
+	'love-letter': { mechanics: ['Set Collection', 'Betting and Bluffing', 'Push Your Luck'] }
+};
+
 export const DEFAULT_GATEWAY = 'catan';
 
-/** Never recommended from any gateway: all gateway games and their families. */
-export const EXCLUDED_IDS = new Set(Object.values(GATEWAYS).flatMap((g) => [g.id, ...g.family]));
+/** Games the user doesn't want recommended, as a pick or an opposite, from any gateway (the user's rule). */
+export const NEVER_RECOMMEND = {
+	// all the user's, 2026-11-30
+	140: 'Pit',
+	2511: 'Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases',
+	239188: 'Chronicles of Crime',
+	117959: 'Las Vegas',
+	173090: 'The Game'
+};
+
+/** Never recommended from any gateway: all gateway games, their families and NEVER_RECOMMEND. */
+export const EXCLUDED_IDS = new Set([
+	...Object.values(GATEWAYS).flatMap((g) => [g.id, ...g.family]),
+	...Object.keys(NEVER_RECOMMEND).map(Number)
+]);
 
 /** @param {string | null | undefined} key */
 export function getGateway(key) {
 	const k = key && key in GATEWAYS ? key : DEFAULT_GATEWAY;
-	return { key: k, ...GATEWAYS[/** @type {keyof typeof GATEWAYS} */ (k)] };
+	const gw = GATEWAYS[/** @type {keyof typeof GATEWAYS} */ (k)];
+	const d = /** @type {Record<string, {mechanics?: string[], themes?: string[]}>} */ (DOTTED)[k] ?? {};
+	return {
+		key: k,
+		...gw,
+		dottedMechanics: (d.mechanics ?? []).filter((m) => !gw.mechanics.includes(m)),
+		// never on a single-theme gateway (the user's rule, 2026-11-30)
+		dottedThemes: gw.themes.length === 1 ? [] : (d.themes ?? []).filter((t) => !gw.themes.includes(t))
+	};
 }

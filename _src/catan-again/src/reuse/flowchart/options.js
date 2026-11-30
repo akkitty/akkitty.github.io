@@ -49,12 +49,25 @@ export function normaliseCategory(id) {
 	return k && CATEGORIES.includes(k) ? k : null;
 }
 
-/** The order of the question steps after the reader picks a first category. */
-export function stepOrder(first) {
+/**
+ * The order of the question steps after the reader picks a first category. With a gateway that has only one
+ * curated theme, there is no theme step (the user's rule, 2026-11-30): the theme is applied without asking
+ * (see presetChoices), and when the reader starts from theme the order begins at its partner, mechanics.
+ */
+export function stepOrder(first, gw = null) {
 	const f = normaliseCategory(first);
 	if (!f) return [];
 	const rest = CATEGORIES.filter((c) => c !== f && c !== PARTNER[f]);
-	return [f, PARTNER[f], ...rest, 'players'];
+	const order = [f, PARTNER[f], ...rest, 'players'];
+	return singleTheme(gw) ? order.filter((k) => k !== 'theme') : order;
+}
+
+/** True when the gateway has exactly one curated theme (then the theme step is skipped). */
+export const singleTheme = (gw) => gw?.themes?.length === 1;
+
+/** Choices made for the reader before any question: the only theme of a single-theme gateway. */
+export function presetChoices(gw) {
+	return singleTheme(gw) ? { theme: [...gw.themes] } : {};
 }
 
 /** A game's play time range [a, b]: community minimum to publisher's time. */
@@ -100,10 +113,15 @@ export function buildSteps(gw) {
 		note: p.counts.every((n) => n >= gw.players.min && n <= gw.players.max) ? `${name} plays this` : ''
 	}));
 
+	// The gateway's own tags first, then the dotted ones (not in the gateway; gateways.js DOTTED).
+	const tags = (own, dotted) => [
+		...own.map((t) => ({ id: t, label: t, dotted: false })),
+		...(dotted ?? []).map((t) => ({ id: t, label: t, dotted: true }))
+	];
 	return {
 		owner,
-		theme: gw.themes.map((t) => ({ id: t, label: t })),
-		mechanic: gw.mechanics.map((m) => ({ id: m, label: m })),
+		theme: tags(gw.themes, gw.dottedThemes),
+		mechanic: tags(gw.mechanics, gw.dottedMechanics),
 		players,
 		complexity,
 		time

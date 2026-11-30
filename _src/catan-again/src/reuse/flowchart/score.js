@@ -169,6 +169,14 @@ export function recommend(games, c, steps, gw, n = 3) {
 		.slice(0, n);
 }
 
+/** How many games the final branch shows (the user wants "a few", 2026-11-30; 3 is Claude's number). */
+export const FINAL_OPTIONS = 3;
+
+/** The games at the end of the flowchart: the FINAL_OPTIONS best scores, best first. */
+export function finalOptions(games, c, steps, gw, n = FINAL_OPTIONS) {
+	return recommend(games, c, steps, gw, n);
+}
+
 /**
  * The opposite game (section 7): flips complexity and length to the other side of the gateway, "not too
  * drastically", and has a different theme.
@@ -180,7 +188,7 @@ export function recommend(games, c, steps, gw, n = 3) {
  *   bubble-map themes, and no story theme shared with the main pick. Players still have to fit; a mechanic in
  *   common earns a little.
  */
-export function opposite(games, c, steps, gw, pick) {
+export function opposite(games, c, steps, gw, pick, finals = []) {
 	const cx = steps.complexity;
 	const ci = cx.findIndex((o) => o.id === c.complexity);
 	const same = cx.findIndex((o) => o.id === 'same');
@@ -207,8 +215,10 @@ export function opposite(games, c, steps, gw, pick) {
 		...(c.theme ?? []).map((t) => gw.themeStory?.[t]).filter(Boolean)
 	]);
 	const pOpt = find(steps.players, c.players);
+	// Never one of the final options; the theme rule still keys on the best pick only.
+	const shown = new Set([pick, ...finals].filter(Boolean).map((r) => r.game.bgg_id));
 	const list = eligible(games, gw)
-		.filter((g) => g.bgg_id !== pick?.game.bgg_id)
+		.filter((g) => !shown.has(g.bgg_id))
 		.filter((g) => !g.themes.some((t) => avoidTags.has(t)))
 		.filter((g) => g.story_themes.length && !g.story_themes.some((s) => avoidStory.has(s)))
 		.map((g) => {
