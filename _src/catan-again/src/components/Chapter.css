@@ -1,5 +1,6 @@
 .chapter {
 	position: relative;
+	overflow-x: clip; /* nothing a chapter draws may widen the page (clip keeps position: sticky working) */
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	min-height: 100svh;
