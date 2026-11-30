@@ -66,3 +66,9 @@ export const DETAILS = {
 	},
 	handover: 'let’s find your new favorite. Pick your favorite part of the game you’ve chosen'
 };
+
+// Section 5, flowchart (the user's thumbnail "9 flowchart", 2026-11-30), as written.
+export const FLOWCHART = {
+	heading: 'Flowchart',
+	note: 'pick from remaining options. dotted squares are mechanics or themes NOT in the chosen game'
+};

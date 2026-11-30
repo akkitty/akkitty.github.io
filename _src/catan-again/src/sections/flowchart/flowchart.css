@@ -1,0 +1,446 @@
+/* Chapter 5: the flowchart. Field: paper (the story's opening colour, a calm close after the dark details).
+   Flat colours; the connectors are content (the tree), not decoration. */
+
+.fc-chapter {
+	--fc-line: var(--ink);
+	--fc-branch: #b4aa99;
+	position: relative;
+	overflow-x: clip;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
+	padding: 18svh var(--gutter) 30svh;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-ui);
+	scroll-margin-top: 0;
+}
+
+/* ---- left: heading, the user's note, the live count */
+.fc-heading {
+	font-size: var(--step-3);
+}
+.fc-note {
+	margin-top: 1rem;
+	max-width: 24rem;
+	font-family: var(--font-body);
+	font-size: var(--step-1);
+	line-height: 1.35;
+}
+.fc-counter {
+	margin-top: 1.4rem;
+	font-size: var(--step-small);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+}
+.fc-counter strong {
+	font-size: var(--step-1);
+}
+.fc-zero {
+	color: var(--ink-muted);
+}
+
+@media (min-width: 860px) {
+	.fc-chapter {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		column-gap: var(--gutter);
+	}
+	.fc-aside {
+		position: sticky;
+		top: 14svh;
+		align-self: start;
+	}
+}
+
+/* ---- the tree */
+.fc-tree {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 56px; /* room for the connector between nodes */
+	padding-bottom: 2rem;
+}
+.fc-lines {
+	position: absolute;
+	inset: 0 auto auto 0;
+	max-width: none;
+	pointer-events: none;
+	overflow: visible;
+}
+.fc-lines path {
+	fill: none;
+	stroke-linejoin: round;
+}
+.fc-lines .is-branch {
+	stroke: var(--fc-branch);
+	stroke-width: 1.5;
+}
+.fc-lines .is-path {
+	stroke: var(--fc-line);
+	stroke-width: 3;
+}
+.fc-node {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	gap: 44px; /* room for the branches from the question to its options */
+}
+.fc-step {
+	animation: fc-in 320ms var(--ease-out) both;
+}
+@keyframes fc-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+/* start: the chosen game's bubble */
+.fc-start {
+	gap: 0.4rem;
+}
+.fc-bubble {
+	display: grid;
+	place-items: center;
+	width: 112px;
+	height: 112px;
+	border-radius: 50%;
+}
+.fc-bubble-sticker {
+	display: block;
+	width: 58%;
+	padding: 4px;
+	background: var(--card);
+	border-radius: 3px;
+}
+.fc-bubble-sticker img {
+	width: 100%;
+	height: auto;
+}
+.fc-start-name {
+	font-family: var(--font-display);
+	font-size: var(--step-1);
+	letter-spacing: -0.02em;
+}
+
+/* a question: a dark box */
+.fc-q {
+	display: grid;
+	gap: 0.25rem;
+	max-width: 30rem;
+	padding: 0.7rem 1.1rem;
+	border-radius: 8px;
+	background: var(--ink);
+	color: var(--card);
+	font-family: var(--font-ui);
+	font-size: 1.0625rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.3;
+	text-align: center;
+}
+.fc-q:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+}
+.fc-q-note {
+	font-size: var(--step-small);
+	font-weight: 400;
+	opacity: 0.85;
+}
+
+/* options: solid boxes (the gateway's own), dashed outlines (not in the gateway) */
+.fc-opts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px 12px;
+	max-width: 46rem;
+}
+.fc-opt {
+	min-height: 44px;
+	min-width: 7rem;
+	max-width: 15rem;
+	display: grid;
+	gap: 0.1rem;
+	justify-items: center;
+	padding: 0.55rem 0.9rem;
+	border: 2px solid transparent;
+	border-radius: 8px;
+	background: var(--card);
+	color: var(--ink);
+	font-family: var(--font-ui);
+	font-size: 0.9375rem;
+	line-height: 1.25;
+	text-align: center;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease,
+		transform 160ms var(--ease-out);
+}
+.fc-opt.is-dotted {
+	background: transparent;
+	border: 2px dashed var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+	.fc-opt:hover {
+		background: var(--paper-deep);
+	}
+}
+.fc-opt:active {
+	transform: scale(0.97);
+}
+.fc-opt[aria-pressed='true'] {
+	background: var(--meeple-blue);
+	border-color: var(--meeple-blue);
+	color: #fff;
+}
+.fc-opt.is-dotted[aria-pressed='true'] {
+	border-style: dashed;
+	border-color: var(--ink);
+}
+.fc-tag,
+.fc-range {
+	font-size: 0.8125rem;
+	opacity: 0.85;
+}
+.fc-opt.is-gw .fc-tag {
+	color: var(--catan-red);
+	font-weight: 600;
+	opacity: 1;
+}
+.fc-opt[aria-pressed='true'] .fc-tag {
+	color: #fff;
+}
+.fc-next {
+	min-height: 44px;
+	margin-top: -26px;
+	padding: 0.55rem 1.2rem;
+	border: 0;
+	border-radius: 8px;
+	background: var(--ink);
+	color: var(--card);
+	font-family: var(--font-ui);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.fc-next:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.fc-count,
+.fc-live,
+.fc-small {
+	font-size: var(--step-small);
+	color: var(--ink-muted);
+	font-variant-numeric: tabular-nums;
+}
+.fc-count,
+.fc-live {
+	margin-top: -30px;
+}
+.fc-count.is-zero {
+	color: var(--catan-red);
+}
+/* the live count lives in the left column on desktop */
+@media (min-width: 860px) {
+	.fc-live {
+		display: none;
+	}
+}
+
+/* ---- the end: four games (the 3 best, then something different) */
+.fc-finals {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 18px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+@media (min-width: 640px) {
+	.fc-finals {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.fc-card {
+	display: grid;
+	align-content: start;
+	gap: 0.5rem;
+	min-width: 0;
+	padding: 1rem 1.1rem 1.1rem;
+	border-radius: 10px;
+	background: var(--card);
+}
+.fc-card.is-opposite {
+	background: transparent;
+	border: 2px dashed var(--ink-muted);
+}
+.fc-game {
+	display: grid;
+	grid-template-columns: 4.5rem minmax(0, 1fr);
+	gap: 0.8rem;
+	align-items: start;
+}
+.fc-box img {
+	width: 100%;
+	height: auto;
+	border-radius: 3px;
+}
+.fc-ph {
+	display: flex;
+	align-items: flex-end;
+	aspect-ratio: 3 / 4;
+	padding: 0.35rem;
+	border-radius: 3px;
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.15;
+	overflow: hidden;
+}
+.fc-game-name {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--step-1);
+	letter-spacing: -0.02em;
+	line-height: 1.05;
+	overflow-wrap: anywhere;
+}
+.fc-facts {
+	margin-top: 0.3rem;
+	font-size: var(--step-small);
+	font-variant-numeric: tabular-nums;
+}
+.fc-bgg {
+	display: inline-block;
+	padding: 0.5rem 0;
+	color: var(--focus);
+	font-size: var(--step-small);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+.fc-why-h {
+	margin: 0;
+	font-family: var(--font-ui);
+	font-size: var(--step-small);
+	font-weight: 700;
+}
+.fc-why {
+	margin: 0;
+	padding-left: 1.1rem;
+	font-size: var(--step-small);
+	line-height: 1.45;
+}
+.fc-aimed {
+	margin: 0;
+	color: var(--ink);
+}
+
+/* radar */
+.fc-radar {
+	margin: 0.3rem 0 0;
+	display: grid;
+	justify-items: center;
+	gap: 0.3rem;
+}
+.fc-radar svg {
+	max-width: 100%;
+	height: auto;
+	overflow: visible;
+}
+.fc-ring,
+.fc-spoke {
+	fill: none;
+	stroke: #d8cfbf;
+	stroke-width: 1;
+}
+.fc-axis {
+	fill: var(--ink-muted);
+	font-size: 13px;
+	font-family: var(--font-ui);
+}
+.fc-ref {
+	fill: none;
+	stroke: var(--ink-muted);
+	stroke-width: 2;
+	stroke-dasharray: 5 4;
+	stroke-linejoin: round;
+}
+.fc-shape {
+	fill: rgb(47 109 181 / 0.18);
+	stroke: var(--meeple-blue);
+	stroke-width: 2;
+	stroke-linejoin: round;
+}
+.fc-dot {
+	fill: var(--meeple-blue);
+	stroke: var(--card);
+	stroke-width: 2;
+}
+.fc-hit {
+	fill: transparent;
+	cursor: help;
+}
+.fc-legend {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.2rem 0.9rem;
+	font-size: 0.8125rem;
+}
+.fc-legend span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+.fc-key {
+	display: inline-block;
+	width: 1.4rem;
+	border-top: 2px solid var(--meeple-blue);
+}
+.fc-key.is-ref {
+	border-top: 2px dashed var(--ink-muted);
+}
+
+/* Phones: full width, options two to a row and thumb-sized. */
+@media (max-width: 639px) {
+	.fc-chapter {
+		padding-top: 12svh;
+	}
+	.fc-opts {
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.fc-opt {
+		min-width: 0;
+		max-width: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fc-step {
+		animation: fc-fade 200ms ease both;
+	}
+	.fc-opt {
+		transition: background-color 160ms ease, color 160ms ease;
+	}
+	.fc-opt:active {
+		transform: none;
+	}
+}
+@keyframes fc-fade {
+	from {
+		opacity: 0;
+	}
+}

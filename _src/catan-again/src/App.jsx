@@ -7,6 +7,7 @@ import Intro from './sections/Intro.jsx';
 import Reddit from './sections/Reddit.jsx';
 import Gateway from './sections/Gateway.jsx';
 import Chosen from './sections/Chosen.jsx';
+import Flowchart from './sections/Flowchart.jsx';
 
 export default function App() {
 	useEffect(() => startSmoothScroll(), []);
@@ -33,6 +34,7 @@ export default function App() {
 				<Reddit />
 				<Gateway />
 				<Chosen />
+				<Flowchart />
 			</main>
 			<Pager />
 		</StoryProvider>

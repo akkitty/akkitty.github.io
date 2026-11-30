@@ -1,0 +1,54 @@
+// Radar (triangle) of complexity, playtime and player count for one game, with the gateway game drawn behind
+// it as a dashed outline. React port of reuse/flowchart/RadarChart.svelte; geometry and scales from
+// reuse/flowchart/radar.js (Claude's scales and wording: axis names, tooltips, legend).
+//
+// <RadarChart game={row} reference={gatewayRow} />   the game, compared with the gateway
+// <RadarChart game={gatewayRow} />                    the gateway on its own
+import { radarGrid, radarShape, radarSummary } from '../../reuse/flowchart/radar.js';
+
+export default function RadarChart({ game, reference = null, size = 200 }) {
+	const opts = { size, pad: 44 };
+	const grid = radarGrid(opts);
+	const shape = radarShape(game, opts);
+	const ref = reference && reference.bgg_id !== game.bgg_id ? radarShape(reference, opts) : null;
+	const summary = radarSummary(game, ref ? reference : null);
+	return (
+		<figure className="fc-radar">
+			<svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} role="img" aria-label={summary}>
+				{grid.rings.map((pts, i) => (
+					<polygon key={i} className="fc-ring" points={pts} />
+				))}
+				{grid.spokes.map((s) => (
+					<line key={s.key} className="fc-spoke" x1={s.from.x} y1={s.from.y} x2={s.to.x} y2={s.to.y} />
+				))}
+				{grid.labels.map((l) => (
+					<text key={l.key} className="fc-axis" x={l.x} y={l.y} textAnchor={l.anchor} dominantBaseline="middle">
+						{l.label}
+					</text>
+				))}
+				{ref && <polygon className="fc-ref" points={ref.points} />}
+				<polygon className="fc-shape" points={shape.points} />
+				{shape.vertices.map((v) => (
+					<g key={v.key}>
+						<circle className="fc-dot" cx={v.x} cy={v.y} r="4" />
+						<circle className="fc-hit" cx={v.x} cy={v.y} r="12">
+							<title>{v.text}</title>
+						</circle>
+					</g>
+				))}
+			</svg>
+			{ref && (
+				<figcaption className="fc-legend">
+					<span>
+						<i className="fc-key" aria-hidden="true" />
+						{game.name}
+					</span>
+					<span>
+						<i className="fc-key is-ref" aria-hidden="true" />
+						{reference.name}
+					</span>
+				</figcaption>
+			)}
+		</figure>
+	);
+}

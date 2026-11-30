@@ -171,11 +171,6 @@
 .ch-part:focus-visible {
 	outline-color: var(--highlight);
 }
-.ch-next {
-	min-height: 1.6em;
-	margin-top: 0.55rem;
-	font-size: var(--step-small);
-}
 .cap {
 	display: inline-block;
 }
