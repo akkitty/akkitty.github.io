@@ -1,11 +1,14 @@
-// Chapter 1, Intro (field: paper). The title and the left graphic live in intro/IntroGraphic.jsx;
-// the text boxes are the user's INTRO copy, one per step. Step 2 (the shelf) carries the sketch's blue
-// dashed bracket down its left edge.
+// Chapter 1, Intro (field: paper), overlay layout: the title and the bubble map take the full width
+// (intro/IntroGraphic.jsx) and the user's INTRO boxes float over the map. The shelf box (1) carries the
+// sketch's blue dashed bracket and a small pile of the user's boxes lying on its top edge.
+// Desktop: a box fades out before it can reach the title (the title stays clear).
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import Chapter from '../components/Chapter.jsx';
 import Rich from '../components/Rich.jsx';
 import { INTRO } from '../copy.js';
+import { ScrollTrigger } from '../lib/smooth.js';
 import IntroGraphic from './intro/IntroGraphic.jsx';
+import Pile from './intro/Pile.jsx';
 import './intro/intro.css';
 
 const BASE = import.meta.env.BASE_URL;
@@ -32,6 +35,46 @@ function useIntroData() {
 	return data;
 }
 
+// Desktop: each box (and the pile on box 1) fades once its top would cross the bottom of the title.
+function useClearTitle(ready) {
+	useEffect(() => {
+		if (!ready) return;
+		const mq = window.matchMedia('(min-width: 860px)');
+		let triggers = [];
+		const setup = () => {
+			triggers.forEach((t) => t.kill());
+			triggers = [];
+			if (!mq.matches) return;
+			const root = document.getElementById('intro');
+			const head = root?.querySelector('.ig-head');
+			const inner = root?.querySelector('.chapter-graphic-inner');
+			if (!head || !inner) return;
+			// the title's bottom in the sticky graphic, without its transform (it shrinks in later steps)
+			const limit = (box) => {
+				const g = inner.getBoundingClientRect();
+				const h = head.getBoundingClientRect();
+				const pile = box.querySelector('.intro-pile');
+				return Math.round(h.top - g.top + head.offsetHeight + 16 + (pile ? pile.offsetHeight : 0));
+			};
+			triggers = [...root.querySelectorAll('.step-box')].map((box) =>
+				ScrollTrigger.create({
+					trigger: box,
+					start: () => `top ${limit(box)}px`,
+					end: 'max',
+					invalidateOnRefresh: true,
+					toggleClass: { targets: box, className: 'is-past' }
+				})
+			);
+		};
+		setup();
+		mq.addEventListener('change', setup);
+		return () => {
+			mq.removeEventListener('change', setup);
+			triggers.forEach((t) => t.kill());
+		};
+	}, [ready]);
+}
+
 export default function Intro() {
 	const data = useIntroData();
 	const graphic = useCallback((step) => <IntroGraphic step={step} data={data} />, [data]);
@@ -40,6 +83,7 @@ export default function Intro() {
 			INTRO.map((parts, i) =>
 				i === 1 ? (
 					<div key={i} className="intro-bracket">
+						<Pile shelf={data.shelf} />
 						<p>
 							<Rich parts={parts} />
 						</p>
@@ -50,7 +94,8 @@ export default function Intro() {
 					</p>
 				)
 			),
-		[]
+		[data.shelf]
 	);
-	return <Chapter id="intro" field="intro" label="Intro" steps={steps} graphic={graphic} />;
+	useClearTitle(!!data.shelf);
+	return <Chapter id="intro" field="intro" label="Intro" layout="overlay" stepMinHeight="72svh" steps={steps} graphic={graphic} />;
 }

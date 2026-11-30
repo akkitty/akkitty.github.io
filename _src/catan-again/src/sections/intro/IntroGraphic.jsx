@@ -1,22 +1,19 @@
-// The intro's left graphic, driven by the active text step (the user's sketch, section 1):
-// 0 "thousands of board games": the title, and the 200-game bubble cluster under it.
-// 1 "My shelf holds 39 games": the title steps back to the corner; the cluster shrinks aside with the
-//   collection's games lit in it, and the whole collection appears on the shelf, all lit.
-// 2 "highlight a few more" / "a fraction": only the played games stay lit (collection.json's `played`,
-//   the user's approximation: random half, Catan always in).
-// 3, 4 "shift side" + "visual for reddit scraping": the scene slides aside for a feed of Reddit
-//   comments being scraped; on 4 the real counts come in, and the two "gems" (Parks, Courtisans) glint.
-import { memo, useLayoutEffect, useMemo, useRef, useState } from 'react';
+// The intro's graphic (full width, the text boxes float over it), driven by the active text step:
+// 0 "thousands of board games": the title centred at the top, the 200-game bubble map large below it.
+// 1 "My shelf holds 39 games...": the user's games that are among the 200 light up, the rest step
+//   back; after a beat the played ones (collection.json `played`) are picked out more strongly.
+// 2, 3 "shift side" + "visual for reddit scraping": the map slides aside for a feed of Reddit
+//   comments being scraped; on 3 the real counts come in and the two "gems" (Parks, Courtisans) glint.
+import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Title from './Title.jsx';
 import Bubbles from './Bubbles.jsx';
-import Shelf from './Shelf.jsx';
 import RedditFeed from './RedditFeed.jsx';
 import IntroCountUp from '../../bits/IntroCountUp.jsx';
-import { collectionBoxes } from './collection.js';
 import { reducedMotion } from '../../lib/smooth.js';
 
 const BASE = import.meta.env.BASE_URL;
-const GEMS = ['parks', 'courtisans']; // named in the user's copy (step 5); both are on the shelf
+const GEMS = ['parks', 'courtisans']; // named in the user's copy (last box); both are on the shelf
+const PLAYED_BEAT = 1300; // ms after the owned games light up, the played ones are picked out
 const norm = (s) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
 
 function useSize(ref) {
@@ -43,36 +40,32 @@ function IntroGraphic({ step, data }) {
 	const bodyRef = useRef(null);
 	const headRef = useRef(null);
 	const capRef = useRef(null);
+	const feedRef = useRef(null);
 	const body = useSize(bodyRef);
 	const head = useSize(headRef);
 	const cap = useSize(capRef);
-	const feedRef = useRef(null);
 	const feed = useSize(feedRef);
 	const [entered, setEntered] = useState(false);
 	const onEntered = useMemo(() => () => setEntered(true), []);
 	const reduced = useMemo(() => reducedMotion(), []);
 
+	// step 1 in two beats: the owned games, then the played ones
+	const [beat, setBeat] = useState(false);
+	useEffect(() => {
+		const t = setTimeout(() => setBeat(step === 1), step === 1 ? PLAYED_BEAT : 0);
+		return () => clearTimeout(t);
+	}, [step]);
+	const playedOn = step === 1 && beat;
+
 	const phone = body.w > 0 && body.w < 620;
 	const W = body.w;
 	const Hb = body.h;
-	const gap = phone ? 14 : 24;
-	const kTitle = phone ? 0.56 : 0.42;
-	// step 0: the cluster under the full title and caption
-	const bubblesTop = head.h + gap + cap.h + 10;
-	const bubblesBottom = phone ? Math.round(Hb * 0.78) : Hb;
-	const bubblesH = Math.max(0, bubblesBottom - bubblesTop);
-	// steps 1-4: everything under the small title
-	const top1 = Math.round(head.h * kTitle + gap);
-	const area1 = Math.max(0, Hb - top1);
-	const shelfW = phone ? W : Math.round(W * 0.56);
-	// desktop: the small title leaves the right of the column free, so the shelf runs to the top
-	const shelfTop = phone ? top1 : 0;
-	const shelfH = phone ? area1 - 8 : Hb;
+	const gap = phone ? 10 : 22;
+	const bubblesTop = head.h + gap + cap.h + gap;
+	const bubblesH = Math.max(0, Hb - bubblesTop);
+	const kTitle = phone ? 0.62 : 0.5; // the title's size in the Reddit scene
+	const top1 = Math.round(head.h * kTitle + gap * 2);
 
-	const boxes = useMemo(
-		() => (data.collection && data.shelf ? collectionBoxes(data.collection, data.shelf) : null),
-		[data.collection, data.shelf]
-	);
 	const owned = useMemo(() => {
 		if (!data.games || !data.collection) return { all: new Set(), played: new Set() };
 		const byName = new Map(data.collection.map((g) => [norm(g.name), g]));
@@ -88,13 +81,9 @@ function IntroGraphic({ step, data }) {
 	}, [data.games, data.collection]);
 	const gems = useMemo(() => (data.shelf ? data.shelf.filter((b) => GEMS.includes(b.slug)) : []), [data.shelf]);
 
-	const games = step <= 2;
-	const back = step >= 1 && step <= 2;
-	let bubbleT = 'translate3d(0, 0, 0) scale(1)';
-	if (back && !phone && bubblesH) {
-		const k = Math.min((W - shelfW - gap) / W, area1 / bubblesH);
-		bubbleT = `translate3d(0, ${Math.round(top1 - bubblesTop + (area1 - bubblesH * k) / 2)}px, 0) scale(${k.toFixed(3)})`;
-	}
+	const map = step <= 1;
+	const lit = step === 1;
+	const nCollection = data.collection?.length ?? 0;
 
 	return (
 		<div className={`ig ig-step-${step}${entered || reduced ? ' ig-entered' : ''}${phone ? ' ig-phone' : ''}`}>
@@ -103,36 +92,39 @@ function IntroGraphic({ step, data }) {
 					<Title onEntered={onEntered} />
 				</header>
 
-				<div className={`ig-scene ig-games${games ? ' is-on' : ''}`} aria-hidden={!games}>
-					<p className={`ig-caption${step === 0 ? ' is-on' : ''}`} ref={capRef} style={{ top: head.h + gap }}>
-						The 200 most-rated of{' '}
-						<IntroCountUp to={data.bggGames ?? 21866} duration={1.8} delay={0.6} startWhen={!!data.bggGames} /> games on
-						BoardGameGeek (2021 data). Size: number of ratings.
-					</p>
+				<div className={`ig-scene ig-map${map ? ' is-on' : ''}`} aria-hidden={!map}>
+					<div className="ig-caption" ref={capRef} style={{ top: head.h + gap }}>
+						<p className={`ig-cap${step === 0 ? ' is-on' : ''}`}>
+							The 200 most-rated of{' '}
+							<IntroCountUp to={data.bggGames ?? 21866} duration={1.8} delay={0.6} startWhen={!!data.bggGames} /> games on
+							BoardGameGeek (2021 data). Size: number of ratings.
+						</p>
+						<p className={`ig-cap ig-key${lit ? ' is-on' : ''}`}>
+							<span className="ig-key-lit" aria-hidden="true" />
+							{owned.all.size} of my {nCollection} games are among them.{' '}
+							<span className={`ig-key-played${playedOn ? ' is-on' : ''}`}>
+								<span className="ig-key-ring" aria-hidden="true" />
+								{owned.played.size} of those we’ve played.
+							</span>
+						</p>
+					</div>
 					<div
-						className={`ig-bubbles${back ? ' is-back' : ''}${step === 2 ? ' is-played' : ''}${back && phone ? ' is-gone' : ''}`}
-						style={{ top: bubblesTop, transform: bubbleT }}
+						className={`ig-bubbles${lit ? ' is-lit' : ''}${lit && playedOn ? ' is-played' : ''}`}
+						style={{ top: bubblesTop }}
 						aria-hidden="true"
 					>
-						<Bubbles
-							games={data.games}
-							W={W}
-							H={bubblesH}
-							owned={owned}
-							live={step === 0 || (back && !phone)}
-							reduced={reduced}
-						/>
-					</div>
-					<div className={`ig-shelf${back ? ' is-on' : ''}`} style={{ top: shelfTop, left: phone ? 0 : W - shelfW }} aria-hidden="true">
-						<Shelf boxes={boxes} W={shelfW} H={shelfH} mode={step >= 2 ? 'played' : 'all'} />
+						<Bubbles games={data.games} W={W} H={bubblesH} owned={owned} live={map} reduced={reduced} />
 					</div>
 				</div>
 
 				<div
-					className={`ig-scene ig-reddit${step >= 3 ? ' is-on' : ''}${step >= 4 ? ' is-counted' : ''}`}
-					style={{ '--top1': `${top1}px` }}
-					aria-hidden={step < 3}
+					className={`ig-scene ig-reddit${step >= 2 ? ' is-on' : ''}${step >= 3 ? ' is-counted' : ''}`}
+					style={{ top: top1 }}
+					aria-hidden={step < 2}
 				>
+					<div className="ig-feed" ref={feedRef}>
+						<RedditFeed names={data.names} height={feed.h} running={step >= 2 && !reduced} />
+					</div>
 					<div className="ig-rhead">
 						<p className="ig-sub" translate="no">
 							r/boardgames
@@ -141,13 +133,13 @@ function IntroGraphic({ step, data }) {
 							<div>
 								<dt>recommendation threads</dt>
 								<dd>
-									<IntroCountUp to={21894} duration={1.6} startWhen={step >= 4} />
+									<IntroCountUp to={21894} duration={1.6} startWhen={step >= 3} />
 								</dd>
 							</div>
 							<div>
 								<dt>comments</dt>
 								<dd>
-									<IntroCountUp to={671974} duration={1.9} delay={0.08} startWhen={step >= 4} />
+									<IntroCountUp to={671974} duration={1.9} delay={0.08} startWhen={step >= 3} />
 								</dd>
 							</div>
 							<div>
@@ -165,9 +157,6 @@ function IntroGraphic({ step, data }) {
 								</li>
 							))}
 						</ul>
-					</div>
-					<div className="ig-feed" ref={feedRef}>
-						<RedditFeed names={data.names} height={feed.h} running={step >= 3 && !reduced} />
 					</div>
 				</div>
 			</div>

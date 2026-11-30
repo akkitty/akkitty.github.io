@@ -1,4 +1,4 @@
-/* Chapter 1, Intro. Tokens only (src/styles/tokens.css). */
+/* Chapter 1, Intro (overlay layout). Tokens only (src/styles/tokens.css). */
 
 /* ---------- the graphic frame ---------- */
 .ig {
@@ -7,7 +7,7 @@
 	/* the scenes slide sideways: keep that inside the graphic (no sideways page scroll) */
 	overflow: clip;
 	overflow-clip-margin: 8px;
-	padding: clamp(20px, 5svh, 56px) 0 clamp(16px, 3svh, 32px);
+	padding: clamp(20px, 4.5svh, 48px) 0 clamp(12px, 2svh, 24px);
 }
 .ig-body {
 	position: relative;
@@ -19,11 +19,12 @@
 	top: 0;
 	right: 0;
 	z-index: 2;
-	transform-origin: 0 0;
+	transform-origin: 50% 0;
 	transition: transform 700ms var(--ease-in-out);
 }
-.ig:not(.ig-step-0) .ig-head {
-	transform: scale(0.42);
+.ig-step-2 .ig-head,
+.ig-step-3 .ig-head {
+	transform: scale(0.5);
 }
 .ig-scene {
 	position: absolute;
@@ -35,9 +36,12 @@
 
 /* ---------- the title ---------- */
 .it-title {
+	max-width: 15ch;
+	margin: 0 auto;
 	font-size: var(--step-4);
 	line-height: 0.92;
 	letter-spacing: -0.035em;
+	text-align: center;
 	text-wrap: balance;
 	color: var(--ink);
 	text-decoration: underline;
@@ -62,36 +66,62 @@
 	will-change: transform;
 }
 
-/* ---------- caption ---------- */
+/* ---------- caption and key (centred under the title) ---------- */
 .ig-caption {
 	position: absolute;
 	left: 0;
-	max-width: 34rem;
+	right: 0;
+	display: grid;
+	justify-items: center;
+	text-align: center;
 	font-family: var(--font-ui);
 	font-size: var(--step-small);
 	line-height: 1.4;
 	color: var(--ink-muted);
+}
+.ig-cap {
+	grid-area: 1 / 1;
+	max-width: 40rem;
 	opacity: 0;
-	transition: opacity 400ms ease 500ms;
+	transition: opacity 300ms ease;
 }
-.ig-entered .ig-caption.is-on {
+.ig-entered .ig-cap.is-on {
 	opacity: 1;
+	transition-delay: 150ms;
 }
-.ig-entered .ig-caption:not(.is-on) {
-	transition-delay: 0ms;
+.ig-key {
+	color: var(--ink);
+}
+.ig-key-lit,
+.ig-key-ring {
+	display: inline-block;
+	width: 0.85em;
+	height: 0.85em;
+	margin-right: 0.35em;
+	border-radius: 50%;
+	vertical-align: -0.08em;
+}
+.ig-key-lit {
+	background: var(--card);
+	outline: 3px solid var(--highlight);
+	outline-offset: -1px;
+}
+.ig-key-ring {
+	background: var(--highlight);
+}
+.ig-key-played {
+	opacity: 0;
+	transition: opacity 300ms ease;
+}
+.ig-key-played.is-on {
+	opacity: 1;
 }
 
 /* ---------- bubbles ---------- */
 .ig-bubbles {
 	position: absolute;
 	left: 0;
-	transform-origin: 0 0;
-	transition:
-		transform 700ms var(--ease-in-out),
-		opacity 400ms ease;
-}
-.ig-bubbles.is-gone {
-	opacity: 0;
+	right: 0;
 }
 .ib-stage {
 	position: relative;
@@ -114,7 +144,8 @@
 	transition:
 		opacity 360ms ease,
 		scale 360ms var(--ease-out),
-		outline-color 200ms ease;
+		outline-color 200ms ease,
+		outline-width 200ms ease;
 }
 .ib-face img {
 	position: absolute;
@@ -134,134 +165,44 @@
 	outline: 3px solid var(--catan-red);
 	outline-offset: 1px;
 }
-/* steps 1-2: the cluster steps back; the collection's games stay lit in it (step 2: the played ones) */
-.is-back .ib:not(.ib-owned) .ib-face,
-.is-back.is-played .ib:not(.ib-played) .ib-face {
-	opacity: 0.18;
+/* step 1, first beat: the user's games light up, the rest step back */
+.is-lit .ib:not(.ib-owned) .ib-face {
+	opacity: 0.16;
 }
-.is-back .ib-owned {
+.is-lit .ib-owned {
 	z-index: 1;
 }
-.is-back .ib-owned .ib-face {
-	outline: 6px solid var(--highlight);
+.is-lit .ib-owned .ib-face {
+	outline: 4px solid var(--highlight);
 	outline-offset: 1px;
-	scale: 1.15;
+	scale: 1.12;
 }
-.is-back.is-played .ib-owned:not(.ib-played) .ib-face {
-	outline-color: transparent;
+/* second beat: the played ones are picked out; the unplayed owned ones settle back a little */
+.is-played .ib-owned:not(.ib-played) .ib-face {
+	opacity: 0.5;
+	outline-width: 2px;
 	scale: 1;
 }
-.is-back .ib-catan .ib-face {
+.is-played .ib-played {
+	z-index: 2;
+}
+.is-played .ib-played .ib-face {
+	outline-width: 7px;
+	scale: 1.3;
+}
+.is-played .ib-catan .ib-face {
 	outline-color: var(--catan-red);
 }
 
-/* ---------- shelf ---------- */
-.ig-shelf {
-	position: absolute;
-	opacity: 0;
-	transition: opacity 300ms ease;
-}
-.ig-shelf.is-on {
-	opacity: 1;
-}
-.is-shelf {
-	position: relative;
-}
-.is-plank {
-	position: absolute;
-	left: 0;
-	top: 0;
-	height: 6px;
-	background: var(--ink);
-	transform-origin: 0 0;
-	scale: 0 1;
-	transition: scale 600ms var(--ease-out);
-}
-.is-box {
-	position: absolute;
-	left: 0;
-	top: 0;
-}
-.is-box > img,
-.is-drawn {
-	display: block;
-	width: 100%;
-	height: 100%;
-	opacity: 0;
-	translate: 0 16px;
-	transition:
-		opacity 320ms ease,
-		translate 640ms var(--ease-out);
-}
-.is-box > img {
-	object-fit: cover;
-}
-/* a game with no picture: the sketch's flat black box, its name on it */
-.is-drawn {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	padding: 3px;
-	background: var(--ink);
-	color: var(--paper);
-	font-family: var(--font-ui);
-	font-weight: 700;
-	line-height: 1.1;
-	text-align: center;
-	overflow: hidden;
-	overflow-wrap: break-word;
-	hyphens: auto;
-}
-.ig-shelf.is-on .is-plank {
-	scale: 1 1;
-	transition-delay: var(--rise);
-}
-.ig-shelf.is-on .is-box > img,
-.ig-shelf.is-on .is-drawn {
-	opacity: 1;
-	translate: 0 0;
-	transition-delay: var(--rise), var(--rise);
-}
-/* step 2: only the played games stay lit */
-.ig-shelf.is-on .is-mode-played .is-box:not(.is-played) > img,
-.ig-shelf.is-on .is-mode-played .is-box:not(.is-played) .is-drawn {
-	opacity: 0.22;
-	transition-delay: var(--lit), 0ms;
-}
-/* the played ones get the sketch's yellow under them (Catan its red) */
-.is-box::after {
-	content: '';
-	position: absolute;
-	left: 0;
-	right: 0;
-	bottom: -6px;
-	height: 6px;
-	background: var(--highlight);
-	transform-origin: 0 0;
-	scale: 0 1;
-	transition: scale 360ms var(--ease-out);
-}
-.is-box.is-catan::after {
-	background: var(--catan-red);
-}
-.ig-shelf.is-on .is-mode-played .is-box.is-played::after {
-	scale: 1 1;
-	transition-delay: calc(120ms + var(--lit));
-}
-
 /* ---------- scene swap ("shift side") ---------- */
-.ig-games {
-	opacity: 1;
-}
-.ig-games:not(.is-on) {
+.ig-map:not(.is-on) {
 	opacity: 0;
-	transform: translate3d(-28%, 0, 0);
+	transform: translate3d(-24%, 0, 0);
 	pointer-events: none;
 }
 .ig-reddit {
-	bottom: 0;
 	opacity: 0;
-	transform: translate3d(32%, 0, 0);
+	transform: translate3d(28%, 0, 0);
 	pointer-events: none;
 }
 .ig-reddit.is-on {
@@ -270,8 +211,10 @@
 	pointer-events: auto;
 }
 
-/* ---------- Reddit ---------- */
+/* ---------- Reddit (left 7/12, the boxes float on the right) ---------- */
 .ig-reddit {
+	bottom: 0;
+	right: calc(41.667% + var(--gutter) / 2);
 	display: grid;
 	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 	grid-template-rows: minmax(0, 1fr);
@@ -281,9 +224,54 @@
 .ig-feed {
 	grid-column: 1;
 	grid-row: 1;
-	height: calc(100% - var(--top1, 0px));
-	margin-top: var(--top1, 0px);
+	height: 100%;
 	min-height: 0;
+}
+.ig-rhead {
+	grid-column: 2;
+	grid-row: 1;
+}
+.ig-sub {
+	font-family: var(--font-display);
+	font-size: var(--step-2);
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--meeple-blue);
+}
+.ig-stats {
+	margin: 1.25rem 0 0;
+	display: grid;
+	gap: 0.9rem;
+}
+.ig-stats div {
+	opacity: 0;
+	translate: 0 14px;
+	transition:
+		opacity 300ms ease,
+		translate 500ms var(--ease-out);
+}
+.ig-stats div:nth-child(2) {
+	transition-delay: 70ms;
+}
+.ig-stats div:nth-child(3) {
+	transition-delay: 120ms;
+}
+.is-counted .ig-stats div {
+	opacity: 1;
+	translate: 0 0;
+}
+.ig-stats dt {
+	font-family: var(--font-ui);
+	font-size: var(--step-small);
+	color: var(--ink-muted);
+}
+.ig-stats dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--step-2);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
 }
 /* the gems named in the text: Parks and Courtisans, a glint across each */
 .ig-gems {
@@ -338,53 +326,8 @@
 		transform: translateX(520%) skewX(-18deg);
 	}
 }
-.ig-rhead {
-	grid-column: 2;
-	grid-row: 1;
-}
-.ig-sub {
-	font-family: var(--font-display);
-	font-size: var(--step-2);
-	line-height: 1;
-	letter-spacing: -0.02em;
-	color: var(--meeple-blue);
-}
-.ig-stats {
-	margin: 1.25rem 0 0;
-	display: grid;
-	gap: 0.9rem;
-}
-.ig-stats div {
-	opacity: 0;
-	translate: 0 14px;
-	transition:
-		opacity 300ms ease,
-		translate 500ms var(--ease-out);
-}
-.ig-stats div:nth-child(2) {
-	transition-delay: 70ms;
-}
-.ig-stats div:nth-child(3) {
-	transition-delay: 120ms;
-}
-.is-counted .ig-stats div {
-	opacity: 1;
-	translate: 0 0;
-}
-.ig-stats dt {
-	font-family: var(--font-ui);
-	font-size: var(--step-small);
-	color: var(--ink-muted);
-}
-.ig-stats dd {
-	margin: 0;
-	font-family: var(--font-display);
-	font-size: var(--step-2);
-	line-height: 1.05;
-	letter-spacing: -0.02em;
-	font-variant-numeric: tabular-nums;
-}
 
+/* the feed */
 .rf {
 	position: relative;
 	overflow: hidden;
@@ -498,7 +441,7 @@
 	}
 }
 
-/* ---------- step 2's text box: the sketch's blue dashed bracket down its left edge ---------- */
+/* ---------- the shelf box: blue dashed bracket, and a pile of the user's boxes on its top edge ---------- */
 #intro .step-box:has(> .intro-bracket) {
 	position: relative;
 }
@@ -512,9 +455,58 @@
 	border: 3px dashed var(--meeple-blue);
 	border-right: 0;
 }
+.intro-pile {
+	--cm: clamp(4.4px, 0.45vw, 6.4px);
+	position: absolute;
+	left: 1.25rem;
+	bottom: 100%;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	pointer-events: none;
+}
+.ip-box {
+	position: relative;
+	display: block;
+	flex: none;
+	overflow: hidden;
+	rotate: var(--tilt);
+	/* the boxes drop onto the box one after another, bottom first, the gaps shrinking */
+	opacity: 0;
+	translate: 0 -36px;
+	transition:
+		opacity 200ms ease,
+		translate 520ms var(--ease-out);
+	transition-delay: calc(80ms + var(--i) * 110ms - var(--i) * var(--i) * 12ms);
+}
+.ip-box img {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	max-width: none;
+	object-fit: cover;
+}
+#intro .step.is-active .ip-box,
+#intro .step.is-shown .ip-box {
+	opacity: 1;
+	translate: 0 0;
+}
 
-/* ---------- desktop ---------- */
+/* ---------- desktop: boxes over the map, low and right; they fade before reaching the title ---------- */
 @media (min-width: 860px) {
+	#intro .chapter-text {
+		padding-top: 20svh;
+	}
+	#intro .step {
+		align-items: flex-end;
+	}
+	#intro .step-box {
+		transition: opacity 240ms var(--ease-out);
+	}
+	#intro .step-box.is-past {
+		opacity: 0;
+		pointer-events: none;
+	}
 	.ig-feed .rf {
 		max-width: 420px;
 	}
@@ -529,21 +521,23 @@
 		/* the title must read at the top of the first screen */
 		font-size: clamp(2.6rem, 1.2rem + 8vw, 4.2rem);
 	}
-	.ig:not(.ig-step-0) .ig-head {
-		transform: scale(0.56);
+	.ig-step-2 .ig-head,
+	.ig-step-3 .ig-head {
+		transform: scale(0.62);
 	}
 	.ig-reddit {
+		right: 0;
 		display: flex;
 		flex-direction: column;
 		gap: 12px;
-		top: var(--top1, 0px);
 	}
 	.ig-feed {
+		order: 2;
 		flex: 1;
 		height: auto;
-		margin-top: 0;
 	}
 	.ig-rhead {
+		order: 1;
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) auto;
 		column-gap: 12px;
@@ -591,19 +585,19 @@
 	.ig-gem-box {
 		height: 64px;
 	}
+	.intro-pile {
+		--cm: 4.2px;
+		left: 1rem;
+	}
 }
 
 /* ---------- reduced motion: keep the content, drop the travel ---------- */
 @media (prefers-reduced-motion: reduce) {
 	.ig-head,
-	.ig-stage,
-	.ig-bubbles {
-		transition: opacity 200ms ease;
-	}
 	.ig-scene {
 		transition: opacity 300ms ease;
 	}
-	.ig-games:not(.is-on),
+	.ig-map:not(.is-on),
 	.ig-reddit {
 		transform: none;
 	}
@@ -611,17 +605,16 @@
 		animation-name: ib-fade;
 		animation-delay: 0ms !important;
 	}
-	.is-box > img,
-	.is-drawn,
 	.ig-stats div,
-	.ig-gem {
+	.ig-gem,
+	.ip-box {
 		translate: none;
+	}
+	.ip-box {
+		transition: opacity 200ms ease;
 	}
 	.ig-glint {
 		display: none;
-	}
-	.is-plank {
-		scale: 1 1;
 	}
 	.rf-track {
 		animation: none;
@@ -638,13 +631,5 @@
 @keyframes ib-fade {
 	from {
 		opacity: 0;
-	}
-}
-
-/* Desktop: the first text box sits beside the title instead of leaving the right column empty on the
-   first screen (taste inspector: "hero-void"). */
-@media (min-width: 860px) {
-	#intro .chapter-text {
-		padding-top: 4svh;
 	}
 }
