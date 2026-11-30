@@ -382,7 +382,7 @@
 }
 .ch-chips li {
 	padding: 0.25rem 0.65rem;
-	border-radius: 999px;
+	border-radius: 0;
 	background: #34503f;
 	font-family: var(--font-ui);
 	font-size: 0.875rem;

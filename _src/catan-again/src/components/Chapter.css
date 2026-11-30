@@ -26,6 +26,7 @@
 	font-family: var(--font-display);
 	font-weight: 400;
 	line-height: 1;
+	text-wrap: balance;
 }
 /* key figures inside running text */
 .fig {
@@ -33,7 +34,8 @@
 	font-weight: 400;
 	font-stretch: normal;
 	font-size: 1.42em;
-	line-height: 0.8;
+	line-height: 0;
+	vertical-align: -0.04em;
 	letter-spacing: -0.01em;
 	color: var(--fig);
 	font-variant-numeric: lining-nums;

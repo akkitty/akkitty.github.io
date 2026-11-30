@@ -43,7 +43,7 @@
 	   Dogs with Jobs' size: the serif set as large as one line allows */
 	display: table;
 	margin: 0 auto;
-	padding: 0.06em 0.22em 0.12em;
+	padding: 0.04em 0.22em 0.2em;
 	border: max(3px, 0.04em) solid var(--ink);
 	background: var(--card);
 	font-size: clamp(2.4rem, 6.6vw, 9.5rem);

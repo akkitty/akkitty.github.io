@@ -256,8 +256,10 @@
 	font-weight: 400;
 	cursor: pointer;
 }
+/* disabled: a flat, quiet plate (a faded red read as pink, a different colour, not "not yet") */
 .fc-next:disabled {
-	opacity: 0.35;
+	background: var(--paper-deep);
+	color: var(--ink-muted);
 	cursor: default;
 }
 .fc-count,
@@ -338,19 +340,24 @@
 	-webkit-tap-highlight-color: transparent;
 	transition:
 		transform 180ms var(--ease-out),
-		border-color 160ms ease;
+		box-shadow 180ms var(--ease-out);
 }
 .fc-tile.is-opposite .fc-tile-btn {
 	background: transparent;
 	border: 2px dashed var(--ink-muted);
 }
 @media (hover: hover) and (pointer: fine) {
+	/* the sign lifts off the page: it moves up-left and leaves a hard ink edge behind (no blur) */
 	.fc-tile-btn:hover {
-		transform: translateY(-3px);
+		transform: translate(-3px, -3px);
+		box-shadow: 3px 3px 0 var(--ink);
 	}
 }
+/* pressed: the sign goes back down onto the page */
 .fc-tile-btn:active {
-	transform: scale(0.98);
+	transform: none;
+	box-shadow: 0 0 0 var(--ink);
+	transition-duration: 100ms;
 }
 .fc-tile-btn:focus-visible {
 	outline: 3px solid var(--focus);
@@ -750,6 +757,13 @@
 	}
 	.fc-opt:active {
 		transform: none;
+	}
+	/* no lift: the hard edge alone says "this is pressable" */
+	.fc-tile-btn,
+	.fc-tile-btn:hover,
+	.fc-tile-btn:active {
+		transform: none;
+		transition: box-shadow 160ms ease;
 	}
 }
 @keyframes fc-fade {

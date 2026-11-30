@@ -9,7 +9,7 @@
 // Round 3 (user): comma after "Catan to beginners"; the "and then" box deleted.
 // Restyle (2026-11-30): key figures split out as { n } parts so they set in red serif; wording unchanged.
 
-export const TITLE = { before: "I don't want to play ", catan: 'Catan', after: ' again.' };
+export const TITLE = { before: 'I don’t want to play ', catan: 'Catan', after: ' again.' };
 export const BYLINE = 'By Akash Chindam for The Pudding Cup';
 
 export const INTRO = [
