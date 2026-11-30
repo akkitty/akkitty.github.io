@@ -71,5 +71,6 @@ export const DETAILS = {
 // Section 5, flowchart (the user's thumbnail "9 flowchart", 2026-11-30), as written.
 export const FLOWCHART = {
 	heading: 'Exploring',
+	approved: 'Akash approved. This game is in my personal collection',
 	note: 'Let’s find you some new games you haven’t tried before, starting with ones you have. Dotted options are not in your beginning game, in case you want to explore past those bounds.'
 };

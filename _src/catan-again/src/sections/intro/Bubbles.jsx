@@ -21,9 +21,39 @@ const RING_COLOR = {
 	nature: 'var(--theme-nature)'
 };
 
+// Phones (the user: "the bubblemap does not fill up the whole width"): the continent is fitted to the
+// stage's height, which leaves it narrower than the screen and ragged at the sides. Each bubble moves out
+// from the centre line of its own horizontal slice (the bubbles within BAND px above and below) so that
+// slice reaches the side margins; the stretch is capped so the narrow tips don't thin out. Sizes stay; the
+// live collision force settles any bubbles from neighbouring slices that end up touching.
+const SIDE = 8; // px from each edge
+const BAND = 46; // px
+const MAX_K = 1.9;
+function spreadToWidth(nodes, W) {
+	const moves = nodes.map((d) => {
+		let lo = Infinity;
+		let hi = -Infinity;
+		for (const o of nodes)
+			if (Math.abs(o.y - d.y) <= BAND) {
+				lo = Math.min(lo, o.x - o.r);
+				hi = Math.max(hi, o.x + o.r);
+			}
+		const mid = (lo + hi) / 2;
+		const half = (hi - lo) / 2;
+		const k = Math.min(MAX_K, Math.max(1, (W / 2 - SIDE) / Math.max(1, half)));
+		// stretch about the slice's own centre, then move that centre to the screen's
+		return W / 2 + (d.x - mid) * k - d.x;
+	});
+	nodes.forEach((d, i) => {
+		d.x += moves[i];
+		if (d.hx != null) d.hx += moves[i];
+	});
+}
+
 function build(games, W, H) {
 	const wide = W >= 560 && W / H > 1.25;
 	const layout = wide ? band(games, W, H, { live: true }) : continent(games, W, H, { live: true });
+	if (!wide) spreadToWidth(layout.nodes, W);
 	// entrance order: from the middle out, a little jitter so it reads as a bloom, not rings
 	const cx = W / 2;
 	const cy = H / 2;

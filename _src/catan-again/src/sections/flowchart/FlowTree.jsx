@@ -21,6 +21,7 @@ import { ScrollTrigger, getLenis, reducedMotion } from '../../lib/smooth.js';
 import { registerStep } from '../../lib/pager.js';
 import RadarChart from './RadarChart.jsx';
 import { asset } from './data.js';
+import { FLOWCHART } from '../../copy.js';
 
 const CAT_LABEL = { theme: 'Theme', mechanic: 'Mechanics', complexity: 'Complexity', time: 'Length' };
 const MULTI = ['theme', 'mechanic'];
@@ -438,12 +439,16 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 							<li key={t.id} className={`fc-tile${t.opp ? ' is-opposite' : ''}`} data-opt data-opt-id={t.id} data-card data-picked="false">
 								<button type="button" className="fc-tile-btn" onClick={(e) => setOpenCard({ ...t, from: e.currentTarget.getBoundingClientRect() })} aria-haspopup="dialog">
 									<span className="fc-small">{t.label}</span>
-									<BoxImg g={t.best.game} />
+									<span className="fc-tile-art">
+										<BoxImg g={t.best.game} />
+										{t.best.game.owned && <Approved />}
+									</span>
 									<span className="fc-tile-name">{t.best.game.name}</span>
 									{t.best.game.year && <span className="fc-tile-year">{t.best.game.year}</span>}
 									<span className="fc-tile-blurb">
 										{t.best.game.blurb ?? [t.best.game.themes?.[0], ...(t.best.game.mechanics ?? []).slice(0, 2)].filter(Boolean).join(' · ')}
 									</span>
+									{t.best.game.owned && <span className="fc-approved-note">{FLOWCHART.approved}</span>}
 									<RadarChart game={t.best.game} reference={gwGame} size={150} legend={false} />
 									<span className="fc-tile-more">
 										More details
@@ -482,6 +487,17 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 				</section>
 			)}
 		</div>
+	);
+}
+
+/** The "Akash approved" sticker: a thumbs up on a tilted round label, stuck on the box's corner. */
+function Approved({ inline = false }) {
+	return (
+		<span className={`fc-sticker${inline ? ' is-inline' : ''}`} aria-hidden="true" title="In my collection">
+			<svg viewBox="0 0 24 24" width="18" height="18">
+				<path d="M7 10v10H4V10h3Zm2 10V10l4.2-6.3c.3-.4.8-.7 1.3-.7 1 0 1.7.9 1.5 1.9L15.3 9H20c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-2.4 7.6c-.3.9-1.1 1.4-2 1.4H9Z" />
+			</svg>
+		</span>
 	);
 }
 
@@ -554,6 +570,11 @@ function GameCard({ tile: open, gwGame, onClose }) {
 						</div>
 					</div>
 					{g.blurb && <p className="fc-card-blurb">{g.blurb}</p>}
+					{g.owned && (
+						<p className="fc-approved-note is-card">
+							<Approved inline /> {FLOWCHART.approved}
+						</p>
+					)}
 					<dl className="fc-bggdata">
 						<div>
 							<dt>BGG rank</dt>

@@ -12,8 +12,12 @@ export function loadFlowGames() {
 	const blurbs = json('bubble-games.json')
 		.then((b) => new Map((Array.isArray(b) ? b : (b.games ?? [])).map((g) => [g.bgg_id, g.description])))
 		.catch(() => new Map());
-	cache ??= Promise.all([json('flowchart-top500.json'), blurbs]).then(([d, desc]) =>
-		d.games.map((g) => ({ ...g, blurb: desc.get(g.bgg_id) ?? null }))
+	// the author's own collection (ids only): those games get an "Akash approved" sticker
+	const owned = json('collection.json')
+		.then((c) => new Set((c.games ?? []).map((g) => g.bgg_id)))
+		.catch(() => new Set());
+	cache ??= Promise.all([json('flowchart-top500.json'), blurbs, owned]).then(([d, desc, mine]) =>
+		d.games.map((g) => ({ ...g, blurb: desc.get(g.bgg_id) ?? null, owned: mine.has(g.bgg_id) }))
 	);
 	cache.catch(() => (cache = null));
 	return cache;
