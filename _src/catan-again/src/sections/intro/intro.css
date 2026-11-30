@@ -53,6 +53,19 @@
 	text-underline-offset: 0.09em;
 	text-decoration-skip-ink: none;
 }
+/* the byline: small, under the title; fades in once the title has risen */
+.it-byline {
+	margin-top: clamp(0.6rem, 1.6svh, 1.1rem);
+	font-family: var(--font-ui);
+	font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+	text-align: center;
+	color: var(--ink);
+	opacity: 0;
+	transition: opacity 500ms ease 150ms;
+}
+.ig-entered .it-byline {
+	opacity: 0.8;
+}
 /* the masks would clip the underline: give each a little room below */
 .it-line-mask {
 	padding-bottom: 0.16em;

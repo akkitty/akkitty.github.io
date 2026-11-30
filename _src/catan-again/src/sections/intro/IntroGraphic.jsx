@@ -6,6 +6,7 @@
 //   comments being scraped; on 3 the real counts come in. (The two gems sit with the last text box.)
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Title from './Title.jsx';
+import { BYLINE } from '../../copy.js';
 import Bubbles from './Bubbles.jsx';
 import RedditFeed from './RedditFeed.jsx';
 import IntroCountUp from '../../bits/IntroCountUp.jsx';
@@ -103,6 +104,7 @@ function IntroGraphic({ step, data }) {
 			<div className="ig-body" ref={bodyRef}>
 				<header className="ig-head" ref={headRef} data-k={k}>
 					<Title onEntered={onEntered} />
+					<p className="it-byline">{BYLINE}</p>
 				</header>
 
 				<div className={`ig-scene ig-map${map ? ' is-on' : ''}`} aria-hidden={!map}>
