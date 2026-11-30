@@ -16,7 +16,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { start, CATEGORIES } from '../../reuse/flowchart/flow.js';
 import { gameRange, stepOrder, normaliseCategory, singleTheme } from '../../reuse/flowchart/options.js';
-import { recommend, opposite, eligible, nearVia, POINTS, FINAL_OPTIONS } from '../../reuse/flowchart/score.js';
+import { recommend, opposite, eligible, FINAL_OPTIONS } from '../../reuse/flowchart/score.js';
 import { ScrollTrigger, getLenis, reducedMotion } from '../../lib/smooth.js';
 import { registerStep } from '../../lib/pager.js';
 import RadarChart from './RadarChart.jsx';
@@ -399,7 +399,7 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 							</span>
 						</p>
 					)}
-					<GameCard tile={openCard} gw={gw} gwGame={gwGame} firstCat={firstCat} onClose={() => setOpenCard(null)} />
+					<GameCard tile={openCard} gwGame={gwGame} onClose={() => setOpenCard(null)} />
 					<div className="fc-end">
 						<button type="button" className="fc-next" onClick={restart}>
 							Go again?
@@ -435,14 +435,14 @@ function BoxImg({ g }) {
 
 const fmtN = (n) => (n == null ? '–' : Number(n).toLocaleString('en-GB'));
 
-/** The full card for one suggestion, opened from its tile: BGG facts, why it matched, the radar. */
+/** The full card for one suggestion, opened from its tile: BGG facts and the radar. */
 // It grows out of the tile that opened it and shrinks back into it (CSS transitions on [open], with
 // @starting-style; the tile's offset from the screen centre is passed as --dx / --dy).
-function GameCard({ tile: open, gw, gwGame, firstCat, onClose }) {
+function GameCard({ tile: open, gwGame, onClose }) {
 	const dlg = useRef(null);
-	const last = useRef(null);
-	if (open) last.current = open; // keep the content while it animates closed
-	const tile = open ?? last.current;
+	const [kept, setKept] = useState(open); // keep the content while it animates closed
+	if (open && open !== kept) setKept(open);
+	const tile = open ?? kept;
 	useEffect(() => {
 		const d = dlg.current;
 		if (!d) return;
@@ -515,41 +515,7 @@ function GameCard({ tile: open, gw, gwGame, firstCat, onClose }) {
 							{best.target.time.label.toLowerCase()}; a different theme ({g.story_themes.join(', ')})
 							{best.matched.mechanic.length ? `; shares ${best.matched.mechanic.join(', ')}` : ''}.
 						</p>
-					) : (
-						<>
-							<h5 className="fc-why-h">Why it matched</h5>
-							<ul className="fc-why">
-								<li>
-									Themes:{' '}
-									{best.matched.theme.length
-										? best.matched.theme.join(', ')
-										: best.matched.near.length
-											? best.matched.near.map((t) => `not tagged ${t}, but close: ${nearVia(g, t, gw)}`).join('; ')
-											: 'none of yours'}
-								</li>
-								<li>Mechanics: {best.matched.mechanic.length ? best.matched.mechanic.join(', ') : 'none of yours'}</li>
-								<li>
-									Players: {best.parts.players >= 7 ? 'fits' : best.parts.players > 0 ? 'fits, not a favourite count' : 'does not fit'}
-								</li>
-								<li>
-									Weight:{' '}
-									{best.parts.complexity >= POINTS.complexity + (firstCat === 'complexity' ? POINTS.first : 0)
-										? 'in your range'
-										: best.parts.complexity > 0
-											? 'close to your range'
-											: 'outside your range'}
-								</li>
-								<li>
-									Time:{' '}
-									{best.parts.time >= POINTS.time + (firstCat === 'time' ? POINTS.first : 0)
-										? 'in your range'
-										: best.parts.time > 0
-											? 'close to your range'
-											: 'outside your range'}
-								</li>
-							</ul>
-						</>
-					)}
+					) : null}
 					<RadarChart game={g} reference={gwGame} />
 					<a className="fc-bgg" href={bgg(g)} target="_blank" rel="noopener noreferrer">
 						{g.name} on BoardGameGeek<span className="sr-only"> (opens in a new tab)</span>

@@ -37,7 +37,7 @@ export const REDDIT = [
 		}
 	],
 	[{ t: 'I found that the top 2.8% of games make up 50% of all mentions.' }],
-	[{ t: 'However, when compared to the games overall ranking...' }],
+	[{ t: 'However, when compared to overall ranking...' }, { br: true }, { t: 'These ubiquitous games don’t even break the top 100' }],
 	[{ t: 'This is explained by an idea called ‘gateway games’' }]
 ];
 
@@ -69,6 +69,6 @@ export const DETAILS = {
 
 // Section 5, flowchart (the user's thumbnail "9 flowchart", 2026-11-30), as written.
 export const FLOWCHART = {
-	heading: 'Flowchart',
-	note: 'pick from remaining options. dotted squares are mechanics or themes NOT in the chosen game'
+	heading: 'Exploring',
+	note: 'Let’s find you some new games you haven’t tried before, starting with ones you have. Dotted options are not in your beginning game, in case you want to explore past those bounds.'
 };

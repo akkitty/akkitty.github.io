@@ -266,6 +266,18 @@
 	}
 }
 
+/* the three ways on from the results, spaced apart */
+.fc-end {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 0.5rem;
+}
+.fc-end .fc-next {
+	margin-top: 0;
+}
+
 /* ---- the end: four games (the 3 best, then something different) */
 .fc-finals {
 	display: grid;
@@ -554,18 +566,6 @@
 	font-size: var(--step-small);
 	font-weight: 600;
 	overflow-wrap: anywhere;
-}
-.fc-why-h {
-	margin: 0;
-	font-family: var(--font-ui);
-	font-size: var(--step-small);
-	font-weight: 700;
-}
-.fc-why {
-	margin: 0;
-	padding-left: 1.1rem;
-	font-size: var(--step-small);
-	line-height: 1.45;
 }
 .fc-aimed {
 	margin: 0;
