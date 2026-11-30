@@ -1,0 +1,252 @@
+/* Chapter 3: gateway games. Flat colours only (house rules); the 3D scene is the one picture. */
+
+.gw-graphic {
+	position: absolute;
+	inset: 0;
+	overflow: hidden;
+}
+.gw-scene {
+	position: absolute;
+	inset: 0;
+}
+
+/* While three.js loads: the scene's sky and meadow as two flat bands, so the canvas fades in over the
+   same picture. */
+.gw-loading {
+	position: absolute;
+	inset: 0;
+	background: #8fb05c;
+}
+.gw-loading::before {
+	content: '';
+	position: absolute;
+	inset: 0 0 52% 0;
+	background: #c9d6dc;
+}
+.gw-canvas {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	display: block;
+	opacity: 0;
+	transition: opacity 600ms var(--ease-out);
+}
+.gw-canvas.is-ready {
+	opacity: 1;
+}
+.gw-canvas.is-pointing {
+	cursor: pointer;
+}
+
+/* No WebGL: a flat drawn arch on two hills, the chosen game's box in the opening. */
+.gw-fallback {
+	position: absolute;
+	inset: 0;
+	background: #b9cfe0;
+	overflow: hidden;
+}
+.gw-fb-hill {
+	position: absolute;
+	border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.gw-fb-far {
+	left: -30%;
+	right: 10%;
+	top: 50%;
+	bottom: 0;
+	background: #9cb98c;
+}
+.gw-fb-near {
+	left: -10%;
+	right: -40%;
+	top: 58%;
+	bottom: -10%;
+	background: #6a9548;
+}
+.gw-fb-arch {
+	position: absolute;
+	left: 50%;
+	top: 46%;
+	width: min(46%, 30vh);
+	aspect-ratio: 3.6 / 4.2;
+	transform: translate(-50%, -50%);
+	background: #b49d80;
+	border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+}
+.gw-fb-opening {
+	position: absolute;
+	left: 24%;
+	right: 24%;
+	top: 30%;
+	bottom: 0;
+	display: grid;
+	place-items: center;
+	background: #9cb98c;
+	border-radius: 50% 50% 0 0 / 36% 36% 0 0;
+}
+.gw-fb-opening img {
+	width: 70%;
+	height: auto;
+	padding: 6%;
+	border-radius: 50%;
+	aspect-ratio: 1;
+	object-fit: contain;
+}
+
+/* ---- text */
+.gw-heading {
+	margin-bottom: 0.6rem;
+	font-size: var(--step-2);
+}
+.gw-question {
+	font-size: var(--step-1);
+	line-height: 1.3;
+}
+
+/* Desktop (layout overlay): the scene runs edge to edge, behind the text column too. */
+@media (min-width: 860px) {
+	.gw-graphic {
+		left: calc(-1 * var(--gutter));
+		right: calc(-1 * var(--gutter));
+	}
+}
+
+/* ---- the choosing area: the nine bubbles, below the question's box (desktop) or above it (phones) */
+.step-box:has(.gw-ask) {
+	position: relative;
+}
+.gw-choices {
+	--s: 1; /* cluster scale (phones: smaller) */
+	position: absolute;
+	left: 50%;
+	top: calc(100% + 10px);
+	width: calc(340px * var(--s));
+	height: calc(300px * var(--s));
+	translate: -50% 0;
+}
+.gw-choices[hidden] {
+	display: none;
+}
+/* one bubble's place in the loose cluster, with a slow idle drift (different period per bubble) */
+.gw-slot {
+	display: block !important; /* Magnet's wrapper is inline-block */
+	left: calc((var(--x) - var(--d) / 2) * var(--s) * 1px);
+	top: calc((var(--y) - var(--d) / 2) * var(--s) * 1px);
+	animation: gw-drift 8s ease-in-out infinite alternate;
+}
+@keyframes gw-drift {
+	0% {
+		translate: 0 0;
+	}
+	50% {
+		translate: 3px -4px;
+	}
+	100% {
+		translate: -3px 2px;
+	}
+}
+.gw-bubble {
+	position: relative;
+	display: grid;
+	place-items: center;
+	width: calc(var(--d) * var(--s) * 1px);
+	height: calc(var(--d) * var(--s) * 1px);
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: var(--fill);
+	/* an ink outline with a paper ring, so light and green bubbles stand out from the grass */
+	box-shadow:
+		0 0 0 2.5px var(--ink),
+		0 0 0 4.5px var(--card);
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition: scale 160ms var(--ease-out);
+}
+.gw-bubble:disabled {
+	cursor: default;
+}
+@media (hover: hover) and (pointer: fine) {
+	.gw-choices.is-open .gw-bubble:hover {
+		scale: 1.08;
+	}
+}
+.gw-choices.is-open .gw-bubble:active {
+	scale: 0.96;
+}
+.gw-bubble:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 4px;
+}
+.gw-bubble-sticker {
+	display: block;
+	width: 58%;
+	padding: 3px;
+	background: var(--card);
+	border-radius: 3px;
+	pointer-events: none;
+}
+.gw-bubble-sticker img {
+	width: 100%;
+	height: auto;
+}
+/* the name: shown on hover and focus, a small label under the bubble */
+.gw-bubble-name {
+	position: absolute;
+	left: 50%;
+	top: calc(100% + 4px);
+	translate: -50% 0;
+	padding: 0.15rem 0.5rem;
+	border-radius: 6px;
+	background: var(--ink);
+	color: var(--card);
+	font-family: var(--font-ui);
+	font-size: 0.8125rem;
+	line-height: 1.3;
+	white-space: nowrap;
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity 150ms ease;
+	z-index: 1;
+}
+.gw-choices.is-open .gw-bubble:hover .gw-bubble-name,
+.gw-bubble:focus-visible .gw-bubble-name {
+	opacity: 1;
+}
+
+/* Phones: the box sits in the lower half, so the bubbles gather above it, over the meadow; 3 x 3 of 56px
+   (thumb-sized). */
+@media (max-width: 859px) {
+	.gw-choices {
+		--s: 0.78; /* bubbles 55-66 px: still thumb-sized */
+		top: auto;
+		bottom: calc(100% + 14px);
+	}
+	.gw-bubble-name {
+		top: auto;
+		bottom: calc(100% + 4px);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gw-slot {
+		animation: none;
+	}
+	.gw-bubble {
+		transition: none;
+	}
+	.gw-choices.is-open .gw-bubble:hover,
+	.gw-choices.is-open .gw-bubble:active {
+		scale: none;
+	}
+}
+
+/* the hovered or focused bubble's name sits above its neighbours */
+.gw-slot:has(.gw-bubble:hover),
+.gw-slot:has(.gw-bubble:focus-visible) {
+	position: relative;
+	z-index: 2;
+}

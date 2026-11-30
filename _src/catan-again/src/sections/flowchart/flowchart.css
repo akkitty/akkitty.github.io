@@ -1,0 +1,698 @@
+/* Chapter 5: the flowchart. Field: paper (the story's opening colour, a calm close after the dark details).
+   Flat colours; the connectors are content (the tree), not decoration. */
+
+.fc-chapter {
+	--fc-line: var(--ink);
+	--fc-branch: #b4aa99;
+	position: relative;
+	overflow-x: clip;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 1.5rem;
+	padding: 18svh var(--gutter) 30svh;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: var(--font-ui);
+	scroll-margin-top: 0;
+}
+
+/* ---- left: heading, the user's note, the live count */
+.fc-heading {
+	font-size: var(--step-3);
+}
+.fc-note {
+	margin-top: 1rem;
+	max-width: 24rem;
+	font-family: var(--font-body);
+	font-size: var(--step-1);
+	line-height: 1.35;
+}
+.fc-counter {
+	margin-top: 1.4rem;
+	font-size: var(--step-small);
+	font-variant-numeric: tabular-nums;
+	line-height: 1.4;
+}
+.fc-counter strong {
+	font-size: var(--step-1);
+}
+.fc-zero {
+	color: var(--ink-muted);
+}
+
+@media (min-width: 860px) {
+	.fc-chapter {
+		grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+		column-gap: var(--gutter);
+	}
+	.fc-aside {
+		position: sticky;
+		top: 14svh;
+		align-self: start;
+	}
+}
+
+/* ---- the tree */
+.fc-tree {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 56px; /* room for the connector between nodes */
+	padding-bottom: 2rem;
+}
+.fc-lines {
+	position: absolute;
+	inset: 0 auto auto 0;
+	max-width: none;
+	pointer-events: none;
+	overflow: visible;
+}
+.fc-lines path {
+	fill: none;
+	stroke-linejoin: round;
+}
+.fc-lines .is-branch {
+	stroke: var(--fc-branch);
+	stroke-width: 1.5;
+}
+.fc-lines .is-path {
+	stroke: var(--fc-line);
+	stroke-width: 3;
+}
+.fc-node {
+	position: relative;
+	z-index: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	width: 100%;
+	gap: 44px; /* room for the branches from the question to its options */
+}
+.fc-step {
+	animation: fc-in 320ms var(--ease-out) both;
+}
+/* a new question's options arrive as their branches reach them (branches draw from 300 to 720 ms) */
+.fc-step .fc-opts {
+	animation: fc-in 300ms var(--ease-out) 520ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+	.fc-step .fc-opts {
+		animation: fc-fade 200ms ease both;
+	}
+}
+@keyframes fc-in {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+/* start: the chosen game's bubble */
+.fc-start {
+	gap: 0.4rem;
+}
+.fc-bubble {
+	display: grid;
+	place-items: center;
+	width: 112px;
+	height: 112px;
+	border-radius: 50%;
+}
+.fc-bubble-sticker {
+	display: block;
+	width: 58%;
+	padding: 4px;
+	background: var(--card);
+	border-radius: 3px;
+}
+.fc-bubble-sticker img {
+	width: 100%;
+	height: auto;
+}
+.fc-start-name {
+	font-family: var(--font-display);
+	font-size: var(--step-1);
+	letter-spacing: -0.02em;
+}
+
+/* a question: a dark box */
+.fc-q {
+	display: grid;
+	gap: 0.25rem;
+	max-width: 30rem;
+	padding: 0.7rem 1.1rem;
+	border-radius: 8px;
+	background: var(--ink);
+	color: var(--card);
+	font-family: var(--font-ui);
+	font-size: 1.0625rem;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 1.3;
+	text-align: center;
+}
+.fc-q:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+}
+.fc-q-note {
+	font-size: var(--step-small);
+	font-weight: 400;
+	opacity: 0.85;
+}
+
+/* options: solid boxes (the gateway's own), dashed outlines (not in the gateway) */
+.fc-opts {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 14px 12px;
+	max-width: 46rem;
+}
+.fc-opt {
+	min-height: 44px;
+	min-width: 7rem;
+	max-width: 15rem;
+	display: grid;
+	gap: 0.1rem;
+	justify-items: center;
+	padding: 0.55rem 0.9rem;
+	border: 2px solid transparent;
+	border-radius: 8px;
+	background: var(--card);
+	color: var(--ink);
+	font-family: var(--font-ui);
+	font-size: 0.9375rem;
+	line-height: 1.25;
+	text-align: center;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease,
+		transform 160ms var(--ease-out);
+}
+.fc-opt.is-dotted {
+	background: transparent;
+	border: 2px dashed var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+	.fc-opt:hover {
+		background: var(--paper-deep);
+	}
+}
+.fc-opt:active {
+	transform: scale(0.97);
+}
+.fc-opt[aria-pressed='true'] {
+	background: var(--meeple-blue);
+	border-color: var(--meeple-blue);
+	color: #fff;
+}
+.fc-opt.is-dotted[aria-pressed='true'] {
+	border-style: dashed;
+	border-color: var(--ink);
+}
+.fc-tag,
+.fc-range {
+	font-size: 0.8125rem;
+	opacity: 0.85;
+}
+.fc-opt.is-gw .fc-tag {
+	color: var(--catan-red);
+	font-weight: 600;
+	opacity: 1;
+}
+.fc-opt[aria-pressed='true'] .fc-tag {
+	color: #fff;
+}
+.fc-next {
+	min-height: 44px;
+	margin-top: -26px;
+	padding: 0.55rem 1.2rem;
+	border: 0;
+	border-radius: 8px;
+	background: var(--ink);
+	color: var(--card);
+	font-family: var(--font-ui);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+.fc-next:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+.fc-count,
+.fc-live,
+.fc-small {
+	font-size: var(--step-small);
+	color: var(--ink-muted);
+	font-variant-numeric: tabular-nums;
+}
+.fc-count,
+.fc-live {
+	margin-top: -30px;
+}
+.fc-count.is-zero {
+	color: var(--catan-red);
+}
+/* the live count lives in the left column on desktop */
+@media (min-width: 860px) {
+	.fc-live {
+		display: none;
+	}
+}
+
+/* the three ways on from the results, spaced apart */
+.fc-end {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+	margin-top: 0.5rem;
+}
+.fc-end .fc-next {
+	margin-top: 0;
+}
+
+/* ---- the end: four games (the 3 best, then something different) */
+.fc-finals {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 18px;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+/* the suggestions as small tiles: the box, the name, the radar; a tile opens the full card */
+.fc-finals {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 12px;
+}
+@media (min-width: 1000px) {
+	.fc-finals {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+.fc-finals-key {
+	margin: -0.6rem 0 0;
+}
+.fc-tile {
+	min-width: 0;
+}
+.fc-tile-btn {
+	width: 100%;
+	height: 100%;
+	display: grid;
+	justify-items: center;
+	align-content: start;
+	gap: 0.4rem;
+	padding: 0.8rem 0.6rem 0.7rem;
+	border: 2px solid transparent;
+	border-radius: 10px;
+	background: var(--card);
+	color: var(--ink);
+	font-family: var(--font-ui);
+	text-align: center;
+	cursor: pointer;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition:
+		transform 180ms var(--ease-out),
+		border-color 160ms ease;
+}
+.fc-tile.is-opposite .fc-tile-btn {
+	background: transparent;
+	border: 2px dashed var(--ink-muted);
+}
+@media (hover: hover) and (pointer: fine) {
+	.fc-tile-btn:hover {
+		border-color: var(--ink);
+		transform: translateY(-2px);
+	}
+}
+.fc-tile-btn:active {
+	transform: scale(0.98);
+}
+.fc-tile-btn:focus-visible {
+	outline: 3px solid var(--focus);
+	outline-offset: 3px;
+}
+.fc-tile .fc-box {
+	display: grid;
+	place-items: center;
+	height: 6rem;
+}
+.fc-tile .fc-box img {
+	width: auto;
+	max-width: 6rem;
+	max-height: 6rem;
+}
+.fc-tile .fc-ph {
+	height: 6rem;
+}
+.fc-tile-name {
+	font-family: var(--font-display);
+	font-size: 1.125rem;
+	letter-spacing: -0.02em;
+	line-height: 1.1;
+	overflow-wrap: anywhere;
+	min-height: 3.3em; /* up to three lines, so the radars line up across the row */
+	display: grid;
+	align-items: center;
+}
+.fc-tile .fc-radar {
+	margin: 0;
+}
+.fc-tile .fc-radar svg {
+	width: 100%;
+	max-width: 150px;
+	margin-bottom: -1.6rem; /* the chart's square box is empty below the triangle's base labels */
+}
+.fc-tile .fc-axis {
+	font-size: 12px;
+}
+/* the cue that a tile opens: a small pill with a plus, filled on hover */
+.fc-tile-more {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+	margin-top: 0.2rem;
+	padding: 0.3rem 0.7rem;
+	border: 1.5px solid var(--ink);
+	border-radius: 999px;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease;
+}
+.fc-tile-more svg {
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 2;
+	stroke-linecap: round;
+}
+@media (hover: hover) and (pointer: fine) {
+	.fc-tile-btn:hover .fc-tile-more {
+		background: var(--ink);
+		color: var(--card);
+	}
+}
+
+/* the full card, opened from a tile */
+.fc-dialog {
+	width: min(32rem, calc(100vw - 2 * var(--gutter)));
+	max-height: calc(100svh - 2rem);
+	padding: 0;
+	border: 0;
+	border-radius: 12px;
+	background: var(--card);
+	color: var(--ink);
+	overscroll-behavior: contain;
+}
+/* opens out of its tile and closes back into it */
+.fc-dialog {
+	opacity: 0;
+	transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.35);
+	transition:
+		opacity 220ms ease,
+		transform 420ms var(--ease-out),
+		overlay 420ms allow-discrete,
+		display 420ms allow-discrete;
+}
+.fc-dialog[open] {
+	opacity: 1;
+	transform: none;
+}
+@starting-style {
+	.fc-dialog[open] {
+		opacity: 0;
+		transform: translate(var(--dx, 0), var(--dy, 0)) scale(0.35);
+	}
+}
+.fc-dialog::backdrop {
+	background: rgb(20 20 20 / 0);
+	transition:
+		background-color 320ms ease,
+		overlay 420ms allow-discrete,
+		display 420ms allow-discrete;
+}
+.fc-dialog[open]::backdrop {
+	background: rgb(20 20 20 / 0.55);
+}
+@starting-style {
+	.fc-dialog[open]::backdrop {
+		background: rgb(20 20 20 / 0);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.fc-dialog,
+	.fc-dialog[open] {
+		transform: none;
+	}
+	@starting-style {
+		.fc-dialog[open] {
+			transform: none;
+		}
+	}
+}
+.fc-dialog .fc-card {
+	position: relative;
+	padding: 1.2rem 1.3rem 1.3rem;
+	border-radius: 12px;
+}
+.fc-dialog .fc-card.is-opposite {
+	border: 0;
+	background: var(--card);
+}
+.fc-close {
+	position: absolute;
+	top: 0.4rem;
+	right: 0.4rem;
+	width: 44px;
+	height: 44px;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--ink);
+	font-size: 1.6rem;
+	line-height: 1;
+	cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+	.fc-close:hover {
+		background: var(--paper-deep);
+	}
+}
+.fc-bggdata {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 0.5rem;
+	margin: 0.2rem 0 0;
+}
+.fc-bggdata dt {
+	font-size: 0.8125rem;
+	color: var(--ink-muted);
+}
+.fc-bggdata dd {
+	margin: 0;
+	font-size: 1.125rem;
+	font-weight: 600;
+	font-variant-numeric: tabular-nums;
+}
+.fc-taglist {
+	margin: 0;
+	color: var(--ink);
+	line-height: 1.4;
+}
+.fc-card {
+	display: grid;
+	align-content: start;
+	gap: 0.5rem;
+	min-width: 0;
+	padding: 1rem 1.1rem 1.1rem;
+	border-radius: 10px;
+	background: var(--card);
+}
+.fc-card.is-opposite {
+	background: transparent;
+	border: 2px dashed var(--ink-muted);
+}
+.fc-game {
+	display: grid;
+	grid-template-columns: 4.5rem minmax(0, 1fr);
+	gap: 0.8rem;
+	align-items: start;
+}
+.fc-box img {
+	width: 100%;
+	height: auto;
+	border-radius: 3px;
+}
+.fc-ph {
+	display: flex;
+	align-items: flex-end;
+	aspect-ratio: 3 / 4;
+	padding: 0.35rem;
+	border-radius: 3px;
+	color: #fff;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1.15;
+	overflow: hidden;
+}
+.fc-game-name {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--step-1);
+	letter-spacing: -0.02em;
+	line-height: 1.05;
+	overflow-wrap: anywhere;
+}
+.fc-facts {
+	margin-top: 0.3rem;
+	font-size: var(--step-small);
+	font-variant-numeric: tabular-nums;
+}
+.fc-bgg {
+	display: inline-block;
+	padding: 0.5rem 0;
+	color: var(--focus);
+	font-size: var(--step-small);
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+.fc-aimed {
+	margin: 0;
+	color: var(--ink);
+}
+
+/* radar */
+.fc-radar {
+	margin: 0.3rem 0 0;
+	display: grid;
+	justify-items: center;
+	gap: 0.3rem;
+}
+.fc-radar svg {
+	max-width: 100%;
+	height: auto;
+	overflow: visible;
+}
+.fc-ring,
+.fc-spoke {
+	fill: none;
+	stroke: #d8cfbf;
+	stroke-width: 1;
+}
+.fc-axis {
+	fill: var(--ink-muted);
+	font-size: 13px;
+	font-family: var(--font-ui);
+}
+.fc-ref {
+	fill: none;
+	stroke: var(--ink-muted);
+	stroke-width: 2;
+	stroke-dasharray: 5 4;
+	stroke-linejoin: round;
+}
+.fc-shape {
+	fill: rgb(47 109 181 / 0.18);
+	stroke: var(--meeple-blue);
+	stroke-width: 2;
+	stroke-linejoin: round;
+}
+.fc-dot {
+	fill: var(--meeple-blue);
+	stroke: var(--card);
+	stroke-width: 2;
+}
+.fc-hit {
+	fill: transparent;
+	cursor: help;
+}
+.fc-legend {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.2rem 0.9rem;
+	font-size: 0.8125rem;
+}
+.fc-legend span {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35rem;
+}
+.fc-key {
+	display: inline-block;
+	width: 1.4rem;
+	border-top: 2px solid var(--meeple-blue);
+}
+.fc-key.is-ref {
+	border-top: 2px dashed var(--ink-muted);
+}
+
+/* Phones: full width, options two to a row and thumb-sized. */
+@media (max-width: 639px) {
+	.fc-chapter {
+		padding-top: 12svh;
+	}
+	.fc-opts {
+		width: 100%;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+	.fc-opt {
+		min-width: 0;
+		max-width: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.fc-step {
+		animation: fc-fade 200ms ease both;
+	}
+	.fc-opt {
+		transition: background-color 160ms ease, color 160ms ease;
+	}
+	.fc-opt:active {
+		transform: none;
+	}
+}
+@keyframes fc-fade {
+	from {
+		opacity: 0;
+	}
+}
+
+/* Connectors draw themselves (the user, round 4: "lines appear moving fluidly from the previous choice to
+   branch out to the next options"). Every path is keyed by the node and option it joins, so only new ones
+   mount and draw: first the trunk down from the picked option, then the branches out to the options. */
+.fc-lines path {
+	stroke-dasharray: 1;
+	animation: fc-draw 380ms var(--ease-out) both;
+}
+.fc-lines path:not(.is-trunk) {
+	animation-duration: 420ms;
+	animation-delay: 300ms;
+}
+@keyframes fc-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.fc-lines path {
+		stroke-dasharray: none;
+		animation: none;
+	}
+}

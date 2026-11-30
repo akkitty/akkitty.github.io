@@ -1,0 +1,167 @@
+.chapter {
+	position: relative;
+	/* nothing a chapter draws may spill out of it, sideways or into the next chapter (clip, unlike hidden,
+	   keeps position: sticky working) */
+	overflow: clip;
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	min-height: 100svh;
+	color: var(--chapter-ink);
+	background: var(--chapter-field);
+}
+.field-intro { --chapter-field: var(--field-intro); --chapter-ink: var(--field-intro-ink); --box: var(--card); --box-ink: var(--ink); }
+.field-reddit { --chapter-field: var(--field-reddit); --chapter-ink: var(--field-reddit-ink); --box: var(--card); --box-ink: var(--ink); }
+.field-gateway { --chapter-field: var(--field-gateway); --chapter-ink: var(--field-gateway-ink); --box: var(--card); --box-ink: var(--ink); }
+.field-chosen { --chapter-field: var(--field-chosen); --chapter-ink: var(--field-chosen-ink); --box: #24352a; --box-ink: var(--field-chosen-ink); }
+
+/* Phone: graphic is a full-screen sticky layer, text boxes scroll over it. */
+.chapter-graphic {
+	grid-area: 1 / 1;
+	position: sticky;
+	top: 0;
+	height: 100svh;
+	z-index: 0;
+}
+.chapter-graphic-inner {
+	position: relative;
+	width: 100%;
+	height: 100%;
+}
+.chapter-text {
+	grid-area: 1 / 1;
+	position: relative;
+	z-index: 1;
+	padding: 60svh var(--gutter) 40svh;
+	pointer-events: none;
+}
+.chapter-heading,
+.step-box {
+	pointer-events: auto;
+}
+.chapter-heading {
+	margin-bottom: 2rem;
+}
+.step {
+	display: flex;
+	align-items: center;
+	/* phones: shorter steps, so the box (shown only in the lower half) is on screen most of the time */
+	min-height: min(var(--step-h, 85svh), 58svh);
+}
+@media (min-width: 860px) {
+	.step {
+		min-height: var(--step-h, 85svh);
+	}
+}
+.step-box {
+	width: 100%; /* phone/tablet: gutter to gutter, so both margins match */
+	background: var(--box);
+	color: var(--box-ink);
+	padding: 1.1rem 1.25rem;
+	font-size: var(--step-0);
+	line-height: 1.55;
+}
+.step-box p + p {
+	margin-top: 0.8em;
+}
+
+/* Phone: a box shows only while its own trigger is live (lower half), so it never covers the chart. */
+@media (max-width: 859px) {
+	.step-box {
+		transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+	}
+	.step:not(.is-shown) .step-box {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+@media (max-width: 859px) and (prefers-reduced-motion: reduce) {
+	.step-box {
+		transition: opacity 150ms linear;
+	}
+	.step:not(.is-shown) .step-box {
+		transform: none;
+	}
+}
+
+/* Desktop: the sketch's two columns, graphic left (sticky), text right. */
+@media (min-width: 860px) {
+	.chapter {
+		grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+		column-gap: var(--gutter);
+		padding: 0 var(--gutter);
+	}
+	.chapter-graphic {
+		grid-area: 1 / 1;
+	}
+	.chapter-text {
+		grid-area: 1 / 2;
+		padding: 30svh 0 30svh;
+	}
+	.step-box {
+		width: auto;
+		max-width: var(--measure);
+		padding: 1.4rem 1.6rem;
+	}
+}
+
+/* ---- layouts (desktop) ---- */
+@media (min-width: 860px) {
+	/* text left, graphic right */
+	.layout-reverse {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+	.layout-reverse .chapter-graphic {
+		grid-area: 1 / 2;
+	}
+	.layout-reverse .chapter-text {
+		grid-area: 1 / 1;
+	}
+	/* graphic full width, boxes float over it on the right */
+	.layout-overlay .chapter-graphic {
+		grid-area: 1 / 1 / 2 / -1;
+	}
+	.layout-overlay .chapter-text {
+		grid-area: 1 / 2;
+		z-index: 1;
+	}
+
+	/* stack: one sticky column of boxes; each new one rises into place under the last */
+	/* the bottom padding lets the stack (sticky, height 0) let go while the chapter still has room below it,
+	   so the boxes leave with their chapter instead of riding into the next one */
+	.is-stacked .chapter-text {
+		padding: 0 0 80svh;
+	}
+	.chapter-stack {
+		position: sticky;
+		top: 12svh;
+		height: 0; /* takes no room; the spacers below give the scroll length */
+		overflow: visible;
+		z-index: 1;
+		translate: 0 var(--stack-shift, 0px);
+		transition: translate 520ms var(--ease-out);
+	}
+	.stack-item {
+		margin-top: 14px;
+		opacity: 0;
+		transform: translateY(48px);
+		transition:
+			opacity 260ms var(--ease-out),
+			transform 520ms var(--ease-out);
+	}
+	.stack-item.is-in {
+		opacity: 1;
+		transform: none;
+	}
+	.stack-item:not(.is-in) {
+		pointer-events: none;
+	}
+	.step-spacer {
+		min-height: var(--step-h, 85svh);
+	}
+}
+@media (min-width: 860px) and (prefers-reduced-motion: reduce) {
+	.stack-item {
+		transform: none;
+		transition: opacity 150ms linear;
+	}
+}

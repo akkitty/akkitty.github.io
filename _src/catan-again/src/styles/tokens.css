@@ -1,0 +1,59 @@
+/*
+  Tokens. Kept from the board-games site (brand): paper, ink, meeple colours, the theme colours, the
+  fonts and the type steps. New here: one flat field per chapter (taste direction "colour chapters").
+  Every component uses these, never raw colours.
+*/
+:root {
+	--paper: #f5efe4;
+	--paper-deep: #ebe2d2;
+	--card: #fffdf8;
+	--ink: #211c17;
+	--ink-muted: #5f564c;
+
+	--meeple-blue: #2f6db5;
+	--meeple-green: #3d8b4f;
+	--meeple-red: #c8412f;
+	--catan-red: #b3261e; /* the red "Catan" in the title */
+	--highlight: #f2c230; /* the sketch's yellow: lines, highlights */
+	--focus: #1c4f9c;
+
+	--todo: #c2187a;
+	--todo-bg: #fdeef6;
+
+	/* Chapter fields (flat, full bleed, butted together) and the ink set on each */
+	--field-intro: var(--paper);
+	--field-intro-ink: var(--ink);
+	--field-reddit: #1f4f8f; /* "Blue background" (sketch, section 2) */
+	--field-reddit-ink: #f7f3ea;
+	--field-gateway: #dfe9d3; /* meadow, pale so the 3D scene leads */
+	--field-gateway-ink: var(--ink);
+	--field-chosen: #17241b; /* dark closer: night over the hills */
+	--field-chosen-ink: #f3efe6;
+
+	--theme-nature: #4f8a3c;
+	--theme-scifi: #1f2f63;
+	--theme-war: #d4402f;
+	--theme-art: #e07aa8;
+	--theme-fantasy: #6e1f2e;
+	--theme-history: #e2b632;
+	--theme-economic: #e5822b;
+	--theme-horror: #141414;
+	--theme-party-solid: #8a52c4;
+
+	--font-body: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+	--font-ui: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+	--font-display: 'Arial Black', 'Helvetica Neue', Impact, system-ui, sans-serif;
+
+	/* Five sizes (taste: five is the ceiling) */
+	--step-0: clamp(1.05rem, 1rem + 0.3vw, 1.25rem); /* body, 17-20px */
+	--step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.6rem);
+	--step-2: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+	--step-3: clamp(2.4rem, 1.4rem + 4vw, 5rem);
+	--step-4: clamp(3rem, 1.5rem + 7vw, 8.5rem); /* the title */
+	--step-small: 0.9375rem; /* 15px: captions, credits */
+
+	--gutter: clamp(16px, 3vw, 40px);
+	--measure: 34rem;
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1); /* Emil: strong ease-out */
+	--ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
