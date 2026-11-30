@@ -52,4 +52,20 @@ export const GATEWAY = [
 	[{ t: 'Do you have a favorite?' }]
 ];
 
+// Section 4, game details (the user's thumbnail "8 game details", 2026-11-30). <game>, <year> and <designer>
+// are filled from public/data/game-stats.json. Apostrophes added by Claude in "let's" and "you've".
+export const DETAILS = {
+	statsLead: (game) => `${game} has the following stats.`,
+	published: (game, year, designers) => `${game} published ${year} designed by ${designers}`,
+	labels: {
+		players: 'player count',
+		complexity: 'complexity',
+		time: 'play time',
+		mechanics: 'Mechanics',
+		theme: 'Theme'
+	},
+	handover: 'let’s find your new favorite. Pick your favorite part of the game you’ve chosen'
+};
+
+// Old placeholder, kept only until Chosen.jsx is rebuilt on DETAILS (then delete).
 export const CHOSEN = [[{ todo: 'yet to do' }]];
