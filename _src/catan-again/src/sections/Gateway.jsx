@@ -100,7 +100,7 @@ export default function Gateway() {
 	const steps = [
 		<div key="0">
 			{/* the heading rides in the first box, so no scroll stop can leave it cut off above the screen */}
-			<h2 className="gw-heading">Gateway games</h2>
+			<h2 className="gw-heading plate">Gateway games</h2>
 			<p>
 				<Rich parts={GATEWAY[0]} />
 			</p>

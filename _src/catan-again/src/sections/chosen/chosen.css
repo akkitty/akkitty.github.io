@@ -226,7 +226,7 @@
 	min-height: 44px;
 	padding: 0.6rem 0.8rem;
 	border: 0;
-	border-radius: 10px;
+	border-radius: 0;
 	background: #34503f;
 	color: var(--field-chosen-ink);
 	font-family: var(--font-ui);
@@ -263,8 +263,9 @@
 
 /* ---- the stat boxes (text column) */
 .ch-lead {
-	font-size: var(--step-1);
-	line-height: 1.3;
+	font-family: var(--font-display);
+	font-size: clamp(1.6rem, 1.1rem + 1.2vw, 2.3rem);
+	line-height: 1.05;
 }
 .ch-label {
 	font-family: var(--font-ui);
@@ -275,13 +276,15 @@
 	margin-bottom: 0.4rem;
 }
 .ch-num {
-	font-family: var(--font-ui);
-	font-size: 1.25rem;
-	font-weight: 600;
+	font-family: var(--font-display);
+	font-size: 1.9rem;
+	font-weight: 400;
+	color: var(--highlight);
 	font-variant-numeric: tabular-nums;
 	line-height: 1.2;
 }
 .ch-cap {
+	color: var(--field-chosen-ink);
 	font-family: var(--font-ui);
 	font-size: 0.8125rem;
 	font-weight: 400;
@@ -379,7 +382,7 @@
 }
 .ch-chips li {
 	padding: 0.25rem 0.65rem;
-	border-radius: 999px;
+	border-radius: 0;
 	background: #34503f;
 	font-family: var(--font-ui);
 	font-size: 0.875rem;

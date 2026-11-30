@@ -9,10 +9,49 @@
 	color: var(--chapter-ink);
 	background: var(--chapter-field);
 }
-.field-intro { --chapter-field: var(--field-intro); --chapter-ink: var(--field-intro-ink); --box: var(--card); --box-ink: var(--ink); }
-.field-reddit { --chapter-field: var(--field-reddit); --chapter-ink: var(--field-reddit-ink); --box: var(--card); --box-ink: var(--ink); }
-.field-gateway { --chapter-field: var(--field-gateway); --chapter-ink: var(--field-gateway-ink); --box: var(--card); --box-ink: var(--ink); }
-.field-chosen { --chapter-field: var(--field-chosen); --chapter-ink: var(--field-chosen-ink); --box: #24352a; --box-ink: var(--field-chosen-ink); }
+/* Per field: the text box is a strip of the field itself (Grocery Signery: the paragraph is the box, in the
+   ground colour, no chrome); --fig is the key-figure colour (Dogs with Jobs' red, yellow on the dark fields);
+   --plate is the flat label plate behind a chapter heading (Dogs with Jobs' sky-blue boxes). */
+.field-intro { --chapter-field: var(--field-intro); --chapter-ink: var(--field-intro-ink); --box: var(--paper); --box-ink: var(--ink); --fig: var(--signal); --plate: var(--label); --plate-ink: var(--label-ink); }
+.field-reddit { --chapter-field: var(--field-reddit); --chapter-ink: var(--field-reddit-ink); --box: var(--field-reddit); --box-ink: var(--field-reddit-ink); --fig: var(--highlight); --plate: var(--paper); --plate-ink: var(--ink); }
+.field-gateway { --chapter-field: var(--field-gateway); --chapter-ink: var(--field-gateway-ink); --box: var(--paper); --box-ink: var(--ink); --fig: var(--signal); --plate: var(--label); --plate-ink: var(--label-ink); }
+.field-chosen { --chapter-field: var(--field-chosen); --chapter-ink: var(--field-chosen-ink); --box: #24352a; --box-ink: var(--field-chosen-ink); --fig: var(--highlight); --plate: var(--highlight); --plate-ink: var(--ink); }
+
+/* A chapter heading on its plate: serif, square, no border or shadow */
+.plate {
+	display: inline-block;
+	padding: 0.08em 0.3em 0.12em;
+	background: var(--plate);
+	color: var(--plate-ink);
+	font-family: var(--font-display);
+	font-weight: 400;
+	line-height: 1;
+	text-wrap: balance;
+}
+/* key figures inside running text */
+.fig {
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-stretch: normal;
+	font-size: 1.42em;
+	line-height: 0;
+	vertical-align: -0.04em;
+	letter-spacing: -0.01em;
+	color: var(--fig);
+	font-variant-numeric: lining-nums;
+}
+/* the count-up (Fig.jsx) draws over the final text, which keeps the width: no reflow while it counts */
+.fig {
+	display: inline-grid;
+	justify-items: start;
+}
+.fig-size,
+.fig-live {
+	grid-area: 1 / 1;
+}
+.fig-size {
+	visibility: hidden;
+}
 
 /* Phone: graphic is a full-screen sticky layer, text boxes scroll over it. */
 .chapter-graphic {
@@ -56,9 +95,12 @@
 	width: 100%; /* phone/tablet: gutter to gutter, so both margins match */
 	background: var(--box);
 	color: var(--box-ink);
-	padding: 1.1rem 1.25rem;
-	font-size: var(--step-0);
-	line-height: 1.55;
+	padding: 1rem 1.15rem 1.1rem;
+	/* Grocery Signery's story text: a wide grotesk, large, open leading */
+	font-size: var(--step-1);
+	font-stretch: var(--wide);
+	line-height: 1.42;
+	letter-spacing: -0.005em;
 }
 .step-box p + p {
 	margin-top: 0.8em;
@@ -99,8 +141,8 @@
 	}
 	.step-box {
 		width: auto;
-		max-width: var(--measure);
-		padding: 1.4rem 1.6rem;
+		max-width: 31rem;
+		padding: 1.3rem 1.5rem 1.4rem;
 	}
 }
 

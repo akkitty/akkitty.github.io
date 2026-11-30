@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { startSmoothScroll, ScrollTrigger } from './lib/smooth.js';
+import { startSmoothScroll, ScrollTrigger, gsap } from './lib/smooth.js';
 import { StoryProvider } from './lib/story.jsx';
 import { startPager } from './lib/pager.js';
 import Pager from './components/Pager.jsx';
@@ -25,6 +25,29 @@ export default function App() {
 			clearTimeout(t);
 			ro.disconnect();
 		};
+	}, []);
+	// The label plates (chapter headings on their flat colour, Chapter.css .plate) are laid down as they arrive:
+	// the plate wipes on from the left, like a label being stuck down. Once per plate. Reduced motion: no wipe,
+	// the plates are simply there. Without the script they are there too (the clip is only ever set here).
+	useEffect(() => {
+		const mm = gsap.matchMedia();
+		mm.add('(prefers-reduced-motion: no-preference)', () => {
+			const plates = gsap.utils.toArray('.plate');
+			gsap.set(plates, { clipPath: 'inset(0% 100% 0% 0%)' });
+			ScrollTrigger.batch(plates, {
+				start: 'top 88%',
+				once: true,
+				onEnter: (els) =>
+					gsap.to(els, {
+						clipPath: 'inset(0% 0% 0% 0%)',
+						duration: 0.75,
+						ease: 'expo.out',
+						stagger: 0.12,
+						clearProps: 'clipPath'
+					})
+			});
+		});
+		return () => mm.revert();
 	}, []);
 	return (
 		<StoryProvider>

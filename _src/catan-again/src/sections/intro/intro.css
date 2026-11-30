@@ -39,25 +39,27 @@
 
 /* ---------- the title ---------- */
 .it-title {
+	/* Grocery Signery's title plate: the name on a card with a thick ink border, like a shop sign;
+	   Dogs with Jobs' size: the serif set as large as one line allows */
+	display: table;
 	margin: 0 auto;
-	/* one line on desktop */
-	font-size: clamp(2.4rem, 5.2vw, 8.5rem);
+	padding: 0.04em 0.22em 0.2em;
+	border: max(3px, 0.04em) solid var(--ink);
+	background: var(--card);
+	font-size: clamp(2.4rem, 6.6vw, 9.5rem);
 	white-space: nowrap;
 	line-height: 0.92;
-	letter-spacing: -0.035em;
+	letter-spacing: -0.015em;
 	text-align: center;
-	text-wrap: balance;
 	color: var(--ink);
-	text-decoration: underline;
-	text-decoration-thickness: 0.07em;
-	text-underline-offset: 0.09em;
-	text-decoration-skip-ink: none;
 }
 /* the byline: small, under the title; fades in once the title has risen */
 .it-byline {
 	margin-top: clamp(0.6rem, 1.6svh, 1.1rem);
-	font-family: var(--font-ui);
-	font-size: clamp(0.9375rem, 1.2vw, 1.125rem);
+	font-family: var(--font-display);
+	font-style: italic;
+	font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+	line-height: 1.1;
 	text-align: center;
 	color: var(--ink);
 	opacity: 0;
@@ -66,20 +68,14 @@
 .ig-entered .it-byline {
 	opacity: 0.8;
 }
-/* the masks would clip the underline: give each a little room below */
+/* each line rises out of its own mask (SplitText): give the masks room below for the descenders */
 .it-line-mask {
-	padding-bottom: 0.16em;
-	margin-bottom: -0.16em;
+	padding-bottom: 0.2em;
+	margin-bottom: -0.2em;
 }
 .it-catan {
 	display: inline-block;
-	color: var(--catan-red);
-	/* inline-block stops the h1's underline from reaching it, so it carries its own (in ink, as the rest) */
-	text-decoration: underline;
-	text-decoration-color: var(--ink);
-	text-decoration-thickness: 0.07em;
-	text-underline-offset: 0.09em;
-	text-decoration-skip-ink: none;
+	color: var(--signal);
 	will-change: transform;
 }
 
@@ -535,7 +531,7 @@
 	}
 	.it-title {
 		/* as few lines as fit: two on a phone */
-		font-size: clamp(1.9rem, 9vw, 3.4rem);
+		font-size: clamp(2.3rem, 11.5vw, 3.8rem);
 		white-space: normal;
 		text-wrap: balance;
 	}

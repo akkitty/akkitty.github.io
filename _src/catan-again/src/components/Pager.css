@@ -20,9 +20,9 @@
 	color: var(--paper);
 	/* a paper ring so the buttons read on every chapter's field, dark ones included */
 	box-shadow: 0 0 0 2px color-mix(in srgb, var(--paper) 75%, transparent);
-	font-family: var(--font-ui);
-	font-size: 15px;
-	font-weight: 600;
+	font-family: var(--font-display);
+	font-size: 20px;
+	font-weight: 400;
 	cursor: pointer;
 	touch-action: manipulation;
 	transition:
@@ -30,9 +30,18 @@
 		opacity 200ms var(--ease-out),
 		background-color 160ms var(--ease-out);
 }
+/* the forward button in the signal red (Dogs with Jobs' red "Click to Continue"; labelled Next so it is never
+   confused with the flowchart's own Continue) */
+.pager-btn.is-next {
+	padding: 0 14px 0 16px;
+	background: var(--signal);
+}
 @media (hover: hover) and (pointer: fine) {
 	.pager-btn:hover {
 		background: var(--meeple-blue);
+	}
+	.pager-btn.is-next:hover {
+		background: color-mix(in srgb, var(--signal) 82%, #000);
 	}
 }
 .pager-btn:active {

@@ -7,15 +7,18 @@
 // sentence "my ungrateful friends won't even try the games with mechanics I know they'll like." joins the
 // shelf box (capital M added, as it starts a sentence); the separate "Ungrateful friends..." box is gone.
 // Round 3 (user): comma after "Catan to beginners"; the "and then" box deleted.
+// Restyle (2026-11-30): key figures split out as { n } parts so they set in red serif; wording unchanged.
 
-export const TITLE = { before: "I don't want to play ", catan: 'Catan', after: ' again.' };
+export const TITLE = { before: 'I don’t want to play ', catan: 'Catan', after: ' again.' };
 export const BYLINE = 'By Akash Chindam for The Pudding Cup';
 
 export const INTRO = [
-	[{ t: 'There are thousands of board games out there, and yet my friends love to beg to play Catan.' }],
+	[{ t: 'There are ' }, { n: 'thousands' }, { t: ' of board games out there, and yet my friends love to beg to play Catan.' }],
 	[
+		{ t: 'My shelf holds ' },
+		{ n: '39 games' },
 		{
-			t: 'My shelf holds 39 games but we’ve only ever played a fraction of them. My ungrateful friends won’t even try the games with mechanics I know they’ll like.'
+			t: ' but we’ve only ever played a fraction of them. My ungrateful friends won’t even try the games with mechanics I know they’ll like.'
 		}
 	],
 	[
@@ -24,8 +27,12 @@ export const INTRO = [
 		}
 	],
 	[
+		{ t: 'I scraped Reddit for ' },
+		{ n: '21,894' },
+		{ t: ' threads and ' },
+		{ n: '671,974' },
 		{
-			t: 'I scraped Reddit for 21,894 threads and 671,974 comments to find out who the heck is still recommending Catan to beginners, with gems like Parks and Courtisans easily accessible now.'
+			t: ' comments to find out who the heck is still recommending Catan to beginners, with gems like Parks and Courtisans easily accessible now.'
 		}
 	]
 ];
@@ -37,8 +44,8 @@ export const REDDIT = [
 			t: 'I scraped r/boardgames for recommendation threads over the past 10 years, saving every comment. I then took a list of the top 2000 games (from BGG) and counted the mentions of each one.'
 		}
 	],
-	[{ t: 'I found that the top 2.8% of games make up 50% of all mentions.' }],
-	[{ t: 'However, when compared to overall ranking...' }, { br: true }, { t: 'These ubiquitous games don’t even break the top 100' }],
+	[{ t: 'I found that the top ' }, { n: '2.8%' }, { t: ' of games make up ' }, { n: '50%' }, { t: ' of all mentions.' }],
+	[{ t: 'However, when compared to overall ranking...' }, { br: true }, { t: 'These ubiquitous games don’t even break the ' }, { n: 'top 100' }],
 	[{ t: 'This is explained by an idea called ‘gateway games’' }]
 ];
 
