@@ -216,7 +216,7 @@ function Scene({ D, F, L, phase, look }) {
 	const lastBar = bars[N_TOP - 1];
 
 	// Ranking axis
-	const ticks = [1, 5, 10, 100, 200, 300, 400];
+	const ticks = [1, 5, 10]; // the user: no #100-#400 marks; the games carry their own rank labels
 	let lastTickY = -Infinity;
 	const tickMarks = ticks
 		.map((t) => ({ t, y: rankY(R, t, L.rmax) }))

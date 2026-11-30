@@ -21,6 +21,7 @@ import { ScrollTrigger, getLenis, reducedMotion } from '../../lib/smooth.js';
 import { registerStep } from '../../lib/pager.js';
 import RadarChart from './RadarChart.jsx';
 import { asset } from './data.js';
+import { FLOWCHART } from '../../copy.js';
 
 const CAT_LABEL = { theme: 'Theme', mechanic: 'Mechanics', complexity: 'Complexity', time: 'Length' };
 const MULTI = ['theme', 'mechanic'];
@@ -32,6 +33,13 @@ const fmtTime = (g) => {
 	return a === b ? `${a} min` : `${a}–${b} min`;
 };
 const fmtPlayers = (g) => (g.min_players === g.max_players ? `${g.min_players}` : `${g.min_players}–${g.max_players}`);
+
+/** A smooth vertical S-curve from (x0, y0) down to (x1, y1). */
+function sCurve(x0, y0, x1, y1) {
+	const m = (y1 - y0) / 2;
+	const f = (v) => Math.round(v * 10) / 10;
+	return `M${f(x0)} ${f(y0)} C${f(x0)} ${f(y0 + m)}, ${f(x1)} ${f(y1 - m)}, ${f(x1)} ${f(y1)}`;
+}
 
 // where to settle a question when scrolling to it: a little above the middle, so its options show below
 const Q_AT = 0.42;
@@ -152,46 +160,103 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 			const o = root.getBoundingClientRect();
 			const box = (el) => {
 				const r = el.getBoundingClientRect();
-				return { cx: Math.round(r.left - o.left + r.width / 2), top: r.top - o.top, bottom: r.bottom - o.top };
+				return {
+					cx: Math.round(r.left - o.left + r.width / 2),
+					left: r.left - o.left,
+					right: r.right - o.left,
+					top: r.top - o.top,
+					bottom: r.bottom - o.top
+				};
 			};
 			const paths = [];
 			const nodes = [...root.querySelectorAll('[data-node]')];
+			// a node's options grouped into rows (top to bottom, each left to right)
+			const rowsOf = (n) => {
+				const rows = [];
+				for (const el of n.querySelectorAll('[data-opt]')) {
+					const b = box(el);
+					const row = rows.find((r) => Math.abs(r.top - b.top) < 6);
+					if (row) row.items.push({ el, b });
+					else rows.push({ top: b.top, items: [{ el, b }] });
+				}
+				rows.sort((r1, r2) => r1.top - r2.top);
+				rows.forEach((r) => {
+					r.items.sort((p1, p2) => p1.b.left - p2.b.left);
+					r.bottom = Math.max(...r.items.map((it) => it.b.bottom));
+				});
+				return rows;
+			};
+			// the gap between two options of a row nearest x (or just past its one option)
+			const gapIn = (row, x) => {
+				const gaps = row.items.slice(1).map((it, k) => (row.items[k].b.right + it.b.left) / 2);
+				if (!gaps.length) gaps.push(row.items[0].b.right + 8);
+				return gaps.reduce((best, g) => (Math.abs(g - x) < Math.abs(best - x) ? g : best), gaps[0]);
+			};
 			// the trunk: from each picked option (or the start bubble) down to the next question
 			for (let i = 1; i < nodes.length; i++) {
 				const prev = nodes[i - 1];
 				const q = box(nodes[i].querySelector('[data-q]'));
 				const id = nodes[i].dataset.nodeId;
-				const floor = box(prev).bottom;
-				const mid = floor + (q.top - floor) / 2;
+				const prevRows = prev.matches('[data-start]') ? [] : rowsOf(prev);
 				const from = prev.matches('[data-start]')
 					? [{ el: prev, key: 'start' }]
 					: [...prev.querySelectorAll('[data-opt][data-picked="true"]')].map((el) => ({ el, key: el.dataset.optId }));
 				for (const f of from) {
 					const a = box(f.el);
+					// a picked option with rows below it: down through the gap in the last row, then on to the question
+					// a picked option with rows below it: down through a gap in each lower row, then to the question
+					const lower = prevRows.filter((r) => r.top > a.bottom);
+					let d;
+					if (lower.length) {
+						let x = a.cx;
+						let y = a.bottom;
+						d = `M${a.cx} ${a.bottom}`;
+						for (const r of lower) {
+							const gx = gapIn(r, x);
+							d += ` ${sCurve(x, y, gx, r.top).replace(/^M[^C]*/, '')} V${r.bottom.toFixed(1)}`;
+							x = gx;
+							y = r.bottom;
+						}
+						d += ` ${sCurve(x, y, q.cx, q.top).replace(/^M[^C]*/, '')}`;
+					} else d = Math.abs(a.cx - q.cx) < 1 ? `M${q.cx} ${a.bottom} V${q.top}` : sCurve(a.cx, a.bottom, q.cx, q.top);
 					paths.push({
 						key: `t|${id}|${f.key}`,
-						d: Math.abs(a.cx - q.cx) < 1 ? `M${q.cx} ${a.bottom} V${q.top}` : `M${a.cx} ${a.bottom} V${mid} H${q.cx} V${q.top}`,
+						d,
 						cls: 'is-path is-trunk'
 					});
 				}
 			}
-			// the branches: from each question out to its options
+			// the branches: from each question out to its options, as smooth curves. When the options wrap onto
+			// more rows, a line to a lower row runs down through the gap between two options of the row above
+			// (nearest the question), so no line crosses an option.
 			for (const n of nodes) {
 				const qEl = n.querySelector('[data-q]');
 				if (!qEl || n.matches('[data-start]')) continue;
 				const a = box(qEl);
-				let row = null; // the result tiles wrap on narrow screens: branch only to the first row
-				for (const opt of n.querySelectorAll('[data-opt]')) {
-					const b = box(opt);
-					row ??= b.top;
-					if (b.top - row > 4) continue;
-					const mid = a.bottom + (b.top - a.bottom) / 2;
-					paths.push({
-						key: `b|${n.dataset.nodeId}|${opt.dataset.optId}`,
-						d: `M${a.cx} ${a.bottom} V${mid} H${b.cx} V${b.top}`,
-						cls: `is-out ${opt.dataset.picked === 'true' ? 'is-path' : 'is-branch'}`
-					});
-				}
+				const rows = rowsOf(n);
+				// lines to lower rows: through a gap in each row above (each gap nearest the one before)
+				const gaps = [];
+				for (let k = 0; k < rows.length - 1; k++) gaps.push(gapIn(rows[k], k ? gaps[k - 1] : a.cx));
+				const tail = (d) => d.replace(/^M[^C]*/, '');
+				const via = (ri) => {
+					let d = `${sCurve(a.cx, a.bottom, gaps[0], rows[0].top)} V${rows[0].bottom.toFixed(1)}`;
+					for (let k = 1; k < ri; k++)
+						d += ` ${tail(sCurve(gaps[k - 1], rows[k - 1].bottom, gaps[k], rows[k].top))} V${rows[k].bottom.toFixed(1)}`;
+					return d;
+				};
+				rows.forEach((row, ri) => {
+					for (const { el, b } of row.items) {
+						const d =
+							ri === 0
+								? sCurve(a.cx, a.bottom, b.cx, b.top)
+								: `${via(ri)} ${tail(sCurve(gaps[ri - 1], rows[ri - 1].bottom, b.cx, b.top))}`;
+						paths.push({
+							key: `b|${n.dataset.nodeId}|${el.dataset.optId}`,
+							d,
+							cls: `is-out ${el.dataset.picked === 'true' ? 'is-path' : 'is-branch'}`
+						});
+					}
+				});
 			}
 			setLines({ w: root.offsetWidth, h: root.offsetHeight, paths });
 		};
@@ -374,8 +439,16 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 							<li key={t.id} className={`fc-tile${t.opp ? ' is-opposite' : ''}`} data-opt data-opt-id={t.id} data-card data-picked="false">
 								<button type="button" className="fc-tile-btn" onClick={(e) => setOpenCard({ ...t, from: e.currentTarget.getBoundingClientRect() })} aria-haspopup="dialog">
 									<span className="fc-small">{t.label}</span>
-									<BoxImg g={t.best.game} />
+									<span className="fc-tile-art">
+										<BoxImg g={t.best.game} />
+										{t.best.game.owned && <Approved />}
+									</span>
 									<span className="fc-tile-name">{t.best.game.name}</span>
+									{t.best.game.year && <span className="fc-tile-year">{t.best.game.year}</span>}
+									<span className="fc-tile-blurb">
+										{t.best.game.blurb ?? [t.best.game.themes?.[0], ...(t.best.game.mechanics ?? []).slice(0, 2)].filter(Boolean).join(' · ')}
+									</span>
+									{t.best.game.owned && <span className="fc-approved-note">{FLOWCHART.approved}</span>}
 									<RadarChart game={t.best.game} reference={gwGame} size={150} legend={false} />
 									<span className="fc-tile-more">
 										More details
@@ -414,6 +487,17 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 				</section>
 			)}
 		</div>
+	);
+}
+
+/** The "Akash approved" sticker: a thumbs up on a tilted round label, stuck on the box's corner. */
+function Approved({ inline = false }) {
+	return (
+		<span className={`fc-sticker${inline ? ' is-inline' : ''}`} aria-hidden="true" title="In my collection">
+			<svg viewBox="0 0 24 24" width="18" height="18">
+				<path d="M7 10v10H4V10h3Zm2 10V10l4.2-6.3c.3-.4.8-.7 1.3-.7 1 0 1.7.9 1.5 1.9L15.3 9H20c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-2.4 7.6c-.3.9-1.1 1.4-2 1.4H9Z" />
+			</svg>
+		</span>
 	);
 }
 
@@ -485,6 +569,12 @@ function GameCard({ tile: open, gwGame, onClose }) {
 							</p>
 						</div>
 					</div>
+					{g.blurb && <p className="fc-card-blurb">{g.blurb}</p>}
+					{g.owned && (
+						<p className="fc-approved-note is-card">
+							<Approved inline /> {FLOWCHART.approved}
+						</p>
+					)}
 					<dl className="fc-bggdata">
 						<div>
 							<dt>BGG rank</dt>

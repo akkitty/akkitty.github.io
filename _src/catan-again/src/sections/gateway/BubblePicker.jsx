@@ -14,23 +14,36 @@
 import { useEffect, useRef, useState } from 'react';
 import { reducedMotion } from '../../lib/smooth.js';
 import Magnet from '../../bits/Magnet.jsx';
+import { CATAN } from './games.js';
 
 const tiltOf = (id) => ((id * 37) % 13) - 6; // degrees, the bubble map's sticker tilt
 
-// The loose cluster (user, round 4: "more fluid and relaxed, a bit messy"): hand-placed centres (x, y) and
-// diameters (d) in a 340 x 300 box, checked so no two bubbles overlap (centre distance > the two radii plus
-// ~20 px, which leaves room for the drift); r = a slight tilt, t = drift period (s).
-const CLUSTER = [
-	{ x: 60, y: 55, d: 80, r: -4, t: 7.2 },
-	{ x: 160, y: 40, d: 72, r: 5, t: 8.4 },
-	{ x: 262, y: 70, d: 78, r: -2, t: 6.6 },
-	{ x: 95, y: 150, d: 74, r: 3, t: 9.1 },
-	{ x: 200, y: 140, d: 84, r: -5, t: 7.8 },
-	{ x: 300, y: 165, d: 70, r: 4, t: 6.9 },
-	{ x: 45, y: 245, d: 72, r: -3, t: 8.8 },
-	{ x: 150, y: 240, d: 76, r: 6, t: 7.4 },
-	{ x: 255, y: 255, d: 74, r: -6, t: 9.6 }
-];
+// The cluster (user, 2026-11-30: "catan to be larger and in the centre, and the rest clustered around
+// catan"): Catan large in the middle of a 340 x 300 box, the other eight on a loose ellipse round it (a
+// little jitter in angle, distance and size so it stays relaxed, not a clock face). Checked: no two
+// bubbles closer than their radii plus ~14 px, which leaves room for the drift.
+// x, y = centre, d = diameter, r = tilt (deg), t = drift period (s).
+const CENTRE = { x: 170, y: 150, d: 112, r: 0, t: 9.4 };
+const RING = [
+	{ a: -100, k: 1.0, d: 74, r: -4, t: 7.2 },
+	{ a: -52, k: 1.03, d: 68, r: 5, t: 8.4 },
+	{ a: -8, k: 0.97, d: 72, r: -2, t: 6.6 },
+	{ a: 38, k: 1.02, d: 70, r: 3, t: 9.1 },
+	{ a: 82, k: 0.99, d: 74, r: -5, t: 7.8 },
+	{ a: 130, k: 1.02, d: 68, r: 4, t: 6.9 },
+	{ a: 176, k: 0.97, d: 72, r: -3, t: 8.8 },
+	{ a: 220, k: 1.03, d: 70, r: 6, t: 7.4 }
+].map(({ a, k, ...o }) => {
+	const t = (a * Math.PI) / 180;
+	return { ...o, x: Math.round(CENTRE.x + 125 * k * Math.cos(t)), y: Math.round(CENTRE.y + 108 * k * Math.sin(t)) };
+});
+/** Slot per game: Catan in the centre, the rest round it in their given order. */
+function slotsFor(games) {
+	const out = new Map();
+	let n = 0;
+	for (const g of games) out.set(g.id, g.id === CATAN ? CENTRE : RING[n++ % RING.length]);
+	return out;
+}
 const IN_MS = 700;
 const OUT_MS = 520;
 // non-uniform stagger, gaps shrinking (Emil: no metronome staggers)
@@ -135,6 +148,7 @@ export default function BubblePicker({ games, open, chosen, scene, canvas, onGat
 	}
 
 	const out = phase === 'open' || phase === 'gathering' || phase === 'leaving';
+	const slots = slotsFor(games);
 	return (
 		<div
 			ref={root}
@@ -144,7 +158,7 @@ export default function BubblePicker({ games, open, chosen, scene, canvas, onGat
 			hidden={!out}
 		>
 			{games.map((g, i) => {
-				const c = CLUSTER[i % CLUSTER.length];
+				const c = slots.get(g.id);
 				return (
 				<Magnet
 					key={g.id}
