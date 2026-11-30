@@ -1,0 +1,57 @@
+.pager {
+	position: fixed;
+	right: var(--gutter);
+	bottom: max(16px, env(safe-area-inset-bottom));
+	z-index: 50;
+	display: flex;
+	gap: 6px;
+}
+.pager-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-width: 44px;
+	height: 44px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: 0;
+	background: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-ui);
+	font-size: 15px;
+	font-weight: 600;
+	cursor: pointer;
+	touch-action: manipulation;
+	transition:
+		transform 160ms var(--ease-out),
+		opacity 200ms var(--ease-out),
+		background-color 160ms var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+	.pager-btn:hover {
+		background: var(--meeple-blue);
+	}
+}
+.pager-btn:active {
+	transform: scale(0.96);
+}
+.pager-btn:disabled {
+	opacity: 0;
+	pointer-events: none;
+}
+.pager-btn.is-busy {
+	opacity: 0.7;
+}
+.pager-btn:focus-visible {
+	outline: 3px solid var(--highlight);
+	outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+	.pager-btn {
+		transition: opacity 150ms linear;
+	}
+	.pager-btn:active {
+		transform: none;
+	}
+}

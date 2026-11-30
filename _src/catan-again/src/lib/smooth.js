@@ -4,6 +4,8 @@ import Lenis from 'lenis';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+import { pagerTakes } from './pager.js';
+
 gsap.registerPlugin(ScrollTrigger);
 
 export const reducedMotion = () =>
@@ -13,7 +15,13 @@ let lenis = null;
 
 export function startSmoothScroll() {
 	if (lenis || reducedMotion()) return () => {};
-	lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1, syncTouch: false });
+	// Wheel input that the pager takes (pager.js) is left alone by Lenis: the pager moves one stop per gesture.
+	lenis = new Lenis({
+		lerp: 0.12,
+		wheelMultiplier: 1,
+		syncTouch: false,
+		virtualScroll: (d) => !pagerTakes(d.event)
+	});
 	lenis.on('scroll', ScrollTrigger.update);
 	const tick = (time) => lenis.raf(time * 1000);
 	gsap.ticker.add(tick);

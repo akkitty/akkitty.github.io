@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
 import { startSmoothScroll, ScrollTrigger } from './lib/smooth.js';
 import { StoryProvider } from './lib/story.jsx';
+import { startPager } from './lib/pager.js';
+import Pager from './components/Pager.jsx';
 import Intro from './sections/Intro.jsx';
 import Reddit from './sections/Reddit.jsx';
 import Gateway from './sections/Gateway.jsx';
@@ -8,6 +10,7 @@ import Chosen from './sections/Chosen.jsx';
 
 export default function App() {
 	useEffect(() => startSmoothScroll(), []);
+	useEffect(() => startPager(), []);
 	// Chapters change height as their data and images load: re-measure every ScrollTrigger when the page's
 	// height settles (debounced), so step and arrival triggers fire at the right place.
 	useEffect(() => {
@@ -31,6 +34,7 @@ export default function App() {
 				<Gateway />
 				<Chosen />
 			</main>
+			<Pager />
 		</StoryProvider>
 	);
 }

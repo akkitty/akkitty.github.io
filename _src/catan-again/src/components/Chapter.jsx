@@ -12,8 +12,9 @@
 // - keepLast (phones): the last box stays shown after it is scrolled past (for the page's last chapter)
 // Phones (< 860px): the graphic sticks behind as a full screen and the text boxes scroll over it, one at
 // a time, shown only in the lower half (whatever the layout or stack).
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ScrollTrigger } from '../lib/smooth.js';
+import { registerStep } from '../lib/pager.js';
 import './Chapter.css';
 
 export default function Chapter({
@@ -62,6 +63,8 @@ export default function Chapter({
 				}
 			})
 		);
+		// every step is a stop for the pager (paged scrolling and the Next / Back buttons)
+		const unregister = triggers.map((t) => registerStep(t, phone ? 'box' : 'block'));
 		triggers.push(
 			ScrollTrigger.create({
 				trigger: el,
@@ -71,11 +74,32 @@ export default function Chapter({
 			})
 		);
 		return () => {
+			unregister.forEach((u) => u());
 			triggers.forEach((t) => t.kill());
 		};
 	}, [steps.length, phone, keepLast]);
 
 	const stacked = stack && !phone;
+
+	// Stack fit: if the boxes shown so far run past the bottom of the screen, the stack slides up so the
+	// newest box is fully on screen (older ones, and the heading, move up out of view).
+	const stackRef = useRef(null);
+	useLayoutEffect(() => {
+		const st = stackRef.current;
+		if (!st) return;
+		const fit = () => {
+			const items = st.querySelectorAll('.stack-item');
+			const last = items[Math.min(step, items.length - 1)];
+			if (!last) return;
+			const top = parseFloat(getComputedStyle(st).top) || 0;
+			const bottom = top + last.offsetTop + last.offsetHeight; // untransformed
+			const room = window.innerHeight - 88; // clear of the Next / Back buttons
+			st.style.setProperty('--stack-shift', `${-Math.max(0, bottom - room)}px`);
+		};
+		fit();
+		window.addEventListener('resize', fit);
+		return () => window.removeEventListener('resize', fit);
+	}, [step, stacked]);
 
 	return (
 		<section
@@ -90,7 +114,7 @@ export default function Chapter({
 			<div className="chapter-text">
 				{stacked ? (
 					<>
-						<div className="chapter-stack">
+						<div className="chapter-stack" ref={stackRef}>
 							{heading && <div className="chapter-heading">{heading}</div>}
 							{steps.map((s, i) => (
 								<div key={i} className={`stack-item${i <= step ? ' is-in' : ''}${i === step ? ' is-active' : ''}`}>

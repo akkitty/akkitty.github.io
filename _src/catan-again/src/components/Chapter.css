@@ -1,6 +1,8 @@
 .chapter {
 	position: relative;
-	overflow-x: clip; /* nothing a chapter draws may widen the page (clip keeps position: sticky working) */
+	/* nothing a chapter draws may spill out of it, sideways or into the next chapter (clip, unlike hidden,
+	   keeps position: sticky working) */
+	overflow: clip;
 	display: grid;
 	grid-template-columns: minmax(0, 1fr);
 	min-height: 100svh;
@@ -124,8 +126,10 @@
 	}
 
 	/* stack: one sticky column of boxes; each new one rises into place under the last */
+	/* the bottom padding lets the stack (sticky, height 0) let go while the chapter still has room below it,
+	   so the boxes leave with their chapter instead of riding into the next one */
 	.is-stacked .chapter-text {
-		padding: 0 0 20svh;
+		padding: 0 0 80svh;
 	}
 	.chapter-stack {
 		position: sticky;
@@ -133,6 +137,8 @@
 		height: 0; /* takes no room; the spacers below give the scroll length */
 		overflow: visible;
 		z-index: 1;
+		translate: 0 var(--stack-shift, 0px);
+		transition: translate 520ms var(--ease-out);
 	}
 	.stack-item {
 		margin-top: 14px;

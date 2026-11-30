@@ -6,6 +6,7 @@
 // Parks and Courtisans ("and" added by Claude to join the two names). Later the same day: the user's new
 // sentence "my ungrateful friends won't even try the games with mechanics I know they'll like." joins the
 // shelf box (capital M added, as it starts a sentence); the separate "Ungrateful friends..." box is gone.
+// Round 3 (user): comma after "Catan to beginners"; the "and then" box deleted.
 
 export const TITLE = { before: "I don't want to play ", catan: 'Catan', after: ' again.' };
 
@@ -23,7 +24,7 @@ export const INTRO = [
 	],
 	[
 		{
-			t: 'I scraped Reddit for 21,894 threads and 671,974 comments to find out who the heck is still recommending Catan to beginners with gems like Parks and Courtisans easily accessible now.'
+			t: 'I scraped Reddit for 21,894 threads and 671,974 comments to find out who the heck is still recommending Catan to beginners, with gems like Parks and Courtisans easily accessible now.'
 		}
 	]
 ];
@@ -37,7 +38,6 @@ export const REDDIT = [
 	],
 	[{ t: 'I found that the top 2.8% of games make up 50% of all mentions.' }],
 	[{ t: 'However, when compared to the games overall ranking...' }],
-	[{ t: 'and then' }],
 	[{ t: 'This is explained by an idea called ‘gateway games’' }]
 ];
 
