@@ -167,6 +167,9 @@
 	stroke: var(--field-reddit);
 	stroke-width: 2;
 }
+.rd-sticker {
+	fill: var(--card);
+}
 .rd-label,
 .rd-tick,
 .rd-name {

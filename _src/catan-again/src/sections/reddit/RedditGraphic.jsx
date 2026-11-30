@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from '../../lib/smooth.js';
 import CountUp from '../../bits/CountUp.jsx';
+import { loadGatewayGames } from '../gateway/games.js';
 import { prepare, frame, strips, rankAxis, rankY, gatherSpots, layoutFor, route, LINE_DELAYS, N_TOP, ORDER } from './layout.js';
 
 const fmt = new Intl.NumberFormat('en-US');
@@ -27,6 +28,24 @@ function useData() {
 	}, []);
 	return data;
 }
+
+// The gateway chapter's bubble look for each game (theme fill + box art), keyed by BGG id.
+function useBubbleLook() {
+	const [look, setLook] = useState(null);
+	useEffect(() => {
+		let live = true;
+		loadGatewayGames()
+			.then((games) => live && setLook(new Map(games.map((g) => [g.id, g]))))
+			.catch(() => {});
+		return () => {
+			live = false;
+		};
+	}, []);
+	return look;
+}
+
+// Same tilt as the bubble map's and the gateway picker's stickers (gateway/BubblePicker.jsx).
+const tiltOf = (id) => ((id * 37) % 13) - 6;
 
 function useSize(ref) {
 	const [size, setSize] = useState(null);
@@ -80,6 +99,7 @@ export default function RedditGraphic({ phase }) {
 	const size = useSize(root);
 	const raw = useData();
 	const D = useMemo(() => (raw ? prepare(raw) : null), [raw]);
+	const look = useBubbleLook();
 	const F = useMemo(() => (size ? frame(size.W, size.H) : null), [size]);
 
 	const proxy = useRef(null);
@@ -138,7 +158,7 @@ export default function RedditGraphic({ phase }) {
 					</li>
 				))}
 			</ol>
-			{D && F && L && <Scene D={D} F={F} L={L} phase={phase} />}
+			{D && F && L && <Scene D={D} F={F} L={L} phase={phase} look={look} />}
 			{F && (
 				<p className="reddit-source" style={{ top: F.source, left: F.A.x, maxWidth: F.W - F.A.x - 16 }}>
 					r/boardgames recommendation threads 2015 to Nov 2026; BGG 2021 data
@@ -171,7 +191,7 @@ export default function RedditGraphic({ phase }) {
 	);
 }
 
-function Scene({ D, F, L, phase }) {
+function Scene({ D, F, L, phase, look }) {
 	const R = rankAxis(F);
 	const small = 13;
 	const nameSize = F.phone ? 14 : 15;
@@ -321,7 +341,7 @@ function Scene({ D, F, L, phase }) {
 						/>
 					))}
 					{games.map((o) => (
-						<circle key={`c${o.i}`} cx={o.x} cy={o.y} r={o.r} className="rd-game" opacity={L.gameO * Math.max(o.arrive, L.gat)} />
+						<GameBubble key={`c${o.i}`} o={o} look={look?.get(o.g.bgg_id)} on={L.gameO * Math.max(o.arrive, L.gat)} gat={L.gat} />
 					))}
 					{games.map((o) => (
 						<text key={`t${o.i}`} x={o.ax + 12} y={o.ly} dominantBaseline="middle" className="rd-tick rd-strong" opacity={L.gameO * o.arrive * (1 - L.gat)} style={{ fontSize: small }}>
@@ -366,5 +386,30 @@ function StripLabels({ F, D, ST, on, phase }) {
 				<span className="rd-mark-note">of all {fmt.format(D.total)} mentions</span>
 			</div>
 		</div>
+	);
+}
+
+// A game's marker: a yellow dot on the ranking axis that, as the games gather, becomes the same bubble
+// as in the bubble map and the gateway chapter (theme-coloured disc, box art as a tilted white-bordered
+// sticker), so they read as the bubbles that then fall into the gateway chapter.
+function GameBubble({ o, look, on, gat }) {
+	const face = look ? clamp01((gat - 0.35) / 0.65) : 0; // the bubble shows once the dot has grown
+	const sw = o.r * 2 * 0.58; // sticker width, as .gw-bubble-sticker
+	const pad = Math.max(1.5, o.r * 0.08);
+	const iw = sw - 2 * pad;
+	const ih = look ? iw / look.aspect : iw;
+	return (
+		<g opacity={on}>
+			<circle cx={o.x} cy={o.y} r={o.r} className="rd-game" opacity={1 - face} />
+			{look && face > 0 && (
+				<g opacity={face}>
+					<circle cx={o.x} cy={o.y} r={o.r} fill={look.fill} />
+					<g transform={`rotate(${tiltOf(look.id)} ${o.x} ${o.y})`}>
+						<rect x={o.x - sw / 2} y={o.y - (ih + 2 * pad) / 2} width={sw} height={ih + 2 * pad} rx={Math.min(3, pad)} className="rd-sticker" />
+						<image href={look.src} x={o.x - iw / 2} y={o.y - ih / 2} width={iw} height={ih} preserveAspectRatio="xMidYMid slice" />
+					</g>
+				</g>
+			)}
+		</g>
 	);
 }
