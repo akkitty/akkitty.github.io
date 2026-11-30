@@ -505,17 +505,19 @@ if __name__ == &quot;__main__&quot;:
 </section>
 <section id="cleaning" aria-labelledby="cleaning-h">
 <h2 class="plate" id="cleaning-h">Cleaning and data acquisition</h2>
-<p class="placeholder">Placeholder: Akash will rewrite this section.</p>
+
 <div class="split">
 <div class="prose">
 <h3>Board game data</h3>
 <p>BoardGameGeek data through the Kaggle dataset <a href="https://www.kaggle.com/datasets/threnjen/board-games-database-from-boardgamegeek">threnjen / board games database from BoardGameGeek</a>, version 4 (up to 2021).</p>
 <ul>
-<li><strong>Duplicate editions:</strong> same name and at least one designer in common = one game; the most rated copy is kept, the others are flagged and left out. 21,925 games become 21,866.</li>
-<li><strong>Unknowns:</strong> zeros in the source meant “unknown” and are treated as missing.</li>
-<li><strong>Flags for the stricter views:</strong> 10+ weight votes, at least one mechanic, 40+ ratings (10,413 games pass all three).</li>
+<li>Removed duplicate editions.</li>
+<li>Removed games with less than 30 ratings.</li>
+<li>Any 0 in the data treated as missing.</li>
+<li>For stricter views on specific graphs, for example weight of games, made flags for each game for &gt;10 weight ratings, &gt;0 mechanics, &gt;40 ratings overall, so graphs for weight, mechanics, or ratings, are not skewed by missing data.</li>
 </ul>
 <h3>Reddit data</h3>
+<p class="placeholder">Placeholder: Akash will rewrite this part.</p>
 <ul>
 <li>Every r/boardgames post since 2015 whose title asks for a recommendation, and every comment under it (Arctic Shift archive).</li>
 <li>A game counts once per top-level comment that names it, not when the thread itself asks about it; the longest name wins; common-word names count only when capitalised.</li>
