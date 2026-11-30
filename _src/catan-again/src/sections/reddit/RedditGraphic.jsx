@@ -1,30 +1,17 @@
-// Chapter 2 graphic: the 1/2/3 findings column and one SVG scene that morphs between the phases in
+// Chapter 2 graphic: the 1/2/3 findings row and one SVG scene that morphs between the phases in
 // layout.js. GSAP tweens a flat object of numbers; React draws from it.
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { gsap } from '../../lib/smooth.js';
 import CountUp from '../../bits/CountUp.jsx';
-import {
-	prepare,
-	frame,
-	plotRect,
-	view,
-	scaler,
-	rankAxis,
-	rankY,
-	gatherSpots,
-	layoutFor,
-	route,
-	LINE_DELAYS,
-	N_TOP,
-	ORDER
-} from './layout.js';
+import { prepare, frame, strips, rankAxis, rankY, gatherSpots, layoutFor, route, LINE_DELAYS, N_TOP, ORDER } from './layout.js';
 
 const fmt = new Intl.NumberFormat('en-US');
 const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const DUR = { 0: 0.7, 1: 0.6, z: 0.9, 2: 0.8, 3: 0.75, 4: 1.1, 5: 1.5, 6: 1 };
+const DUR = { pre: 0.5, 0: 0.9, 1: 0.8, 2: 0.75, 3: 1.1, 4: 1.5, 5: 1 };
+const EASE = { 0: 'power3.out', 4: 'power1.inOut' }; // bars build in with an ease-out; the lines draw evenly
 
 function useData() {
 	const [data, setData] = useState(null);
@@ -56,8 +43,8 @@ function useSize(ref) {
 	return size;
 }
 
-// Which of the three findings the phase belongs to (0, 1, 2).
-const findingOf = (phase) => (phase === 0 ? 0 : phase <= 2 ? 1 : 2);
+// Which of the three findings (text boxes 1, 2, 3; boxes 4 and 5 continue the third) the phase is in.
+const findingOf = (phase) => (phase === 'pre' || phase === 0 ? 0 : phase === 1 ? 1 : 2);
 
 function star(cx, cy, r) {
 	let d = '';
@@ -74,15 +61,14 @@ function describe(phase, D) {
 	const tops = D.top.map((g) => `${g.name} ${fmt.format(g.mentions)}`).join(', ');
 	const ranks = D.top.map((g) => `${g.name} #${g.bgg_rank}`).join(', ');
 	switch (phase) {
+		case 'pre':
 		case 0:
-			return `Line chart: cumulative share of all ${fmt.format(D.total)} Reddit mentions across ${fmt.format(D.n)} games, ordered from least to most mentioned. The line stays almost flat for most games and shoots up for the last few.`;
+			return `Bar chart of mentions in r/boardgames recommendation threads, the five most mentioned games: ${tops}.`;
 		case 1:
-			return `The top ${D.half} games (${(D.halfShare * 100).toFixed(1)}% of ${fmt.format(D.n)}) hold 50% of all mentions.`;
+			return `Of ${fmt.format(D.n)} games, the top ${D.half} (${(D.gameShare * 100).toFixed(1)}%) hold ${Math.round(D.mentionShare * 100)}% of all ${fmt.format(D.total)} mentions.`;
 		case 2:
-			return `Bar chart, the five most mentioned games: ${tops}.`;
 		case 3:
 		case 4:
-		case 5:
 			return `The five most mentioned games against their BoardGameGeek overall ranking: ${ranks}. The BGG top ten, led by ${D.stars[0].name}, sit at the very top of the ranking.`;
 		default:
 			return `The five most mentioned games: ${D.top.map((g) => g.name).join(', ')}.`;
@@ -126,8 +112,7 @@ export default function RedditGraphic({ phase }) {
 		const sum = keys.reduce((a, p) => a + (DUR[p] ?? 0.8), 0);
 		const squeeze = Math.min(back ? 0.6 : 1, (back ? 1.4 : 2.2) / sum);
 		keys.forEach((p) => {
-			const d = (DUR[p] ?? 0.8) * squeeze;
-			t.to(proxy.current, { ...layoutFor(p, D, F), duration: d, ease: p === 5 ? 'power1.inOut' : 'power3.inOut' });
+			t.to(proxy.current, { ...layoutFor(p, D, F), duration: (DUR[p] ?? 0.8) * squeeze, ease: EASE[p] ?? 'power3.inOut' });
 		});
 		tl.current = t;
 		return undefined;
@@ -139,7 +124,7 @@ export default function RedditGraphic({ phase }) {
 
 	return (
 		<div ref={root} className="reddit-graphic">
-			<ol className={`reddit-findings${F?.phone ? ' is-phone' : ''}`} style={F ? { top: F.phone ? 16 : F.A.y } : undefined} aria-label="Reddit findings">
+			<ol className="reddit-findings" style={F ? { top: F.rowTop, left: F.A.x } : undefined} aria-label="Reddit findings">
 				<li className="reddit-findings-title" aria-hidden="true">
 					Reddit findings
 				</li>
@@ -161,25 +146,25 @@ export default function RedditGraphic({ phase }) {
 			)}
 			{D && (
 				<div className="sr-only">
-				<table>
-					<caption>The five most mentioned games on r/boardgames and their BGG overall rank</caption>
-					<thead>
-						<tr>
-							<th scope="col">Game</th>
-							<th scope="col">Reddit mentions</th>
-							<th scope="col">BGG overall rank</th>
-						</tr>
-					</thead>
-					<tbody>
-						{D.top.map((g) => (
-							<tr key={g.bgg_id}>
-								<th scope="row">{g.name}</th>
-								<td>{fmt.format(g.mentions)}</td>
-								<td>{g.bgg_rank}</td>
+					<table>
+						<caption>The five most mentioned games on r/boardgames and their BGG overall rank</caption>
+						<thead>
+							<tr>
+								<th scope="col">Game</th>
+								<th scope="col">Reddit mentions</th>
+								<th scope="col">BGG overall rank</th>
 							</tr>
-						))}
-					</tbody>
-				</table>
+						</thead>
+						<tbody>
+							{D.top.map((g) => (
+								<tr key={g.bgg_id}>
+									<th scope="row">{g.name}</th>
+									<td>{fmt.format(g.mentions)}</td>
+									<td>{g.bgg_rank}</td>
+								</tr>
+							))}
+						</tbody>
+					</table>
 				</div>
 			)}
 		</div>
@@ -187,33 +172,12 @@ export default function RedditGraphic({ phase }) {
 }
 
 function Scene({ D, F, L, phase }) {
-	const P = plotRect(F);
-	const V = view(D, L.z);
-	const S = scaler(P, V);
 	const R = rankAxis(F);
-	const small = F.phone ? 12 : 14;
+	const small = 13;
+	const nameSize = F.phone ? 14 : 15;
+	const ST = strips(F, L.stripY);
 
-	// Curve
-	const curveD = D.pts.map(([i, c], k) => `${k ? 'L' : 'M'}${S.x(i).toFixed(1)},${S.y(c).toFixed(1)}`).join('');
-
-	// Mark (top 78 games = 50%)
-	const hx = S.x(D.halfX - 0.5);
-	const hy = S.y(1 - D.halfY);
-	const xEnd = S.x(D.n - 1);
-	const base = P.y + P.h;
-
-	// Bars: rises of the curve (k = 0) -> their own rects (k = 1)
-	const thin = Math.min(14, (P.w / 5.8) * 0.28);
-	const bars = D.top.map((g, i) => {
-		const rise = { x: S.x(g.j - 0.5) - thin / 2, y: S.y(g.hi), w: thin, h: Math.max(1, S.y(g.lo) - S.y(g.hi)) };
-		const tgt = { x: L[`bx${i}`], y: L[`by${i}`], w: L[`bw${i}`], h: L[`bh${i}`] };
-		return {
-			x: lerp(rise.x, tgt.x, L.k),
-			y: lerp(rise.y, tgt.y, L.k),
-			w: lerp(rise.w, tgt.w, L.k),
-			h: lerp(rise.h, tgt.h, L.k)
-		};
-	});
+	const bars = D.top.map((g, i) => ({ x: L[`bx${i}`], y: L[`by${i}`], w: L[`bw${i}`], h: L[`bh${i}`] }));
 	const lastBar = bars[N_TOP - 1];
 
 	// Ranking axis
@@ -227,6 +191,10 @@ function Scene({ D, F, L, phase }) {
 			if (show) lastTickY = t.y;
 			return { ...t, show };
 		});
+
+	// Star names fade out as the zoom-out packs them closer than a line of text
+	const rowGap = (R.y1 - R.y0) / (L.rmax - 1);
+	const starLabO = L.starLabO * clamp01((rowGap - small - 2) / 8);
 
 	// Games on the ranking axis, labels nudged apart; then gathered
 	const spots = gatherSpots(D, F);
@@ -258,153 +226,144 @@ function Scene({ D, F, L, phase }) {
 		prev = o.ly;
 	});
 
+	// Share strips: all games (the top 78 in yellow) and all mentions (theirs in yellow)
+	const sw = F.A.w;
+	const gW = Math.max(3, sw * D.gameShare * L.stripFill);
+	const mW = sw * D.mentionShare * L.stripFill;
+	const [s0, s1] = ST.rows;
+	const x0 = F.A.x;
+
 	return (
 		<>
-		<svg className="reddit-svg" viewBox={`0 0 ${F.W} ${F.H}`} width={F.W} height={F.H} role="img" aria-label={describe(phase, D)}>
-			<defs>
-				<clipPath id="reddit-plot-clip">
-					<rect x={P.x - 2} y={P.y - 14} width={P.w + 8} height={P.h + 16} />
-				</clipPath>
-				<clipPath id="reddit-area-clip">
-					<rect x={F.A.x - 4} y={F.A.y - 4} width={F.A.w + 8} height={F.A.h + 8} />
-				</clipPath>
-				<clipPath id="reddit-rank-clip">
-					<rect x={F.A.x} y={R.y0 - 12} width={F.A.w} height={R.y1 - R.y0 + 24} />
-				</clipPath>
-			</defs>
+			<svg className="reddit-svg" viewBox={`0 0 ${F.W} ${F.H}`} width={F.W} height={F.H} role="img" aria-label={describe(phase, D)}>
+				<defs>
+					<clipPath id="reddit-area-clip">
+						<rect x={F.A.x - 4} y={F.A.y - 4} width={F.A.w + 8} height={F.A.h + 8} />
+					</clipPath>
+					<clipPath id="reddit-rank-clip">
+						<rect x={F.A.x} y={R.y0 - 12} width={F.A.w} height={R.y1 - R.y0 + 24} />
+					</clipPath>
+				</defs>
 
-			{/* Curve: cumulative share of mentions */}
-			<g opacity={L.axesO}>
-				<text x={P.x - 8} y={P.y - 14} className="rd-label" textAnchor="start" style={{ fontSize: small }}>
-					<tspan x={P.x - (F.phone ? 36 : 48)}>share of all mentions</tspan>
-				</text>
-				{[0, 0.5, 1].map((v) => (
-					<text key={v} x={P.x - 8} y={S.y(v)} className="rd-tick" textAnchor="end" dominantBaseline="middle" style={{ fontSize: small }}>
-						{v * 100}%
-					</text>
-				))}
-				<line x1={P.x} x2={P.x + P.w} y1={base} y2={base} className="rd-axis" />
-				<text x={P.x} y={base + (F.phone ? 22 : 28)} className="rd-label" opacity={1 - L.markO} style={{ fontSize: small }}>
-					{fmt.format(D.n)} games, least to most mentioned →
-				</text>
-			</g>
-			<g clipPath="url(#reddit-plot-clip)" opacity={L.curveO}>
-				<line x1={P.x} x2={P.x + P.w + 6} y1={S.y(1)} y2={S.y(1)} className="rd-dotted" />
-				<path d={curveD} className="rd-curve" />
-			</g>
+				{/* Share strips: 78 of 2,787 games hold 50% of mentions */}
+				<g opacity={L.stripO} aria-hidden="true">
+					<rect x={x0} y={s0.y} width={sw} height={ST.stripH} className="rd-strip" />
+					<rect x={x0} y={s1.y} width={sw} height={ST.stripH} className="rd-strip" />
+					<path d={`M${x0},${s0.y + ST.stripH}L${x0 + gW},${s0.y + ST.stripH}L${x0 + mW},${s1.y}L${x0},${s1.y}Z`} className="rd-funnel" />
+					<rect x={x0} y={s0.y} width={gW} height={ST.stripH} className="rd-strip-hi" />
+					<rect x={x0} y={s1.y} width={mW} height={ST.stripH} className="rd-strip-hi" />
+				</g>
 
-			{/* Mark: top 2.8% of games, 50% of mentions */}
-			<g opacity={L.markO} aria-hidden="true">
-				<line x1={hx} x2={hx} y1={base} y2={hy} className="rd-guide" />
-				<line x1={P.x} x2={hx} y1={hy} y2={hy} className="rd-guide" />
-				<line x1={hx} x2={xEnd} y1={base} y2={base} className="rd-bracket" />
-				<line x1={P.x - 1} x2={P.x - 1} y1={hy} y2={S.y(1)} className="rd-bracket" />
-				<circle cx={hx} cy={hy} r={5} className="rd-dot" />
-			</g>
-
-			{/* Bars: top five by mentions */}
-			<g>
-				{bars.map((b, i) => (
-					<rect key={i} x={b.x} y={b.y} width={Math.max(0, b.w)} height={Math.max(0, b.h)} rx={Math.min(3, b.w / 2, b.h / 2)} className="rd-bar" opacity={L.barO} />
-				))}
-				{bars.map((b, i) => (
-					<text key={`n${i}`} x={b.x} y={b.y - 7} className="rd-name" opacity={L.nameO * L.barO} style={{ fontSize: F.phone ? 13 : 15 }}>
-						{D.top[i].name}
-					</text>
-				))}
-				{bars.map((b, i) => (
-					<text key={`v${i}`} x={b.x + b.w + 8} y={b.y + b.h / 2} dominantBaseline="middle" className="rd-tick" opacity={L.valO} style={{ fontSize: small }}>
-						{fmt.format(D.top[i].mentions)}
-						{i === 0 ? ' mentions' : ''}
-					</text>
-				))}
-				<text x={F.A.x} y={lastBar.y + lastBar.h + (F.phone ? 24 : 30)} className="rd-label" opacity={L.capO} style={{ fontSize: small }}>
-					ranking, by Reddit mentions ↓
-				</text>
-			</g>
-
-			{/* BGG overall ranking */}
-			<g opacity={L.rankO}>
-				<text x={R.x - 6} y={R.y0 - 18} className="rd-name" style={{ fontSize: F.phone ? 13 : 15 }}>
-					BGG overall ranking
-				</text>
-				<line x1={R.x} x2={R.x} y1={R.y0} y2={R.y1} className="rd-axis" />
-				<g clipPath="url(#reddit-rank-clip)">
-					{tickMarks.map((t) => (
-						<text key={t.t} x={R.x - 10} y={t.y} textAnchor="end" dominantBaseline="middle" className="rd-tick" opacity={t.show ? 1 : 0} style={{ fontSize: small }}>
-							#{t.t}
+				{/* Bars: top five by mentions */}
+				<g>
+					{bars.map((b, i) => (
+						<rect key={i} x={b.x} y={b.y} width={Math.max(0, b.w)} height={Math.max(0, b.h)} rx={Math.max(0, Math.min(3, b.w / 2, b.h / 2))} className="rd-bar" opacity={L.barO} />
+					))}
+					{bars.map((b, i) => (
+						<text key={`n${i}`} x={b.x} y={b.y - 7} className="rd-name" opacity={L.nameO * L.barO} style={{ fontSize: nameSize }}>
+							{D.top[i].name}
 						</text>
 					))}
-					{D.stars.map((s) => {
-						const y = rankY(R, s.bgg_rank, L.rmax);
-						return (
-							<g key={s.bgg_id}>
-								<path d={star(R.x, y, F.phone ? 6 : 7)} className="rd-star" />
-								<text x={R.x + 14} y={y} dominantBaseline="middle" className="rd-tick" opacity={L.starLabO} style={{ fontSize: small }}>
-									{s.short}
-								</text>
-							</g>
-						);
-					})}
-					<text x={R.x + 14} y={rankY(R, 4, L.rmax)} dominantBaseline="middle" className="rd-tick" opacity={L.clusterLabO * (1 - L.starLabO)} style={{ fontSize: small }}>
-						BGG top 10
+					{bars.map((b, i) => (
+						<text key={`v${i}`} x={b.x + b.w + 8} y={b.y + b.h / 2} dominantBaseline="middle" className="rd-tick" opacity={L.valO * L.barO} style={{ fontSize: small }}>
+							{fmt.format(D.top[i].mentions)}
+							{i === 0 ? ' mentions' : ''}
+						</text>
+					))}
+					<text x={F.A.x} y={lastBar.y + lastBar.h + (F.phone ? 24 : 30)} className="rd-label" opacity={L.capO * L.barO} style={{ fontSize: small }}>
+						ranking, by Reddit mentions ↓
 					</text>
 				</g>
-			</g>
 
-			{/* Yellow lines: each top game to its BGG rank; then the games gather */}
-			<g clipPath="url(#reddit-area-clip)">
-				{games.map((o) => (
-					<line
-						key={`l${o.i}`}
-						x1={o.x0}
-						y1={o.y0}
-						x2={o.ax}
-						y2={o.ay}
-						pathLength={1}
-						strokeDasharray="1 1"
-						strokeDashoffset={1 - o.l}
-						className="rd-line"
-						opacity={L.gameO * (1 - L.gat) * (o.l > 0 ? 1 : 0)}
-					/>
-				))}
-				{games.map((o) => (
-					<circle key={`c${o.i}`} cx={o.x} cy={o.y} r={o.r} className="rd-game" opacity={L.gameO * Math.max(o.arrive, L.gat)} />
-				))}
-				{games.map((o) => (
-					<text key={`t${o.i}`} x={o.ax + 12} y={o.ly} dominantBaseline="middle" className="rd-tick rd-strong" opacity={L.gameO * o.arrive * (1 - L.gat)} style={{ fontSize: small }}>
-						{o.g.short} #{o.g.bgg_rank}
+				{/* BGG overall ranking */}
+				<g opacity={L.rankO}>
+					<text x={R.x - 6} y={R.y0 - 18} className="rd-name" style={{ fontSize: nameSize }}>
+						BGG overall ranking
 					</text>
-				))}
-				{games.map((o) => (
-					<text key={`g${o.i}`} x={o.sp.x} y={o.sp.above ? o.sp.y - o.sp.r - 8 : o.sp.y + o.sp.r + (F.phone ? 16 : 20)} textAnchor="middle" className="rd-tick rd-strong" opacity={L.gatherLabO} style={{ fontSize: small }}>
-						{o.g.short}
-					</text>
-				))}
-			</g>
+					<line x1={R.x} x2={R.x} y1={R.y0} y2={R.y1} className="rd-axis" />
+					<g clipPath="url(#reddit-rank-clip)">
+						{tickMarks.map((t) => (
+							<text key={t.t} x={R.x - 10} y={t.y} textAnchor="end" dominantBaseline="middle" className="rd-tick" opacity={t.show ? 1 : 0} style={{ fontSize: small }}>
+								#{t.t}
+							</text>
+						))}
+						{D.stars.map((s) => {
+							const y = rankY(R, s.bgg_rank, L.rmax);
+							return (
+								<g key={s.bgg_id}>
+									<path d={star(R.x, y, F.phone ? 6 : 7)} className="rd-star" />
+									<text x={R.x + 14} y={y} dominantBaseline="middle" className="rd-tick" opacity={starLabO} style={{ fontSize: small }}>
+										{s.short}
+									</text>
+								</g>
+							);
+						})}
+						<text x={R.x + 14} y={rankY(R, 4, L.rmax)} dominantBaseline="middle" className="rd-tick" opacity={L.clusterLabO * (1 - L.starLabO)} style={{ fontSize: small }}>
+							BGG top 10
+						</text>
+					</g>
+				</g>
 
-		</svg>
-		<MarkLabels F={F} P={P} D={D} hy={hy} xEnd={xEnd} base={base} S={S} on={L.markO} phase={phase} />
+				{/* Yellow lines: each top game to its BGG rank; then the games gather */}
+				<g clipPath="url(#reddit-area-clip)">
+					{games.map((o) => (
+						<line
+							key={`l${o.i}`}
+							x1={o.x0}
+							y1={o.y0}
+							x2={o.ax}
+							y2={o.ay}
+							pathLength={1}
+							strokeDasharray="1 1"
+							strokeDashoffset={1 - o.l}
+							className="rd-line"
+							opacity={L.gameO * (1 - L.gat) * (o.l > 0 ? 1 : 0)}
+						/>
+					))}
+					{games.map((o) => (
+						<circle key={`c${o.i}`} cx={o.x} cy={o.y} r={o.r} className="rd-game" opacity={L.gameO * Math.max(o.arrive, L.gat)} />
+					))}
+					{games.map((o) => (
+						<text key={`t${o.i}`} x={o.ax + 12} y={o.ly} dominantBaseline="middle" className="rd-tick rd-strong" opacity={L.gameO * o.arrive * (1 - L.gat)} style={{ fontSize: small }}>
+							{o.g.short} #{o.g.bgg_rank}
+						</text>
+					))}
+					{games.map((o) => (
+						<text
+							key={`g${o.i}`}
+							x={o.sp.x}
+							y={o.sp.above ? o.sp.y - o.sp.r - 8 : o.sp.y + o.sp.r + (F.phone ? 18 : 20)}
+							textAnchor="middle"
+							className="rd-tick rd-strong"
+							opacity={L.gatherLabO}
+							style={{ fontSize: small }}
+						>
+							{o.g.short}
+						</text>
+					))}
+				</g>
+			</svg>
+			<StripLabels F={F} D={D} ST={ST} on={L.stripO} phase={phase} />
 		</>
 	);
 }
 
-// The two numbers of finding 2, set large beside the yellow brackets (HTML over the SVG, so the
-// React Bits CountUp can count them in when the step arrives).
-function MarkLabels({ F, P, D, hy, xEnd, base, S, on, phase }) {
-	const yMid = (hy + S.y(1)) / 2;
-	const active = phase !== 0;
+// The two figures of finding 2, set large over their strips (HTML over the SVG, so the React Bits
+// CountUp can count them in when the box arrives).
+function StripLabels({ F, D, ST, on, phase }) {
+	const active = ORDER.indexOf(phase) >= ORDER.indexOf(1);
+	const [r0, r1] = ST.rows;
 	return (
 		<div className="rd-mark" style={{ opacity: on, visibility: on > 0.01 ? 'visible' : 'hidden' }} aria-hidden="true">
-			<div className="rd-mark-item" style={{ left: P.x + 14, top: yMid, transform: 'translateY(-50%)' }}>
-				<CountUp to={50} suffix="%" start={active} className="rd-big" />
-				<span className="rd-mark-note">of all mentions</span>
-			</div>
-			<div className="rd-mark-item is-end" style={{ right: F.W - xEnd - 4, top: base + 10 }}>
+			<div className="rd-mark-item" style={{ left: F.A.x, top: r0.labelY }}>
+				<CountUp to={D.gameShare * 100} decimals={1} suffix="%" start={active} className="rd-big" />
 				<span className="rd-mark-note">
-					top {D.half} of {fmt.format(D.n)} games
+					of games: the top {D.half} of {fmt.format(D.n)}
 				</span>
-				<CountUp to={D.halfShare * 100} decimals={1} suffix="%" start={active} delay={0.25} className="rd-big" />
+			</div>
+			<div className="rd-mark-item" style={{ left: F.A.x, top: r1.labelY }}>
+				<CountUp to={Math.round(D.mentionShare * 100)} suffix="%" start={active} delay={0.3} className="rd-big" />
+				<span className="rd-mark-note">of all {fmt.format(D.total)} mentions</span>
 			</div>
 		</div>
 	);

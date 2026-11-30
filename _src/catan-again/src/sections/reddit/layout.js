@@ -1,41 +1,30 @@
 // Chapter 2 scene: data prep and one numeric layout per phase. The graphic tweens a flat object of
-// numbers from one layout to the next (GSAP), and draws everything from those numbers, so every
-// morph (curve -> zoom -> bars -> pair -> zoom out -> lines -> gather) is one interpolation.
+// numbers from one layout to the next (GSAP) and draws everything from those numbers, so every morph
+// (bars build -> share strips -> pair -> zoom out -> lines -> gather) is one interpolation.
 //
-// Phases (driven by the step boxes, see Reddit.jsx):
-//   0 curve   step 1: cumulative share of mentions, games least -> most mentioned
-//   1 mark    step 2: the top 2.8% (78 games) hold 50% of mentions
-//   z zoom    (in between 1 and 2) the steep end of the curve fills the frame; each top game's rise
-//             in the curve is a thin bar
-//   2 bars    step 2, later: those rises turn into a horizontal bar chart of the top 5
-//   3 pair    step 3: bars narrow, BGG overall ranking axis appears, zoomed in on ranks 1 to 12
-//   4 out     step 3, later: the ranking axis zooms out to rank 460
-//   5 lines   step 4 ("and then"): yellow lines from each bar to the game's BGG rank
-//   6 gather  step 5: the five games gather as circles, a hand-off to the gateway chapter
+// Phases (driven by the text boxes, see Reddit.jsx):
+//   'pre'  before the chapter: the bars at zero length
+//   0 bars   box 1: the five most mentioned games, bars build in
+//   1 share  box 2: two strips, all 2,787 games and all mentions; the top 78 games (2.8%) hold 50%
+//   2 pair   box 3: bars narrow, BGG overall ranking axis appears, zoomed in on ranks 1 to 12
+//   3 out    box 3, later: the ranking axis zooms out to rank 460
+//   4 lines  box 4 ("and then"): yellow lines from each bar to the game's BGG rank
+//   5 gather box 5: the five games gather as circles, a hand-off to the gateway chapter
 
 export const N_TOP = 5;
 export const ZOOM_RMAX = 12;
 export const OUT_RMAX = 460;
 export const LINE_DELAYS = [0, 0.2, 0.34, 0.44, 0.5]; // uneven on purpose (Emil: no uniform stagger)
+export const ORDER = ['pre', 0, 1, 2, 3, 4, 5];
 
 export function prepare(data) {
 	const desc = data.mentions; // most mentioned first
 	const total = data.meta.total_mentions;
 	const n = desc.length;
-	const asc = [...desc].reverse();
-	const cum = new Float64Array(n);
-	let s = 0;
-	for (let i = 0; i < n; i++) {
-		s += asc[i];
-		cum[i] = s / total;
-	}
-	// Curve points: every point in the last 120, every 8th before (the flat part needs few).
-	const pts = [[-0.5, 0]];
-	for (let i = 0; i < n; i++) if (i >= n - 120 || i % 8 === 0) pts.push([i, cum[i]]);
-	const top = data.top.slice(0, N_TOP).map((g, k) => {
-		const j = n - 1 - k; // index in the ascending order
-		return { ...g, short: shortName(g.name), j, lo: cum[j - 1], hi: cum[j] };
-	});
+	const half = data.meta.half_games;
+	let topSum = 0;
+	for (let i = 0; i < half; i++) topSum += desc[i];
+	const top = data.top.slice(0, N_TOP).map((g) => ({ ...g, short: shortName(g.name) }));
 	const used = new Set();
 	const stars = data.bgg_top.map((g) => {
 		let short = shortName(g.name);
@@ -43,18 +32,14 @@ export function prepare(data) {
 		used.add(short);
 		return { ...g, short };
 	});
-	const half = data.meta.half_games;
 	return {
 		n,
 		total,
-		cum,
-		pts,
 		top,
 		stars,
 		half,
-		halfShare: data.meta.half_share_of_games,
-		halfX: n - half, // first index of the top 78 (ascending)
-		halfY: 1 - cum[n - half - 1] // share held by the top 78 (about 0.50)
+		gameShare: half / n, // 0.028
+		mentionShare: topSum / total // 0.502
 	};
 }
 
@@ -62,56 +47,29 @@ function shortName(name) {
 	return name.split(':')[0].trim();
 }
 
-// Frame: where the 1/2/3 markers sit and the chart area, for this graphic size.
+// Frame: the 1/2/3 row on top, then the chart area. The graphic is the right-hand column on desktop
+// and the whole screen on phones (chart in the top ~54%, the text box shows below it).
 export function frame(W, H) {
 	const phone = W < 640;
 	if (phone) {
-		const top = 70;
-		const bottom = Math.round(H * 0.56);
-		return { phone, W, H, A: { x: 16, y: top + 28, w: W - 32, h: bottom - top - 28 - 26 }, source: bottom - 14 };
+		const rowTop = 16;
+		const y = rowTop + 38 + 26;
+		const bottom = Math.round(H * 0.54);
+		const A = { x: 16, y, w: W - 32, h: bottom - y - 22 };
+		return { phone, W, H, rowTop, A, source: A.y + A.h + 8 };
 	}
-	const colW = 150;
-	const y = Math.round(H * 0.13);
-	const h = Math.round(H * 0.72);
-	return { phone, W, H, A: { x: colW, y, w: W - colW - 8, h }, source: y + h + 34 };
+	const rowTop = Math.round(H * 0.1);
+	const y = rowTop + 52 + 40;
+	const A = { x: 0, y, w: W - 8, h: Math.round(H * 0.86) - y - 24 };
+	return { phone, W, H, rowTop, A, source: A.y + A.h + 22 };
 }
 
-// The curve's plot rect inside the chart area.
-export function plotRect(F) {
+// The bar chart rows inside a band (top, h); wide (values beside) or narrow (pair).
+export function barRects(D, F, { narrow = false, top, h }) {
 	const { A, phone } = F;
-	const l = phone ? 40 : 52;
-	const t = 30;
-	const b = phone ? 50 : 64;
-	return { x: A.x + l, y: A.y + t, w: A.w - l - (phone ? 6 : 16), h: A.h - t - b };
-}
-
-// View window over (game index, cumulative share). z = 0 full curve, z = 1 the last five rises.
-export function view(D, z) {
-	const w0 = D.n + 0.5;
-	const w1 = 5.8;
-	const right = D.n - 1 + (0.7 * z); // a little air past the last point when zoomed
-	const width = w0 * Math.pow(w1 / w0, z);
-	const top = 1.06 - 0.04 * z;
-	const h0 = 1.06;
-	const h1 = 1.01 - (D.top[N_TOP - 1].lo - 0.015);
-	const height = h0 * Math.pow(h1 / h0, z);
-	return { x0: right - width, x1: right, y0: top - height, y1: top };
-}
-
-export function scaler(P, V) {
-	return {
-		x: (i) => P.x + ((i - V.x0) / (V.x1 - V.x0)) * P.w,
-		y: (c) => P.y + P.h - ((c - V.y0) / (V.y1 - V.y0)) * P.h
-	};
-}
-
-// The bar chart rows, wide (bars) or narrow (pair).
-export function barRects(D, F, narrow) {
-	const { A, phone } = F;
-	const top = A.y + (phone ? 22 : 34);
-	const rh = Math.min(phone ? 50 : 68, (A.h - 70) / N_TOP);
+	const rh = Math.min(phone ? 50 : 68, h / N_TOP);
 	const bh = Math.max(10, Math.round(rh * 0.34));
-	const maxW = narrow ? A.w * (phone ? 0.36 : 0.4) : A.w - (phone ? 120 : 160);
+	const maxW = narrow ? A.w * (phone ? 0.36 : 0.4) : A.w - (phone ? 120 : 170);
 	const max = D.top[0].mentions;
 	return D.top.map((g, i) => ({
 		x: A.x,
@@ -121,6 +79,19 @@ export function barRects(D, F, narrow) {
 	}));
 }
 
+// The share strips (phase 1): figure, strip of all games, (yellow wedge), strip of all mentions, figure.
+// The labels sit outside the pair so the wedge between the strips never runs under text.
+export function strips(F, y) {
+	const { phone } = F;
+	const labelH = phone ? 42 : 56;
+	const stripH = phone ? 12 : 16;
+	const gap = phone ? 34 : 46;
+	const r0 = { labelY: y, y: y + labelH };
+	const s1 = r0.y + stripH + gap;
+	const r1 = { y: s1, labelY: s1 + stripH + 8 };
+	return { stripH, block: r1.labelY + labelH - y, rows: [r0, r1] };
+}
+
 // The BGG ranking axis.
 export function rankAxis(F) {
 	const { A, phone } = F;
@@ -128,7 +99,7 @@ export function rankAxis(F) {
 }
 export const rankY = (R, rank, rmax) => R.y0 + ((rank - 1) / (rmax - 1)) * (R.y1 - R.y0);
 
-// Gather (hand-off): circles sized by mentions, in a loose row low in the chart area.
+// Gather (hand-off): circles sized by mentions, in a loose row in the chart area.
 export function gatherSpots(D, F) {
 	const { A, phone } = F;
 	const max = D.top[0].mentions;
@@ -139,7 +110,7 @@ export function gatherSpots(D, F) {
 	const totalW = order.reduce((s, k) => s + rs[k] * 2, 0) + gap * (N_TOP - 1);
 	let x = A.x + (A.w - totalW) / 2;
 	const spots = [];
-	const cy = A.y + A.h * 0.5;
+	const cy = A.y + A.h * 0.45;
 	order.forEach((k, i) => {
 		const r = rs[k];
 		spots[k] = { x: x + r, y: cy + (i % 2 ? -r * 0.45 : r * 0.35), r, above: i % 2 === 1 }; // raised ones label above
@@ -150,16 +121,19 @@ export function gatherSpots(D, F) {
 
 // One flat layout per phase (all numbers).
 export function layoutFor(phase, D, F) {
+	const { A, phone } = F;
+	const barTop = A.y + (phone ? 22 : 30);
+	const full = { top: barTop, h: A.h - 70 };
+	const S = strips(F, A.y);
+	const below = { top: A.y + S.block + (phone ? 22 : 34), h: A.h - S.block - 80 };
 	const L = {
-		z: 0,
-		curveO: 1,
-		axesO: 1,
-		markO: 0,
-		k: 0, // 0 bars sit on the curve's rises, 1 bars at their own rects
-		barO: 0,
-		nameO: 0,
-		valO: 0,
-		capO: 0,
+		barO: 1,
+		nameO: 1,
+		valO: 1,
+		capO: 1,
+		stripO: 0,
+		stripY: A.y + 24,
+		stripFill: 0,
 		rankO: 0,
 		rmax: ZOOM_RMAX,
 		starLabO: 0,
@@ -169,43 +143,43 @@ export function layoutFor(phase, D, F) {
 		gat: 0, // gather 0..1
 		gatherLabO: 0
 	};
-	const wide = barRects(D, F, false);
-	const narrow = barRects(D, F, true);
-	const setBars = (rects) =>
+	const setBars = (rects, grow = 1) =>
 		rects.forEach((r, i) => {
 			L[`bx${i}`] = r.x;
 			L[`by${i}`] = r.y;
-			L[`bw${i}`] = r.w;
+			L[`bw${i}`] = r.w * grow;
 			L[`bh${i}`] = r.h;
 		});
-	setBars(wide);
+	const narrow = barRects(D, F, { narrow: true, ...full });
+	setBars(barRects(D, F, full));
 	switch (phase) {
+		case 'pre':
+			setBars(barRects(D, F, full), 0);
+			Object.assign(L, { nameO: 0, valO: 0, capO: 0 });
+			break;
 		case 0:
 			break;
 		case 1:
-			L.markO = 1;
-			break;
-		case 'z':
-			Object.assign(L, { z: 1, axesO: 0, markO: 0, barO: 1, curveO: 0.55 });
+			// phone: the strips alone, centred in the chart area; desktop: the bars move down under them
+			Object.assign(L, { stripO: 1, stripY: phone ? A.y + Math.max(0, (A.h - S.block) / 2 - 16) : A.y, stripFill: 1 });
+			if (phone) Object.assign(L, { barO: 0, nameO: 0, valO: 0, capO: 0 });
+			else setBars(barRects(D, F, below));
 			break;
 		case 2:
-			Object.assign(L, { z: 1, axesO: 0, curveO: 0, barO: 1, k: 1, nameO: 1, valO: 1, capO: 1 });
+			setBars(narrow);
+			Object.assign(L, { valO: 0, rankO: 1, starLabO: 1 });
 			break;
 		case 3:
 			setBars(narrow);
-			Object.assign(L, { z: 1, axesO: 0, curveO: 0, barO: 1, k: 1, nameO: 1, capO: 1, rankO: 1, starLabO: 1 });
+			Object.assign(L, { valO: 0, rankO: 1, rmax: OUT_RMAX, clusterLabO: 1 });
 			break;
 		case 4:
 			setBars(narrow);
-			Object.assign(L, { z: 1, axesO: 0, curveO: 0, barO: 1, k: 1, nameO: 1, capO: 1, rankO: 1, rmax: OUT_RMAX, clusterLabO: 1 });
+			Object.assign(L, { valO: 0, rankO: 1, rmax: OUT_RMAX, clusterLabO: 1, lp: 1, gameO: 1 });
 			break;
 		case 5:
 			setBars(narrow);
-			Object.assign(L, { z: 1, axesO: 0, curveO: 0, barO: 1, k: 1, nameO: 1, capO: 1, rankO: 1, rmax: OUT_RMAX, clusterLabO: 1, lp: 1, gameO: 1 });
-			break;
-		case 6:
-			setBars(narrow);
-			Object.assign(L, { z: 1, axesO: 0, curveO: 0, barO: 0, k: 1, nameO: 0, capO: 0, rankO: 0, rmax: OUT_RMAX, lp: 1, gameO: 1, gat: 1, gatherLabO: 1 });
+			Object.assign(L, { barO: 0, nameO: 0, valO: 0, capO: 0, rmax: OUT_RMAX, lp: 1, gameO: 1, gat: 1, gatherLabO: 1 });
 			break;
 		default:
 			break;
@@ -213,9 +187,8 @@ export function layoutFor(phase, D, F) {
 	return L;
 }
 
-// Keyframes between two phases (the zoom sits between 1 and 2, both ways). Long jumps play every
-// phase in between, compressed (see RedditGraphic).
-export const ORDER = [0, 1, 'z', 2, 3, 4, 5, 6];
+// Keyframes between two phases: every phase in between plays (compressed on long jumps, see
+// RedditGraphic), so nothing (lines, zoom) runs before what it builds on.
 export function route(from, to) {
 	const a = ORDER.indexOf(from);
 	const b = ORDER.indexOf(to);
@@ -223,5 +196,5 @@ export function route(from, to) {
 	const step = b > a ? 1 : -1;
 	const out = [];
 	for (let i = a + step; step > 0 ? i <= b : i >= b; i += step) out.push(ORDER[i]);
-	return out; // every phase in between, so nothing (lines, zoom) runs before what it builds on
+	return out;
 }

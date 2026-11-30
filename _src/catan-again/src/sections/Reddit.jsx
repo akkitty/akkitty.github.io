@@ -1,6 +1,7 @@
-// Chapter 2: Reddit findings (field: blue). The graphic morphs through the phases in
-// reddit/layout.js; the phase comes from where the reader is inside each step box, so step 2 shows
-// the mark first and then zooms into the bars, and step 3 shows the pair first and then zooms out.
+// Chapter 2: Reddit findings (field: blue). Text boxes on the left, stacking up as you scroll (the user:
+// "have the textboxes rise to meet the I scraped reddit textbox"); the graph on the right morphs through
+// the phases in reddit/layout.js. The phase comes from where the reader is inside each step, so box 3
+// shows the pair first and then zooms out.
 import { useEffect, useState } from 'react';
 import Chapter from '../components/Chapter.jsx';
 import Rich from '../components/Rich.jsx';
@@ -10,39 +11,64 @@ import RedditGraphic from './reddit/RedditGraphic.jsx';
 import VantaField from './reddit/VantaField.jsx';
 import './reddit/reddit.css';
 
-// Step box i, progress p through it (same window as Chapter's: top 60% to bottom 60%) -> phase.
+const PHONE = '(max-width: 859px)'; // Chapter's breakpoint
+
+// Step i, progress p through its trigger window -> phase.
 function phaseOf(i, p) {
 	if (i === 0) return 0;
-	if (i === 1) return p < 0.5 ? 1 : 2;
-	if (i === 2) return p < 0.5 ? 3 : 4;
-	if (i === 3) return 5;
-	return 6;
+	if (i === 1) return 1;
+	if (i === 2) return p < 0.5 ? 2 : 3;
+	if (i === 3) return 4;
+	return 5;
 }
 
 export default function Reddit() {
-	const [phase, setPhase] = useState(0);
+	const [phase, setPhase] = useState('pre');
+	const [phone, setPhone] = useState(() => window.matchMedia(PHONE).matches);
 
 	useEffect(() => {
-		const boxes = [...document.querySelectorAll('#reddit [data-step]')];
-		const triggers = boxes.map((box, i) =>
+		const mq = window.matchMedia(PHONE);
+		const on = () => setPhone(mq.matches);
+		mq.addEventListener('change', on);
+		return () => mq.removeEventListener('change', on);
+	}, []);
+
+	// Same windows as Chapter's: desktop, each (spacer) step crossing 60% of the screen; phone, the box's
+	// centre between 88% and 50% (the lower half, where the box shows).
+	useEffect(() => {
+		const steps = [...document.querySelectorAll('#reddit [data-step]')];
+		const triggers = steps.map((el, i) =>
 			ScrollTrigger.create({
-				trigger: box,
-				start: 'top 60%',
-				end: 'bottom 60%',
+				trigger: phone ? el.firstElementChild || el : el,
+				start: phone ? 'center 88%' : 'top 60%',
+				end: phone ? 'center 50%' : 'bottom 60%',
 				onUpdate: (self) => self.isActive && setPhase(phaseOf(i, self.progress)),
 				onToggle: (self) => self.isActive && setPhase(phaseOf(i, self.progress)),
-				onLeave: i === boxes.length - 1 ? () => setPhase(6) : undefined,
-				onLeaveBack: i === 0 ? () => setPhase(0) : undefined
+				onLeave: i === steps.length - 1 ? () => setPhase(5) : undefined,
+				onLeaveBack: i === 0 ? () => setPhase('pre') : undefined
 			})
 		);
+		// Phone: the heading scrolls over the chart too, so (like the boxes) it shows only in the lower part.
+		const heading = document.querySelector('#reddit .chapter-heading');
+		if (phone && heading)
+			triggers.push(
+				ScrollTrigger.create({
+					trigger: heading,
+					start: 'top bottom',
+					end: 'bottom 58%',
+					toggleClass: { targets: heading, className: 'rd-shown' }
+				})
+			);
 		return () => triggers.forEach((t) => t.kill());
-	}, []);
+	}, [phone]);
 
 	return (
 		<Chapter
 			id="reddit"
 			field="reddit"
 			label="Reddit findings"
+			layout="reverse"
+			stack
 			heading={<h2 className="reddit-heading">{REDDIT_HEADING}</h2>}
 			steps={REDDIT.map((p, i) => (
 				<p key={i}>

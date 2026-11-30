@@ -10,13 +10,22 @@
 	font-size: var(--step-3);
 	color: var(--rd-ink);
 }
-/* Phone: the heading scrolls over the chart, so it sits on a block of the field colour */
+/* Phone: the heading would scroll over the chart, so it shows only in the lower part (Reddit.jsx) */
 @media (max-width: 859px) {
-	.reddit-heading {
-		display: inline-block;
-		background: var(--field-reddit);
-		padding: 0.25em 0.3em 0.2em;
-		margin-left: -0.3em;
+	#reddit .chapter-heading {
+		transition: opacity 220ms var(--ease-out);
+	}
+	#reddit .chapter-heading:not(.rd-shown) {
+		opacity: 0;
+	}
+}
+/* Desktop: all five boxes and the heading stack up at once, so the boxes are a little tighter */
+@media (min-width: 860px) {
+	#reddit .chapter-heading {
+		margin-bottom: 1.25rem;
+	}
+	#reddit .step-box {
+		padding: 1.05rem 1.4rem;
 	}
 }
 
@@ -54,41 +63,28 @@
 	overflow: hidden;
 }
 
-/* The sketch's 1 / 2 / 3 boxes under a red "Reddit findings" box. 1 starts there; 2 and 3 slide up. */
+/* The sketch's 1 / 2 / 3 boxes beside a red "Reddit findings" box, in a row over the chart.
+   1 starts there; 2 and 3 slide up into place as their finding arrives. */
 .reddit-findings {
 	position: absolute;
-	left: var(--gutter);
 	margin: 0;
 	padding: 0;
 	list-style: none;
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 10px;
-	width: 124px;
-}
-.reddit-findings.is-phone {
-	left: var(--gutter);
-	flex-direction: row;
 	align-items: stretch;
-	width: auto;
-	gap: 6px;
+	gap: 8px;
 }
 .reddit-findings-title {
+	display: flex;
+	align-items: center;
+	margin-right: 4px;
 	background: var(--catan-red);
 	color: var(--paper);
 	font-family: var(--font-ui);
 	font-weight: 700;
 	font-size: 0.9375rem;
 	line-height: 1.15;
-	padding: 0.55rem 0.7rem;
-	margin-bottom: 6px;
-}
-.reddit-findings.is-phone .reddit-findings-title {
-	margin: 0 4px 0 0;
-	font-size: 0.8125rem;
-	display: flex;
-	align-items: center;
+	padding: 0.55rem 0.8rem;
 }
 .reddit-finding {
 	display: grid;
@@ -107,14 +103,7 @@
 		background-color 200ms ease,
 		color 200ms ease;
 }
-.reddit-findings.is-phone .reddit-finding {
-	width: 38px;
-	height: 38px;
-	font-size: 1.1rem;
-	transform: translateY(18px);
-}
-.reddit-finding.is-in,
-.reddit-findings.is-phone .reddit-finding.is-in {
+.reddit-finding.is-in {
 	opacity: 1;
 	transform: none;
 }
@@ -122,38 +111,40 @@
 	background: var(--card);
 	color: var(--ink);
 }
+@media (max-width: 859px) {
+	.reddit-findings {
+		gap: 6px;
+	}
+	.reddit-findings-title {
+		font-size: 0.8125rem;
+	}
+	.reddit-finding {
+		width: 38px;
+		height: 38px;
+		font-size: 1.1rem;
+		transform: translateY(18px);
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.reddit-finding {
+		transform: none;
+		transition: opacity 150ms linear, background-color 150ms linear, color 150ms linear;
+	}
+}
 
 /* Chart marks */
-.rd-curve {
-	fill: none;
-	stroke: var(--rd-ink);
-	stroke-width: 3;
-	stroke-linejoin: round;
-	stroke-linecap: round;
+.rd-strip {
+	fill: var(--rd-step);
 }
-.rd-dotted {
-	stroke: var(--rd-ink);
-	stroke-width: 2.5;
-	stroke-dasharray: 0.1 8;
-	stroke-linecap: round;
+.rd-strip-hi {
+	fill: var(--highlight);
+}
+.rd-funnel {
+	fill: var(--highlight);
+	opacity: 0.22;
 }
 .rd-axis {
 	stroke: var(--rd-axis);
-	stroke-width: 2;
-}
-.rd-guide {
-	stroke: var(--highlight);
-	stroke-width: 2;
-	stroke-dasharray: 5 5;
-}
-.rd-bracket {
-	stroke: var(--highlight);
-	stroke-width: 6;
-	stroke-linecap: round;
-}
-.rd-dot {
-	fill: var(--highlight);
-	stroke: var(--field-reddit);
 	stroke-width: 2;
 }
 .rd-bar {
@@ -203,14 +194,8 @@
 .rd-mark-item {
 	position: absolute;
 	display: flex;
-	flex-direction: column;
-	gap: 0.15rem;
-}
-.rd-mark-item.is-end {
-	flex-direction: row;
 	align-items: baseline;
 	gap: 0.5rem;
-	text-align: right;
 	white-space: nowrap;
 }
 .rd-big {
