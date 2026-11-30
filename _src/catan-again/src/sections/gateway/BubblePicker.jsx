@@ -16,6 +16,21 @@ import { reducedMotion } from '../../lib/smooth.js';
 import Magnet from '../../bits/Magnet.jsx';
 
 const tiltOf = (id) => ((id * 37) % 13) - 6; // degrees, the bubble map's sticker tilt
+
+// The loose cluster (user, round 4: "more fluid and relaxed, a bit messy"): hand-placed centres (x, y) and
+// diameters (d) in a 340 x 300 box, checked so no two bubbles overlap (centre distance > the two radii plus
+// ~20 px, which leaves room for the drift); r = a slight tilt, t = drift period (s).
+const CLUSTER = [
+	{ x: 60, y: 55, d: 80, r: -4, t: 7.2 },
+	{ x: 160, y: 40, d: 72, r: 5, t: 8.4 },
+	{ x: 262, y: 70, d: 78, r: -2, t: 6.6 },
+	{ x: 95, y: 150, d: 74, r: 3, t: 9.1 },
+	{ x: 200, y: 140, d: 84, r: -5, t: 7.8 },
+	{ x: 300, y: 165, d: 70, r: 4, t: 6.9 },
+	{ x: 45, y: 245, d: 72, r: -3, t: 8.8 },
+	{ x: 150, y: 240, d: 76, r: 6, t: 7.4 },
+	{ x: 255, y: 255, d: 74, r: -6, t: 9.6 }
+];
 const IN_MS = 700;
 const OUT_MS = 520;
 // non-uniform stagger, gaps shrinking (Emil: no metronome staggers)
@@ -128,8 +143,26 @@ export default function BubblePicker({ games, open, chosen, scene, canvas, onGat
 			aria-label="Gateway games"
 			hidden={!out}
 		>
-			{games.map((g) => (
-				<Magnet key={g.id} padding={18} magnetStrength={8} maxOffset={5} disabled={phase !== 'open'} wrapperClassName="gw-slot">
+			{games.map((g, i) => {
+				const c = CLUSTER[i % CLUSTER.length];
+				return (
+				<Magnet
+					key={g.id}
+					padding={18}
+					magnetStrength={8}
+					maxOffset={5}
+					disabled={phase !== 'open'}
+					wrapperClassName="gw-slot"
+					style={{
+						position: 'absolute',
+						'--x': c.x,
+						'--y': c.y,
+						'--d': c.d,
+						rotate: `${c.r}deg`,
+						animationDuration: `${c.t}s`,
+						animationDelay: `${-i * 1.3}s`
+					}}
+				>
 					<button
 						ref={(el) => (el ? buttons.current.set(g.id, el) : buttons.current.delete(g.id))}
 						type="button"
@@ -148,7 +181,8 @@ export default function BubblePicker({ games, open, chosen, scene, canvas, onGat
 						</span>
 					</button>
 				</Magnet>
-			))}
+				);
+			})}
 		</div>
 	);
 }

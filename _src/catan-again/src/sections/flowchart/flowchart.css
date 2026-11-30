@@ -92,6 +92,15 @@
 .fc-step {
 	animation: fc-in 320ms var(--ease-out) both;
 }
+/* a new question's options arrive as their branches reach them (branches draw from 300 to 720 ms) */
+.fc-step .fc-opts {
+	animation: fc-in 300ms var(--ease-out) 520ms both;
+}
+@media (prefers-reduced-motion: reduce) {
+	.fc-step .fc-opts {
+		animation: fc-fade 200ms ease both;
+	}
+}
 @keyframes fc-in {
 	from {
 		opacity: 0;
@@ -442,5 +451,31 @@
 @keyframes fc-fade {
 	from {
 		opacity: 0;
+	}
+}
+
+/* Connectors draw themselves (the user, round 4: "lines appear moving fluidly from the previous choice to
+   branch out to the next options"). Every path is keyed by the node and option it joins, so only new ones
+   mount and draw: first the trunk down from the picked option, then the branches out to the options. */
+.fc-lines path {
+	stroke-dasharray: 1;
+	animation: fc-draw 380ms var(--ease-out) both;
+}
+.fc-lines path:not(.is-trunk) {
+	animation-duration: 420ms;
+	animation-delay: 300ms;
+}
+@keyframes fc-draw {
+	from {
+		stroke-dashoffset: 1;
+	}
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	.fc-lines path {
+		stroke-dasharray: none;
+		animation: none;
 	}
 }

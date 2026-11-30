@@ -7,12 +7,16 @@
 // React port of reuse/flowchart/FlowchartDraft.svelte. The logic (steps, order, matching, scoring, the
 // opposite) is reuse/flowchart/*.js, used as is. All wording here is Claude's, from the draft (see README).
 //
-// <FlowTree gatewayKey="catan" first="mechanics" games={rows} bubble={{ fill, src, w, h }}
-//   onCount={(n, of) => ...} />
+// No counts of remaining games are shown (the user, 2026-11-30).
+// Lines: every connector is keyed by the node and option it joins, so a new one draws itself when it first
+// appears (the trunk from the picked option down to the next question, then the branches out to its
+// options); re-picking an earlier option gives the later nodes new keys, so the tree re-grows from there.
+//
+// <FlowTree gatewayKey="catan" first="mechanics" games={rows} bubble={{ fill, src, w, h }} />
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { start, CATEGORIES } from '../../reuse/flowchart/flow.js';
 import { gameRange, stepOrder, normaliseCategory, singleTheme } from '../../reuse/flowchart/options.js';
-import { recommend, opposite, matchesAll, eligible, nearVia, POINTS, FINAL_OPTIONS } from '../../reuse/flowchart/score.js';
+import { recommend, opposite, eligible, nearVia, POINTS, FINAL_OPTIONS } from '../../reuse/flowchart/score.js';
 import { ScrollTrigger, getLenis, reducedMotion } from '../../lib/smooth.js';
 import { registerStep } from '../../lib/pager.js';
 import RadarChart from './RadarChart.jsx';
@@ -21,7 +25,6 @@ import { asset } from './data.js';
 const CAT_LABEL = { theme: 'Theme', mechanic: 'Mechanics', complexity: 'Complexity', time: 'Length' };
 const MULTI = ['theme', 'mechanic'];
 const plural = (cat) => (cat === 'theme' ? 'themes' : 'mechanics');
-const nf = new Intl.NumberFormat('en');
 const bgg = (g) => `https://boardgamegeek.com/boardgame/${g.bgg_id}`;
 const themeVar = (s) => (s === 'party' ? 'var(--theme-party-solid)' : s ? `var(--theme-${s})` : 'var(--ink-muted)');
 const fmtTime = (g) => {
@@ -30,7 +33,15 @@ const fmtTime = (g) => {
 };
 const fmtPlayers = (g) => (g.min_players === g.max_players ? `${g.min_players}` : `${g.min_players}–${g.max_players}`);
 
-export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) {
+// where to settle a question when scrolling to it: a little above the middle, so its options show below
+const Q_AT = 0.42;
+function scrollToY(y) {
+	const lenis = getLenis();
+	if (lenis && !reducedMotion()) lenis.scrollTo(y, { duration: 0.9 });
+	else window.scrollTo({ top: y, behavior: 'instant' });
+}
+
+export default function FlowTree({ gatewayKey, first, games, bubble }) {
 	const flow = useMemo(() => start(gatewayKey, first), [gatewayKey, first]);
 	const gw = flow.gateway;
 	const steps = flow.steps;
@@ -64,20 +75,12 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 		[firstCat, flow]
 	);
 
-	const countUpTo = (k) => {
-		const v = {};
-		for (const key of ORDER) {
-			if (key !== 'first') v[key] = vals[key];
-			if (key === k) break;
-		}
-		return pool.filter((g) => matchesAll(g, choicesFrom(v), steps, gw)).length;
+	// a node's identity: its step plus every answer above it (a changed earlier answer = a new node)
+	const nodeId = (key) => {
+		const i = ORDER.indexOf(key);
+		const before = (i < 0 ? ORDER : ORDER.slice(0, i)).map((k) => (k === 'first' ? firstCat : JSON.stringify(vals[k])));
+		return `${key}|${before.join('/')}`;
 	};
-	const liveCount = useMemo(() => {
-		const v = { ...vals };
-		if (MULTI.includes(current) && draft[current].length) v[current] = draft[current];
-		return pool.filter((g) => matchesAll(g, choicesFrom(v), steps, gw)).length;
-	}, [vals, draft, current, pool, choicesFrom, steps, gw]);
-	useEffect(() => onCount?.(liveCount, pool.length), [liveCount, pool.length, onCount]);
 
 	const result = useMemo(() => {
 		if (current !== 'done' || !pool.length) return null;
@@ -110,10 +113,24 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 		setDraft({ ...draft, [key]: picks });
 		if (vals[key] != null) setVals(dropFrom(key)); // editing a confirmed step re-opens it
 	}
+	// the end: go again with the same game (back to the tree's start), or leave
 	function restart() {
-		moved.current = true;
 		setVals({});
 		setDraft({ theme: [], mechanic: [] });
+		const top = tree.current?.querySelector('[data-node="start"]');
+		if (top) scrollToY(top.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.15);
+	}
+	function chooseAnother() {
+		// the gateway chapter's "Do you have a favorite?" box, settled where its step is live
+		const ask = document.querySelector('#gateway .gw-question')?.closest('.step-box');
+		if (!ask) return;
+		const phone = window.matchMedia('(max-width: 859px)').matches;
+		const r = ask.getBoundingClientRect();
+		scrollToY(r.top + window.scrollY + r.height / 2 - window.innerHeight * (phone ? 0.66 : 0.5));
+		ask.querySelector('button')?.focus({ preventScroll: true });
+	}
+	function backToTop() {
+		scrollToY(0);
 	}
 
 	// ---- the tree's lines, measured from the laid-out nodes
@@ -127,27 +144,43 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 			const o = root.getBoundingClientRect();
 			const box = (el) => {
 				const r = el.getBoundingClientRect();
-				return { cx: r.left - o.left + r.width / 2, top: r.top - o.top, bottom: r.bottom - o.top };
-			};
-			const elbow = (a, b, cls) => {
-				const mid = a.bottom + (b.top - a.bottom) / 2;
-				return { d: `M${a.cx} ${a.bottom} V${mid} H${b.cx} V${b.top}`, cls };
+				return { cx: Math.round(r.left - o.left + r.width / 2), top: r.top - o.top, bottom: r.bottom - o.top };
 			};
 			const paths = [];
 			const nodes = [...root.querySelectorAll('[data-node]')];
-			// the trunk: from the bottom of each node (under its options and count) down to the next question;
-			// the picked options' own branches are drawn thick below, so the path reads through the tree
+			// the trunk: from each picked option (or the start bubble) down to the next question
 			for (let i = 1; i < nodes.length; i++) {
-				const a = box(nodes[i - 1]);
-				const b = box(nodes[i].querySelector('[data-q]'));
-				paths.push({ d: `M${b.cx} ${a.bottom + 6} V${b.top}`, cls: 'is-path' });
+				const prev = nodes[i - 1];
+				const q = box(nodes[i].querySelector('[data-q]'));
+				const id = nodes[i].dataset.nodeId;
+				const floor = box(prev).bottom;
+				const mid = floor + (q.top - floor) / 2;
+				const from = prev.matches('[data-start]')
+					? [{ el: prev, key: 'start' }]
+					: [...prev.querySelectorAll('[data-opt][data-picked="true"]')].map((el) => ({ el, key: el.dataset.optId }));
+				for (const f of from) {
+					const a = box(f.el);
+					paths.push({
+						key: `t|${id}|${f.key}`,
+						d: Math.abs(a.cx - q.cx) < 1 ? `M${q.cx} ${a.bottom} V${q.top}` : `M${a.cx} ${a.bottom} V${mid} H${q.cx} V${q.top}`,
+						cls: 'is-path is-trunk'
+					});
+				}
 			}
+			// the branches: from each question out to its options
 			for (const n of nodes) {
-				const q = n.querySelector('[data-q]');
-				if (!q || n.matches('[data-start]')) continue;
-				const a = box(q);
-				for (const opt of n.querySelectorAll('[data-opt]'))
-					paths.push(elbow(a, box(opt), opt.dataset.picked === 'true' ? 'is-path' : 'is-branch'));
+				const qEl = n.querySelector('[data-q]');
+				if (!qEl || n.matches('[data-start]')) continue;
+				const a = box(qEl);
+				for (const opt of n.querySelectorAll('[data-opt]')) {
+					const b = box(opt);
+					const mid = a.bottom + (b.top - a.bottom) / 2;
+					paths.push({
+						key: `b|${n.dataset.nodeId}|${opt.dataset.optId}`,
+						d: `M${a.cx} ${a.bottom} V${mid} H${b.cx} V${b.top}`,
+						cls: `is-out ${opt.dataset.picked === 'true' ? 'is-path' : 'is-branch'}`
+					});
+				}
 			}
 			setLines({ w: root.offsetWidth, h: root.offsetHeight, paths });
 		};
@@ -169,10 +202,8 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 		const q = node?.querySelector('[data-q]');
 		if (!node) return;
 		q?.focus({ preventScroll: true });
-		const y = node.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.18;
-		const lenis = getLenis();
-		if (lenis && !reducedMotion()) lenis.scrollTo(y, { duration: 0.9 });
-		else window.scrollTo({ top: y, behavior: 'instant' });
+		const r = (q ?? node).getBoundingClientRect();
+		scrollToY(r.top + window.scrollY + r.height / 2 - window.innerHeight * Q_AT);
 	}, [current, result]);
 
 	// ---- pager: one stop per node (and per result card), so Next / Back walk the tree
@@ -193,6 +224,7 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 			key={o.id}
 			type="button"
 			data-opt
+			data-opt-id={o.id}
 			data-picked={!!picked(key, o.id)}
 			className={`fc-opt${o.dotted ? ' is-dotted' : ''}${o.highlight ? ' is-gw' : ''}`}
 			aria-pressed={!!picked(key, o.id)}
@@ -209,12 +241,12 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 	return (
 		<div className="fc-tree" ref={tree}>
 			<svg className="fc-lines" width={lines.w} height={lines.h} aria-hidden="true">
-				{lines.paths.map((p, i) => (
-					<path key={i} d={p.d} className={p.cls} />
+				{lines.paths.map((p) => (
+					<path key={p.key} d={p.d} className={p.cls} pathLength="1" />
 				))}
 			</svg>
 
-			<div className="fc-node fc-start" data-node="start" data-start>
+			<div className="fc-node fc-start" data-node="start" data-node-id="start" data-start>
 				<div className="fc-bubble" data-q style={{ background: bubble?.fill ?? 'var(--meeple-blue)' }}>
 					{bubble?.src && (
 						<span className="fc-bubble-sticker">
@@ -230,8 +262,14 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 
 			{shown.map((key) => {
 				const isOpen = key === current;
+				const id = nodeId(key);
 				return (
-					<section key={key} className={`fc-node fc-step${isOpen ? ' is-open' : ''}`} data-node={key}>
+					<section
+						key={id}
+						className={`fc-node fc-step${isOpen ? ' is-open' : ' is-answered'}`}
+						data-node={key}
+						data-node-id={id}
+					>
 						{key === 'first' && (
 							<>
 								<h3 className="fc-q" data-q tabIndex={-1}>
@@ -243,6 +281,7 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 											key={id}
 											type="button"
 											data-opt
+											data-opt-id={id}
 											data-picked={firstCat === id}
 											className="fc-opt"
 											aria-pressed={firstCat === id}
@@ -309,24 +348,18 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 								</div>
 							</>
 						)}
-						{key !== 'first' && vals[key] != null && <Count n={countUpTo(key)} of={pool.length} />}
-						{isOpen && key !== 'first' && (
-							<p className="fc-live" aria-hidden="true">
-								{nf.format(liveCount)} of {nf.format(pool.length)} top-500 games match every choice
-							</p>
-						)}
 					</section>
 				);
 			})}
 
 			{result && (
-				<section className="fc-node fc-results" data-node="done">
+				<section className="fc-node fc-results" data-node="done" data-node-id={nodeId('done')}>
 					<h3 className="fc-q" data-q tabIndex={-1}>
 						Your games
 					</h3>
 					<ol className="fc-finals">
 						{result.finals.map((best, rank) => (
-							<li key={best.game.bgg_id} className="fc-card" data-opt data-card data-picked="false">
+							<li key={best.game.bgg_id} className="fc-card" data-opt data-opt-id={best.game.bgg_id} data-card data-picked="false">
 								<p className="fc-small">
 									{rank + 1} of {result.finals.length}
 								</p>
@@ -367,7 +400,7 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 							</li>
 						))}
 						{result.opp && (
-							<li className="fc-card is-opposite" data-opt data-card data-picked="false">
+							<li className="fc-card is-opposite" data-opt data-opt-id={`opp-${result.opp.game.bgg_id}`} data-card data-picked="false">
 								<p className="fc-small">Something different</p>
 								<GameHead g={result.opp.game} />
 								<p className="fc-small fc-aimed">
@@ -379,20 +412,20 @@ export default function FlowTree({ gatewayKey, first, games, bubble, onCount }) 
 							</li>
 						)}
 					</ol>
-					<button type="button" className="fc-next" onClick={restart}>
-						Start over
-					</button>
+					<div className="fc-end">
+						<button type="button" className="fc-next" onClick={restart}>
+							Go again?
+						</button>
+						<button type="button" className="fc-next is-quiet" onClick={chooseAnother}>
+							Choose another starting game?
+						</button>
+						<button type="button" className="fc-next is-quiet" onClick={backToTop}>
+							Back to the top
+						</button>
+					</div>
 				</section>
 			)}
 		</div>
-	);
-}
-
-function Count({ n, of }) {
-	return (
-		<p className={`fc-count${n === 0 ? ' is-zero' : ''}`}>
-			{nf.format(n)} of {nf.format(of)} still match every choice so far
-		</p>
 	);
 }
 

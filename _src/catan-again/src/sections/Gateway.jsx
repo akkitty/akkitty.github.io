@@ -11,6 +11,7 @@ import Chapter from '../components/Chapter.jsx';
 import Rich from '../components/Rich.jsx';
 import { GATEWAY } from '../copy.js';
 import { useStory } from '../lib/story.jsx';
+import { getLenis, reducedMotion } from '../lib/smooth.js';
 import { CATAN, loadGatewayGames } from './gateway/games.js';
 import GatewayScene from './gateway/GatewayScene.jsx';
 import BubblePicker from './gateway/BubblePicker.jsx';
@@ -23,7 +24,17 @@ const SCENE_END = 0.62;
 const SCENE_END_PHONE = 0.32;
 const PHONE = '(max-width: 859px)';
 const PASSED = 0.93; // chapter progress after which "no pick" means Catan
-const FRAME_X = 0.3; // desktop: the arch's centre, as a share of the chapter's width (text on the right)
+const FRAME_X = 0.3;
+
+/** Scroll to the details chapter and put keyboard focus on its heading. */
+function toDetails() {
+	const target = document.getElementById('chosen');
+	if (!target) return;
+	const lenis = getLenis();
+	if (lenis && !reducedMotion()) lenis.scrollTo(target, { duration: 1.4, force: true });
+	else target.scrollIntoView({ block: 'start' });
+	document.getElementById('ch-heading')?.focus({ preventScroll: true });
+} // desktop: the arch's centre, as a share of the chapter's width (text on the right)
 
 export default function Gateway() {
 	const { chosen, setChosen } = useStory();
@@ -67,12 +78,17 @@ export default function Gateway() {
 	const open = atQuestion && !picked && games.length > 0;
 	const sceneChosen = open || hidden ? null : shown;
 
+	// After a pick: once the gems have formed (~1.8 s in the scene), move on to the details chapter.
+	const onward = useRef(0);
+	useEffect(() => () => clearTimeout(onward.current), []);
 	const onReleased = useCallback(
 		(id) => {
 			if (id != null) {
 				landed.current = true;
 				setPicked(true);
 				setChosen(id);
+				clearTimeout(onward.current);
+				onward.current = setTimeout(toDetails, reducedMotion() ? 600 : 1900);
 			}
 			setHidden(false);
 		},
@@ -82,9 +98,13 @@ export default function Gateway() {
 	const chosenName = games.find((g) => g.id === chosen)?.name;
 
 	const steps = [
-		<p key="0">
-			<Rich parts={GATEWAY[0]} />
-		</p>,
+		<div key="0">
+			{/* the heading rides in the first box, so no scroll stop can leave it cut off above the screen */}
+			<h2 className="gw-heading">Gateway games</h2>
+			<p>
+				<Rich parts={GATEWAY[0]} />
+			</p>
+		</div>,
 		<div key="1" className="gw-ask">
 			<p className="gw-question">
 				<Rich parts={GATEWAY[1]} />
@@ -112,7 +132,6 @@ export default function Gateway() {
 			field="gateway"
 			label="Gateway games"
 			layout="overlay"
-			heading={<h2 className="gw-heading">Gateway games</h2>}
 			steps={steps}
 			graphic={(s, p) => (
 				<GatewayGraphic

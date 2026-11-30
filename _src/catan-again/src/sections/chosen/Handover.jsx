@@ -1,5 +1,6 @@
-// The hand-over to the flowchart: the user's line (DETAILS.handover) and four real buttons for the
-// favourite part of the chosen game. The pick goes to useStory().setFavouritePart, and the page then moves on
+// The hand-over to the flowchart: four real buttons for the favourite part of the chosen game, hanging from
+// the game's bubble (Chosen.jsx draws the lines). The user's line (DETAILS.handover) is the group's
+// accessible name only (user, round 4: remove the visible sentence). The pick goes to useStory().setFavouritePart, and the page then moves on
 // to the flowchart chapter (#flowchart), which starts from that part.
 import { DETAILS } from '../../copy.js';
 import { useStory } from '../../lib/story.jsx';
@@ -35,6 +36,7 @@ export function PartButtons() {
 						key={key}
 						type="button"
 						className="ch-part"
+						data-part
 						aria-pressed={favouritePart === key}
 						onClick={() => {
 							setFavouritePart(key);
@@ -48,5 +50,3 @@ export function PartButtons() {
 		</div>
 	);
 }
-
-export const HandoverText = () => <p className="ch-handover">{DETAILS.handover}</p>;
