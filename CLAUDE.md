@@ -9,6 +9,7 @@ A visual data story about board games for The Pudding's 2026 Pudding Cup.
 | `_src/board-games/` | Website source (SvelteKit) | its `CLAUDE.md` |
 | `board-games/` | Built site, served at https://akkitty.github.io/board-games/ | never edit by hand |
 | `_vision/` | The user's sketches, text and data map | its `README.md` |
+| `raw-materials/` | "Pudding Cup raw materials": sketches, data, cleaning, every chart, Reddit and flowchart methods. Plain HTML, no build; served at https://akkitty.github.io/raw-materials/ | the comment at the top of its `index.html` |
 | `_analysis/` | Data processing, analysis page and graphs | its `CLAUDE.md` |
 | `research/` | Pudding Cup research and the agreed build stack | |
 
