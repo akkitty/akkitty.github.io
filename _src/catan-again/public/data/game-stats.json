@@ -1,0 +1,333 @@
+{
+ "meta": {
+  "bgg": "BoardGameGeek data 2021 (Kaggle threnjen v4), 21,866 non-duplicate games",
+  "reddit": "r/boardgames recommendation threads, 2015 to Nov 2026; count = top-level comments naming the game",
+  "owners_scale": "Claude: ceil(10 x owners / most-owned game), 1-10"
+ },
+ "games": {
+  "catan": {
+   "bgg_id": 13,
+   "name": "Catan",
+   "year_published": 1995,
+   "designers": [
+    "Klaus Teuber"
+   ],
+   "min_players": 3,
+   "max_players": 4,
+   "best_players": 4,
+   "weight": 2.31,
+   "mfg_playtime": 120,
+   "com_min_playtime": 60,
+   "com_max_playtime": 120,
+   "bgg_rank": 432,
+   "bayes_avg_rating": 6.97,
+   "num_owned": 165651,
+   "owned_rank": 2,
+   "owners_scale": 10,
+   "rec_comments": 7398,
+   "rec_rank": 1,
+   "mechanics": [
+    "Dice Rolling",
+    "Hexagon Grid",
+    "Income",
+    "Modular Board",
+    "Negotiation",
+    "Network and Route Building",
+    "Race",
+    "Random Production",
+    "Trading",
+    "Variable Set-up"
+   ],
+   "themes": [
+    "Economic"
+   ],
+   "description": "Settlers gather and trade resources like wood, brick and grain to build roads, settlements and cities on a modular island.",
+   "box": "images/boxes/13.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/13/catan"
+  },
+  "carcassonne": {
+   "bgg_id": 822,
+   "name": "Carcassonne",
+   "year_published": 2000,
+   "designers": [
+    "Klaus-Jürgen Wrede"
+   ],
+   "min_players": 2,
+   "max_players": 5,
+   "best_players": 2,
+   "weight": 1.91,
+   "mfg_playtime": 45,
+   "com_min_playtime": 30,
+   "com_max_playtime": 45,
+   "bgg_rank": 190,
+   "bayes_avg_rating": 7.31,
+   "num_owned": 159709,
+   "owned_rank": 3,
+   "owners_scale": 10,
+   "rec_comments": 5536,
+   "rec_rank": 4,
+   "mechanics": [
+    "Area Majority / Influence",
+    "Map Addition",
+    "Tile Placement"
+   ],
+   "themes": [
+    "City Building",
+    "Medieval"
+   ],
+   "description": "Players draw and place landscape tiles to build a medieval French countryside, scoring cities, roads, monasteries and fields with their meeples.",
+   "box": "images/boxes/822.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/822/carcassonne"
+  },
+  "ticket-to-ride": {
+   "bgg_id": 9209,
+   "name": "Ticket to Ride",
+   "year_published": 2004,
+   "designers": [
+    "Alan R. Moon"
+   ],
+   "min_players": 2,
+   "max_players": 5,
+   "best_players": 4,
+   "weight": 1.84,
+   "mfg_playtime": 60,
+   "com_min_playtime": 30,
+   "com_max_playtime": 60,
+   "bgg_rank": 191,
+   "bayes_avg_rating": 7.31,
+   "num_owned": 104472,
+   "owned_rank": 8,
+   "owners_scale": 7,
+   "rec_comments": 7043,
+   "rec_rank": 2,
+   "mechanics": [
+    "Contracts",
+    "Drafting",
+    "End Game Bonuses",
+    "Hand Management",
+    "Network and Route Building",
+    "Push Your Luck",
+    "Set Collection"
+   ],
+   "themes": [
+    "Trains"
+   ],
+   "description": "Players collect coloured train cards to claim railway routes across North America and connect destination cities.",
+   "box": "images/boxes/9209.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/9209/ticket-to-ride"
+  },
+  "pandemic": {
+   "bgg_id": 30549,
+   "name": "Pandemic",
+   "year_published": 2008,
+   "designers": [
+    "Matt Leacock"
+   ],
+   "min_players": 2,
+   "max_players": 4,
+   "best_players": 4,
+   "weight": 2.41,
+   "mfg_playtime": 45,
+   "com_min_playtime": 45,
+   "com_max_playtime": 45,
+   "bgg_rank": 107,
+   "bayes_avg_rating": 7.49,
+   "num_owned": 166497,
+   "owned_rank": 1,
+   "owners_scale": 10,
+   "rec_comments": 5817,
+   "rec_rank": 3,
+   "mechanics": [
+    "Action Points",
+    "Cooperative Game",
+    "Hand Management",
+    "Point to Point Movement",
+    "Set Collection",
+    "Trading",
+    "Variable Player Powers"
+   ],
+   "themes": [
+    "Medical"
+   ],
+   "description": "Cooperative game where disease specialists race around the world to treat outbreaks and cure four plagues before they spread.",
+   "box": "images/boxes/30549.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/30549/pandemic"
+  },
+  "splendor": {
+   "bgg_id": 148228,
+   "name": "Splendor",
+   "year_published": 2014,
+   "designers": [
+    "Marc André"
+   ],
+   "min_players": 2,
+   "max_players": 4,
+   "best_players": 3,
+   "weight": 1.8,
+   "mfg_playtime": 30,
+   "com_min_playtime": 30,
+   "com_max_playtime": 30,
+   "bgg_rank": 183,
+   "bayes_avg_rating": 7.32,
+   "num_owned": 90963,
+   "owned_rank": 12,
+   "owners_scale": 6,
+   "rec_comments": 3669,
+   "rec_rank": 10,
+   "mechanics": [
+    "Contracts",
+    "Drafting",
+    "Race",
+    "Set Collection",
+    "TableauBuilding"
+   ],
+   "themes": [
+    "Economic",
+    "Renaissance"
+   ],
+   "description": "Renaissance gem merchants collect gem chips to buy development cards that give permanent discounts and attract noble patrons.",
+   "box": "images/boxes/148228.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/148228/splendor"
+  },
+  "azul": {
+   "bgg_id": 230802,
+   "name": "Azul",
+   "year_published": 2017,
+   "designers": [
+    "Michael Kiesling"
+   ],
+   "min_players": 2,
+   "max_players": 4,
+   "best_players": 2,
+   "weight": 1.76,
+   "mfg_playtime": 45,
+   "com_min_playtime": 30,
+   "com_max_playtime": 45,
+   "bgg_rank": 58,
+   "bayes_avg_rating": 7.69,
+   "num_owned": 92846,
+   "owned_rank": 11,
+   "owners_scale": 6,
+   "rec_comments": 4680,
+   "rec_rank": 6,
+   "mechanics": [
+    "End Game Bonuses",
+    "Pattern Building",
+    "Set Collection",
+    "Tile Placement"
+   ],
+   "themes": [
+    "Art",
+    "Renaissance"
+   ],
+   "description": "Players draft colourful tiles from shared factory displays to decorate a Portuguese palace wall, losing points for tiles they waste.",
+   "box": "images/boxes/230802.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/230802/azul"
+  },
+  "codenames": {
+   "bgg_id": 178900,
+   "name": "Codenames",
+   "year_published": 2015,
+   "designers": [
+    "Vlaada Chvátil"
+   ],
+   "min_players": 2,
+   "max_players": 8,
+   "best_players": 6,
+   "weight": 1.28,
+   "mfg_playtime": 15,
+   "com_min_playtime": 15,
+   "com_max_playtime": 15,
+   "bgg_rank": 103,
+   "bayes_avg_rating": 7.51,
+   "num_owned": 117959,
+   "owned_rank": 5,
+   "owners_scale": 8,
+   "rec_comments": 4974,
+   "rec_rank": 5,
+   "mechanics": [
+    "Communication Limits",
+    "Deduction",
+    "Memory",
+    "Push Your Luck",
+    "Team-Based Game"
+   ],
+   "themes": [
+    "Spies/Secret Agents"
+   ],
+   "description": "Two teams of spies race to find their agents on a grid of words, guided by one-word clues from their spymaster.",
+   "box": "images/boxes/178900.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/178900/codenames"
+  },
+  "sushi-go": {
+   "bgg_id": 133473,
+   "name": "Sushi Go!",
+   "year_published": 2013,
+   "designers": [
+    "Phil Walker-Harding"
+   ],
+   "min_players": 2,
+   "max_players": 5,
+   "best_players": 4,
+   "weight": 1.16,
+   "mfg_playtime": 15,
+   "com_min_playtime": 15,
+   "com_max_playtime": 15,
+   "bgg_rank": 484,
+   "bayes_avg_rating": 6.93,
+   "num_owned": 64493,
+   "owned_rank": 30,
+   "owners_scale": 4,
+   "rec_comments": 3025,
+   "rec_rank": 14,
+   "mechanics": [
+    "Drafting",
+    "End Game Bonuses",
+    "Hand Management",
+    "Set Collection",
+    "Simultaneous Action Selection"
+   ],
+   "themes": [
+    "Food / Cooking"
+   ],
+   "description": "Players pass hands of sushi cards around the table, picking dishes to score the best combinations.",
+   "box": "images/boxes/133473.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/133473/sushi-go"
+  },
+  "love-letter": {
+   "bgg_id": 129622,
+   "name": "Love Letter",
+   "year_published": 2012,
+   "designers": [
+    "Seiji Kanai"
+   ],
+   "min_players": 2,
+   "max_players": 4,
+   "best_players": 4,
+   "weight": 1.19,
+   "mfg_playtime": 20,
+   "com_min_playtime": 20,
+   "com_max_playtime": 20,
+   "bgg_rank": 295,
+   "bayes_avg_rating": 7.14,
+   "num_owned": 97734,
+   "owned_rank": 10,
+   "owners_scale": 6,
+   "rec_comments": 2174,
+   "rec_rank": 24,
+   "mechanics": [
+    "Deduction",
+    "Hand Management",
+    "Player Elimination",
+    "Score-and-Reset Game"
+   ],
+   "themes": [
+    "Love / Romanc",
+    "Renaissance"
+   ],
+   "description": "A tiny 16-card deduction game where suitors use characters at court to get their letter delivered to the princess.",
+   "box": "images/boxes/129622.webp",
+   "bgg_url": "https://boardgamegeek.com/boardgame/129622/love-letter"
+  }
+ }
+}
