@@ -27,3 +27,5 @@ export function startSmoothScroll() {
 
 export const getLenis = () => lenis;
 export { gsap, ScrollTrigger };
+
+if (import.meta.env.DEV && typeof window !== 'undefined') window.__ST = ScrollTrigger; // debugging aid (dev only)

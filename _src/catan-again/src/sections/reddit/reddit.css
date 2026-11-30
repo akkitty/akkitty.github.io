@@ -1,0 +1,235 @@
+/* Chapter 2: Reddit findings. Light ink on the blue field; yellow (--highlight) for the finding marks. */
+#reddit {
+	--rd-ink: var(--field-reddit-ink);
+	--rd-soft: rgb(247 243 234 / 0.78);
+	--rd-axis: rgb(247 243 234 / 0.45);
+	--rd-step: rgb(247 243 234 / 0.14);
+}
+
+.reddit-heading {
+	font-size: var(--step-3);
+	color: var(--rd-ink);
+}
+/* Phone: the heading scrolls over the chart, so it sits on a block of the field colour */
+@media (max-width: 859px) {
+	.reddit-heading {
+		display: inline-block;
+		background: var(--field-reddit);
+		padding: 0.25em 0.3em 0.2em;
+		margin-left: -0.3em;
+	}
+}
+
+/* Vanta: the whole viewport-width band behind the sticky graphic (flat field until it is ready) */
+.reddit-vanta {
+	position: absolute;
+	top: 0;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	z-index: 0;
+	opacity: 0;
+	transition: opacity 900ms var(--ease-out);
+	pointer-events: none;
+}
+.reddit-vanta.is-ready {
+	opacity: 1;
+}
+/* VantaField sets left/width to the section's own box (desktop: the graphic column is inset). */
+
+.reddit-graphic {
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	color: var(--rd-ink);
+	font-family: var(--font-ui);
+	font-variant-numeric: tabular-nums;
+}
+.reddit-svg {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	overflow: hidden;
+}
+
+/* The sketch's 1 / 2 / 3 boxes under a red "Reddit findings" box. 1 starts there; 2 and 3 slide up. */
+.reddit-findings {
+	position: absolute;
+	left: 0;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 10px;
+	width: 124px;
+}
+.reddit-findings.is-phone {
+	left: 16px;
+	flex-direction: row;
+	align-items: stretch;
+	width: auto;
+	gap: 6px;
+}
+.reddit-findings-title {
+	background: var(--catan-red);
+	color: var(--paper);
+	font-family: var(--font-ui);
+	font-weight: 700;
+	font-size: 0.9375rem;
+	line-height: 1.15;
+	padding: 0.55rem 0.7rem;
+	margin-bottom: 6px;
+}
+.reddit-findings.is-phone .reddit-findings-title {
+	margin: 0 4px 0 0;
+	font-size: 0.8125rem;
+	display: flex;
+	align-items: center;
+}
+.reddit-finding {
+	display: grid;
+	place-items: center;
+	width: 52px;
+	height: 52px;
+	font-family: var(--font-display);
+	font-size: 1.5rem;
+	background: var(--rd-step);
+	color: var(--rd-ink);
+	opacity: 0;
+	transform: translateY(28px);
+	transition:
+		transform 520ms var(--ease-out),
+		opacity 360ms var(--ease-out),
+		background-color 200ms ease,
+		color 200ms ease;
+}
+.reddit-findings.is-phone .reddit-finding {
+	width: 38px;
+	height: 38px;
+	font-size: 1.1rem;
+	transform: translateY(18px);
+}
+.reddit-finding.is-in,
+.reddit-findings.is-phone .reddit-finding.is-in {
+	opacity: 1;
+	transform: none;
+}
+.reddit-finding.is-current {
+	background: var(--card);
+	color: var(--ink);
+}
+
+/* Chart marks */
+.rd-curve {
+	fill: none;
+	stroke: var(--rd-ink);
+	stroke-width: 3;
+	stroke-linejoin: round;
+	stroke-linecap: round;
+}
+.rd-dotted {
+	stroke: var(--rd-ink);
+	stroke-width: 2.5;
+	stroke-dasharray: 0.1 8;
+	stroke-linecap: round;
+}
+.rd-axis {
+	stroke: var(--rd-axis);
+	stroke-width: 2;
+}
+.rd-guide {
+	stroke: var(--highlight);
+	stroke-width: 2;
+	stroke-dasharray: 5 5;
+}
+.rd-bracket {
+	stroke: var(--highlight);
+	stroke-width: 6;
+	stroke-linecap: round;
+}
+.rd-dot {
+	fill: var(--highlight);
+	stroke: var(--field-reddit);
+	stroke-width: 2;
+}
+.rd-bar {
+	fill: var(--rd-ink);
+}
+.rd-star {
+	fill: var(--rd-ink);
+	stroke: var(--field-reddit);
+	stroke-width: 1.5;
+	stroke-linejoin: round;
+}
+.rd-line {
+	fill: none;
+	stroke: var(--highlight);
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+.rd-game {
+	fill: var(--highlight);
+	stroke: var(--field-reddit);
+	stroke-width: 2;
+}
+.rd-label,
+.rd-tick,
+.rd-name {
+	fill: var(--rd-soft);
+	font-family: var(--font-ui);
+	font-variant-numeric: tabular-nums;
+}
+.rd-tick {
+	fill: var(--rd-ink);
+}
+.rd-name {
+	fill: var(--rd-ink);
+	font-weight: 600;
+}
+.rd-strong {
+	font-weight: 700;
+}
+
+/* The two big numbers of finding 2 */
+.rd-mark {
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+}
+.rd-mark-item {
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	gap: 0.15rem;
+}
+.rd-mark-item.is-end {
+	flex-direction: row;
+	align-items: baseline;
+	gap: 0.5rem;
+	text-align: right;
+	white-space: nowrap;
+}
+.rd-big {
+	font-family: var(--font-display);
+	font-size: clamp(1.9rem, 1.2rem + 2.2vw, 2.9rem);
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--highlight);
+}
+.rd-mark-note {
+	font-size: 0.9375rem;
+	color: var(--rd-ink);
+}
+
+.reddit-source {
+	position: absolute;
+	margin: 0;
+	font-family: var(--font-ui);
+	font-size: 0.8125rem;
+	line-height: 1.35;
+	color: var(--rd-soft);
+}

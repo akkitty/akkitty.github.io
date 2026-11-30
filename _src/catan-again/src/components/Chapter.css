@@ -41,6 +41,13 @@
 .step {
 	display: flex;
 	align-items: center;
+	/* phones: shorter steps, so the box (shown only in the lower half) is on screen most of the time */
+	min-height: min(var(--step-h, 85svh), 58svh);
+}
+@media (min-width: 860px) {
+	.step {
+		min-height: var(--step-h, 85svh);
+	}
 }
 .step-box {
 	max-width: var(--measure);
@@ -52,6 +59,25 @@
 }
 .step-box p + p {
 	margin-top: 0.8em;
+}
+
+/* Phone: a box shows only while its own trigger is live (lower half), so it never covers the chart. */
+@media (max-width: 859px) {
+	.step-box {
+		transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out);
+	}
+	.step:not(.is-shown) .step-box {
+		opacity: 0;
+		transform: translateY(8px);
+	}
+}
+@media (max-width: 859px) and (prefers-reduced-motion: reduce) {
+	.step-box {
+		transition: opacity 150ms linear;
+	}
+	.step:not(.is-shown) .step-box {
+		transform: none;
+	}
 }
 
 /* Desktop: the sketch's two columns, graphic left (sticky), text right. */

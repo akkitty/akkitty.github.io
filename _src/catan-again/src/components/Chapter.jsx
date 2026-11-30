@@ -5,7 +5,6 @@
 // <Chapter id field="reddit" heading={...} steps={[node, node]} graphic={(step, progress) => node} />
 // - field: 'intro' | 'reddit' | 'gateway' | 'chosen' (colours in tokens.css)
 // - heading: the chapter's h2 (or h1 for the intro), shown above the first text box
-// - stepClass: optional class per step box
 // Phones (< 860px): the graphic sticks behind as a full screen and the text boxes scroll over it.
 import { useEffect, useRef, useState } from 'react';
 import { ScrollTrigger } from '../lib/smooth.js';
@@ -15,16 +14,33 @@ export default function Chapter({ id, field, heading, steps, graphic, label, ste
 	const root = useRef(null);
 	const [step, setStep] = useState(0);
 	const [progress, setProgress] = useState(0);
+	const [shown, setShown] = useState(-1); // the box whose trigger is live (phones show only this one)
+	const [phone, setPhone] = useState(() => window.matchMedia('(max-width: 859px)').matches);
+
+	useEffect(() => {
+		const mq = window.matchMedia('(max-width: 859px)');
+		const on = () => setPhone(mq.matches);
+		mq.addEventListener('change', on);
+		return () => mq.removeEventListener('change', on);
+	}, []);
 
 	useEffect(() => {
 		const el = root.current;
 		const boxes = [...el.querySelectorAll('[data-step]')];
+		// Desktop: a step is active while its block crosses 60% of the screen. Phone: the graphic fills the
+		// screen behind the text, so a box counts (and shows) only while it is in the lower half; it fades out
+		// before it can cross the chart in the top half (CSS: .step:not(.is-active) .step-box).
 		const triggers = boxes.map((box, i) =>
 			ScrollTrigger.create({
-				trigger: box,
-				start: 'top 60%',
-				end: 'bottom 60%',
-				onToggle: (self) => self.isActive && setStep(i)
+				trigger: phone ? box.firstElementChild : box,
+				start: phone ? 'center 88%' : 'top 60%',
+				end: phone ? 'center 50%' : 'bottom 60%',
+				onToggle: (self) => {
+					if (self.isActive) {
+						setStep(i);
+						setShown(i);
+					} else setShown((v) => (v === i ? -1 : v));
+				}
 			})
 		);
 		triggers.push(
@@ -35,8 +51,10 @@ export default function Chapter({ id, field, heading, steps, graphic, label, ste
 				onUpdate: (self) => setProgress(self.progress)
 			})
 		);
-		return () => triggers.forEach((t) => t.kill());
-	}, [steps.length]);
+		return () => {
+			triggers.forEach((t) => t.kill());
+		};
+	}, [steps.length, phone]);
 
 	return (
 		<section id={id} ref={root} className={`chapter field-${field}`} aria-label={label}>
@@ -46,7 +64,7 @@ export default function Chapter({ id, field, heading, steps, graphic, label, ste
 			<div className="chapter-text">
 				{heading && <div className="chapter-heading">{heading}</div>}
 				{steps.map((s, i) => (
-					<div key={i} data-step={i} className={`step${i === step ? ' is-active' : ''}`} style={{ minHeight: stepMinHeight }}>
+					<div key={i} data-step={i} className={`step${i === step ? ' is-active' : ''}${i === shown ? ' is-shown' : ''}`} style={{ '--step-h': stepMinHeight }}>
 						<div className="step-box">{s}</div>
 					</div>
 				))}

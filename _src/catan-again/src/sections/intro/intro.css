@@ -1,0 +1,642 @@
+/* Chapter 1, Intro. Tokens only (src/styles/tokens.css). */
+
+/* ---------- the graphic frame ---------- */
+.ig {
+	position: absolute;
+	inset: 0;
+	/* the scenes slide sideways: keep that inside the graphic (no sideways page scroll) */
+	overflow: clip;
+	overflow-clip-margin: 8px;
+	padding: clamp(20px, 5svh, 56px) 0 clamp(16px, 3svh, 32px);
+}
+.ig-body {
+	position: relative;
+	height: 100%;
+}
+.ig-head {
+	position: absolute;
+	left: 0;
+	top: 0;
+	right: 0;
+	z-index: 2;
+	transform-origin: 0 0;
+	transition: transform 700ms var(--ease-in-out);
+}
+.ig:not(.ig-step-0) .ig-head {
+	transform: scale(0.42);
+}
+.ig-scene {
+	position: absolute;
+	inset: 0;
+	transition:
+		transform 700ms var(--ease-in-out),
+		opacity 500ms ease;
+}
+
+/* ---------- the title ---------- */
+.it-title {
+	font-size: var(--step-4);
+	line-height: 0.92;
+	letter-spacing: -0.035em;
+	text-wrap: balance;
+	color: var(--ink);
+	text-decoration: underline;
+	text-decoration-thickness: 0.07em;
+	text-underline-offset: 0.09em;
+	text-decoration-skip-ink: none;
+}
+/* the masks would clip the underline: give each a little room below */
+.it-line-mask {
+	padding-bottom: 0.16em;
+	margin-bottom: -0.16em;
+}
+.it-catan {
+	display: inline-block;
+	color: var(--catan-red);
+	/* inline-block stops the h1's underline from reaching it, so it carries its own (in ink, as the rest) */
+	text-decoration: underline;
+	text-decoration-color: var(--ink);
+	text-decoration-thickness: 0.07em;
+	text-underline-offset: 0.09em;
+	text-decoration-skip-ink: none;
+	will-change: transform;
+}
+
+/* ---------- caption ---------- */
+.ig-caption {
+	position: absolute;
+	left: 0;
+	max-width: 34rem;
+	font-family: var(--font-ui);
+	font-size: var(--step-small);
+	line-height: 1.4;
+	color: var(--ink-muted);
+	opacity: 0;
+	transition: opacity 400ms ease 500ms;
+}
+.ig-entered .ig-caption.is-on {
+	opacity: 1;
+}
+.ig-entered .ig-caption:not(.is-on) {
+	transition-delay: 0ms;
+}
+
+/* ---------- bubbles ---------- */
+.ig-bubbles {
+	position: absolute;
+	left: 0;
+	transform-origin: 0 0;
+	transition:
+		transform 700ms var(--ease-in-out),
+		opacity 400ms ease;
+}
+.ig-bubbles.is-gone {
+	opacity: 0;
+}
+.ib-stage {
+	position: relative;
+	touch-action: pan-y;
+	user-select: none;
+}
+.ib {
+	position: absolute;
+	left: 0;
+	top: 0;
+	contain: layout style;
+}
+.ib-face {
+	position: absolute;
+	inset: 0;
+	display: block;
+	border-radius: 50%;
+	outline: 1px solid var(--card);
+	animation: ib-arrive 620ms var(--ease-out) backwards;
+	transition:
+		opacity 360ms ease,
+		scale 360ms var(--ease-out),
+		outline-color 200ms ease;
+}
+.ib-face img {
+	position: absolute;
+	border-radius: 50%;
+	object-fit: cover;
+	object-position: 50% 0;
+	background: var(--card);
+	pointer-events: none;
+}
+@keyframes ib-arrive {
+	from {
+		opacity: 0;
+		scale: 0.6;
+	}
+}
+.ib-catan .ib-face {
+	outline: 3px solid var(--catan-red);
+	outline-offset: 1px;
+}
+/* steps 1-2: the cluster steps back; the collection's games stay lit in it (step 2: the played ones) */
+.is-back .ib:not(.ib-owned) .ib-face,
+.is-back.is-played .ib:not(.ib-played) .ib-face {
+	opacity: 0.18;
+}
+.is-back .ib-owned {
+	z-index: 1;
+}
+.is-back .ib-owned .ib-face {
+	outline: 6px solid var(--highlight);
+	outline-offset: 1px;
+	scale: 1.15;
+}
+.is-back.is-played .ib-owned:not(.ib-played) .ib-face {
+	outline-color: transparent;
+	scale: 1;
+}
+.is-back .ib-catan .ib-face {
+	outline-color: var(--catan-red);
+}
+
+/* ---------- shelf ---------- */
+.ig-shelf {
+	position: absolute;
+	opacity: 0;
+	transition: opacity 300ms ease;
+}
+.ig-shelf.is-on {
+	opacity: 1;
+}
+.is-shelf {
+	position: relative;
+}
+.is-plank {
+	position: absolute;
+	left: 0;
+	top: 0;
+	height: 6px;
+	background: var(--ink);
+	transform-origin: 0 0;
+	scale: 0 1;
+	transition: scale 600ms var(--ease-out);
+}
+.is-box {
+	position: absolute;
+	left: 0;
+	top: 0;
+}
+.is-box > img,
+.is-drawn {
+	display: block;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	translate: 0 16px;
+	transition:
+		opacity 320ms ease,
+		translate 640ms var(--ease-out);
+}
+.is-box > img {
+	object-fit: cover;
+}
+/* a game with no picture: the sketch's flat black box, its name on it */
+.is-drawn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 3px;
+	background: var(--ink);
+	color: var(--paper);
+	font-family: var(--font-ui);
+	font-weight: 700;
+	line-height: 1.1;
+	text-align: center;
+	overflow: hidden;
+	overflow-wrap: break-word;
+	hyphens: auto;
+}
+.ig-shelf.is-on .is-plank {
+	scale: 1 1;
+	transition-delay: var(--rise);
+}
+.ig-shelf.is-on .is-box > img,
+.ig-shelf.is-on .is-drawn {
+	opacity: 1;
+	translate: 0 0;
+	transition-delay: var(--rise), var(--rise);
+}
+/* step 2: only the played games stay lit */
+.ig-shelf.is-on .is-mode-played .is-box:not(.is-played) > img,
+.ig-shelf.is-on .is-mode-played .is-box:not(.is-played) .is-drawn {
+	opacity: 0.22;
+	transition-delay: var(--lit), 0ms;
+}
+/* the played ones get the sketch's yellow under them (Catan its red) */
+.is-box::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: -6px;
+	height: 6px;
+	background: var(--highlight);
+	transform-origin: 0 0;
+	scale: 0 1;
+	transition: scale 360ms var(--ease-out);
+}
+.is-box.is-catan::after {
+	background: var(--catan-red);
+}
+.ig-shelf.is-on .is-mode-played .is-box.is-played::after {
+	scale: 1 1;
+	transition-delay: calc(120ms + var(--lit));
+}
+
+/* ---------- scene swap ("shift side") ---------- */
+.ig-games {
+	opacity: 1;
+}
+.ig-games:not(.is-on) {
+	opacity: 0;
+	transform: translate3d(-28%, 0, 0);
+	pointer-events: none;
+}
+.ig-reddit {
+	bottom: 0;
+	opacity: 0;
+	transform: translate3d(32%, 0, 0);
+	pointer-events: none;
+}
+.ig-reddit.is-on {
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
+
+/* ---------- Reddit ---------- */
+.ig-reddit {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	grid-template-rows: minmax(0, 1fr);
+	column-gap: clamp(16px, 3vw, 40px);
+	align-items: start;
+}
+.ig-feed {
+	grid-column: 1;
+	grid-row: 1;
+	height: calc(100% - var(--top1, 0px));
+	margin-top: var(--top1, 0px);
+	min-height: 0;
+}
+/* the gems named in the text: Parks and Courtisans, a glint across each */
+.ig-gems {
+	list-style: none;
+	margin: 1.5rem 0 0;
+	padding: 0;
+	display: flex;
+	align-items: flex-end;
+	gap: 14px;
+}
+.ig-gem {
+	opacity: 0;
+	translate: 0 14px;
+	transition:
+		opacity 300ms ease calc(260ms + var(--i) * 90ms),
+		translate 600ms var(--ease-out) calc(260ms + var(--i) * 90ms);
+}
+.is-counted .ig-gem {
+	opacity: 1;
+	translate: 0 0;
+}
+.ig-gem-box {
+	position: relative;
+	display: block;
+	height: clamp(84px, 14svh, 150px);
+	overflow: hidden;
+}
+.ig-gem-box img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+.ig-glint {
+	position: absolute;
+	top: -20%;
+	bottom: -20%;
+	left: 0;
+	width: 28%;
+	background: var(--card);
+	opacity: 0.55;
+	transform: translateX(-160%) skewX(-18deg);
+}
+.is-counted .ig-glint {
+	animation: ig-glint 5200ms var(--ease-in-out) calc(900ms + var(--i) * 260ms) infinite;
+}
+@keyframes ig-glint {
+	0% {
+		transform: translateX(-160%) skewX(-18deg);
+	}
+	18%,
+	100% {
+		transform: translateX(520%) skewX(-18deg);
+	}
+}
+.ig-rhead {
+	grid-column: 2;
+	grid-row: 1;
+}
+.ig-sub {
+	font-family: var(--font-display);
+	font-size: var(--step-2);
+	line-height: 1;
+	letter-spacing: -0.02em;
+	color: var(--meeple-blue);
+}
+.ig-stats {
+	margin: 1.25rem 0 0;
+	display: grid;
+	gap: 0.9rem;
+}
+.ig-stats div {
+	opacity: 0;
+	translate: 0 14px;
+	transition:
+		opacity 300ms ease,
+		translate 500ms var(--ease-out);
+}
+.ig-stats div:nth-child(2) {
+	transition-delay: 70ms;
+}
+.ig-stats div:nth-child(3) {
+	transition-delay: 120ms;
+}
+.is-counted .ig-stats div {
+	opacity: 1;
+	translate: 0 0;
+}
+.ig-stats dt {
+	font-family: var(--font-ui);
+	font-size: var(--step-small);
+	color: var(--ink-muted);
+}
+.ig-stats dd {
+	margin: 0;
+	font-family: var(--font-display);
+	font-size: var(--step-2);
+	line-height: 1.05;
+	letter-spacing: -0.02em;
+	font-variant-numeric: tabular-nums;
+}
+
+.rf {
+	position: relative;
+	overflow: hidden;
+	background: var(--paper-deep);
+	padding: 0 12px;
+}
+.rf-mark {
+	position: absolute;
+	left: 0;
+	width: 0;
+	height: 0;
+	border-top: 9px solid transparent;
+	border-bottom: 9px solid transparent;
+	border-left: 12px solid var(--highlight);
+	translate: 0 -50%;
+	z-index: 1;
+}
+.rf-track {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	animation: rf-loop var(--rf-period) linear infinite;
+	animation-play-state: paused;
+}
+.rf-running .rf-track,
+.rf-running .rf-name::before {
+	animation-play-state: running;
+}
+@keyframes rf-loop {
+	to {
+		transform: translate3d(0, var(--rf-loop), 0);
+	}
+}
+.rf-card {
+	display: flex;
+	gap: 10px;
+	align-items: flex-start;
+	margin-bottom: 10px;
+	padding: 12px 12px 0;
+	background: var(--card);
+	overflow: hidden;
+}
+.rf-avatar {
+	flex: none;
+	width: 22px;
+	height: 22px;
+	border-radius: 50%;
+	background: var(--paper-deep);
+}
+.rf-lines {
+	flex: 1;
+	min-width: 0;
+	display: grid;
+	gap: 9px;
+	padding-top: 4px;
+}
+.rf-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+}
+.rf-word {
+	flex: none;
+	display: block;
+	height: 9px;
+	border-radius: 5px;
+	background: var(--paper-deep);
+}
+.rf-name {
+	position: relative;
+	flex: none;
+	max-width: 70%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	padding: 1px 5px;
+	font-family: var(--font-ui);
+	font-size: 0.9375rem;
+	font-weight: 650;
+	line-height: 1.3;
+	color: var(--ink);
+	isolation: isolate;
+}
+/* the pick: a yellow highlighter swipes under the name as it passes the marker */
+.rf-name::before {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--highlight);
+	transform-origin: 0 50%;
+	animation: rf-pick var(--rf-period) linear infinite;
+	animation-delay: inherit;
+	animation-play-state: paused;
+}
+@keyframes rf-pick {
+	0% {
+		transform: scaleX(0);
+		animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
+	}
+	1.6%,
+	22% {
+		transform: scaleX(1);
+		opacity: 1;
+	}
+	26%,
+	100% {
+		transform: scaleX(1);
+		opacity: 0;
+	}
+}
+
+/* ---------- step 2's text box: the sketch's blue dashed bracket down its left edge ---------- */
+#intro .step-box:has(> .intro-bracket) {
+	position: relative;
+}
+.intro-bracket::before {
+	content: '';
+	position: absolute;
+	top: 6px;
+	bottom: 6px;
+	left: -11px;
+	width: 7px;
+	border: 3px dashed var(--meeple-blue);
+	border-right: 0;
+}
+
+/* ---------- desktop ---------- */
+@media (min-width: 860px) {
+	.ig-feed .rf {
+		max-width: 420px;
+	}
+}
+
+/* ---------- phone ---------- */
+@media (max-width: 859px) {
+	.ig {
+		padding: max(16px, env(safe-area-inset-top)) var(--gutter) 16px;
+	}
+	.it-title {
+		/* the title must read at the top of the first screen */
+		font-size: clamp(2.6rem, 1.2rem + 8vw, 4.2rem);
+	}
+	.ig:not(.ig-step-0) .ig-head {
+		transform: scale(0.56);
+	}
+	.ig-reddit {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		top: var(--top1, 0px);
+	}
+	.ig-feed {
+		flex: 1;
+		height: auto;
+		margin-top: 0;
+	}
+	.ig-rhead {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: 12px;
+		align-items: start;
+	}
+	.ig-sub {
+		grid-column: 1;
+	}
+	.ig-stats {
+		grid-column: 1;
+		margin-top: 0.4rem;
+		gap: 0.15rem;
+	}
+	/* number first, its label after it on the same line */
+	.ig-stats div {
+		display: flex;
+		flex-direction: row-reverse;
+		justify-content: flex-end;
+		align-items: baseline;
+		gap: 0.4em;
+	}
+	.ig-stats dd,
+	.ig-sub {
+		font-size: var(--step-1);
+	}
+	/* "2015 to Nov 2026" reads on its own on a phone; its label stays for screen readers */
+	.ig-stats div:nth-child(3) dt {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip: rect(0, 0, 0, 0);
+		white-space: nowrap;
+	}
+	.ig-stats div:nth-child(3) dd {
+		font-size: var(--step-0);
+	}
+	.ig-gems {
+		grid-column: 2;
+		grid-row: 1 / span 2;
+		margin: 0;
+		gap: 6px;
+		align-self: center;
+	}
+	.ig-gem-box {
+		height: 64px;
+	}
+}
+
+/* ---------- reduced motion: keep the content, drop the travel ---------- */
+@media (prefers-reduced-motion: reduce) {
+	.ig-head,
+	.ig-stage,
+	.ig-bubbles {
+		transition: opacity 200ms ease;
+	}
+	.ig-scene {
+		transition: opacity 300ms ease;
+	}
+	.ig-games:not(.is-on),
+	.ig-reddit {
+		transform: none;
+	}
+	.ib-face {
+		animation-name: ib-fade;
+		animation-delay: 0ms !important;
+	}
+	.is-box > img,
+	.is-drawn,
+	.ig-stats div,
+	.ig-gem {
+		translate: none;
+	}
+	.ig-glint {
+		display: none;
+	}
+	.is-plank {
+		scale: 1 1;
+	}
+	.rf-track {
+		animation: none;
+	}
+	.rf-name::before {
+		animation: none;
+		transform: scaleX(1);
+		opacity: 0;
+	}
+	.rf-card:nth-child(3n + 2) .rf-name::before {
+		opacity: 1;
+	}
+}
+@keyframes ib-fade {
+	from {
+		opacity: 0;
+	}
+}
