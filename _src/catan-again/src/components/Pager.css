@@ -18,6 +18,8 @@
 	border-radius: 0;
 	background: var(--ink);
 	color: var(--paper);
+	/* a paper ring so the buttons read on every chapter's field, dark ones included */
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--paper) 75%, transparent);
 	font-family: var(--font-ui);
 	font-size: 15px;
 	font-weight: 600;

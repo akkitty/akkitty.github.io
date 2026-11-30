@@ -92,10 +92,6 @@ function ChosenGraphic({ game, desktopHandover, showHandover }) {
 			<div className="ch-band">
 				<svg className="ch-hills" viewBox="0 0 800 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
 					<path d="M0 360 C 140 300, 260 290, 400 330 S 650 300, 800 340 V 600 H 0 Z" fill="#22352a" />
-					{/* the gateway, small on the far hill (right of the bubble): where the reader came from */}
-					<g fill="#22352a" transform="translate(420 282)">
-						<path d="M0 50 V 22 A 18 18 0 0 1 36 22 V 50 H 27 V 24 A 9 9 0 0 0 9 24 V 50 Z" />
-					</g>
 					<path d="M0 430 C 180 380, 330 400, 470 420 S 700 390, 800 410 V 600 H 0 Z" fill="#101a13" />
 					<path d="M0 500 C 220 470, 420 480, 560 500 S 740 490, 800 495 V 600 H 0 Z" fill="#070b08" />
 				</svg>

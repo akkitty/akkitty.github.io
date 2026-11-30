@@ -5,21 +5,24 @@
 // - reduced motion: one still frame per change (end composition, no fall, no swirl);
 // - no WebGL (or ?nowebgl): a flat drawn picture instead (arch, hills, the chosen game in the opening).
 // The bubbles fall in from above when the chapter's top passes the middle of the screen (and fly back up
-// if the reader scrolls back above it). The canvas is decorative; the picker buttons are the real control,
-// and clicking a bubble in the scene does the same thing.
+// if the reader scrolls back above it). The canvas is decorative; the HTML bubble picker (BubblePicker) is
+// the real control, and clicking a bubble in the scene picks that game too.
 //
-// <GatewayScene progress={0..1} chosen={id|null} hover={id|null} games={[...]} onPick={(id) => ...} />
+// <GatewayScene progress={0..1} chosen={id|null} hidden={bool} landedRef={ref<bool>} games={[...]}
+//   onPick={(id) => ...} api={ref, set to the scene API} canvasRef={ref} frameX={0..1} />
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { ScrollTrigger, reducedMotion } from '../../lib/smooth.js';
 
-export default function GatewayScene({ progress, chosen, hover, games, onPick }) {
+export default function GatewayScene({ progress, chosen, hidden, landedRef, games, onPick, api, canvasRef, frameX = 0.5 }) {
 	const el = useRef(null);
-	const canvas = useRef(null);
-	const scene = useRef(null);
-	const live = useRef({ progress, chosen, hover, arrived: false });
+	const ownCanvas = useRef(null);
+	const canvas = canvasRef ?? ownCanvas;
+	const ownScene = useRef(null);
+	const scene = api ?? ownScene;
+	const live = useRef({ progress, chosen, hidden, arrived: false });
 	const pick = useRef(onPick);
 	useLayoutEffect(() => {
-		Object.assign(live.current, { progress, chosen, hover });
+		Object.assign(live.current, { progress, chosen, hidden });
 		pick.current = onPick;
 	});
 	const [ready, setReady] = useState(false);
@@ -50,7 +53,8 @@ export default function GatewayScene({ progress, chosen, hover, games, onPick })
 				const s = await createGatewayScene(canvas.current, {
 					reduced: reducedMotion(),
 					games,
-					layout: 'column'
+					layout: 'column',
+					frameX
 				});
 				if (destroyed) return s.destroy();
 				scene.current = s;
@@ -58,6 +62,7 @@ export default function GatewayScene({ progress, chosen, hover, games, onPick })
 				s.setProgress(v.progress);
 				s.setArrive(v.arrived);
 				s.setChosen(v.chosen); // also switches the gems from scroll-driven to pick-driven
+				s.setHidden(v.hidden);
 				setActive();
 				await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
 				if (!destroyed) setReady(true);
@@ -120,8 +125,11 @@ export default function GatewayScene({ progress, chosen, hover, games, onPick })
 	}, [games]);
 
 	useEffect(() => scene.current?.setProgress(progress), [progress]);
-	useEffect(() => scene.current?.setChosen(chosen), [chosen]);
-	useEffect(() => scene.current?.setHover(hover), [hover]);
+	useEffect(() => {
+		scene.current?.setChosen(chosen, { landed: !!landedRef?.current });
+		if (landedRef) landedRef.current = false;
+	}, [chosen, landedRef, scene]);
+	useEffect(() => scene.current?.setHidden(!!hidden), [hidden, scene]);
 
 	// Bubbles in the scene are clickable too (pointer only; the buttons are the accessible path).
 	const at = (e) => {
@@ -132,11 +140,11 @@ export default function GatewayScene({ progress, chosen, hover, games, onPick })
 		if (e.pointerType === 'touch' || !scene.current) return;
 		const id = at(e);
 		setPointer(id != null);
-		scene.current.setHover(id ?? live.current.hover);
+		scene.current.setHover(id);
 	};
 	const onLeave = () => {
 		setPointer(false);
-		scene.current?.setHover(live.current.hover);
+		scene.current?.setHover(null);
 	};
 	const onClick = (e) => {
 		const id = at(e);

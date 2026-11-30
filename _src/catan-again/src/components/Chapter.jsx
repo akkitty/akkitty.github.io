@@ -66,7 +66,7 @@ export default function Chapter({
 			})
 		);
 		// every step is a stop for the pager (paged scrolling and the Next / Back buttons)
-		const unregister = triggers.map((t, i) => registerStep(t, phone ? 'box' : 'block', beats?.[i] ?? 1));
+		const unregister = triggers.map((t, i) => registerStep(t, phone ? 'box' : 'block', beats?.[i] ?? 1, el));
 		triggers.push(
 			ScrollTrigger.create({
 				trigger: el,

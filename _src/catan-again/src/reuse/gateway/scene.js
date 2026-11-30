@@ -18,6 +18,9 @@
 //   the chosen game settles in the archway and the other eight become gems; a new pick first sends the
 //   gems back out to bubbles, then settles the new one.
 // - setHover(bgg_id | null) grows that bubble a little; pickAt(x, y) -> bgg_id | null (canvas CSS pixels).
+// - option frameX (column layout): where across the canvas the arch sits (0.5 = centre).
+// - HTML picker hand-off: setHidden(bool), bubbleScreens(), homeScreen(), gemLevel(), and
+//   setChosen(id, { landed: true }) when the chosen bubble already flew into the archway.
 
 import {
 	ACESFilmicToneMapping,
@@ -43,7 +46,7 @@ import {
 	WebGLRenderer
 } from 'three';
 import { gsap } from 'gsap';
-import { createFloaters } from './floaters.js';
+import { createFloaters, screenOf } from './floaters.js';
 
 // The real modules, if they exist yet (an empty object otherwise, so a missing file is not an error).
 const modules = import.meta.glob(['./archway.js', './environment.js']);
@@ -91,7 +94,7 @@ async function load(path, name) {
  */
 export async function createGatewayScene(
 	canvas,
-	{ reduced = false, quality = pickQuality(), games = [], layout = 'full' } = {}
+	{ reduced = false, quality = pickQuality(), games = [], layout = 'full', frameX = 0.5 } = {}
 ) {
 	const [createArchway, createEnvironment] = await preload();
 
@@ -204,8 +207,10 @@ export async function createGatewayScene(
 	// the camera orbits ~30 degrees so the arch's face turns towards the text on the right, and rises a little.
 	function placeColumnCamera() {
 		const angle = (-30 * Math.PI) / 180;
-		const d0 = fit(0.5, 0.92, floaters ? 5.8 : ARCH.width);
-		const d1 = fit(0.46, 0.92, floaters ? 5.8 : ARCH.width);
+		// frameX < 0.5: the arch sits left of centre, so the ring must fit the part of the width left of the text
+		const wFrac = 0.92 * Math.min(1, frameX * 2);
+		const d0 = fit(0.5, wFrac, floaters ? 5.8 : ARCH.width);
+		const d1 = fit(0.46, wFrac, floaters ? 5.8 : ARCH.width);
 		const a = angle * mix.turn;
 		const d = d0 + (d1 - d0) * mix.pull;
 		camera.position.set(Math.sin(a) * d, 1.55 + 0.9 * mix.pull, Math.cos(a) * d);
@@ -214,7 +219,7 @@ export async function createGatewayScene(
 		const fy = 0.5 + (0.46 - 0.5) * mix.slide;
 		camera.aspect = width / height;
 		camera.fov = FOV;
-		camera.setViewOffset(width, height, 0, (0.5 - fy) * height, width, height);
+		camera.setViewOffset(width, height, (0.5 - frameX) * width, (0.5 - fy) * height, width, height);
 		camera.updateProjectionMatrix();
 	}
 
@@ -240,6 +245,7 @@ export async function createGatewayScene(
 			current = pending;
 			if (current >= 0) floaters.setChosen(current);
 		}
+		if (gem <= 0 && pending !== current) floaters.setLanded(false);
 		const goal = pending === current && current >= 0 ? 1 : 0;
 		if (instant) gem = goal;
 		else if (gem < goal) gem = Math.min(goal, gem + dt / GEM_IN_S);
@@ -342,12 +348,37 @@ export async function createGatewayScene(
 	if (reduced) still();
 
 	return {
-		setChosen(id) {
+		/** landed: the chosen bubble already flew into the archway (HTML hand-off), so it starts there. */
+		setChosen(id, { landed = false } = {}) {
 			if (!floaters) return;
 			choice = true;
 			pending = id == null ? -1 : games.findIndex((g) => g.id === id);
+			if (landed && pending >= 0 && pending !== current && gem <= 0) {
+				current = pending;
+				floaters.setChosen(current);
+				floaters.setLanded(true);
+			}
 			if (active && !reduced) loop();
 			else if (!frame) still();
+		},
+		setHidden(on) {
+			floaters?.setHidden(on);
+			if (!frame) still();
+		},
+		/** 0..1: how far the bubbles have turned into gems (0 = all floating). */
+		gemLevel: () => (choice ? gem : 0),
+		/** Each game's bubble on screen, CSS px of the canvas: [{ id, x, y, r }]. */
+		bubbleScreens() {
+			if (!floaters || !width) return [];
+			camera.updateMatrixWorld();
+			return floaters.screens(camera, width, height).map((s, i) => ({ id: games[i].id, ...s }));
+		},
+		/** Where the chosen bubble rests in the archway, on screen. */
+		homeScreen() {
+			if (!floaters || !width) return null;
+			const { position, grow } = floaters.home();
+			const r = (isWide(width, height) ? 0.42 : 0.36) * grow; // floaters.js's bubble radius
+			return screenOf(position, r, camera, width, height);
 		},
 		setHover(id) {
 			floaters?.setHover(id == null ? null : games.findIndex((g) => g.id === id));

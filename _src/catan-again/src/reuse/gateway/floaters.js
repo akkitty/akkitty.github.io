@@ -8,6 +8,9 @@
 //   update(time, { arrive, gem, wide, camera }) -> (8 × colour | null) gem colours for the arch's sockets
 //   setChosen(index),                      // which game settles in the archway (default 0); call while gem = 0
 //   setHover(index | null),                // that bubble grows a little (picker hover)
+//   setHidden(bool),                       // hide all bubbles (an HTML picker has taken them over)
+//   setLanded(bool),                       // the chosen one is already in the archway (flew there in HTML)
+//   screens(camera, w, h) -> [{ x, y, r }] // each bubble's centre and radius on screen, CSS px
 //   dispose()
 // }
 //   games:   [{ id, name, src, aspect, fill: string | string[] (gradient stops), gem: string }].
@@ -109,6 +112,15 @@ function paint(canvas, game, img) {
 	g.restore();
 }
 
+const tmpV = new Vector3();
+/** A world point and radius -> CSS px on a w x h canvas (view offset included in the projection). */
+export function screenOf(p, radius, camera, w, h) {
+	tmpV.copy(p).project(camera);
+	const dist = camera.position.distanceTo(p);
+	const tan = Math.tan(((camera.fov / 2) * Math.PI) / 180);
+	return { x: ((tmpV.x + 1) / 2) * w, y: ((1 - tmpV.y) / 2) * h, r: (radius / (dist * tan)) * (h / 2) };
+}
+
 export function createFloaters({ games, quality = 'high', sockets = [], onChange = () => {} }) {
 	const group = new Group();
 	group.name = 'gateway-floaters';
@@ -162,6 +174,8 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 
 	let chosen = 0;
 	let hover = null;
+	let hidden = false;
+	let landed = false;
 	const hoverScale = items.map(() => 1);
 	function setChosen(index) {
 		chosen = index >= 0 && index < items.length ? index : 0;
@@ -216,7 +230,7 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 
 			if (i === chosen) {
 				// ---- the chosen game: grows a little and settles in the archway
-				const e = easeInOut(clamp01(gem));
+				const e = landed && gem > 0 ? 1 : easeInOut(clamp01(gem));
 				const home = pos.copy(CATAN_HOME);
 				home.y += bob * 0.6;
 				ring.lerp(home, e);
@@ -242,6 +256,7 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 			hoverScale[i] += (want - hoverScale[i]) * 0.2;
 			scale *= hoverScale[i];
 
+			if (hidden) opacity = 0;
 			it.sprite.visible = opacity > 0.01;
 			it.material.opacity = opacity;
 			it.sprite.position.copy(ring);
@@ -265,6 +280,17 @@ export function createFloaters({ games, quality = 'high', sockets = [], onChange
 		setChosen,
 		setHover(index) {
 			hover = index == null || index < 0 ? null : index;
+		},
+		setHidden(on) {
+			hidden = !!on;
+		},
+		setLanded(on) {
+			landed = !!on;
+		},
+		/** Where the chosen bubble rests in the archway (world space) and its scale there. */
+		home: () => ({ position: CATAN_HOME, grow: 1.45 }),
+		screens(camera, w, h) {
+			return items.map((it) => screenOf(it.sprite.position, it.sprite.scale.x / 2, camera, w, h));
 		},
 		dispose
 	};

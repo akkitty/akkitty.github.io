@@ -25,8 +25,8 @@ let gesture = { acc: 0, used: false, timer: 0 };
 const listeners = new Set();
 
 /** beats: how many stops this step holds (a step whose graphic plays several states, e.g. 3 thirds). */
-export function registerStep(trigger, kind, beats = 1) {
-	const s = { trigger, kind, beats };
+export function registerStep(trigger, kind, beats = 1, section = null) {
+	const s = { trigger, kind, beats, section };
 	steps.add(s);
 	return () => steps.delete(s);
 }
@@ -35,18 +35,20 @@ export function registerStep(trigger, kind, beats = 1) {
 export function stops() {
 	const vh = window.innerHeight;
 	const list = [0];
-	for (const { trigger, kind, beats } of steps) {
+	for (const { trigger, kind, beats, section } of steps) {
 		const { start, end } = trigger;
 		if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
+		// never stop while the chapter above still shows: a stop is at or past its own chapter's top (desktop)
+		const floor = section && kind === 'block' ? section.getBoundingClientRect().top + window.scrollY : 0;
 		if (beats > 1) {
 			// one stop in the middle of each beat's share of the step
-			for (let k = 0; k < beats; k++) list.push(Math.round(start + ((end - start) * (k + 0.55)) / beats));
+			for (let k = 0; k < beats; k++) list.push(Math.round(Math.max(floor, start + ((end - start) * (k + 0.55)) / beats)));
 			continue;
 		}
 		// block (desktop): the step block's middle crosses 60% at start+50%; +10vh puts it at mid-screen.
 		// box (phone): the box centre runs 88% -> 50%; 60% of the way puts it at about two thirds down.
 		const y = kind === 'box' ? start + (end - start) * 0.6 : start + (end - start) * 0.5 + 0.1 * vh;
-		list.push(Math.round(Math.min(Math.max(y, start + 2), end - 2)));
+		list.push(Math.round(Math.max(floor, Math.min(Math.max(y, start + 2), end - 2))));
 	}
 	list.sort((a, b) => a - b);
 	return list.filter((y, i) => i === 0 || y - list[i - 1] > 8);
