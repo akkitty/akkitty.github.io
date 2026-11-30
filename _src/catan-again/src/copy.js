@@ -3,16 +3,19 @@
 // Changes, all the user's decisions (2026-11-30): "28%" -> "2.8%" (to match the data); "x games" = the
 // standalone games in the user's BGG collection (39 distinct ids, public/data/collection.json); the first
 // "...." = the threads and comments in the Reddit data (_analysis/reddit/README.md); "gems like ...." =
-// Parks and Courtisans ("and" added by Claude to join the two names).
+// Parks and Courtisans ("and" added by Claude to join the two names). Later the same day: the user's new
+// sentence "my ungrateful friends won't even try the games with mechanics I know they'll like." joins the
+// shelf box (capital M added, as it starts a sentence); the separate "Ungrateful friends..." box is gone.
 
 export const TITLE = { before: "I don't want to play ", catan: 'Catan', after: ' again.' };
 
 export const INTRO = [
 	[{ t: 'There are thousands of board games out there, and yet my friends love to beg to play Catan.' }],
 	[
-		{ t: 'My shelf holds 39 games but we’ve only ever played a fraction of them.' }
+		{
+			t: 'My shelf holds 39 games but we’ve only ever played a fraction of them. My ungrateful friends won’t even try the games with mechanics I know they’ll like.'
+		}
 	],
-	[{ t: 'Ungrateful friends. I even buy games with mechanics they’ll enjoy!' }],
 	[
 		{
 			t: 'So why do people default to the same old games? Do they even statistically do that? It’s 2026. So I guess let’s ask reddit to find out.'

@@ -5,12 +5,27 @@
 // <Chapter id field="reddit" heading={...} steps={[node, node]} graphic={(step, progress) => node} />
 // - field: 'intro' | 'reddit' | 'gateway' | 'chosen' (colours in tokens.css)
 // - heading: the chapter's h2 (or h1 for the intro), shown above the first text box
-// Phones (< 860px): the graphic sticks behind as a full screen and the text boxes scroll over it.
+// - layout: 'split' (default: graphic left, text right) | 'reverse' (text left, graphic right) |
+//   'overlay' (the graphic takes the full width; the text boxes float over it, on the right)
+// - stack (desktop only): the boxes don't scroll away; each new box rises to sit under the ones before
+//   it, so several are on screen at once (the scroll length still comes from one spacer per step)
+// Phones (< 860px): the graphic sticks behind as a full screen and the text boxes scroll over it, one at
+// a time, shown only in the lower half (whatever the layout or stack).
 import { useEffect, useRef, useState } from 'react';
 import { ScrollTrigger } from '../lib/smooth.js';
 import './Chapter.css';
 
-export default function Chapter({ id, field, heading, steps, graphic, label, stepMinHeight = '85svh' }) {
+export default function Chapter({
+	id,
+	field,
+	heading,
+	steps,
+	graphic,
+	label,
+	stepMinHeight = '85svh',
+	layout = 'split',
+	stack = false
+}) {
 	const root = useRef(null);
 	const [step, setStep] = useState(0);
 	const [progress, setProgress] = useState(0);
@@ -56,18 +71,48 @@ export default function Chapter({ id, field, heading, steps, graphic, label, ste
 		};
 	}, [steps.length, phone]);
 
+	const stacked = stack && !phone;
+
 	return (
-		<section id={id} ref={root} className={`chapter field-${field}`} aria-label={label}>
+		<section
+			id={id}
+			ref={root}
+			className={`chapter field-${field} layout-${layout}${stacked ? ' is-stacked' : ''}`}
+			aria-label={label}
+		>
 			<div className="chapter-graphic" aria-hidden={graphic ? undefined : 'true'}>
 				<div className="chapter-graphic-inner">{graphic?.(step, progress)}</div>
 			</div>
 			<div className="chapter-text">
-				{heading && <div className="chapter-heading">{heading}</div>}
-				{steps.map((s, i) => (
-					<div key={i} data-step={i} className={`step${i === step ? ' is-active' : ''}${i === shown ? ' is-shown' : ''}`} style={{ '--step-h': stepMinHeight }}>
-						<div className="step-box">{s}</div>
-					</div>
-				))}
+				{stacked ? (
+					<>
+						<div className="chapter-stack">
+							{heading && <div className="chapter-heading">{heading}</div>}
+							{steps.map((s, i) => (
+								<div key={i} className={`stack-item${i <= step ? ' is-in' : ''}${i === step ? ' is-active' : ''}`}>
+									<div className="step-box">{s}</div>
+								</div>
+							))}
+						</div>
+						{steps.map((_, i) => (
+							<div key={i} data-step={i} className="step step-spacer" style={{ '--step-h': stepMinHeight }} aria-hidden="true" />
+						))}
+					</>
+				) : (
+					<>
+						{heading && <div className="chapter-heading">{heading}</div>}
+						{steps.map((s, i) => (
+							<div
+								key={i}
+								data-step={i}
+								className={`step${i === step ? ' is-active' : ''}${i === shown ? ' is-shown' : ''}`}
+								style={{ '--step-h': stepMinHeight }}
+							>
+								<div className="step-box">{s}</div>
+							</div>
+						))}
+					</>
+				)}
 			</div>
 		</section>
 	);

@@ -100,3 +100,61 @@
 		padding: 1.4rem 1.6rem;
 	}
 }
+
+/* ---- layouts (desktop) ---- */
+@media (min-width: 860px) {
+	/* text left, graphic right */
+	.layout-reverse {
+		grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	}
+	.layout-reverse .chapter-graphic {
+		grid-area: 1 / 2;
+	}
+	.layout-reverse .chapter-text {
+		grid-area: 1 / 1;
+	}
+	/* graphic full width, boxes float over it on the right */
+	.layout-overlay .chapter-graphic {
+		grid-area: 1 / 1 / 2 / -1;
+	}
+	.layout-overlay .chapter-text {
+		grid-area: 1 / 2;
+		z-index: 1;
+	}
+
+	/* stack: one sticky column of boxes; each new one rises into place under the last */
+	.is-stacked .chapter-text {
+		padding: 0 0 20svh;
+	}
+	.chapter-stack {
+		position: sticky;
+		top: 12svh;
+		height: 0; /* takes no room; the spacers below give the scroll length */
+		overflow: visible;
+		z-index: 1;
+	}
+	.stack-item {
+		margin-top: 14px;
+		opacity: 0;
+		transform: translateY(48px);
+		transition:
+			opacity 260ms var(--ease-out),
+			transform 520ms var(--ease-out);
+	}
+	.stack-item.is-in {
+		opacity: 1;
+		transform: none;
+	}
+	.stack-item:not(.is-in) {
+		pointer-events: none;
+	}
+	.step-spacer {
+		min-height: var(--step-h, 85svh);
+	}
+}
+@media (min-width: 860px) and (prefers-reduced-motion: reduce) {
+	.stack-item {
+		transform: none;
+		transition: opacity 150ms linear;
+	}
+}
