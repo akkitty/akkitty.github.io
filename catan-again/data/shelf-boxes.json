@@ -1,0 +1,641 @@
+[
+  {
+    "name": "Avalon",
+    "slug": "avalon",
+    "front": {
+      "src": "images/shelf/avalon-front.webp",
+      "w": 376,
+      "h": 480,
+      "aspect": 0.7833,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/avalon-side.webp",
+      "w": 90,
+      "h": 360,
+      "aspect": 0.25,
+      "spine": "vertical",
+      "text": "title reads top to bottom (text turned 90 deg clockwise)",
+      "face": "long side (h x d)"
+    },
+    "box_cm": {
+      "w": 14.9,
+      "h": 19.8,
+      "d": 4.7
+    },
+    "edition": "The Resistance: Avalon, Indie Boards & Cards standard box",
+    "sources": [
+      "https://www.asmodee.co.uk/products/ibcava1-the-resistance-avalon",
+      "https://www.nobleknight.com/P/2147482792",
+      "https://boardgamegeek.com/boardgameversion/175201"
+    ],
+    "notes": "Asmodee UK 15x20x5 cm, Noble Knight 6x8x2 in, BGG version 7.80x5.87x1.85 in (used, seen via search snippet).",
+    "confidence": "high"
+  },
+  {
+    "name": "Azul",
+    "slug": "azul",
+    "front": {
+      "src": "images/shelf/azul-front.webp",
+      "w": 480,
+      "h": 477,
+      "aspect": 1.0063,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/azul-side.webp",
+      "w": 111,
+      "h": 360,
+      "aspect": 0.3083,
+      "spine": "vertical",
+      "text": "title reads top to bottom (text turned 90 deg clockwise)",
+      "face": "side (w x d)"
+    },
+    "box_cm": {
+      "w": 26.0,
+      "h": 26.0,
+      "d": 7.0
+    },
+    "edition": "Plan B Games original (Plan B logo on lid)",
+    "sources": [
+      "https://www.galaxus.de/en/s5/product/asmodee-azul-german-board-games-16335854",
+      "https://www.nobleknight.com/P/2147740367/Azul"
+    ],
+    "notes": "Galaxus (Asmodee) 26x26.3x7.3 cm; Amazon Plan B listing 10.25x10.25x2.75 in; Noble Knight (Next Move reprint) 10.5x10.5x2.5 in.",
+    "confidence": "high"
+  },
+  {
+    "name": "Camel Up",
+    "slug": "camel-up",
+    "front": {
+      "src": "images/shelf/camel-up-front.webp",
+      "w": 480,
+      "h": 477,
+      "aspect": 1.0063,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/camel-up-side.webp",
+      "w": 91,
+      "h": 360,
+      "aspect": 0.2528,
+      "spine": "vertical",
+      "text": "title reads top to bottom (text turned 90 deg clockwise)",
+      "face": "side (w x d)"
+    },
+    "box_cm": {
+      "w": 29.7,
+      "h": 29.7,
+      "d": 7.0
+    },
+    "edition": "2nd Edition (2018 art with the three characters; Eggertspiele logo)",
+    "sources": [
+      "https://www.asmodee.co.uk/products/pbgesg50120en-camel-up-second-edition",
+      "https://www.nobleknight.com/P/2147739714",
+      "https://fgbradleys.com/product/camel-up-second-edition"
+    ],
+    "notes": "Lid art is the 2nd Edition. Asmodee 30x29.6x7.4 cm, Desertcart 29.72x29.72x7.01 cm, Noble Knight 11.75x11.75x3 in.",
+    "confidence": "high"
+  },
+  {
+    "name": "Carcassonne",
+    "slug": "carcassonne",
+    "front": {
+      "src": "images/shelf/carcassonne-front.webp",
+      "w": 335,
+      "h": 480,
+      "aspect": 0.6979,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/carcassonne-side.webp",
+      "w": 360,
+      "h": 93,
+      "aspect": 3.871,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "long side (h x d)"
+    },
+    "box_cm": {
+      "w": 19.0,
+      "h": 27.3,
+      "d": 6.8
+    },
+    "edition": "Z-Man Games base game, current art (includes The River and The Abbot)",
+    "sources": [
+      "https://www.nobleknight.com/P/2147985820",
+      "https://www.mightyape.co.nz/product/folded-space-game-inserts-carcassonne/30587070"
+    ],
+    "notes": "Noble Knight 7.5x10.75x2.75 in; Folded Space insert fits 19.0x27.4x6.8 cm; Desertcart 19.1x27.3x6.7 cm.",
+    "confidence": "high"
+  },
+  {
+    "name": "Century: Golem Edition",
+    "slug": "century-golem",
+    "front": {
+      "src": "images/shelf/century-golem-front.webp",
+      "w": 335,
+      "h": 480,
+      "aspect": 0.6979,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/century-golem-side.webp",
+      "w": 100,
+      "h": 360,
+      "aspect": 0.2778,
+      "spine": "vertical",
+      "text": "title reads top to bottom (text turned 90 deg clockwise)",
+      "face": "long side (h x d)"
+    },
+    "box_cm": {
+      "w": 19.0,
+      "h": 27.4,
+      "d": 7.0
+    },
+    "edition": "Plan B Games (PBG40010EN)",
+    "sources": [
+      "https://www.asmodee.co.uk/products/pbg40010en-century-golem-edition",
+      "https://www.nobleknight.com/P/2147695103"
+    ],
+    "notes": "Asmodee UK 19x27.4x7 cm; Noble Knight 7.5x11x2.75 in.",
+    "confidence": "high"
+  },
+  {
+    "name": "Citadels",
+    "slug": "citadels",
+    "front": {
+      "src": "images/shelf/citadels-front.webp",
+      "w": 314,
+      "h": 480,
+      "aspect": 0.6542,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/citadels-side.webp",
+      "w": 360,
+      "h": 89,
+      "aspect": 4.0449,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "long side (h x d)"
+    },
+    "box_cm": {
+      "w": 15.0,
+      "h": 22.8,
+      "d": 5.4
+    },
+    "edition": "Revised Edition (2021, Z-Man), compact portrait box; same art as 2016",
+    "sources": [
+      "https://www.asmodee.co.uk/products/zmgzc01-citadels-revised-edition",
+      "https://www.nobleknight.com/P/2147942060"
+    ],
+    "notes": "The photo is a portrait box, so it is the 2021 Revised Edition, not the 10x10 in 2016 box. Asmodee 22.8x15x5.4 cm; Noble Knight 6x9x2 in. Lid has an extra distributor logo (bottom left).",
+    "confidence": "high"
+  },
+  {
+    "name": "Codenames",
+    "slug": "codenames",
+    "front": {
+      "src": "images/shelf/codenames-front.webp",
+      "w": 341,
+      "h": 480,
+      "aspect": 0.7104,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/codenames-side.webp",
+      "w": 360,
+      "h": 91,
+      "aspect": 3.956,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "long side (h x d)"
+    },
+    "box_cm": {
+      "w": 16.2,
+      "h": 23.4,
+      "d": 5.6
+    },
+    "edition": "Czech Games Edition, English (Spiel des Jahres 2016 badge)",
+    "sources": [
+      "https://www.asmodee.co.uk/products/cge00031-codenames",
+      "https://www.galaxus.de/en/s5/product/czech-games-edition-code-names-english-2-8-players-card-games-21136464",
+      "https://www.nobleknight.com/P/2147601114"
+    ],
+    "notes": "Asmodee CGE00031 23.4x16.2x5.6 cm; Galaxus 23.5x16.5x5.5 cm; Noble Knight 6.3x9x2 in.",
+    "confidence": "high"
+  },
+  {
+    "name": "Courtisans",
+    "slug": "courtisans",
+    "front": {
+      "src": "images/shelf/courtisans-front.webp",
+      "w": 260,
+      "h": 480,
+      "aspect": 0.5417,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/courtisans-side.webp",
+      "w": 90,
+      "h": 360,
+      "aspect": 0.25,
+      "spine": "vertical",
+      "text": "title reads top to bottom (text turned 90 deg clockwise)",
+      "face": "long side (h x d)"
+    },
+    "box_cm": {
+      "w": 10.8,
+      "h": 19.7,
+      "d": 4.4
+    },
+    "edition": "Pandasaurus Games English edition (Pandasaurus logo)",
+    "sources": [
+      "https://www.nobleknight.com/P/2148141744",
+      "https://www.ludum.fr/jeux-de-societe-famille/courtisans-6154"
+    ],
+    "notes": "Noble Knight 4.25x7.75x1.75 in; Ludum (French edition) 10.5x20x4.5 cm.",
+    "confidence": "high"
+  },
+  {
+    "name": "Dune: Imperium",
+    "slug": "dune-imperium",
+    "front": {
+      "src": "images/shelf/dune-imperium-front.webp",
+      "w": 480,
+      "h": 471,
+      "aspect": 1.0191,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/dune-imperium-side.webp",
+      "w": 111,
+      "h": 360,
+      "aspect": 0.3083,
+      "spine": "vertical",
+      "text": "title reads top to bottom (text turned 90 deg clockwise)",
+      "face": "side (w x d)"
+    },
+    "box_cm": {
+      "w": 30.2,
+      "h": 30.0,
+      "d": 8.4
+    },
+    "edition": "Dire Wolf base game (Legendary logo)",
+    "sources": [
+      "https://www.asmodee.co.uk/products/dwd01000-dune-imperium",
+      "https://www.hobbycraft.co.uk/dune-imperium/6884671000.html",
+      "https://www.nobleknight.com/P/2147852238"
+    ],
+    "notes": "Asmodee UK 30.2x30x8.4 cm; Hobbycraft 30x30.2x8.4 cm; Noble Knight 12x12x3.25 in.",
+    "confidence": "high"
+  },
+  {
+    "name": "Everdell",
+    "slug": "everdell",
+    "front": {
+      "src": "images/shelf/everdell-front.webp",
+      "w": 475,
+      "h": 480,
+      "aspect": 0.9896,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/everdell-side.webp",
+      "w": 89,
+      "h": 360,
+      "aspect": 0.2472,
+      "spine": "vertical",
+      "text": "title reads top to bottom (text turned 90 deg clockwise)",
+      "face": "side (w x d)"
+    },
+    "box_cm": {
+      "w": 30.0,
+      "h": 30.0,
+      "d": 7.4
+    },
+    "edition": "Starling Games standard edition (not Collector's)",
+    "sources": [
+      "https://www.hobbycraft.co.uk/everdell-board-game/6928441000.html",
+      "https://www.amightygirl.com/everdell",
+      "https://www.nobleknight.com/P/2147736380"
+    ],
+    "notes": "The printing (1st/2nd/3rd) is not visible on the lid; the standard box size is the same. Hobbycraft 29.8x30x7.4 cm; A Mighty Girl 11.81x11.81x2.95 in; Noble Knight 11.75x11.75x2.75 in.",
+    "confidence": "high"
+  },
+  {
+    "name": "Giza",
+    "slug": "giza",
+    "front": {
+      "src": "images/shelf/giza-front.webp",
+      "w": 480,
+      "h": 391,
+      "aspect": 1.2276,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/giza-side.webp",
+      "w": 360,
+      "h": 71,
+      "aspect": 5.0704,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "long side"
+    },
+    "box_cm": null,
+    "edition": "Fun Factory Games, 2005 (The Pyramid Building Game)",
+    "sources": [],
+    "notes": "No box dimensions found online (BoardGameGeek blocks automated access). Measure the box.",
+    "confidence": "none"
+  },
+  {
+    "name": "Hanabi",
+    "slug": "hanabi",
+    "front": {
+      "src": "images/shelf/hanabi-front.webp",
+      "w": 480,
+      "h": 381,
+      "aspect": 1.2598,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/hanabi-side.webp",
+      "w": 360,
+      "h": 72,
+      "aspect": 5.0,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "long side (w x d)"
+    },
+    "box_cm": {
+      "w": 12.4,
+      "h": 9.8,
+      "d": 2.2
+    },
+    "edition": "R&R Games small card box (landscape lid)",
+    "sources": [
+      "https://www.asmodee.co.uk/products/rrg869-hanabi",
+      "https://www.macys.com/shop/product/hanabi?ID=7943657"
+    ],
+    "notes": "Asmodee UK 12.4x9.8x2.2 cm; Macy's 4.8x3.9x0.9 in. Some listings give 7x4.2x2 in (another box); the photo's proportions match the small box.",
+    "confidence": "medium"
+  },
+  {
+    "name": "No Thanks!",
+    "slug": "no-thanks",
+    "front": {
+      "src": "images/shelf/no-thanks-front.webp",
+      "w": 480,
+      "h": 364,
+      "aspect": 1.3187,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/no-thanks-side.webp",
+      "w": 360,
+      "h": 119,
+      "aspect": 3.0252,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "long side (w x d)"
+    },
+    "box_cm": {
+      "w": 16.8,
+      "h": 12.8,
+      "d": 5.6
+    },
+    "edition": "Amigo Games (English, blue box, The Play or Pay Card Game)",
+    "sources": [
+      "https://www.desertcart.sg/products/356664131-games-96221-card-games"
+    ],
+    "notes": "Two Amigo boxes are listed: 16.8x12.8x5.6 cm and a small 12.4x9.5x2.5 cm tuck box. The photo's proportions (front 1.32:1, side 3.0:1) fit only the larger box, but only one listing gives it. The front photo is landscape with the title running vertically; it may be rotated 90 deg. Check with the real box.",
+    "confidence": "low"
+  },
+  {
+    "name": "Parks",
+    "slug": "parks",
+    "front": {
+      "src": "images/shelf/parks-front.webp",
+      "w": 472,
+      "h": 480,
+      "aspect": 0.9833,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/parks-side.webp",
+      "w": 360,
+      "h": 122,
+      "aspect": 2.9508,
+      "spine": "horizontal",
+      "text": "box lies flat (image horizontal); the PARKS title at the left end runs top to bottom",
+      "face": "side (w x d)"
+    },
+    "box_cm": {
+      "w": 21.6,
+      "h": 21.6,
+      "d": 7.0
+    },
+    "edition": "1st Edition (2019/2020, waterfall-and-bears lid); the 2nd Edition has new bison art and a 26.8 cm box",
+    "sources": [
+      "https://www.nobleknight.com/P/2147923144",
+      "https://www.steepandcheap.com/keymaster-games-parks-board-game"
+    ],
+    "notes": "Noble Knight 1st Edition 2nd printing 8.5x8.5x2.75 in; Steep and Cheap 8.5x8.5x2.75 in. Noble Knight lists the 1st printing at 3.75 in deep, and a South African retailer gives 26x26x8 cm, so treat the depth as less certain.",
+    "confidence": "medium"
+  },
+  {
+    "name": "Race for the Galaxy",
+    "slug": "race-for-the-galaxy",
+    "front": {
+      "src": "images/shelf/race-for-the-galaxy-front.webp",
+      "w": 480,
+      "h": 337,
+      "aspect": 1.4243,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/race-for-the-galaxy-side.webp",
+      "w": 95,
+      "h": 360,
+      "aspect": 0.2639,
+      "spine": "vertical",
+      "text": "title reads top to bottom (text turned 90 deg clockwise)",
+      "face": "long side (w x d)"
+    },
+    "box_cm": {
+      "w": 27.4,
+      "h": 19.2,
+      "d": 6.8
+    },
+    "edition": "Rio Grande Games 2nd Edition",
+    "sources": [
+      "https://www.asmodee.co.uk/products/rgg301-race-for-the-galaxy",
+      "https://www.trollandtoad.com/toys-more/board-games-a-z/race-for-the-galaxy-revised-2nd-edition-rio-grande-games-rio301/1693112"
+    ],
+    "notes": "Asmodee UK 27.4x19.2x6.8 cm; Troll and Toad 10.8x7.5x2.75 in. Noble Knight says 3.75 in deep (outlier). The front photo is landscape with the title running vertically; it may be a portrait box photographed sideways.",
+    "confidence": "high"
+  },
+  {
+    "name": "San Francisco",
+    "slug": "san-francisco",
+    "front": {
+      "src": "images/shelf/san-francisco-front.webp",
+      "w": 346,
+      "h": 480,
+      "aspect": 0.7208,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/san-francisco-side.webp",
+      "w": 360,
+      "h": 80,
+      "aspect": 4.5,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "long side (h x d)"
+    },
+    "box_cm": {
+      "w": 22.4,
+      "h": 31.6,
+      "d": 7.0
+    },
+    "edition": "Rebel Studio (2022, Reiner Knizia; rebel logo)",
+    "sources": [
+      "https://www.nobleknight.com/P/2148004661",
+      "https://www.asmodee.co.uk/products/rebsanfran01-san-francisco"
+    ],
+    "notes": "Asmodee UK 31.6x22.4 cm (via search snippet; page now 404); Noble Knight 9x12.25x2.75 in. Depth from Noble Knight only.",
+    "confidence": "medium"
+  },
+  {
+    "name": "Sky Team",
+    "slug": "sky-team",
+    "front": {
+      "src": "images/shelf/sky-team-front.webp",
+      "w": 352,
+      "h": 480,
+      "aspect": 0.7333,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/sky-team-side.webp",
+      "w": 360,
+      "h": 87,
+      "aspect": 4.1379,
+      "spine": "horizontal",
+      "text": "upright; the SKY TEAM title at the right end reads normally",
+      "face": "long side (h x d)"
+    },
+    "box_cm": {
+      "w": 18.8,
+      "h": 25.4,
+      "d": 5.2
+    },
+    "edition": "Le Scorpion Masque English edition",
+    "sources": [
+      "https://www.desertcart.nl/products/575077482-sky-team-cooperative-dice-game-ages-14-2-players-20",
+      "https://www.nobleknight.com/P/2148087526",
+      "https://morethanmeeples.com.au/?p=78125"
+    ],
+    "notes": "Desertcart 18.8x25.4x5.2 cm; More Than Meeples 18.5x25.5x5 cm; Noble Knight 7.25x10x2 in.",
+    "confidence": "high"
+  },
+  {
+    "name": "Sushi Go Party!",
+    "slug": "sushi-go-party",
+    "front": {
+      "src": "images/shelf/sushi-go-party-front.webp",
+      "w": 354,
+      "h": 480,
+      "aspect": 0.7375,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/sushi-go-party-side.webp",
+      "w": 360,
+      "h": 151,
+      "aspect": 2.3841,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "long side of the tin (h x d)"
+    },
+    "box_cm": {
+      "w": 16.0,
+      "h": 22.1,
+      "d": 7.9
+    },
+    "edition": "Sushi Go Party! (Gamewright tin), not the small Sushi Go! tin",
+    "sources": [
+      "https://www.nobleknight.com/P/2147631552",
+      "https://www.target.com/p/sushi-go-party-game/-/A-52134505"
+    ],
+    "notes": "The lid photo says SUSHI GO PARTY! (The Deluxe Pick and Pass Card Game), so this is Sushi Go Party!, not Sushi Go!. Noble Knight 6.3x8.7x3.1 in; Target ship estimate 3.1x6.3x8.7 in (may share a data source). The tin lid overhangs, so the side photo looks deeper.",
+    "confidence": "medium"
+  },
+  {
+    "name": "Terraforming Mars",
+    "slug": "terraforming-mars",
+    "front": {
+      "src": "images/shelf/terraforming-mars-front.webp",
+      "w": 480,
+      "h": 468,
+      "aspect": 1.0256,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/terraforming-mars-side.webp",
+      "w": 93,
+      "h": 360,
+      "aspect": 0.2583,
+      "spine": "vertical",
+      "text": "title at the bottom reads normally (horizontal text on a narrow upright side)",
+      "face": "side (w x d)"
+    },
+    "box_cm": {
+      "w": 29.5,
+      "h": 29.5,
+      "d": 7.3
+    },
+    "edition": "Stronghold Games / FryxGames standard base game (not Big Box)",
+    "sources": [
+      "https://www.amightygirl.com/terraforming-mars",
+      "https://www.rainbowresource.com/073982.html",
+      "https://www.nobleknight.com/P/2147641028"
+    ],
+    "notes": "A Mighty Girl 11.6x11.6x2.8 in; Rainbow Resource height 2.875 in; Noble Knight 11.75x11.75x3 in.",
+    "confidence": "high"
+  },
+  {
+    "name": "Wingspan",
+    "slug": "wingspan",
+    "front": {
+      "src": "images/shelf/wingspan-front.webp",
+      "w": 467,
+      "h": 480,
+      "aspect": 0.9729,
+      "face": "lid (w x h)"
+    },
+    "side": {
+      "src": "images/shelf/wingspan-side.webp",
+      "w": 360,
+      "h": 102,
+      "aspect": 3.5294,
+      "spine": "horizontal",
+      "text": "upside down (rotated 180 deg)",
+      "face": "side (w x d)"
+    },
+    "box_cm": {
+      "w": 30.0,
+      "h": 30.0,
+      "d": 7.0
+    },
+    "edition": "Stonemaier Games base game",
+    "sources": [
+      "https://stonemaiergames.com/games/wingspan/",
+      "https://boardgamegeek.com/boardgameversion/433233"
+    ],
+    "notes": "Stonemaier: 30x30x7 cm; BGG English version 11.56x11.56x3.00 in (via search snippet). The vertical WINGSPAN title on the lid is the real design.",
+    "confidence": "high"
+  }
+]

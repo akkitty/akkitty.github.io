@@ -1,0 +1,48 @@
+{
+ "meta": {
+  "bgg": "BoardGameGeek data 2021 (Kaggle threnjen v4), 21,866 non-duplicate games",
+  "reddit": "r/boardgames recommendation threads, 2015 to Nov 2026; count = comments naming the game (once per comment)",
+  "bgg_games": 21866,
+  "reddit_games": 2787,
+  "total_rec_comments": 321409
+ },
+ "name": "Catan",
+ "year_published": 1995,
+ "num_user_ratings": 107141,
+ "rated_rank": 3,
+ "bgg_rank": 432,
+ "bayes_avg_rating": 6.97,
+ "avg_rating": 7.14,
+ "weight": 2.31,
+ "num_weight_votes": 7508,
+ "mfg_playtime": 120,
+ "com_min_playtime": 60,
+ "com_max_playtime": 120,
+ "min_players": 3,
+ "max_players": 4,
+ "best_players": 4,
+ "good_players": [
+  3,
+  4
+ ],
+ "num_owned": 165651,
+ "owned_rank": 2,
+ "mechanics": [
+  "Dice Rolling",
+  "Hexagon Grid",
+  "Modular Board",
+  "Network and Route Building",
+  "Negotiation",
+  "Trading",
+  "Income",
+  "Race",
+  "Random Production",
+  "Variable Set-up"
+ ],
+ "themes": [
+  "Economic"
+ ],
+ "rec_rank": 1,
+ "rec_comments": 7398,
+ "rec_share": 0.02302
+}
