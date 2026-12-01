@@ -2,6 +2,7 @@
  {
   "bgg_id": 30549,
   "rank": 1,
+  "bgg_rank": 176,
   "name": "Pandemic",
   "list_name": "Pandemic",
   "year": 2008,
@@ -22,6 +23,7 @@
  {
   "bgg_id": 822,
   "rank": 2,
+  "bgg_rank": 242,
   "name": "Carcassonne",
   "list_name": "Carcassonne",
   "year": 2000,
@@ -42,6 +44,7 @@
  {
   "bgg_id": 13,
   "rank": 3,
+  "bgg_rank": 633,
   "name": "Catan",
   "list_name": "Catan",
   "year": 1995,
@@ -62,6 +65,7 @@
  {
   "bgg_id": 68448,
   "rank": 4,
+  "bgg_rank": 117,
   "name": "7 Wonders",
   "list_name": "7 Wonders",
   "year": 2010,
@@ -82,6 +86,7 @@
  {
   "bgg_id": 36218,
   "rank": 5,
+  "bgg_rank": 147,
   "name": "Dominion",
   "list_name": "Dominion",
   "year": 2008,
@@ -102,6 +107,7 @@
  {
   "bgg_id": 9209,
   "rank": 6,
+  "bgg_rank": 266,
   "name": "Ticket to Ride",
   "list_name": "Ticket to Ride",
   "year": 2004,
@@ -122,6 +128,7 @@
  {
   "bgg_id": 178900,
   "rank": 7,
+  "bgg_rank": 162,
   "name": "Codenames",
   "list_name": "Codenames",
   "year": 2015,
@@ -142,6 +149,7 @@
  {
   "bgg_id": 167791,
   "rank": 8,
+  "bgg_rank": 9,
   "name": "Terraforming Mars",
   "list_name": "Terraforming Mars",
   "year": 2016,
@@ -162,6 +170,7 @@
  {
   "bgg_id": 173346,
   "rank": 9,
+  "bgg_rank": 24,
   "name": "7 Wonders Duel",
   "list_name": "7 Wonders Duel",
   "year": 2015,
@@ -182,6 +191,7 @@
  {
   "bgg_id": 31260,
   "rank": 10,
+  "bgg_rank": 67,
   "name": "Agricola",
   "list_name": "Agricola",
   "year": 2007,
@@ -202,6 +212,7 @@
  {
   "bgg_id": 3076,
   "rank": 11,
+  "bgg_rank": 58,
   "name": "Puerto Rico",
   "list_name": "Puerto Rico",
   "year": 2002,
@@ -222,6 +233,7 @@
  {
   "bgg_id": 40692,
   "rank": 12,
+  "bgg_rank": 420,
   "name": "Small World",
   "list_name": "Small World",
   "year": 2009,
@@ -242,6 +254,7 @@
  {
   "bgg_id": 148228,
   "rank": 13,
+  "bgg_rank": 246,
   "name": "Splendor",
   "list_name": "Splendor",
   "year": 2014,
@@ -262,6 +275,7 @@
  {
   "bgg_id": 169786,
   "rank": 14,
+  "bgg_rank": 27,
   "name": "Scythe",
   "list_name": "Scythe",
   "year": 2016,
@@ -282,6 +296,7 @@
  {
   "bgg_id": 14996,
   "rank": 15,
+  "bgg_rank": 182,
   "name": "Ticket to Ride: Europe",
   "list_name": "Ticket to Ride: Europe",
   "year": 2005,
@@ -302,6 +317,7 @@
  {
   "bgg_id": 230802,
   "rank": 16,
+  "bgg_rank": 100,
   "name": "Azul",
   "list_name": "Azul",
   "year": 2017,
@@ -322,6 +338,7 @@
  {
   "bgg_id": 70323,
   "rank": 17,
+  "bgg_rank": 521,
   "name": "King of Tokyo",
   "list_name": "King of Tokyo",
   "year": 2011,
@@ -342,6 +359,7 @@
  {
   "bgg_id": 129622,
   "rank": 18,
+  "bgg_rank": 378,
   "name": "Love Letter",
   "list_name": "Love Letter",
   "year": 2012,
@@ -362,6 +380,7 @@
  {
   "bgg_id": 2651,
   "rank": 19,
+  "bgg_rank": 76,
   "name": "Power Grid",
   "list_name": "Power Grid",
   "year": 2004,
@@ -382,6 +401,7 @@
  {
   "bgg_id": 266192,
   "rank": 20,
+  "bgg_rank": 39,
   "name": "Wingspan",
   "list_name": "Wingspan",
   "year": 2019,
@@ -402,6 +422,7 @@
  {
   "bgg_id": 39856,
   "rank": 21,
+  "bgg_rank": 449,
   "name": "Dixit",
   "list_name": "Dixit",
   "year": 2008,
@@ -422,6 +443,7 @@
  {
   "bgg_id": 163412,
   "rank": 22,
+  "bgg_rank": 149,
   "name": "Patchwork",
   "list_name": "Patchwork",
   "year": 2014,
@@ -442,6 +464,7 @@
  {
   "bgg_id": 84876,
   "rank": 23,
+  "bgg_rank": 17,
   "name": "The Castles of Burgundy",
   "list_name": "The Castles of Burgundy",
   "year": 2011,
@@ -462,6 +485,7 @@
  {
   "bgg_id": 478,
   "rank": 24,
+  "bgg_rank": 603,
   "name": "Citadels",
   "list_name": "Citadels",
   "year": 2000,
@@ -482,6 +506,7 @@
  {
   "bgg_id": 28143,
   "rank": 25,
+  "bgg_rank": 94,
   "name": "Race for the Galaxy",
   "list_name": "Race for the Galaxy",
   "year": 2007,
@@ -502,6 +527,7 @@
  {
   "bgg_id": 110327,
   "rank": 26,
+  "bgg_rank": 107,
   "name": "Lords of Waterdeep",
   "list_name": "Lords of Waterdeep",
   "year": 2012,
@@ -522,6 +548,7 @@
  {
   "bgg_id": 174430,
   "rank": 27,
+  "bgg_rank": 4,
   "name": "Gloomhaven",
   "list_name": "Gloomhaven",
   "year": 2017,
@@ -542,6 +569,7 @@
  {
   "bgg_id": 34635,
   "rank": 28,
+  "bgg_rank": 191,
   "name": "Stone Age",
   "list_name": "Stone Age",
   "year": 2008,
@@ -562,6 +590,7 @@
  {
   "bgg_id": 161936,
   "rank": 29,
+  "bgg_rank": 3,
   "name": "Pandemic Legacy: Season 1",
   "list_name": "Pandemic Legacy: Season 1",
   "year": 2015,
@@ -582,6 +611,7 @@
  {
   "bgg_id": 12333,
   "rank": 30,
+  "bgg_rank": 16,
   "name": "Twilight Struggle",
   "list_name": "Twilight Struggle",
   "year": 2005,
@@ -602,6 +632,7 @@
  {
   "bgg_id": 120677,
   "rank": 31,
+  "bgg_rank": 36,
   "name": "Terra Mystica",
   "list_name": "Terra Mystica",
   "year": 2012,
@@ -622,6 +653,7 @@
  {
   "bgg_id": 98778,
   "rank": 32,
+  "bgg_rank": 616,
   "name": "Hanabi",
   "list_name": "Hanabi",
   "year": 2010,
@@ -642,6 +674,7 @@
  {
   "bgg_id": 150376,
   "rank": 33,
+  "bgg_rank": 258,
   "name": "Dead of Winter: A Crossroads Game",
   "list_name": "Dead of Winter: A Crossroads Game",
   "year": 2014,
@@ -662,6 +695,7 @@
  {
   "bgg_id": 54043,
   "rank": 34,
+  "bgg_rank": 205,
   "name": "Jaipur",
   "list_name": "Jaipur",
   "year": 2009,
@@ -682,6 +716,7 @@
  {
   "bgg_id": 11,
   "rank": 35,
+  "bgg_rank": 558,
   "name": "Bohnanza",
   "list_name": "Bohnanza",
   "year": 1997,
@@ -702,6 +737,7 @@
  {
   "bgg_id": 50,
   "rank": 36,
+  "bgg_rank": 354,
   "name": "Lost Cities",
   "list_name": "Lost Cities",
   "year": 1999,
@@ -722,6 +758,7 @@
  {
   "bgg_id": 147020,
   "rank": 37,
+  "bgg_rank": 180,
   "name": "Star Realms",
   "list_name": "Star Realms",
   "year": 2014,
@@ -742,6 +779,7 @@
  {
   "bgg_id": 70919,
   "rank": 38,
+  "bgg_rank": 462,
   "name": "Takenoko",
   "list_name": "Takenoko",
   "year": 2011,
@@ -762,6 +800,7 @@
  {
   "bgg_id": 133473,
   "rank": 39,
+  "bgg_rank": 678,
   "name": "Sushi Go!",
   "list_name": "Sushi Go!",
   "year": 2013,
@@ -782,6 +821,7 @@
  {
   "bgg_id": 15987,
   "rank": 40,
+  "bgg_rank": 506,
   "name": "Arkham Horror",
   "list_name": "Arkham Horror",
   "year": 2005,
@@ -802,6 +842,7 @@
  {
   "bgg_id": 41114,
   "rank": 41,
+  "bgg_rank": 490,
   "name": "The Resistance",
   "list_name": "The Resistance",
   "year": 2009,
@@ -822,6 +863,7 @@
  {
   "bgg_id": 170216,
   "rank": 42,
+  "bgg_rank": 70,
   "name": "Blood Rage",
   "list_name": "Blood Rage",
   "year": 2015,
@@ -842,6 +884,7 @@
  {
   "bgg_id": 121921,
   "rank": 43,
+  "bgg_rank": 122,
   "name": "Robinson Crusoe: Adventures on the Cursed Island",
   "list_name": "Robinson Crusoe: Adventures on the Cursed Island",
   "year": 2012,
@@ -862,6 +905,7 @@
  {
   "bgg_id": 204583,
   "rank": 44,
+  "bgg_rank": 339,
   "name": "Kingdomino",
   "list_name": "Kingdomino",
   "year": 2016,
@@ -882,6 +926,7 @@
  {
   "bgg_id": 181304,
   "rank": 45,
+  "bgg_rank": 478,
   "name": "Mysterium",
   "list_name": "Mysterium",
   "year": 2015,
@@ -902,6 +947,7 @@
  {
   "bgg_id": 157354,
   "rank": 46,
+  "bgg_rank": 99,
   "name": "Five Tribes: The Djinns of Naqala",
   "list_name": "Five Tribes",
   "year": 2014,
@@ -922,6 +968,7 @@
  {
   "bgg_id": 463,
   "rank": 47,
+  "bgg_rank": 168,
   "name": "Magic: The Gathering",
   "list_name": "Magic: The Gathering",
   "year": 1993,
@@ -942,6 +989,7 @@
  {
   "bgg_id": 183394,
   "rank": 48,
+  "bgg_rank": 46,
   "name": "Viticulture Essential Edition",
   "list_name": "Viticulture Essential Edition",
   "year": 2015,
@@ -962,6 +1010,7 @@
  {
   "bgg_id": 37111,
   "rank": 49,
+  "bgg_rank": 128,
   "name": "Battlestar Galactica: The Board Game",
   "list_name": "Battlestar Galactica: The Board Game",
   "year": 2008,
@@ -982,6 +1031,7 @@
  {
   "bgg_id": 126163,
   "rank": 50,
+  "bgg_rank": 77,
   "name": "Tzolk'in: The Mayan Calendar",
   "list_name": "Tzolk'in: The Mayan Calendar",
   "year": 2012,
@@ -1002,6 +1052,7 @@
  {
   "bgg_id": 193738,
   "rank": 51,
+  "bgg_rank": 21,
   "name": "Great Western Trail",
   "list_name": "Great Western Trail",
   "year": 2016,
@@ -1022,6 +1073,7 @@
  {
   "bgg_id": 205637,
   "rank": 52,
+  "bgg_rank": 33,
   "name": "Arkham Horror: The Card Game",
   "list_name": "Arkham Horror: The Card Game",
   "year": 2016,
@@ -1042,6 +1094,7 @@
  {
   "bgg_id": 201808,
   "rank": 53,
+  "bgg_rank": 105,
   "name": "Clank!: A Deck-Building Adventure",
   "list_name": "Clank!: A Deck-Building Adventure",
   "year": 2016,
@@ -1062,6 +1115,7 @@
  {
   "bgg_id": 2655,
   "rank": 54,
+  "bgg_rank": 342,
   "name": "Hive",
   "list_name": "Hive",
   "year": 2001,
@@ -1082,6 +1136,7 @@
  {
   "bgg_id": 162886,
   "rank": 55,
+  "bgg_rank": 11,
   "name": "Spirit Island",
   "list_name": "Spirit Island",
   "year": 2017,
@@ -1102,6 +1157,7 @@
  {
   "bgg_id": 146021,
   "rank": 56,
+  "bgg_rank": 140,
   "name": "Eldritch Horror",
   "list_name": "Eldritch Horror",
   "year": 2013,
@@ -1122,6 +1178,7 @@
  {
   "bgg_id": 157969,
   "rank": 57,
+  "bgg_rank": 632,
   "name": "Sheriff of Nottingham",
   "list_name": "Sheriff of Nottingham",
   "year": 2014,
@@ -1142,6 +1199,7 @@
  {
   "bgg_id": 124361,
   "rank": 58,
+  "bgg_rank": 30,
   "name": "Concordia",
   "list_name": "Concordia",
   "year": 2013,
@@ -1162,6 +1220,7 @@
  {
   "bgg_id": 194655,
   "rank": 59,
+  "bgg_rank": 318,
   "name": "Santorini",
   "list_name": "Santorini",
   "year": 2016,
@@ -1182,6 +1241,7 @@
  {
   "bgg_id": 40834,
   "rank": 60,
+  "bgg_rank": 136,
   "name": "Dominion: Intrigue",
   "list_name": "Dominion: Intrigue",
   "year": 2009,
@@ -1202,6 +1262,7 @@
  {
   "bgg_id": 31481,
   "rank": 61,
+  "bgg_rank": 325,
   "name": "Galaxy Trucker",
   "list_name": "Galaxy Trucker",
   "year": 2007,
@@ -1222,6 +1283,7 @@
  {
   "bgg_id": 237182,
   "rank": 62,
+  "bgg_rank": 34,
   "name": "Root",
   "list_name": "Root",
   "year": 2018,
@@ -1242,6 +1304,7 @@
  {
   "bgg_id": 171,
   "rank": 63,
+  "bgg_rank": 476,
   "name": "Chess",
   "list_name": "Chess",
   "year": 1475,
@@ -1262,6 +1325,7 @@
  {
   "bgg_id": 103343,
   "rank": 64,
+  "bgg_rank": 243,
   "name": "A Game of Thrones: The Board Game (Second Edition)",
   "list_name": "A Game of Thrones: The Board Game (Second Edition)",
   "year": 2011,
@@ -1282,6 +1346,7 @@
  {
   "bgg_id": 6249,
   "rank": 65,
+  "bgg_rank": 626,
   "name": "Alhambra",
   "list_name": "Alhambra",
   "year": 2003,
@@ -1302,6 +1367,7 @@
  {
   "bgg_id": 199561,
   "rank": 66,
+  "bgg_rank": 231,
   "name": "Sagrada",
   "list_name": "Sagrada",
   "year": 2017,
@@ -1322,6 +1388,7 @@
  {
   "bgg_id": 102794,
   "rank": 67,
+  "bgg_rank": 64,
   "name": "Caverna: The Cave Farmers",
   "list_name": "Caverna: The Cave Farmers",
   "year": 2013,
@@ -1342,6 +1409,7 @@
  {
   "bgg_id": 96848,
   "rank": 68,
+  "bgg_rank": 40,
   "name": "Mage Knight Board Game",
   "list_name": "Mage Knight Board Game",
   "year": 2011,
@@ -1362,6 +1430,7 @@
  {
   "bgg_id": 244521,
   "rank": 69,
+  "bgg_rank": 82,
   "name": "Quacks",
   "list_name": "The Quacks of Quedlinburg",
   "year": 2018,
@@ -1382,6 +1451,7 @@
  {
   "bgg_id": 39463,
   "rank": 70,
+  "bgg_rank": 236,
   "name": "Cosmic Encounter",
   "list_name": "Cosmic Encounter",
   "year": 2008,
@@ -1402,6 +1472,7 @@
  {
   "bgg_id": 128882,
   "rank": 71,
+  "bgg_rank": 241,
   "name": "The Resistance: Avalon",
   "list_name": "The Resistance: Avalon",
   "year": 2012,
@@ -1422,6 +1493,7 @@
  {
   "bgg_id": 205059,
   "rank": 72,
+  "bgg_rank": 80,
   "name": "Mansions of Madness: Second Edition",
   "list_name": "Mansions of Madness: Second Edition",
   "year": 2016,
@@ -1442,6 +1514,7 @@
  {
   "bgg_id": 132531,
   "rank": 73,
+  "bgg_rank": 179,
   "name": "Roll for the Galaxy",
   "list_name": "Roll for the Galaxy",
   "year": 2014,
@@ -1462,6 +1535,7 @@
  {
   "bgg_id": 199792,
   "rank": 74,
+  "bgg_rank": 49,
   "name": "Everdell",
   "list_name": "Everdell",
   "year": 2018,
@@ -1482,6 +1556,7 @@
  {
   "bgg_id": 35677,
   "rank": 75,
+  "bgg_rank": 84,
   "name": "Le Havre",
   "list_name": "Le Havre",
   "year": 2008,
@@ -1502,6 +1577,7 @@
  {
   "bgg_id": 124742,
   "rank": 76,
+  "bgg_rank": 85,
   "name": "Android: Netrunner",
   "list_name": "Android: Netrunner",
   "year": 2012,
@@ -1522,6 +1598,7 @@
  {
   "bgg_id": 18602,
   "rank": 77,
+  "bgg_rank": 141,
   "name": "Caylus",
   "list_name": "Caylus",
   "year": 2005,
@@ -1542,6 +1619,7 @@
  {
   "bgg_id": 136063,
   "rank": 78,
+  "bgg_rank": 628,
   "name": "Forbidden Desert",
   "list_name": "Forbidden Desert",
   "year": 2013,
@@ -1562,6 +1640,7 @@
  {
   "bgg_id": 148949,
   "rank": 79,
+  "bgg_rank": 196,
   "name": "Istanbul",
   "list_name": "Istanbul",
   "year": 2014,
@@ -1582,6 +1661,7 @@
  {
   "bgg_id": 72125,
   "rank": 80,
+  "bgg_rank": 106,
   "name": "Eclipse: New Dawn for the Galaxy",
   "list_name": "Eclipse",
   "year": 2011,
@@ -1602,6 +1682,7 @@
  {
   "bgg_id": 10630,
   "rank": 81,
+  "bgg_rank": 232,
   "name": "Memoir '44",
   "list_name": "Memoir '44",
   "year": 2004,
@@ -1622,6 +1703,7 @@
  {
   "bgg_id": 158899,
   "rank": 82,
+  "bgg_rank": 574,
   "name": "Colt Express",
   "list_name": "Colt Express",
   "year": 2014,
@@ -1642,6 +1724,7 @@
  {
   "bgg_id": 42,
   "rank": 83,
+  "bgg_rank": 135,
   "name": "Tigris & Euphrates",
   "list_name": "Tigris & Euphrates",
   "year": 1997,
@@ -1662,6 +1745,7 @@
  {
   "bgg_id": 15062,
   "rank": 84,
+  "bgg_rank": 611,
   "name": "Shadows over Camelot",
   "list_name": "Shadows over Camelot",
   "year": 2005,
@@ -1682,6 +1766,7 @@
  {
   "bgg_id": 172,
   "rank": 85,
+  "bgg_rank": 361,
   "name": "For Sale",
   "list_name": "For Sale",
   "year": 1997,
@@ -1702,6 +1787,7 @@
  {
   "bgg_id": 192291,
   "rank": 86,
+  "bgg_rank": 298,
   "name": "Sushi Go Party!",
   "list_name": "Sushi Go Party!",
   "year": 2016,
@@ -1722,6 +1808,7 @@
  {
   "bgg_id": 182028,
   "rank": 87,
+  "bgg_rank": 19,
   "name": "Through the Ages: A New Story of Civilization",
   "list_name": "Through the Ages: A New Story of Civilization",
   "year": 2015,
@@ -1742,6 +1829,7 @@
  {
   "bgg_id": 187645,
   "rank": 88,
+  "bgg_rank": 10,
   "name": "Star Wars: Rebellion",
   "list_name": "Star Wars: Rebellion",
   "year": 2016,
@@ -1762,6 +1850,7 @@
  {
   "bgg_id": 146508,
   "rank": 89,
+  "bgg_rank": 375,
   "name": "T.I.M.E Stories",
   "list_name": "T.I.M.E Stories",
   "year": 2015,
@@ -1782,6 +1871,7 @@
  {
   "bgg_id": 224517,
   "rank": 90,
+  "bgg_rank": 1,
   "name": "Brass: Birmingham",
   "list_name": "Brass: Birmingham",
   "year": 2018,
@@ -1802,6 +1892,7 @@
  {
   "bgg_id": 93,
   "rank": 91,
+  "bgg_rank": 101,
   "name": "El Grande",
   "list_name": "El Grande",
   "year": 1995,
@@ -1822,6 +1913,7 @@
  {
   "bgg_id": 164928,
   "rank": 92,
+  "bgg_rank": 35,
   "name": "Orléans",
   "list_name": "Orléans",
   "year": 2014,
@@ -1842,6 +1934,7 @@
  {
   "bgg_id": 284083,
   "rank": 93,
+  "bgg_rank": 97,
   "name": "The Crew: The Quest for Planet Nine",
   "list_name": "The Crew: The Quest for Planet Nine",
   "year": 2019,
@@ -1862,6 +1955,7 @@
  {
   "bgg_id": 103885,
   "rank": 94,
+  "bgg_rank": 210,
   "name": "Star Wars: X-Wing Miniatures Game",
   "list_name": "Star Wars: X-Wing Miniatures Game",
   "year": 2012,
@@ -1882,6 +1976,7 @@
  {
   "bgg_id": 104162,
   "rank": 95,
+  "bgg_rank": 235,
   "name": "Descent: Journeys in the Dark (Second Edition)",
   "list_name": "Descent: Journeys in the Dark (Second Edition)",
   "year": 2012,
@@ -1902,6 +1997,7 @@
  {
   "bgg_id": 155426,
   "rank": 96,
+  "bgg_rank": 238,
   "name": "Castles of Mad King Ludwig",
   "list_name": "Castles of Mad King Ludwig",
   "year": 2014,
@@ -1922,6 +2018,7 @@
  {
   "bgg_id": 147949,
   "rank": 97,
+  "bgg_rank": 709,
   "name": "One Night Ultimate Werewolf",
   "list_name": "One Night Ultimate Werewolf",
   "year": 2014,
@@ -1942,6 +2039,7 @@
  {
   "bgg_id": 18,
   "rank": 98,
+  "bgg_rank": 671,
   "name": "RoboRally",
   "list_name": "RoboRally",
   "year": 1994,
@@ -1962,6 +2060,7 @@
  {
   "bgg_id": 8217,
   "rank": 99,
+  "bgg_rank": 468,
   "name": "San Juan",
   "list_name": "San Juan",
   "year": 2004,
@@ -1982,6 +2081,7 @@
  {
   "bgg_id": 123260,
   "rank": 100,
+  "bgg_rank": 257,
   "name": "Suburbia",
   "list_name": "Suburbia",
   "year": 2012,
@@ -2002,6 +2102,7 @@
  {
   "bgg_id": 154203,
   "rank": 101,
+  "bgg_rank": 415,
   "name": "Imperial Settlers",
   "list_name": "Imperial Settlers",
   "year": 2014,
@@ -2022,6 +2123,7 @@
  {
   "bgg_id": 2653,
   "rank": 102,
+  "bgg_rank": 397,
   "name": "Survive: Escape from Atlantis!",
   "list_name": "Survive: Escape from Atlantis!",
   "year": 1982,
@@ -2042,6 +2144,7 @@
  {
   "bgg_id": 108745,
   "rank": 103,
+  "bgg_rank": 366,
   "name": "Seasons",
   "list_name": "Seasons",
   "year": 2012,
@@ -2062,6 +2165,7 @@
  {
   "bgg_id": 100901,
   "rank": 104,
+  "bgg_rank": 568,
   "name": "Flash Point: Fire Rescue",
   "list_name": "Flash Point: Fire Rescue",
   "year": 2011,
@@ -2082,6 +2186,7 @@
  {
   "bgg_id": 176494,
   "rank": 105,
+  "bgg_rank": 302,
   "name": "Isle of Skye: From Chieftain to King",
   "list_name": "Isle of Skye: From Chieftain to King",
   "year": 2015,
@@ -2102,6 +2207,7 @@
  {
   "bgg_id": 77423,
   "rank": 106,
+  "bgg_rank": 186,
   "name": "The Lord of the Rings: The Card Game",
   "list_name": "The Lord of the Rings: The Card Game",
   "year": 2011,
@@ -2122,6 +2228,7 @@
  {
   "bgg_id": 12942,
   "rank": 107,
+  "bgg_rank": 573,
   "name": "No Thanks!",
   "list_name": "No Thanks!",
   "year": 2004,
@@ -2142,6 +2249,7 @@
  {
   "bgg_id": 171623,
   "rank": 108,
+  "bgg_rank": 123,
   "name": "The Voyages of Marco Polo",
   "list_name": "The Voyages of Marco Polo",
   "year": 2015,
@@ -2162,6 +2270,7 @@
  {
   "bgg_id": 164153,
   "rank": 109,
+  "bgg_rank": 88,
   "name": "Star Wars: Imperial Assault",
   "list_name": "Star Wars: Imperial Assault",
   "year": 2014,
@@ -2182,6 +2291,7 @@
  {
   "bgg_id": 104006,
   "rank": 110,
+  "bgg_rank": 254,
   "name": "Village",
   "list_name": "Village",
   "year": 2011,
@@ -2202,6 +2312,7 @@
  {
   "bgg_id": 233867,
   "rank": 111,
+  "bgg_rank": 219,
   "name": "Welcome To...",
   "list_name": "Welcome To...",
   "year": 2018,
@@ -2222,6 +2333,7 @@
  {
   "bgg_id": 28720,
   "rank": 112,
+  "bgg_rank": 22,
   "name": "Brass: Lancashire",
   "list_name": "Brass: Lancashire",
   "year": 2007,
@@ -2242,6 +2354,7 @@
  {
   "bgg_id": 129437,
   "rank": 113,
+  "bgg_rank": 291,
   "name": "Legendary: A Marvel Deck Building Game",
   "list_name": "Legendary: A Marvel Deck Building Game",
   "year": 2012,
@@ -2262,6 +2375,7 @@
  {
   "bgg_id": 188834,
   "rank": 114,
+  "bgg_rank": 271,
   "name": "Secret Hitler",
   "list_name": "Secret Hitler",
   "year": 2016,
@@ -2282,6 +2396,7 @@
  {
   "bgg_id": 236457,
   "rank": 115,
+  "bgg_rank": 134,
   "name": "Architects of the West Kingdom",
   "list_name": "Architects of the West Kingdom",
   "year": 2018,
@@ -2302,6 +2417,7 @@
  {
   "bgg_id": 209685,
   "rank": 116,
+  "bgg_rank": 402,
   "name": "Century: Spice Road",
   "list_name": "Century: Spice Road",
   "year": 2017,
@@ -2322,6 +2438,7 @@
  {
   "bgg_id": 73439,
   "rank": 117,
+  "bgg_rank": 143,
   "name": "Troyes",
   "list_name": "Troyes",
   "year": 2010,
@@ -2342,6 +2459,7 @@
  {
   "bgg_id": 122515,
   "rank": 118,
+  "bgg_rank": 137,
   "name": "Keyflower",
   "list_name": "Keyflower",
   "year": 2012,
@@ -2362,6 +2480,7 @@
  {
   "bgg_id": 37046,
   "rank": 119,
+  "bgg_rank": 488,
   "name": "Ghost Stories",
   "list_name": "Ghost Stories",
   "year": 2008,
@@ -2382,6 +2501,7 @@
  {
   "bgg_id": 177736,
   "rank": 120,
+  "bgg_rank": 26,
   "name": "A Feast for Odin",
   "list_name": "A Feast for Odin",
   "year": 2016,
@@ -2402,6 +2522,7 @@
  {
   "bgg_id": 12,
   "rank": 121,
+  "bgg_rank": 112,
   "name": "Ra",
   "list_name": "Ra",
   "year": 1999,
@@ -2422,6 +2543,7 @@
  {
   "bgg_id": 161970,
   "rank": 122,
+  "bgg_rank": 181,
   "name": "Alchemists",
   "list_name": "Alchemists",
   "year": 2014,
@@ -2442,6 +2564,7 @@
  {
   "bgg_id": 220308,
   "rank": 123,
+  "bgg_rank": 13,
   "name": "Gaia Project",
   "list_name": "Gaia Project",
   "year": 2017,
@@ -2462,6 +2585,7 @@
  {
   "bgg_id": 54998,
   "rank": 124,
+  "bgg_rank": 275,
   "name": "Cyclades",
   "list_name": "Cyclades",
   "year": 2009,
@@ -2482,6 +2606,7 @@
  {
   "bgg_id": 62219,
   "rank": 125,
+  "bgg_rank": 115,
   "name": "Dominant Species",
   "list_name": "Dominant Species",
   "year": 2010,
@@ -2502,6 +2627,7 @@
  {
   "bgg_id": 27162,
   "rank": 126,
+  "bgg_rank": 570,
   "name": "Kingsburg",
   "list_name": "Kingsburg",
   "year": 2007,
@@ -2522,6 +2648,7 @@
  {
   "bgg_id": 5,
   "rank": 127,
+  "bgg_rank": 372,
   "name": "Acquire",
   "list_name": "Acquire",
   "year": 1963,
@@ -2542,6 +2669,7 @@
  {
   "bgg_id": 21790,
   "rank": 128,
+  "bgg_rank": 625,
   "name": "Thurn and Taxis",
   "list_name": "Thurn and Taxis",
   "year": 2006,
@@ -2562,6 +2690,7 @@
  {
   "bgg_id": 180263,
   "rank": 129,
+  "bgg_rank": 177,
   "name": "The 7th Continent",
   "list_name": "The 7th Continent",
   "year": 2017,
@@ -2582,6 +2711,7 @@
  {
   "bgg_id": 218603,
   "rank": 130,
+  "bgg_rank": 854,
   "name": "Photosynthesis",
   "list_name": "Photosynthesis",
   "year": 2017,
@@ -2602,6 +2732,7 @@
  {
   "bgg_id": 12493,
   "rank": 131,
+  "bgg_rank": 155,
   "name": "Twilight Imperium: Third Edition",
   "list_name": "Twilight Imperium: Third Edition",
   "year": 2005,
@@ -2622,6 +2753,7 @@
  {
   "bgg_id": 54,
   "rank": 132,
+  "bgg_rank": 398,
   "name": "Tikal",
   "list_name": "Tikal",
   "year": 1999,
@@ -2642,6 +2774,7 @@
  {
   "bgg_id": 198773,
   "rank": 133,
+  "bgg_rank": 525,
   "name": "Codenames: Pictures",
   "list_name": "Codenames: Pictures",
   "year": 2016,
@@ -2662,6 +2795,7 @@
  {
   "bgg_id": 2511,
   "rank": 134,
+  "bgg_rank": 213,
   "name": "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases",
   "list_name": "Sherlock Holmes Consulting Detective: The Thames Murders & Other Cases",
   "year": 1981,
@@ -2682,6 +2816,7 @@
  {
   "bgg_id": 25613,
   "rank": 135,
+  "bgg_rank": 120,
   "name": "Through the Ages: A Story of Civilization",
   "list_name": "Through the Ages: A Story of Civilization",
   "year": 2006,
@@ -2702,6 +2837,7 @@
  {
   "bgg_id": 170042,
   "rank": 136,
+  "bgg_rank": 139,
   "name": "Raiders of the North Sea",
   "list_name": "Raiders of the North Sea",
   "year": 2015,
@@ -2722,6 +2858,7 @@
  {
   "bgg_id": 118,
   "rank": 137,
+  "bgg_rank": 226,
   "name": "Modern Art",
   "list_name": "Modern Art",
   "year": 1992,
@@ -2742,6 +2879,7 @@
  {
   "bgg_id": 92828,
   "rank": 138,
+  "bgg_rank": 365,
   "name": "Dixit: Odyssey",
   "list_name": "Dixit: Odyssey",
   "year": 2011,
@@ -2762,6 +2900,7 @@
  {
   "bgg_id": 43570,
   "rank": 139,
+  "bgg_rank": 609,
   "name": "Friday",
   "list_name": "Friday",
   "year": 2011,
@@ -2782,6 +2921,7 @@
  {
   "bgg_id": 156129,
   "rank": 140,
+  "bgg_rank": 304,
   "name": "Deception: Murder in Hong Kong",
   "list_name": "Deception: Murder in Hong Kong",
   "year": 2014,
@@ -2802,6 +2942,7 @@
  {
   "bgg_id": 124708,
   "rank": 141,
+  "bgg_rank": 586,
   "name": "Mice and Mystics",
   "list_name": "Mice and Mystics",
   "year": 2012,
@@ -2822,6 +2963,7 @@
  {
   "bgg_id": 205896,
   "rank": 142,
+  "bgg_rank": 157,
   "name": "Rising Sun",
   "list_name": "Rising Sun",
   "year": 2018,
@@ -2842,6 +2984,7 @@
  {
   "bgg_id": 171131,
   "rank": 143,
+  "bgg_rank": 251,
   "name": "Captain Sonar",
   "list_name": "Captain Sonar",
   "year": 2016,
@@ -2862,6 +3005,7 @@
  {
   "bgg_id": 167355,
   "rank": 144,
+  "bgg_rank": 25,
   "name": "Nemesis",
   "list_name": "Nemesis",
   "year": 2018,
@@ -2882,6 +3026,7 @@
  {
   "bgg_id": 127023,
   "rank": 145,
+  "bgg_rank": 212,
   "name": "Kemet",
   "list_name": "Kemet",
   "year": 2012,
@@ -2902,6 +3047,7 @@
  {
   "bgg_id": 244522,
   "rank": 146,
+  "bgg_rank": 209,
   "name": "That's Pretty Clever!",
   "list_name": "That's Pretty Clever!",
   "year": 2018,
@@ -2922,6 +3068,7 @@
  {
   "bgg_id": 163967,
   "rank": 147,
+  "bgg_rank": 412,
   "name": "Tiny Epic Galaxies",
   "list_name": "Tiny Epic Galaxies",
   "year": 2015,
@@ -2942,6 +3089,7 @@
  {
   "bgg_id": 160477,
   "rank": 148,
+  "bgg_rank": 371,
   "name": "Onitama",
   "list_name": "Onitama",
   "year": 2014,
@@ -2962,6 +3110,7 @@
  {
   "bgg_id": 24480,
   "rank": 149,
+  "bgg_rank": 500,
   "name": "The Pillars of the Earth",
   "list_name": "The Pillars of the Earth",
   "year": 2006,
@@ -2982,6 +3131,7 @@
  {
   "bgg_id": 239188,
   "rank": 150,
+  "bgg_rank": 367,
   "name": "Chronicles of Crime",
   "list_name": "Chronicles of Crime",
   "year": 2018,
@@ -3002,6 +3152,7 @@
  {
   "bgg_id": 194594,
   "rank": 151,
+  "bgg_rank": 516,
   "name": "Dice Forge",
   "list_name": "Dice Forge",
   "year": 2017,
@@ -3022,6 +3173,7 @@
  {
   "bgg_id": 118048,
   "rank": 152,
+  "bgg_rank": 178,
   "name": "Targi",
   "list_name": "Targi",
   "year": 2012,
@@ -3042,6 +3194,7 @@
  {
   "bgg_id": 216132,
   "rank": 153,
+  "bgg_rank": 79,
   "name": "Clans of Caledonia",
   "list_name": "Clans of Caledonia",
   "year": 2017,
@@ -3062,6 +3215,7 @@
  {
   "bgg_id": 224037,
   "rank": 154,
+  "bgg_rank": 284,
   "name": "Codenames: Duet",
   "list_name": "Codenames: Duet",
   "year": 2017,
@@ -3082,6 +3236,7 @@
  {
   "bgg_id": 92415,
   "rank": 155,
+  "bgg_rank": 517,
   "name": "Skull",
   "list_name": "Skull",
   "year": 2011,
@@ -3102,6 +3257,7 @@
  {
   "bgg_id": 127398,
   "rank": 156,
+  "bgg_rank": 706,
   "name": "Legends of Andor",
   "list_name": "Legends of Andor",
   "year": 2012,
@@ -3122,6 +3278,7 @@
  {
   "bgg_id": 760,
   "rank": 157,
+  "bgg_rank": 341,
   "name": "Battle Line",
   "list_name": "Battle Line",
   "year": 2000,
@@ -3142,6 +3299,7 @@
  {
   "bgg_id": 9674,
   "rank": 158,
+  "bgg_rank": 658,
   "name": "Ingenious",
   "list_name": "Ingenious",
   "year": 2004,
@@ -3162,6 +3320,7 @@
  {
   "bgg_id": 263918,
   "rank": 159,
+  "bgg_rank": 188,
   "name": "Cartographers",
   "list_name": "Cartographers",
   "year": 2019,
@@ -3182,6 +3341,7 @@
  {
   "bgg_id": 34219,
   "rank": 160,
+  "bgg_rank": 536,
   "name": "Biblios",
   "list_name": "Biblios",
   "year": 2007,
@@ -3202,6 +3362,7 @@
  {
   "bgg_id": 144733,
   "rank": 161,
+  "bgg_rank": 154,
   "name": "Russian Railroads",
   "list_name": "Russian Railroads",
   "year": 2013,
@@ -3222,6 +3383,7 @@
  {
   "bgg_id": 233078,
   "rank": 162,
+  "bgg_rank": 7,
   "name": "Twilight Imperium: Fourth Edition",
   "list_name": "Twilight Imperium: Fourth Edition",
   "year": 2017,
@@ -3242,6 +3404,7 @@
  {
   "bgg_id": 63888,
   "rank": 163,
+  "bgg_rank": 379,
   "name": "Innovation",
   "list_name": "Innovation",
   "year": 2010,
@@ -3262,6 +3425,7 @@
  {
   "bgg_id": 102680,
   "rank": 164,
+  "bgg_rank": 151,
   "name": "Trajan",
   "list_name": "Trajan",
   "year": 2011,
@@ -3282,6 +3446,7 @@
  {
   "bgg_id": 188,
   "rank": 165,
+  "bgg_rank": 240,
   "name": "Go",
   "list_name": "Go",
   "year": -2200,
@@ -3302,6 +3467,7 @@
  {
   "bgg_id": 169426,
   "rank": 166,
+  "bgg_rank": 311,
   "name": "Roll Player",
   "list_name": "Roll Player",
   "year": 2016,
@@ -3322,6 +3488,7 @@
  {
   "bgg_id": 312484,
   "rank": 167,
+  "bgg_rank": 29,
   "name": "Lost Ruins of Arnak",
   "list_name": "Lost Ruins of Arnak",
   "year": 2020,
@@ -3342,6 +3509,7 @@
  {
   "bgg_id": 115746,
   "rank": 168,
+  "bgg_rank": 8,
   "name": "War of the Ring: Second Edition",
   "list_name": "War of the Ring: Second Edition",
   "year": 2011,
@@ -3362,6 +3530,7 @@
  {
   "bgg_id": 175914,
   "rank": 169,
+  "bgg_rank": 53,
   "name": "Food Chain Magnate",
   "list_name": "Food Chain Magnate",
   "year": 2015,
@@ -3382,6 +3551,7 @@
  {
   "bgg_id": 3,
   "rank": 170,
+  "bgg_rank": 289,
   "name": "Samurai",
   "list_name": "Samurai",
   "year": 1998,
@@ -3402,6 +3572,7 @@
  {
   "bgg_id": 102652,
   "rank": 171,
+  "bgg_rank": 724,
   "name": "Sentinels of the Multiverse",
   "list_name": "Sentinels of the Multiverse",
   "year": 2011,
@@ -3422,6 +3593,7 @@
  {
   "bgg_id": 254640,
   "rank": 172,
+  "bgg_rank": 158,
   "name": "Just One",
   "list_name": "Just One",
   "year": 2018,
@@ -3442,6 +3614,7 @@
  {
   "bgg_id": 38453,
   "rank": 173,
+  "bgg_rank": 399,
   "name": "Space Alert",
   "list_name": "Space Alert",
   "year": 2008,
@@ -3462,6 +3635,7 @@
  {
   "bgg_id": 180974,
   "rank": 174,
+  "bgg_rank": 610,
   "name": "Potion Explosion",
   "list_name": "Potion Explosion",
   "year": 2015,
@@ -3482,6 +3656,7 @@
  {
   "bgg_id": 217372,
   "rank": 175,
+  "bgg_rank": 118,
   "name": "The Quest for El Dorado",
   "list_name": "The Quest for El Dorado",
   "year": 2017,
@@ -3502,6 +3677,7 @@
  {
   "bgg_id": 291457,
   "rank": 176,
+  "bgg_rank": 12,
   "name": "Gloomhaven: Jaws of the Lion",
   "list_name": "Gloomhaven: Jaws of the Lion",
   "year": 2020,
@@ -3522,6 +3698,7 @@
  {
   "bgg_id": 209010,
   "rank": 177,
+  "bgg_rank": 95,
   "name": "Mechs vs. Minions",
   "list_name": "Mechs vs. Minions",
   "year": 2016,
@@ -3542,6 +3719,7 @@
  {
   "bgg_id": 9217,
   "rank": 178,
+  "bgg_rank": 512,
   "name": "Saint Petersburg",
   "list_name": "Saint Petersburg",
   "year": 2004,
@@ -3562,6 +3740,7 @@
  {
   "bgg_id": 229853,
   "rank": 179,
+  "bgg_rank": 113,
   "name": "Teotihuacan: City of Gods",
   "list_name": "Teotihuacan: City of Gods",
   "year": 2018,
@@ -3582,6 +3761,7 @@
  {
   "bgg_id": 140934,
   "rank": 180,
+  "bgg_rank": 460,
   "name": "Arboretum",
   "list_name": "Arboretum",
   "year": 2015,
@@ -3602,6 +3782,7 @@
  {
   "bgg_id": 77130,
   "rank": 181,
+  "bgg_rank": 455,
   "name": "Sid Meier's Civilization: The Board Game",
   "list_name": "Sid Meier's Civilization: The Board Game",
   "year": 2010,
@@ -3622,6 +3803,7 @@
  {
   "bgg_id": 555,
   "rank": 182,
+  "bgg_rank": 315,
   "name": "The Princes of Florence",
   "list_name": "The Princes of Florence",
   "year": 2000,
@@ -3642,6 +3824,7 @@
  {
   "bgg_id": 43111,
   "rank": 183,
+  "bgg_rank": 225,
   "name": "Chaos in the Old World",
   "list_name": "Chaos in the Old World",
   "year": 2009,
@@ -3662,6 +3845,7 @@
  {
   "bgg_id": 182874,
   "rank": 184,
+  "bgg_rank": 68,
   "name": "Grand Austria Hotel",
   "list_name": "Grand Austria Hotel",
   "year": 2015,
@@ -3682,6 +3866,7 @@
  {
   "bgg_id": 172287,
   "rank": 185,
+  "bgg_rank": 171,
   "name": "Champions of Midgard",
   "list_name": "Champions of Midgard",
   "year": 2015,
@@ -3702,6 +3887,7 @@
  {
   "bgg_id": 48726,
   "rank": 186,
+  "bgg_rank": 430,
   "name": "Alien Frontiers",
   "list_name": "Alien Frontiers",
   "year": 2010,
@@ -3722,6 +3908,7 @@
  {
   "bgg_id": 155821,
   "rank": 187,
+  "bgg_rank": 126,
   "name": "Inis",
   "list_name": "Inis",
   "year": 2016,
@@ -3742,6 +3929,7 @@
  {
   "bgg_id": 59959,
   "rank": 188,
+  "bgg_rank": 457,
   "name": "Letters from Whitechapel",
   "list_name": "Letters from Whitechapel",
   "year": 2011,
@@ -3762,6 +3950,7 @@
  {
   "bgg_id": 156009,
   "rank": 189,
+  "bgg_rank": 654,
   "name": "Port Royal",
   "list_name": "Port Royal",
   "year": 2014,
@@ -3782,6 +3971,7 @@
  {
   "bgg_id": 225694,
   "rank": 190,
+  "bgg_rank": 116,
   "name": "Decrypto",
   "list_name": "Decrypto",
   "year": 2018,
@@ -3802,6 +3992,7 @@
  {
   "bgg_id": 46213,
   "rank": 191,
+  "bgg_rank": 358,
   "name": "Telestrations",
   "list_name": "Telestrations",
   "year": 2009,
@@ -3822,6 +4013,7 @@
  {
   "bgg_id": 286096,
   "rank": 192,
+  "bgg_rank": 310,
   "name": "Tapestry",
   "list_name": "Tapestry",
   "year": 2019,
@@ -3842,6 +4034,7 @@
  {
   "bgg_id": 140620,
   "rank": 193,
+  "bgg_rank": 345,
   "name": "Lewis & Clark: The Expedition",
   "list_name": "Lewis & Clark: The Expedition",
   "year": 2013,
@@ -3862,6 +4055,7 @@
  {
   "bgg_id": 215,
   "rank": 194,
+  "bgg_rank": 256,
   "name": "Tichu",
   "list_name": "Tichu",
   "year": 1991,
@@ -3882,6 +4076,7 @@
  {
   "bgg_id": 199042,
   "rank": 195,
+  "bgg_rank": 479,
   "name": "Harry Potter: Hogwarts Battle",
   "list_name": "Harry Potter: Hogwarts Battle",
   "year": 2016,
@@ -3902,6 +4097,7 @@
  {
   "bgg_id": 172818,
   "rank": 196,
+  "bgg_rank": 451,
   "name": "Above and Below",
   "list_name": "Above and Below",
   "year": 2015,
@@ -3922,6 +4118,7 @@
  {
   "bgg_id": 21241,
   "rank": 197,
+  "bgg_rank": 433,
   "name": "Neuroshima Hex",
   "list_name": "Neuroshima Hex! 3.0",
   "year": 2006,
@@ -3942,6 +4139,7 @@
  {
   "bgg_id": 219513,
   "rank": 198,
+  "bgg_rank": 447,
   "name": "Bärenpark",
   "list_name": "Bärenpark",
   "year": 2017,
@@ -3962,6 +4160,7 @@
  {
   "bgg_id": 198994,
   "rank": 199,
+  "bgg_rank": 317,
   "name": "Hero Realms",
   "list_name": "Hero Realms",
   "year": 2016,
@@ -3982,6 +4181,7 @@
  {
   "bgg_id": 199478,
   "rank": 200,
+  "bgg_rank": 299,
   "name": "Flamme Rouge",
   "list_name": "Flamme Rouge",
   "year": 2016,
@@ -4002,6 +4202,7 @@
  {
   "bgg_id": 414317,
   "rank": 201,
+  "bgg_rank": 52,
   "name": "Harmonies",
   "list_name": "Harmonies",
   "year": 2024,
@@ -4022,6 +4223,7 @@
  {
   "bgg_id": 342942,
   "rank": 202,
+  "bgg_rank": 2,
   "name": "Ark Nova",
   "list_name": "Ark Nova",
   "year": 2021,
@@ -4042,6 +4244,7 @@
  {
   "bgg_id": 295947,
   "rank": 203,
+  "bgg_rank": 63,
   "name": "Cascadia",
   "list_name": "Cascadia",
   "year": 2021,
@@ -4062,6 +4265,7 @@
  {
   "bgg_id": 420087,
   "rank": 204,
+  "bgg_rank": 529,
   "name": "Flip 7",
   "list_name": "Flip 7",
   "year": 2024,
@@ -4082,6 +4286,7 @@
  {
   "bgg_id": 373106,
   "rank": 205,
+  "bgg_rank": 32,
   "name": "Sky Team",
   "list_name": "Sky Team",
   "year": 2023,
@@ -4102,6 +4307,7 @@
  {
   "bgg_id": 366013,
   "rank": 206,
+  "bgg_rank": 50,
   "name": "Heat: Pedal to the Metal",
   "list_name": "Heat: Pedal to the Metal",
   "year": 2022,
@@ -4122,6 +4328,7 @@
  {
   "bgg_id": 418059,
   "rank": 207,
+  "bgg_rank": 14,
   "name": "SETI: Search for Extraterrestrial Intelligence",
   "list_name": "SETI: Search for Extraterrestrial Intelligence",
   "year": 2024,
@@ -4142,6 +4349,7 @@
  {
   "bgg_id": 421006,
   "rank": 208,
+  "bgg_rank": 18,
   "name": "The Lord of the Rings: Duel for Middle-earth",
   "list_name": "The Lord of the Rings: Duel for Middle-earth",
   "year": 2024,
@@ -4162,6 +4370,7 @@
  {
   "bgg_id": 436217,
   "rank": 209,
+  "bgg_rank": 47,
   "name": "The Lord of the Rings: Fate of the Fellowship",
   "list_name": "The Lord of the Rings: Fate of the Fellowship",
   "year": 2025,
@@ -4182,6 +4391,7 @@
  {
   "bgg_id": 359871,
   "rank": 210,
+  "bgg_rank": 104,
   "name": "Arcs",
   "list_name": "Arcs",
   "year": 2024,
@@ -4202,6 +4412,7 @@
  {
   "bgg_id": 371942,
   "rank": 211,
+  "bgg_rank": 72,
   "name": "The White Castle",
   "list_name": "The White Castle",
   "year": 2023,
@@ -4222,6 +4433,7 @@
  {
   "bgg_id": 454103,
   "rank": 212,
+  "bgg_rank": 260,
   "name": "Magical Athlete",
   "list_name": "Magical Athlete",
   "year": 2025,
@@ -4242,6 +4454,7 @@
  {
   "bgg_id": 391163,
   "rank": 213,
+  "bgg_rank": 150,
   "name": "Forest Shuffle",
   "list_name": "Forest Shuffle",
   "year": 2023,
@@ -4262,6 +4475,7 @@
  {
   "bgg_id": 410201,
   "rank": 214,
+  "bgg_rank": 124,
   "name": "Wyrmspan",
   "list_name": "Wyrmspan",
   "year": 2024,
@@ -4282,6 +4496,7 @@
  {
   "bgg_id": 416851,
   "rank": 215,
+  "bgg_rank": 198,
   "name": "Castle Combo",
   "list_name": "Castle Combo",
   "year": 2024,
@@ -4302,6 +4517,7 @@
  {
   "bgg_id": 413246,
   "rank": 216,
+  "bgg_rank": 81,
   "name": "Bomb Busters",
   "list_name": "Bomb Busters",
   "year": 2024,
@@ -4322,6 +4538,7 @@
  {
   "bgg_id": 350184,
   "rank": 217,
+  "bgg_rank": 217,
   "name": "Earth",
   "list_name": "Earth",
   "year": 2023,
@@ -4342,6 +4559,7 @@
  {
   "bgg_id": 385761,
   "rank": 218,
+  "bgg_rank": 255,
   "name": "Faraway",
   "list_name": "Faraway",
   "year": 2023,
@@ -4362,6 +4580,7 @@
  {
   "bgg_id": 338960,
   "rank": 219,
+  "bgg_rank": 15,
   "name": "Slay the Spire: The Board Game",
   "list_name": "Slay the Spire: The Board Game",
   "year": 2024,
@@ -4382,6 +4601,7 @@
  {
   "bgg_id": 367220,
   "rank": 220,
+  "bgg_rank": 253,
   "name": "Sea Salt & Paper",
   "list_name": "Sea Salt & Paper",
   "year": 2022,
@@ -4402,6 +4622,7 @@
  {
   "bgg_id": 336986,
   "rank": 221,
+  "bgg_rank": 417,
   "name": "Flamecraft",
   "list_name": "Flamecraft",
   "year": 2022,
@@ -4422,6 +4643,7 @@
  {
   "bgg_id": 364073,
   "rank": 222,
+  "bgg_rank": 108,
   "name": "Splendor Duel",
   "list_name": "Splendor Duel",
   "year": 2022,

@@ -65,7 +65,9 @@ export default function Flowchart() {
 						bubble={b && { fill: b.fill, src: b.src, w: b.w, h: b.h }}
 					/>
 				) : (
-					<p className="fc-small">Loading…</p>
+					<p className="fc-small" role="status">
+						Loading…
+					</p>
 				)}
 			</div>
 		</section>

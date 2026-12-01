@@ -19,9 +19,12 @@ function rng(seed = 7) {
 	return () => (s = (s * 16807) % 2147483647) / 2147483647;
 }
 
+// Size scale: r ∝ ratings^POW. 0.5 = area ∝ ratings (the default); a layout call can pass { pow } for a
+// steeper scale (the intro map: bigger hits, no longer area-proportional). Set per layout call.
+let POW = 0.5;
 function radii(games) {
 	const max = Math.max(...games.map((g) => g.num_user_ratings));
-	return games.map((g) => R_MAX * Math.sqrt(g.num_user_ratings / max));
+	return games.map((g) => R_MAX * (g.num_user_ratings / max) ** POW);
 }
 
 /** Keep nodes inside a superellipse of semi-axes ax, ay (each node's own radius inside it). */
@@ -171,7 +174,8 @@ function makeNodes(games, anchorOf, rand) {
  * A. Continent: the islands of B pushed into one another until they merge into one mass shaped
  * like the stage; themes stay as regions and blend only at their borders, like countries on a map.
  */
-export function continent(games, W, H, { live = false } = {}) {
+export function continent(games, W, H, { live = false, pow = 0.5 } = {}) {
+	POW = pow;
 	const { nodes } = islands(games, W, H, { merge: true });
 	const m = { l: 16, r: 16, t: 16, b: 16 };
 	// Let the overlapping islands settle: each bubble keeps to its spot in its island, collisions
@@ -207,7 +211,9 @@ export function continent(games, W, H, { live = false } = {}) {
  * B. Islands: each theme packed into its own tight island, islands arranged to fill the stage,
  * each named on the map (so the legend can go).
  */
-export function islands(games, W, H, { merge = false } = {}) {
+export function islands(games, W, H, { merge = false, pow } = {}) {
+	if (pow != null) POW = pow;
+	else if (!merge) POW = 0.5;
 	const rand = rng(11);
 	const themes = ['party', ...RING];
 	const rs = radii(games);
@@ -309,10 +315,15 @@ export function islands(games, W, H, { merge = false } = {}) {
  * D. Band: the themes stand side by side as columns across the whole width (rows on a phone), like a
  * skyline or a bookshelf; each column named underneath.
  */
-export function band(games, W, H, { live = false } = {}) {
+export function band(games, W, H, { live = false, pow = 0.5 } = {}) {
+	POW = pow;
 	const rand = rng(5);
 	const vertical = W < 560; // on a phone the band turns: themes become rows
-	const order = ['nature', 'fantasy', 'horror', 'scifi', 'party', 'war', 'history', 'economic', 'art'];
+	// only the themes present (the intro's theme filter can pass a subset)
+	const present = new Set(games.map((g) => g.main_theme));
+	const order = ['nature', 'fantasy', 'horror', 'scifi', 'party', 'war', 'history', 'economic', 'art'].filter((t) =>
+		present.has(t)
+	);
 	const rs = radii(games);
 	const areaOf = {};
 	games.forEach((g, i) => (areaOf[g.main_theme] = (areaOf[g.main_theme] ?? 0) + Math.PI * (rs[i] + PAD) ** 2));
