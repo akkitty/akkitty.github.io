@@ -131,6 +131,88 @@
 	opacity: 1;
 }
 
+/* ring-colour key: a wrapping row under the caption, so the map is laid out below it */
+.ig-legend {
+	grid-row: 2;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.15em 0.2em;
+	align-items: center;
+	max-width: 74rem;
+	margin: 0.5em 0 0;
+	padding: 0 16px;
+	list-style: none;
+	font-size: 0.85em;
+	color: var(--ink);
+	opacity: 0;
+	transition: opacity 300ms ease;
+}
+.ig-entered .ig-legend {
+	opacity: 1;
+	transition-delay: 150ms;
+}
+.ig-legend-btn {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3em;
+	min-height: 32px;
+	padding: 0.15em 0.65em 0.15em 0.45em;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	background: none;
+	font: inherit;
+	color: inherit;
+	white-space: nowrap;
+	cursor: pointer;
+	touch-action: manipulation;
+	transition:
+		background-color 160ms ease,
+		border-color 160ms ease;
+}
+.ig-legend-btn:hover {
+	border-color: var(--ink-muted);
+}
+.ig-legend-btn:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 1px;
+}
+.ig-legend-btn[aria-pressed='true'] {
+	background: var(--card);
+	border-color: var(--ink);
+}
+.ig-legend-all {
+	padding-left: 0.65em;
+}
+.ig-legend-n {
+	color: var(--ink-muted);
+	font-variant-numeric: tabular-nums;
+}
+.ig-legend-title {
+	color: var(--ink-muted);
+	margin-right: 0.2em;
+}
+@media (max-width: 559px) {
+	.ig-legend {
+		padding: 0 6px;
+		gap: 0;
+		margin-top: 0.25em;
+	}
+	.ig-legend-btn {
+		min-height: 36px;
+		padding: 0 0.45em 0 0.35em;
+	}
+}
+.ig-legend-ring {
+	width: 0.9em;
+	height: 0.9em;
+	margin-right: 0.35em;
+	border-radius: 50%;
+	border: 3px solid;
+	background: var(--card);
+	box-sizing: border-box;
+}
+
 /* ---------- bubbles ---------- */
 .ig-bubbles {
 	position: absolute;
@@ -149,6 +231,12 @@
 	left: 0;
 	top: 0;
 	contain: layout style;
+}
+.is-morph .ib {
+	transition:
+		transform 700ms var(--ease-in-out),
+		width 700ms var(--ease-in-out),
+		height 700ms var(--ease-in-out);
 }
 .ib-face {
 	position: absolute;
@@ -181,7 +269,8 @@
 	outline: 3px solid var(--catan-red);
 	outline-offset: 1px;
 }
-/* step 1, first beat: the user's games light up, the rest step back */
+
+/* step 1 ("My shelf holds..."): the user's games grow and the rest fade, briefly (no rings) */
 .is-lit .ib:not(.ib-owned) .ib-face {
 	opacity: 0.16;
 }
@@ -189,25 +278,166 @@
 	z-index: 1;
 }
 .is-lit .ib-owned .ib-face {
-	outline: 4px solid var(--highlight);
-	outline-offset: 1px;
-	scale: 1.12;
+	scale: 1.25;
 }
-/* second beat: the played ones are picked out; the unplayed owned ones settle back a little */
-.is-played .ib-owned:not(.ib-played) .ib-face {
-	opacity: 0.5;
-	outline-width: 2px;
-	scale: 1;
+.is-lit .ib-face {
+	transition-duration: 600ms;
 }
-.is-played .ib-played {
-	z-index: 2;
+
+/* neighbouring-theme buttons (one theme filtered): beside the map on desktop, a row above it on phones */
+.ig-nb {
+	font-family: var(--font-ui);
+	font-size: calc(var(--step-small) * 0.85);
+	border-color: var(--ink-muted);
+	background: var(--card);
+	color: var(--ink);
+	z-index: 4;
 }
-.is-played .ib-played .ib-face {
-	outline-width: 7px;
-	scale: 1.3;
+.ig-nb-side {
+	position: absolute;
+	translate: 0 -50%;
 }
-.is-played .ib-catan .ib-face {
-	outline-color: var(--catan-red);
+.ig-nb-side.ig-nb-prev {
+	left: 16px;
+}
+.ig-nb-side.ig-nb-next {
+	right: 16px;
+}
+.ig-nb-row {
+	grid-row: 3;
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
+	padding: 0.3em 12px 0;
+	box-sizing: border-box;
+}
+
+
+/* ---------- bubble focus and the game card ---------- */
+.ib {
+	cursor: pointer;
+}
+.ib:focus {
+	outline: none;
+}
+.ib:focus-visible {
+	z-index: 3;
+}
+.ib:focus-visible .ib-face {
+	outline: 3px solid var(--ink);
+	outline-offset: 2px;
+}
+.gp {
+	position: absolute;
+	z-index: 10;
+	overflow: auto;
+	overscroll-behavior: contain;
+	padding: 12px 14px 14px;
+	background: var(--card);
+	color: var(--ink);
+	border: 1px solid var(--ink);
+	border-radius: 8px;
+	box-shadow: 0 8px 28px rgb(60 40 20 / 0.24);
+	font-family: var(--font-ui);
+	font-size: 0.875rem;
+	line-height: 1.4;
+	text-align: left;
+}
+.gp.is-closing {
+	pointer-events: none;
+}
+.gp-drop {
+	position: absolute;
+	z-index: 11;
+	width: 7px;
+	height: 7px;
+	margin: -3.5px 0 0 -3.5px;
+	border-radius: 50%;
+	pointer-events: none;
+}
+.gp-close {
+	position: absolute;
+	top: 4px;
+	right: 4px;
+	width: 32px;
+	height: 32px;
+	border: 0;
+	border-radius: 50%;
+	background: none;
+	font: inherit;
+	font-size: 1.3rem;
+	line-height: 1;
+	color: var(--ink-muted);
+	cursor: pointer;
+	touch-action: manipulation;
+}
+.gp-close:hover {
+	color: var(--ink);
+}
+.gp-close:focus-visible {
+	outline: 2px solid var(--ink);
+}
+.gp-top {
+	display: flex;
+	gap: 12px;
+	align-items: flex-start;
+	padding-right: 22px;
+}
+.gp-box {
+	flex: none;
+	width: 64px;
+	height: auto;
+	max-height: 80px;
+	object-fit: contain;
+	border-radius: 3px;
+}
+.gp-box-none {
+	display: block;
+	height: 64px;
+	background: var(--ink-muted);
+	opacity: 0.18;
+}
+.gp-theme {
+	display: flex;
+	align-items: center;
+	gap: 0.35em;
+	margin: 0;
+	font-size: 0.8em;
+	color: var(--ink-muted);
+}
+.gp-ring {
+	width: 0.85em;
+	height: 0.85em;
+	border: 3px solid;
+	border-radius: 50%;
+	box-sizing: border-box;
+}
+.gp-name a {
+	color: inherit;
+	text-decoration: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.15em;
+}
+.gp-name a:hover {
+	text-decoration-thickness: 2px;
+}
+.gp-name {
+	margin: 0.15em 0 0.25em;
+	font-family: var(--font-display);
+	font-weight: 400;
+	font-size: 1.35rem;
+	line-height: 1.1;
+}
+.gp-facts {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.8em;
+	margin: 0;
+	font-size: 0.85em;
+	color: var(--ink-muted);
+}
+.gp-desc {
+	margin: 0.7em 0 0;
 }
 
 /* ---------- scene swap ("shift side") ---------- */
@@ -606,6 +836,11 @@
 	.ig-head,
 	.ig-scene {
 		transition: opacity 300ms ease;
+	}
+	/* the compact switch moves the caption and the map: jump, don't travel */
+	.ig-caption,
+	.ig-bubbles {
+		transition: none;
 	}
 	.ig-map:not(.is-on),
 	.ig-reddit {

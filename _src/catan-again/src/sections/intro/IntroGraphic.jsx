@@ -1,13 +1,12 @@
 // The intro's graphic (full width, the text boxes float over it), driven by the active text step:
-// 0 "thousands of board games": the title centred at the top, the 200-game bubble map large below it.
-// 1 "My shelf holds 39 games...": the user's games that are among the 200 light up, the rest step
-//   back; after a beat the played ones (collection.json `played`) are picked out more strongly.
+// 0 "thousands of board games": the title centred at the top, the popular-games bubble map (222 games) large below it.
+// 1 "My shelf holds 39 games...": the user's games grow and the rest fade for a moment, then settle back (no rings, no caption).
 // 2, 3 "shift side" + "visual for reddit scraping": the map slides aside for a feed of Reddit
 //   comments being scraped; on 3 the real counts come in. (The two gems sit with the last text box.)
 import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import Title from './Title.jsx';
 import { BYLINE } from '../../copy.js';
-import Bubbles from './Bubbles.jsx';
+import Bubbles, { RING_COLOR, RING_LEGEND } from './Bubbles.jsx';
 import RedditFeed from './RedditFeed.jsx';
 import IntroCountUp from '../../bits/IntroCountUp.jsx';
 import { gsap, reducedMotion, ScrollTrigger } from '../../lib/smooth.js';
@@ -42,8 +41,8 @@ function GameCount({ to, start }) {
 	);
 }
 
-const PLAYED_BEAT = 1300; // ms after the owned games light up, the played ones are picked out
 const norm = (s) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
+const LIT_MS = 3200; // how long the shelf highlight holds on step 1 before the map settles back
 
 function useSize(ref) {
 	const [size, setSize] = useState({ w: 0, h: 0 });
@@ -65,6 +64,24 @@ function useSize(ref) {
 	return size;
 }
 
+// a neighbouring-theme button (one theme filtered): "← History" / "War →"
+function NbButton({ dir, t: [key, label], side, style, onPick }) {
+	return (
+		<button
+			type="button"
+			className={`ig-legend-btn ig-nb ig-nb-${dir}${side ? ' ig-nb-side' : ''}`}
+			style={style}
+			aria-label={`Show ${label} instead (${dir === 'prev' ? 'previous' : 'next'} theme)`}
+			onClick={() => onPick(key)}
+		>
+			{dir === 'prev' && <span aria-hidden="true">←</span>}
+			<span className="ig-legend-ring" style={{ borderColor: RING_COLOR[key] }} aria-hidden="true" />
+			{label}
+			{dir === 'next' && <span aria-hidden="true">→</span>}
+		</button>
+	);
+}
+
 function IntroGraphic({ step, data }) {
 	const bodyRef = useRef(null);
 	const headRef = useRef(null);
@@ -77,14 +94,30 @@ function IntroGraphic({ step, data }) {
 	const [entered, setEntered] = useState(false);
 	const onEntered = useMemo(() => () => setEntered(true), []);
 	const reduced = useMemo(() => reducedMotion(), []);
-
-	// step 1 in two beats: the owned games, then the played ones
-	const [beat, setBeat] = useState(false);
-	useEffect(() => {
-		const t = setTimeout(() => setBeat(step === 1), step === 1 ? PLAYED_BEAT : 0);
-		return () => clearTimeout(t);
-	}, [step]);
-	const playedOn = step === 1 && beat;
+	// legend filter: the chosen themes (empty = all); persists while scrolling through the steps
+	const [themes, setThemes] = useState(() => new Set());
+	const counts = useMemo(() => {
+		const c = {};
+		for (const g of data.games ?? []) c[g.main_theme] = (c[g.main_theme] ?? 0) + 1;
+		return c;
+	}, [data.games]);
+	const shown = useMemo(
+		() => (data.games && themes.size ? data.games.filter((g) => themes.has(g.main_theme)) : data.games),
+		[data.games, themes]
+	);
+	// one theme alone: buttons to step to its neighbours in legend order (wrapping around)
+	const solo = themes.size === 1 ? [...themes][0] : null;
+	const soloI = solo ? RING_LEGEND.findIndex(([k]) => k === solo) : -1;
+	const nb = solo
+		? [RING_LEGEND[(soloI + RING_LEGEND.length - 1) % RING_LEGEND.length], RING_LEGEND[(soloI + 1) % RING_LEGEND.length]]
+		: null;
+	const toggleTheme = (key) =>
+		setThemes((prev) => {
+			const next = new Set(prev);
+			if (next.has(key)) next.delete(key);
+			else next.add(key);
+			return next;
+		});
 
 	// the first screen is the title and the map only; once the reader scrolls on, the title shrinks to a
 	// small, quieter header and the map grows into the room it leaves (reversible)
@@ -110,6 +143,7 @@ function IntroGraphic({ step, data }) {
 	const s0 = bubblesH ? Math.max(0.3, (bubblesH - lift) / bubblesH) : 1; // ...and drawn smaller under the big title
 	const mapT = compact ? 'translate3d(0, 0, 0) scale(1)' : `translate3d(0, ${lift}px, 0) scale(${s0.toFixed(3)})`;
 	const top1 = Math.round(head.h * k + gap * 2);
+	const nbTop = Math.round(compact ? bubblesTop + bubblesH / 2 : bubblesTop + lift + (bubblesH * s0) / 2);
 
 	const owned = useMemo(() => {
 		if (!data.games || !data.collection) return { all: new Set(), played: new Set() };
@@ -133,8 +167,14 @@ function IntroGraphic({ step, data }) {
 	useEffect(() => () => document.getElementById('intro')?.classList.remove('is-blue'), []);
 
 	const map = step <= 1;
-	const lit = step === 1;
-	const nCollection = data.collection?.length ?? 0;
+	// step 1: the user's games light up for a moment (LIT_MS), then the map settles back
+	const [lit, setLit] = useState(false);
+	useEffect(() => {
+		if (step !== 1) return setLit(false);
+		setLit(true);
+		const t = setTimeout(() => setLit(false), LIT_MS);
+		return () => clearTimeout(t);
+	}, [step]);
 
 	return (
 		<div className={`ig ig-step-${step}${entered || reduced ? ' ig-entered' : ''}${phone ? ' ig-phone' : ''}${compact ? ' is-compact' : ''}`}>
@@ -143,32 +183,62 @@ function IntroGraphic({ step, data }) {
 					<Title onEntered={onEntered} />
 					<p className="it-byline">
 						{BYLINE.replace(/The Pudding Cup$/, '')}
-						<a href="https://pudding.cool/pudding-cup/" target="_blank" rel="noreferrer">The Pudding Cup</a>
+						<a href="https://pudding.cool/pudding-cup/" target="_blank" rel="noreferrer">
+							The Pudding Cup<span className="sr-only"> (opens in a new tab)</span>
+						</a>
 					</p>
 				</header>
 
-				<div className={`ig-scene ig-map${map ? ' is-on' : ''}`} aria-hidden={!map}>
+				<div className={`ig-scene ig-map${map ? ' is-on' : ''}`} aria-hidden={!map} inert={!map}>
 					<div className="ig-caption" ref={capRef} style={{ top: capTop, transform: compact ? 'none' : `translate3d(0, ${lift}px, 0)` }}>
 						<p className={`ig-cap${step === 0 ? ' is-on' : ''}`}>
-							The 200 most-rated of{' '}
-							<GameCount to={data.bggGames ?? 32437} start={!!data.bggGames} /> games on
-							BoardGameGeek (2026 data). Size: number of ratings.
+							{data.games?.length ?? 222} popular games, out of{' '}
+							<GameCount to={data.bggGames ?? 32437} start={!!data.bggGames} /> on BoardGameGeek (2026 data).
+							Size: number of ratings.
 						</p>
-						<p className={`ig-cap ig-key${lit ? ' is-on' : ''}`}>
-							<span className="ig-key-lit" aria-hidden="true" />
-							{owned.all.size} of my {nCollection} games are among them.{' '}
-							<span className={`ig-key-played${playedOn ? ' is-on' : ''}`}>
-								<span className="ig-key-ring" aria-hidden="true" />
-								{owned.played.size} of those we’ve played.
-							</span>
-						</p>
+						<div className="ig-legend" role="group" aria-label="Filter the map by main theme (the ring colour)">
+							<span className="ig-legend-title">Ring = main theme:</span>
+							<button
+								type="button"
+								className="ig-legend-btn ig-legend-all"
+								aria-pressed={themes.size === 0}
+								onClick={() => setThemes(new Set())}
+							>
+								All <span className="ig-legend-n">{data.games?.length ?? ''}</span>
+							</button>
+							{RING_LEGEND.map(([key, label]) => (
+								<button
+									key={key}
+									type="button"
+									className="ig-legend-btn"
+									aria-pressed={themes.has(key)}
+									onClick={() => toggleTheme(key)}
+								>
+									<span className="ig-legend-ring" style={{ borderColor: RING_COLOR[key] }} aria-hidden="true" />
+									{label} <span className="ig-legend-n">{counts[key] ?? 0}</span>
+								</button>
+							))}
+						</div>
+						{nb && phone && (
+							<div className="ig-nb-row">
+								<NbButton dir="prev" t={nb[0]} onPick={(k) => setThemes(new Set([k]))} />
+								<NbButton dir="next" t={nb[1]} onPick={(k) => setThemes(new Set([k]))} />
+							</div>
+						)}
 					</div>
+					{nb && !phone && (
+						<>
+							<NbButton dir="prev" t={nb[0]} side style={{ top: nbTop }} onPick={(k) => setThemes(new Set([k]))} />
+							<NbButton dir="next" t={nb[1]} side style={{ top: nbTop }} onPick={(k) => setThemes(new Set([k]))} />
+						</>
+					)}
 					<div
-						className={`ig-bubbles${lit ? ' is-lit' : ''}${lit && playedOn ? ' is-played' : ''}`}
+						className={`ig-bubbles${lit ? ' is-lit' : ''}`}
 						style={{ top: bubblesTop, transform: mapT }}
-						aria-hidden="true"
+						role="group"
+						aria-label="Bubble map: one bubble per game; open a bubble for its details"
 					>
-						<Bubbles games={data.games} W={W} H={bubblesH} owned={owned} live={map} reduced={reduced} />
+						<Bubbles games={shown} filtered={themes.size > 0} W={W} H={bubblesH} owned={owned} live={map} reduced={reduced} />
 					</div>
 				</div>
 

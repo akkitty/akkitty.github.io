@@ -259,6 +259,7 @@
 	font-size: 1.25rem;
 	font-weight: 400;
 	cursor: pointer;
+	touch-action: manipulation;
 }
 /* disabled: a flat, quiet plate (a faded red read as pink, a different colour, not "not yet") */
 .fc-next:disabled {
@@ -633,6 +634,7 @@
 	font-size: 1.6rem;
 	line-height: 1;
 	cursor: pointer;
+	touch-action: manipulation;
 }
 @media (hover: hover) and (pointer: fine) {
 	.fc-close:hover {
