@@ -38,7 +38,7 @@
 	vertical-align: -0.04em;
 	letter-spacing: -0.01em;
 	color: var(--fig);
-	font-variant-numeric: lining-nums;
+	font-variant-numeric: lining-nums tabular-nums;
 }
 /* the count-up (Fig.jsx) draws over the final text, which keeps the width: no reflow while it counts */
 .fig {
@@ -51,6 +51,12 @@
 }
 .fig-size {
 	visibility: hidden;
+}
+/* zero width: a wider in-between value ("19,999" vs "21,894" in proportional digits) can't widen the
+   figure and reflow the line; it just draws over its neighbour for a frame */
+.fig-live {
+	width: 0;
+	white-space: nowrap;
 }
 
 /* Phone: graphic is a full-screen sticky layer, text boxes scroll over it. */

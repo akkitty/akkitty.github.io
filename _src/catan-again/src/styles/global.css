@@ -89,6 +89,25 @@ u {
 	white-space: nowrap;
 	border: 0;
 }
+/* count-ups (CountUp, IntroCountUp, the intro's game count): the final value, drawn invisibly from
+   data-final, sets the width; the counting digits sit over it at zero width, so neither the number nor
+   the text around it moves while it counts. visibility:hidden keeps the sizer out of the a11y tree. */
+.cu {
+	display: inline-grid;
+	justify-items: start;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+.cu::before {
+	content: attr(data-final);
+	grid-area: 1 / 1;
+	visibility: hidden;
+}
+.cu-live {
+	grid-area: 1 / 1;
+	width: 0;
+	white-space: nowrap;
+}
 .todo {
 	color: var(--todo);
 	background: var(--todo-bg);

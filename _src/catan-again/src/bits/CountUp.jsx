@@ -36,8 +36,8 @@ export default function CountUp({ to, from = 0, decimals = 0, duration = 1.1, de
 	}, [start, to, from, decimals, duration, delay]);
 
 	return (
-		<span className={className} style={{ fontVariantNumeric: 'tabular-nums', ...style }}>
-			<span ref={ref} aria-hidden="true">
+		<span className={`cu ${className}`} data-final={fmt(to)} style={style}>
+			<span ref={ref} className="cu-live" aria-hidden="true">
 				{fmt(start ? to : from)}
 			</span>
 			<span className="sr-only">{fmt(to)}</span>

@@ -363,7 +363,17 @@
 }
 .ch-count p {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr); /* the track can't grow past the cell to fit a long word... */
 	min-width: 0;
+	overflow-wrap: break-word; /* ...so "recommendations" wraps instead of running under the next mark */
+}
+/* phones: the two-up grid left ~100px for the text beside each mark, so "recommendations on r/boardgames"
+   ran out of its cell under the BGG hexagon; one count per row */
+@media (max-width: 559px) {
+	.ch-counts {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.7rem;
+	}
 }
 .ch-owners {
 	grid-column: 1 / -1;

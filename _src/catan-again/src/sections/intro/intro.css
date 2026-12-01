@@ -284,7 +284,7 @@
 	transition-duration: 600ms;
 }
 
-/* neighbouring-theme buttons (one theme filtered): beside the map on desktop, a row above it on phones */
+/* neighbouring-theme buttons (desktop, one theme filtered): beside the map */
 .ig-nb {
 	font-family: var(--font-ui);
 	font-size: calc(var(--step-small) * 0.85);
@@ -302,14 +302,6 @@
 }
 .ig-nb-side.ig-nb-next {
 	right: 16px;
-}
-.ig-nb-row {
-	grid-row: 3;
-	display: flex;
-	justify-content: space-between;
-	width: 100%;
-	padding: 0.3em 12px 0;
-	box-sizing: border-box;
 }
 
 
