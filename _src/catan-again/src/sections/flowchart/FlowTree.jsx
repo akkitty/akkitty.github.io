@@ -18,7 +18,7 @@ import { start, CATEGORIES } from '../../reuse/flowchart/flow.js';
 import { gameRange, stepOrder, normaliseCategory, singleTheme } from '../../reuse/flowchart/options.js';
 import { recommend, eligible, shelfPick, differentPick } from '../../reuse/flowchart/score.js';
 import { gsap, ScrollTrigger, getLenis, reducedMotion } from '../../lib/smooth.js';
-import { registerStep, setNextGate } from '../../lib/pager.js';
+import { goTo, goY, registerStep, setNextGate } from '../../lib/pager.js';
 import RadarChart from './RadarChart.jsx';
 import { asset } from './data.js';
 import { FLOWCHART } from '../../copy.js';
@@ -141,20 +141,27 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 		setDraft({ ...draft, [key]: picks });
 		if (vals[key] != null) setVals(dropFrom(key)); // editing a confirmed step re-opens it
 	}
-	// the end: go again with the same game (back to the tree's start), or leave
+	// the end: go again from the top of the flowchart (the tree's start). A quick eased scroll up (instant
+	// under reduced motion); the answers clear only once it is there, so the page does not shrink under the scroll.
 	function restart() {
-		setVals({});
-		setDraft({ theme: [], mechanic: [] });
 		const top = tree.current?.querySelector('[data-node="start"]');
-		if (top) scrollToY(top.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.15);
+		const y = top ? top.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.15 : window.scrollY;
+		goY(y, () => {
+			setVals({});
+			setDraft({ theme: [], mechanic: [] });
+			requestAnimationFrame(() => ScrollTrigger.refresh());
+		});
 	}
 	function chooseAnother() {
 		// the gateway chapter's "Do you have a favorite?" box, settled where its step is live
 		const ask = document.querySelector('#gateway .gw-question')?.closest('.step-box');
 		if (!ask) return;
-		const phone = window.matchMedia('(max-width: 859px)').matches;
-		const r = ask.getBoundingClientRect();
-		scrollToY(r.top + window.scrollY + r.height / 2 - window.innerHeight * (phone ? 0.66 : 0.5));
+		// land on that box's own pager stop (where Next would settle it), not an estimate of it
+		if (!goTo(ask)) {
+			const phone = window.matchMedia('(max-width: 859px)').matches;
+			const r = ask.getBoundingClientRect();
+			scrollToY(r.top + window.scrollY + r.height / 2 - window.innerHeight * (phone ? 0.66 : 0.5));
+		}
 		ask.querySelector('button')?.focus({ preventScroll: true });
 	}
 	function backToTop() {
@@ -517,6 +524,7 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 									<span className="fc-tile-blurb">
 										{t.best.game.blurb ?? [t.best.game.themes?.[0], ...(t.best.game.mechanics ?? []).slice(0, 2)].filter(Boolean).join(' · ')}
 									</span>
+									{t.note && <span className="fc-tile-note">{t.note}</span>}
 									<RadarChart game={t.best.game} reference={gwGame} size={150} legend={false} />
 									<span className="fc-tile-more">
 										More details
@@ -525,7 +533,6 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 										</svg>
 									</span>
 								</button>
-								{t.note && <p className="fc-tile-note">{t.note}</p>}
 							</li>
 						))}
 					</ol>

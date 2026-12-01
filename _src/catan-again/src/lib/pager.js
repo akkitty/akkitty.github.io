@@ -31,40 +31,69 @@ export function registerStep(trigger, kind, beats = 1, section = null) {
 	return () => steps.delete(s);
 }
 
+// The scroll positions of one registered step's stops.
+function stopsOf({ trigger, kind, beats, section }, vh) {
+	const { start, end } = trigger;
+	if (!Number.isFinite(start) || !Number.isFinite(end)) return [];
+	// never stop while the chapter above still shows: a stop is at or past its own chapter's top (desktop)
+	const floor = section && kind === 'block' ? section.getBoundingClientRect().top + window.scrollY : 0;
+	if (beats > 1) {
+		// one stop in the middle of each beat's share of the step
+		return Array.from({ length: beats }, (_, k) => Math.round(Math.max(floor, start + ((end - start) * (k + 0.55)) / beats)));
+	}
+	// block (desktop): the step block's middle crosses 60% at start+50%; +10vh puts it at mid-screen.
+	// box (phone): the box centre runs 88% -> 50%; 60% of the way puts it at about two thirds down.
+	const y = kind === 'box' ? start + (end - start) * 0.6 : start + (end - start) * 0.5 + 0.1 * vh;
+	return [Math.round(Math.max(floor, Math.min(Math.max(y, start + 2), end - 2)))];
+}
+
 /** Sorted scroll positions of every stop. */
 export function stops() {
 	const vh = window.innerHeight;
 	const list = [0];
-	for (const { trigger, kind, beats, section } of steps) {
-		const { start, end } = trigger;
-		if (!Number.isFinite(start) || !Number.isFinite(end)) continue;
-		// never stop while the chapter above still shows: a stop is at or past its own chapter's top (desktop)
-		const floor = section && kind === 'block' ? section.getBoundingClientRect().top + window.scrollY : 0;
-		if (beats > 1) {
-			// one stop in the middle of each beat's share of the step
-			for (let k = 0; k < beats; k++) list.push(Math.round(Math.max(floor, start + ((end - start) * (k + 0.55)) / beats)));
-			continue;
-		}
-		// block (desktop): the step block's middle crosses 60% at start+50%; +10vh puts it at mid-screen.
-		// box (phone): the box centre runs 88% -> 50%; 60% of the way puts it at about two thirds down.
-		const y = kind === 'box' ? start + (end - start) * 0.6 : start + (end - start) * 0.5 + 0.1 * vh;
-		list.push(Math.round(Math.max(floor, Math.min(Math.max(y, start + 2), end - 2))));
-	}
+	for (const s of steps) list.push(...stopsOf(s, vh));
 	list.sort((a, b) => a - b);
 	return list.filter((y, i) => i === 0 || y - list[i - 1] > 8);
 }
 
+/** The (first) stop of the step whose trigger element holds el, or null. */
+export function stopFor(el) {
+	for (const s of steps) {
+		const t = s.trigger.trigger;
+		if (t && (t === el || t.contains(el) || el.contains(t))) return stopsOf(s, window.innerHeight)[0] ?? null;
+	}
+	return null;
+}
+
+/** Page to the stop of the step holding el (falls back to null when el is not a registered step). */
+export function goTo(el) {
+	const y = stopFor(el);
+	if (y == null) return false;
+	go(y);
+	return true;
+}
+
 const current = () => (target ?? window.scrollY);
 
-function go(y) {
+/** A quick eased run back to the page's top (instant under reduced motion); then() runs once it is there. */
+export function goTop(then, duration = 1.3) {
+	go(0, duration, then);
+}
+// a quick eased scroll to a page y (instant under reduced motion), then `then`
+export function goY(y, then, duration = 1.1) {
+	go(Math.max(0, y), duration, then);
+}
+
+function go(y, duration = DURATION, then = null) {
 	const lenis = getLenis();
 	target = y;
 	const done = () => {
 		if (target === y) target = null;
 		listeners.forEach((f) => f());
+		then?.();
 	};
 	if (lenis && !reducedMotion()) {
-		lenis.scrollTo(y, { duration: DURATION, easing: easeInOut, force: true, onComplete: done });
+		lenis.scrollTo(y, { duration, easing: easeInOut, force: true, lock: true, onComplete: done });
 	} else {
 		window.scrollTo({ top: y, behavior: 'instant' });
 		done();

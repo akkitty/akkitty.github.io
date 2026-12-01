@@ -333,11 +333,15 @@
 	flex: 1;
 }
 .fc-tile-note {
-	margin: 0;
+	display: block;
+	margin: 0.2rem 0 0;
+	padding: 0.5rem 0.5rem 0;
+	border-top: 1px solid rgb(20 18 16 / 0.18); /* sits under the blurb, inside the card; radar stays level */
+	align-self: stretch;
 	font-family: var(--font-body);
 	font-size: 0.9375rem;
 	line-height: 1.35;
-	color: var(--ink);
+	color: inherit;
 	text-wrap: pretty;
 }
 /* "Something totally different": the inverted card (the dark closer's ground and ink, 14:1) */
@@ -367,6 +371,8 @@
 	stroke: var(--label);
 }
 .fc-tile.is-opposite .fc-tile-note {
+	border-top-color: rgb(243 239 230 / 0.3);
+	font-size: 1.0625rem;
 	font-family: var(--font-display);
 	font-style: italic;
 }

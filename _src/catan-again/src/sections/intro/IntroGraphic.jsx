@@ -125,6 +125,13 @@ function IntroGraphic({ step, data }) {
 		return { all, played };
 	}, [data.games, data.collection]);
 
+	// the Reddit scene (steps 2+) turns the whole chapter to the Reddit section's blue (intro.css .is-blue)
+	useEffect(() => {
+		const root = document.getElementById('intro');
+		root?.classList.toggle('is-blue', step >= 2);
+	}, [step]);
+	useEffect(() => () => document.getElementById('intro')?.classList.remove('is-blue'), []);
+
 	const map = step <= 1;
 	const lit = step === 1;
 	const nCollection = data.collection?.length ?? 0;
