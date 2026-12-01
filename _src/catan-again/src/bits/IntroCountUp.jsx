@@ -36,8 +36,8 @@ export default function IntroCountUp({ to, from = 0, duration = 1.6, delay = 0, 
 	}, [to, duration, delay, separator, startWhen]);
 
 	return (
-		<span className={className} style={{ fontVariantNumeric: 'tabular-nums' }}>
-			<span aria-hidden="true" ref={text}>
+		<span className={`cu ${className}`} data-final={fmt(to, separator)}>
+			<span aria-hidden="true" ref={text} className="cu-live">
 				{fmt(from, separator)}
 			</span>
 			<span className="sr-only">{fmt(to, separator)}</span>

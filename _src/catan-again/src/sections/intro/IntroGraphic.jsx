@@ -35,8 +35,11 @@ function GameCount({ to, start }) {
 		return () => tween.kill();
 	}, [to, start]);
 	return (
-		<span ref={el} style={{ fontVariantNumeric: 'tabular-nums' }}>
-			{start ? '0' : fmtN(to)}
+		// .cu: the final value (CSS generated, not copied or read) holds the width, so the caption doesn't reflow
+		<span className="cu" data-final={fmtN(to)}>
+			<span ref={el} className="cu-live">
+				{start ? '0' : fmtN(to)}
+			</span>
 		</span>
 	);
 }
@@ -64,7 +67,7 @@ function useSize(ref) {
 	return size;
 }
 
-// a neighbouring-theme button (one theme filtered): "← History" / "War →"
+// a neighbouring-theme button (desktop, one theme filtered): "← History" / "War →"
 function NbButton({ dir, t: [key, label], side, style, onPick }) {
 	return (
 		<button
@@ -94,8 +97,20 @@ function IntroGraphic({ step, data }) {
 	const [entered, setEntered] = useState(false);
 	const onEntered = useMemo(() => () => setEntered(true), []);
 	const reduced = useMemo(() => reducedMotion(), []);
-	// legend filter: the chosen themes (empty = all); persists while scrolling through the steps
+	// legend filter: the chosen themes (empty = all); persists while scrolling through the steps.
+	// Desktop only: on phones (the site's 859px breakpoint) the legend is a plain key, no filtering.
 	const [themes, setThemes] = useState(() => new Set());
+	const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 859px)').matches);
+	useEffect(() => {
+		const mq = window.matchMedia('(max-width: 859px)');
+		const on = () => {
+			setNarrow(mq.matches);
+			if (mq.matches) setThemes((prev) => (prev.size ? new Set() : prev)); // a filter set on desktop resets to all
+		};
+		on();
+		mq.addEventListener('change', on);
+		return () => mq.removeEventListener('change', on);
+	}, []);
 	const counts = useMemo(() => {
 		const c = {};
 		for (const g of data.games ?? []) c[g.main_theme] = (c[g.main_theme] ?? 0) + 1;
@@ -106,7 +121,7 @@ function IntroGraphic({ step, data }) {
 		[data.games, themes]
 	);
 	// one theme alone: buttons to step to its neighbours in legend order (wrapping around)
-	const solo = themes.size === 1 ? [...themes][0] : null;
+	const solo = !narrow && themes.size === 1 ? [...themes][0] : null;
 	const soloI = solo ? RING_LEGEND.findIndex(([k]) => k === solo) : -1;
 	const nb = solo
 		? [RING_LEGEND[(soloI + RING_LEGEND.length - 1) % RING_LEGEND.length], RING_LEGEND[(soloI + 1) % RING_LEGEND.length]]
@@ -140,7 +155,7 @@ function IntroGraphic({ step, data }) {
 	const capTop = Math.round(head.h * k + gap); // caption under the compact title
 	const bubblesTop = capTop + cap.h + gap;
 	const bubblesH = Math.max(0, Hb - bubblesTop); // the map is laid out for the compact state...
-	const s0 = bubblesH ? Math.max(0.3, (bubblesH - lift) / bubblesH) : 1; // ...and drawn smaller under the big title
+	const s0 = phone ? 1 : bubblesH ? Math.max(0.3, (bubblesH - lift) / bubblesH) : 1; // ...and drawn smaller under the big title (phones: full size, the map just runs on below the fold)
 	const mapT = compact ? 'translate3d(0, 0, 0) scale(1)' : `translate3d(0, ${lift}px, 0) scale(${s0.toFixed(3)})`;
 	const top1 = Math.round(head.h * k + gap * 2);
 	const nbTop = Math.round(compact ? bubblesTop + bubblesH / 2 : bubblesTop + lift + (bubblesH * s0) / 2);
@@ -196,37 +211,34 @@ function IntroGraphic({ step, data }) {
 							<GameCount to={data.bggGames ?? 32437} start={!!data.bggGames} /> on BoardGameGeek (2026 data).
 							Size: number of ratings.
 						</p>
-						<div className="ig-legend" role="group" aria-label="Filter the map by main theme (the ring colour)">
-							<span className="ig-legend-title">Ring = main theme:</span>
-							<button
-								type="button"
-								className="ig-legend-btn ig-legend-all"
-								aria-pressed={themes.size === 0}
-								onClick={() => setThemes(new Set())}
-							>
-								All <span className="ig-legend-n">{data.games?.length ?? ''}</span>
-							</button>
-							{RING_LEGEND.map(([key, label]) => (
+						{/* phones: no legend at all, the map gets the room (the user, 2026-12-01) */}
+						{narrow ? null : (
+							<div className="ig-legend" role="group" aria-label="Filter the map by main theme (the ring colour)">
+								<span className="ig-legend-title">Ring = main theme:</span>
 								<button
-									key={key}
 									type="button"
-									className="ig-legend-btn"
-									aria-pressed={themes.has(key)}
-									onClick={() => toggleTheme(key)}
+									className="ig-legend-btn ig-legend-all"
+									aria-pressed={themes.size === 0}
+									onClick={() => setThemes(new Set())}
 								>
-									<span className="ig-legend-ring" style={{ borderColor: RING_COLOR[key] }} aria-hidden="true" />
-									{label} <span className="ig-legend-n">{counts[key] ?? 0}</span>
+									All <span className="ig-legend-n">{data.games?.length ?? ''}</span>
 								</button>
-							))}
-						</div>
-						{nb && phone && (
-							<div className="ig-nb-row">
-								<NbButton dir="prev" t={nb[0]} onPick={(k) => setThemes(new Set([k]))} />
-								<NbButton dir="next" t={nb[1]} onPick={(k) => setThemes(new Set([k]))} />
+								{RING_LEGEND.map(([key, label]) => (
+									<button
+										key={key}
+										type="button"
+										className="ig-legend-btn"
+										aria-pressed={themes.has(key)}
+										onClick={() => toggleTheme(key)}
+									>
+										<span className="ig-legend-ring" style={{ borderColor: RING_COLOR[key] }} aria-hidden="true" />
+										{label} <span className="ig-legend-n">{counts[key] ?? 0}</span>
+									</button>
+								))}
 							</div>
 						)}
 					</div>
-					{nb && !phone && (
+					{nb && (
 						<>
 							<NbButton dir="prev" t={nb[0]} side style={{ top: nbTop }} onPick={(k) => setThemes(new Set([k]))} />
 							<NbButton dir="next" t={nb[1]} side style={{ top: nbTop }} onPick={(k) => setThemes(new Set([k]))} />

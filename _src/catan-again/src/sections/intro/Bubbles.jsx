@@ -62,7 +62,7 @@ function build(games, W, H, filtered) {
 	const wide = W >= 560 && W / H > 1.25;
 	// a filtered subset on a narrow stage: the band (themes as rows, packed into the stage's shape) fills
 	// it far better than the continent, whose island grid keeps room for the themes left out
-	const useBand = wide || filtered;
+	const useBand = true; // phones too now (no legend there; the band fills the narrow stage edge to edge)
 	const layout = useBand ? band(games, W, H, { live: true, pow: SIZE_POW }) : continent(games, W, H, { live: true, pow: SIZE_POW });
 	if (!wide) spreadToWidth(layout.nodes, W);
 	// mirrored left to right (user, 2026-12-01: the bubbles on the right go on the left); the live "home"
