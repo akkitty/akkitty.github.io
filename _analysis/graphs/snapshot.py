@@ -55,5 +55,5 @@ def mark_incomplete(ax, note=True):
     ax.axvspan(a - 0.5, b + 0.5, color="#8a8a8a", alpha=0.12, lw=0, zorder=0)
     if note:
         ax.text(1.0, 1.005, f"Shaded: {a} still gathering ratings; {b} is a year in progress.\n"
-                f"Don't read a {b} drop as real.", transform=ax.transAxes, ha="right", va="bottom",
+                f"Don't read a {b} change as real.", transform=ax.transAxes, ha="right", va="bottom",
                 fontsize=9, color="#666666", style="italic", zorder=10)
