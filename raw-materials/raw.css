@@ -624,3 +624,117 @@ tbody tr:nth-child(odd) {
 	top: -0.8rem;
 	background: var(--card);
 }
+
+/* ---- tabs: the original material, and the 2021 vs 2026 graphs (raw.js switches them; #data-2026 opens the second) */
+.tabs,
+#data-2026 {
+	width: min(100% - 2 * var(--gutter), var(--wide));
+	margin-inline: auto;
+}
+.tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	border-bottom: 3px solid var(--ink);
+}
+.tab {
+	min-height: 44px;
+	margin-bottom: -3px;
+	padding: 0.55rem 1rem;
+	border: 2px solid var(--ink);
+	border-bottom: 3px solid var(--ink);
+	background: var(--paper-deep);
+	color: var(--ink);
+	font-family: var(--serif);
+	font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem);
+	line-height: 1.1;
+	cursor: pointer;
+	transition:
+		background-color 160ms ease,
+		color 160ms ease;
+}
+.tab[aria-selected='true'] {
+	background: var(--card);
+	border-bottom-color: var(--card);
+}
+@media (hover: hover) and (pointer: fine) {
+	.tab[aria-selected='false']:hover {
+		background: var(--ink);
+		color: var(--card);
+	}
+}
+.tab-panel[hidden] {
+	display: none;
+}
+#data-2026 > section {
+	padding-block: clamp(48px, 7vw, 96px) 0;
+}
+#data-2026:focus {
+	outline: none;
+}
+#data-2026 .toc {
+	margin-bottom: 1rem;
+}
+#data-2026 section > h3 {
+	margin-top: clamp(40px, 6vw, 72px);
+	margin-bottom: 1.2rem;
+}
+.pair {
+	margin-bottom: 2.2rem;
+}
+.pair figcaption {
+	font-weight: 650;
+}
+.sides {
+	display: grid;
+	gap: 1.25rem;
+	grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 700px) {
+	.sides {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+.side {
+	display: grid;
+	align-content: start;
+	gap: 0.5rem;
+	min-width: 0;
+}
+.yr {
+	justify-self: start;
+	padding: 0.1rem 0.5rem;
+	font-size: 0.8125rem;
+	font-weight: 650;
+	background: var(--label);
+	color: var(--ink);
+}
+.yr-2026 {
+	background: var(--signal);
+	color: var(--card);
+}
+.side.is-empty p {
+	padding: 1rem 1.1rem;
+	background: var(--card);
+	color: var(--ink-muted);
+}
+.notes-26 {
+	max-width: 52rem;
+}
+.notes-26 h4 {
+	margin-top: 1.8em;
+	font-size: 1.1rem;
+	font-weight: 650;
+}
+.notes-26 code {
+	font-size: 0.85em;
+	overflow-wrap: anywhere;
+}
+.notes-26 .tw {
+	overflow-x: auto;
+	padding: 0.8rem 1rem;
+	background: var(--card);
+}
+.notes-26 table {
+	font-variant-numeric: tabular-nums;
+}

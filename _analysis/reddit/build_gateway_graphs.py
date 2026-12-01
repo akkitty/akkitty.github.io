@@ -1,11 +1,18 @@
-"""Build _src/board-games/static/data/gateway-graphs.json for the two section 4 charts."""
+"""Build _src/board-games/static/data/gateway-graphs.json for the two section 4 charts.
+
+Optional environment overrides (defaults = the 2021 build): PC_TABLES (parquet folder), PC_REDDIT
+(reddit_recommendations.csv), PC_OUT (output folder), PC_SOURCE_LABEL (start of the meta "bgg" string).
+"""
 import json
+import os
 from pathlib import Path
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data/threnjen_parquet"
-OUT = HERE.parents[1] / "_src/board-games/static/data/gateway-graphs.json"
+DATA = Path(os.environ.get("PC_TABLES", Path.home() / "Downloads/Pudding Cup/Data/threnjen_parquet"))
+OUT = Path(os.environ.get("PC_OUT", HERE.parents[1] / "_src/board-games/static/data")) / "gateway-graphs.json"
+REDDIT = Path(os.environ.get("PC_REDDIT", HERE / "data/reddit_recommendations.csv"))
+LABEL = os.environ.get("PC_SOURCE_LABEL", "BoardGameGeek data 2021 (Kaggle threnjen v4)")
 
 # Ticket to Ride is plain TtR (9209), not Europe (14996): user decision 2026-11-29,
 # because Reddit posts almost always say just "Ticket to Ride".
@@ -15,7 +22,7 @@ GATEWAY = {13: "Catan", 822: "Carcassonne", 9209: "Ticket to Ride", 30549: "Pand
 # Highlighted in graph 1 and carried into graph 2: the top 6 by recommendations (user feedback 2026-11-29).
 HIGHLIGHT = [13, 9209, 30549, 822, 178900, 230802]
 
-rec = pd.read_csv(HERE / "data/reddit_recommendations.csv")
+rec = pd.read_csv(REDDIT)
 g = pd.read_parquet(DATA / "games.parquet")
 fl = pd.read_parquet(DATA / "game_flags.parquet")
 g = g.merge(fl[["bgg_id", "duplicate_edition"]], on="bgg_id", how="left")
@@ -85,7 +92,7 @@ for _, r in g[g.bgg_rank.isin(shown) & ~g.bgg_id.isin(top_ids | hl_ids)].sort_va
 
 out = {"meta": {
     "reddit": "r/boardgames recommendation threads, 2015 to Nov 2026; count = comments naming the game (once per comment)",
-    "bgg": f"BoardGameGeek data 2021 (Kaggle threnjen v4); rank by Bayesian average among {N:,} non-duplicate games",
+    "bgg": f"{LABEL}; rank by Bayesian average among {N:,} non-duplicate games",
     "bgg_games": N, "reputable_games": len(rec), "total_rec_comments": total},
     "recommended": top, "gateway": gw, "bgg_top": bgg_top, "highlight": highlight,
     "bgg_context": bgg_context}

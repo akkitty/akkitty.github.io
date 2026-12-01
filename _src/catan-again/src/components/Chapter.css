@@ -13,7 +13,7 @@
    ground colour, no chrome); --fig is the key-figure colour (Dogs with Jobs' red, yellow on the dark fields);
    --plate is the flat label plate behind a chapter heading (Dogs with Jobs' sky-blue boxes). */
 .field-intro { --chapter-field: var(--field-intro); --chapter-ink: var(--field-intro-ink); --box: var(--paper); --box-ink: var(--ink); --fig: var(--signal); --plate: var(--label); --plate-ink: var(--label-ink); }
-.field-reddit { --chapter-field: var(--field-reddit); --chapter-ink: var(--field-reddit-ink); --box: var(--field-reddit); --box-ink: var(--field-reddit-ink); --fig: var(--highlight); --plate: var(--paper); --plate-ink: var(--ink); }
+.field-reddit { --chapter-field: var(--field-reddit); --chapter-ink: var(--field-reddit-ink); --box: var(--paper); --box-ink: var(--ink); --fig: var(--highlight); --plate: var(--paper); --plate-ink: var(--ink); }
 .field-gateway { --chapter-field: var(--field-gateway); --chapter-ink: var(--field-gateway-ink); --box: var(--paper); --box-ink: var(--ink); --fig: var(--signal); --plate: var(--label); --plate-ink: var(--label-ink); }
 .field-chosen { --chapter-field: var(--field-chosen); --chapter-ink: var(--field-chosen-ink); --box: #24352a; --box-ink: var(--field-chosen-ink); --fig: var(--highlight); --plate: var(--highlight); --plate-ink: var(--ink); }
 
@@ -101,6 +101,11 @@
 	font-stretch: var(--wide);
 	line-height: 1.42;
 	letter-spacing: -0.005em;
+}
+/* paper boxes on the blue Reddit field read as boxes; their key figures go back to the paper red (4.75:1) */
+.field-reddit .step-box {
+	--fig: var(--signal);
+	box-shadow: 0 2px 0 rgb(0 0 0 / 0.18);
 }
 .step-box p + p {
 	margin-top: 0.8em;

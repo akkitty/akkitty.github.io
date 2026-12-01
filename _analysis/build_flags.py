@@ -7,6 +7,8 @@ Duplicates: rows with the same name (ignoring capitals) and at least one designe
 game. The row with the most user ratings is kept (ties: newer year, then higher id) and the others get
 duplicate_edition = True, with duplicate_of = the kept bgg_id. Same name with different designers is
 not a duplicate. A row with no named designer is never marked, as there is nothing to compare.
+Reprints under a different name (special, anniversary, big box editions) are listed by hand in
+SAME_GAME below; there the original is kept whatever its ratings.
 """
 import argparse
 from pathlib import Path
@@ -61,7 +63,25 @@ def duplicates():
     return removed
 
 
+# Reprints whose name differs from the original, so the name rule cannot see them.
+# {reprint bgg_id: original bgg_id}. Only same-rules reprints (new components, bundled expansions);
+# editions that change the rules (Agricola Revised, Viticulture Essential, Vinhos Deluxe, Clash of
+# Cultures Monumental, second editions) stay separate games. Ids missing from the data are skipped.
+SAME_GAME = {
+    363622: 84876,   # The Castles of Burgundy: Special Edition -> The Castles of Burgundy
+    160069: 9209,    # Ticket to Ride: 10th Anniversary -> Ticket to Ride
+    329841: 14996,   # Ticket to Ride: Europe - 15th Anniversary -> Ticket to Ride: Europe
+    255668: 163068,  # Trickerion: Collector's Edition -> Trickerion: Legends of Illusion
+    296100: 144344,  # Rococo: Deluxe Edition -> Rococo
+    248562: 96848,   # Mage Knight: Ultimate Edition -> Mage Knight Board Game
+    286749: 43015,   # Hansa Teutonica: Big Box -> Hansa Teutonica
+    359609: 205637,  # Arkham Horror: The Card Game (Revised Core Set) -> Arkham Horror: The Card Game
+    349067: 77423,   # The Lord of the Rings: The Card Game - Revised Core Set -> the 2011 core set
+}
+
 removed = duplicates()
+present = set(games.bgg_id)
+removed.update({k: v for k, v in SAME_GAME.items() if k in present and v in present})
 
 flags = pd.DataFrame({
     "bgg_id": games.bgg_id,

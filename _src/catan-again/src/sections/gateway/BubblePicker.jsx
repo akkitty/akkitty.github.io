@@ -150,6 +150,9 @@ export default function BubblePicker({ games, open, chosen, scene, canvas, onGat
 	const out = phase === 'open' || phase === 'gathering' || phase === 'leaving';
 	const slots = slotsFor(games);
 	return (
+		<>
+			{/* the subtitle under the question, in the same box (user, 2026-12-01) */}
+			<p className="gw-sub">Pick one</p>
 		<div
 			ref={root}
 			className={`gw-choices is-${phase}`}
@@ -198,5 +201,6 @@ export default function BubblePicker({ games, open, chosen, scene, canvas, onGat
 				);
 			})}
 		</div>
+		</>
 	);
 }

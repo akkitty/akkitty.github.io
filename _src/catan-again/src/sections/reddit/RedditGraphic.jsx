@@ -11,7 +11,7 @@ const clamp01 = (v) => Math.min(1, Math.max(0, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 const reduce = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-const DUR = { pre: 0.5, 0: 0.9, 1: 0.8, 2: 0.75, 3: 1.1, 4: 1.5, 5: 1 };
+const DUR = { pre: 0.5, 0: 0.9, 1: 0.8, 2: 0.75, 3: 1.1, 4: 0.75, 5: 1 }; // 4 (the yellow lines): halved from 1.5 so they are drawn soon after box 3 starts
 const EASE = { 0: 'power3.out', 4: 'power1.inOut' }; // bars build in with an ease-out; the lines draw evenly
 
 function useData() {
@@ -146,7 +146,7 @@ export default function RedditGraphic({ phase }) {
 			t.to(
 				proxy.current,
 				{ ...layoutFor(p, D, F), duration: (DUR[p] ?? 0.8) * squeeze, ease: EASE[p] ?? 'power3.inOut' },
-				story && k > 0 && (p === 3 || p === 4) ? '+=0.45' : undefined
+				story && k > 0 && (p === 3 || p === 4) ? (p === 4 ? '+=0.22' : '+=0.45') : undefined
 			);
 		});
 		tl.current = t;
@@ -176,7 +176,7 @@ export default function RedditGraphic({ phase }) {
 			{D && F && L && <Scene D={D} F={F} L={L} phase={phase} look={look} />}
 			{F && (
 				<p className="reddit-source" style={{ top: F.source, left: F.A.x, maxWidth: F.W - F.A.x - 16 }}>
-					r/boardgames recommendation threads 2015 to Nov 2026; BGG 2021 data
+					r/boardgames recommendation threads 2015 to Nov 2026; BGG 2026 data
 				</p>
 			)}
 			{D && (

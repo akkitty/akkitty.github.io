@@ -16,9 +16,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { start, CATEGORIES } from '../../reuse/flowchart/flow.js';
 import { gameRange, stepOrder, normaliseCategory, singleTheme } from '../../reuse/flowchart/options.js';
-import { recommend, opposite, eligible, FINAL_OPTIONS } from '../../reuse/flowchart/score.js';
+import { recommend, eligible, shelfPick, differentPick } from '../../reuse/flowchart/score.js';
 import { gsap, ScrollTrigger, getLenis, reducedMotion } from '../../lib/smooth.js';
-import { registerStep } from '../../lib/pager.js';
+import { goTo, goY, registerStep, setNextGate } from '../../lib/pager.js';
 import RadarChart from './RadarChart.jsx';
 import { asset } from './data.js';
 import { FLOWCHART } from '../../copy.js';
@@ -91,19 +91,31 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 		return `${key}|${before.join('/')}`;
 	};
 
+	// The three end cards (user, 2026-12-01): the best match, the closest game on Akash's shelf and something
+	// totally different (rules in score.js shelfPick / differentPick). Never the same game twice.
 	const result = useMemo(() => {
 		if (current !== 'done' || !pool.length) return null;
 		const c = choicesFrom(vals);
-		const top = recommend(games, c, steps, gw, FINAL_OPTIONS + 2);
-		const finals = top.slice(0, FINAL_OPTIONS);
-		return { finals, opp: opposite(games, c, steps, gw, top[0], finals) };
+		const best = recommend(games, c, steps, gw, 1)[0] ?? null;
+		const used = new Set(best ? [best.game.bgg_id] : []);
+		const shelf = shelfPick(games, c, steps, gw, used);
+		if (shelf) used.add(shelf.game.bgg_id);
+		const different = differentPick(games, c, steps, gw, used);
+		return { best, shelf, different };
 	}, [current, pool, choicesFrom, vals, games, steps, gw]);
+	const R = FLOWCHART.results;
 	// the results as small tiles (image, name, radar); a tile opens the full card
 	const tiles = result
 		? [
-				...result.finals.map((best, i) => ({ id: String(best.game.bgg_id), best, label: `${i + 1} of ${result.finals.length}` })),
-				...(result.opp ? [{ id: `opp-${result.opp.game.bgg_id}`, best: result.opp, label: 'Something different', opp: true }] : [])
-			]
+				result.best && { id: String(result.best.game.bgg_id), best: result.best, label: R.best },
+				result.shelf && {
+					id: `shelf-${result.shelf.game.bgg_id}`,
+					best: result.shelf,
+					label: R.shelf,
+					note: result.shelf.misses.length ? R.shelfMiss + result.shelf.misses.join(', ') : R.shelfAll
+				},
+				result.different && { id: `diff-${result.different.game.bgg_id}`, best: result.different, label: R.different, note: R.differentNote, opp: true }
+			].filter(Boolean)
 		: [];
 
 	// ---- answers (same rules as the draft)
@@ -129,20 +141,27 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 		setDraft({ ...draft, [key]: picks });
 		if (vals[key] != null) setVals(dropFrom(key)); // editing a confirmed step re-opens it
 	}
-	// the end: go again with the same game (back to the tree's start), or leave
+	// the end: go again from the top of the flowchart (the tree's start). A quick eased scroll up (instant
+	// under reduced motion); the answers clear only once it is there, so the page does not shrink under the scroll.
 	function restart() {
-		setVals({});
-		setDraft({ theme: [], mechanic: [] });
 		const top = tree.current?.querySelector('[data-node="start"]');
-		if (top) scrollToY(top.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.15);
+		const y = top ? top.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.15 : window.scrollY;
+		goY(y, () => {
+			setVals({});
+			setDraft({ theme: [], mechanic: [] });
+			requestAnimationFrame(() => ScrollTrigger.refresh());
+		});
 	}
 	function chooseAnother() {
 		// the gateway chapter's "Do you have a favorite?" box, settled where its step is live
 		const ask = document.querySelector('#gateway .gw-question')?.closest('.step-box');
 		if (!ask) return;
-		const phone = window.matchMedia('(max-width: 859px)').matches;
-		const r = ask.getBoundingClientRect();
-		scrollToY(r.top + window.scrollY + r.height / 2 - window.innerHeight * (phone ? 0.66 : 0.5));
+		// land on that box's own pager stop (where Next would settle it), not an estimate of it
+		if (!goTo(ask)) {
+			const phone = window.matchMedia('(max-width: 859px)').matches;
+			const r = ask.getBoundingClientRect();
+			scrollToY(r.top + window.scrollY + r.height / 2 - window.innerHeight * (phone ? 0.66 : 0.5));
+		}
 		ask.querySelector('button')?.focus({ preventScroll: true });
 	}
 	function backToTop() {
@@ -152,7 +171,7 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 	// ---- the tree's lines, measured from the laid-out nodes
 	const tree = useRef(null);
 	const [lines, setLines] = useState({ w: 0, h: 0, paths: [] });
-	const layoutKey = `${shown.join(',')}|${JSON.stringify(vals)}|${JSON.stringify(draft)}|${result ? result.finals.length : 0}`;
+	const layoutKey = `${shown.join(',')}|${JSON.stringify(vals)}|${JSON.stringify(draft)}|${tiles.length}`;
 	useLayoutEffect(() => {
 		const root = tree.current;
 		if (!root) return undefined;
@@ -342,8 +361,37 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 		</button>
 	);
 
+	// ---- Next pressed on an unanswered question (user, 2026-12-01): don't advance; a short hint by the Next
+	// button that fades out in ~1.5 s (aria-live polite). Only while that question is on screen, so Next
+	// still works from higher up the page.
+	const [hint, setHint] = useState(null);
+	useEffect(
+		() =>
+			setNextGate(() => {
+				if (current === 'done') return false;
+				const node = tree.current?.querySelector(`[data-node="${current}"]`);
+				const r = node?.getBoundingClientRect();
+				if (!r || r.top > window.innerHeight * 0.75 || r.bottom < 0) return false;
+				setHint({ text: FLOWCHART.nudge[current] ?? FLOWCHART.nudge.first, n: Date.now() });
+				return true;
+			}),
+		[current]
+	);
+	useEffect(() => {
+		if (!hint) return undefined;
+		const t = setTimeout(() => setHint(null), 1600);
+		return () => clearTimeout(t);
+	}, [hint]);
+
 	return (
 		<div className="fc-tree" ref={tree}>
+			<p className="fc-nudge" aria-live="polite">
+				{hint && (
+					<span key={hint.n} className="fc-nudge-pop">
+						{hint.text}
+					</span>
+				)}
+			</p>
 			<svg className="fc-lines" width={lines.w} height={lines.h} aria-hidden="true">
 				{lines.paths.map((p) => (
 					<path key={p.key} d={p.d} className={p.cls} pathLength="1" />
@@ -465,18 +513,18 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 					<ol className="fc-finals">
 						{tiles.map((t) => (
 							<li key={t.id} className={`fc-tile${t.opp ? ' is-opposite' : ''}`} data-opt data-opt-id={t.id} data-card data-picked="false">
+								{t.best.game.owned && <Rosette />}
 								<button type="button" className="fc-tile-btn" onClick={(e) => setOpenCard({ ...t, from: e.currentTarget.getBoundingClientRect() })} aria-haspopup="dialog">
 									<span className="fc-small">{t.label}</span>
 									<span className="fc-tile-art">
 										<BoxImg g={t.best.game} />
-										{t.best.game.owned && <Approved />}
 									</span>
 									<span className="fc-tile-name">{t.best.game.name}</span>
 									{t.best.game.year && <span className="fc-tile-year">{t.best.game.year}</span>}
 									<span className="fc-tile-blurb">
 										{t.best.game.blurb ?? [t.best.game.themes?.[0], ...(t.best.game.mechanics ?? []).slice(0, 2)].filter(Boolean).join(' · ')}
 									</span>
-									{t.best.game.owned && <span className="fc-approved-note">{FLOWCHART.approved}</span>}
+									{t.note && <span className="fc-tile-note">{t.note}</span>}
 									<RadarChart game={t.best.game} reference={gwGame} size={150} legend={false} />
 									<span className="fc-tile-more">
 										More details
@@ -518,12 +566,16 @@ export default function FlowTree({ gatewayKey, first, games, bubble }) {
 	);
 }
 
-/** The "Akash approved" sticker: a thumbs up on a tilted round label, stuck on the box's corner. */
-function Approved({ inline = false }) {
+/** "On Akash's shelf": an award rosette (scalloped yellow badge, red ribbons) with a thumbs up, pinned to
+ *  the corner of any card whose game is in collection.json (user, 2026-12-01). Replaces the old sticker. */
+function Rosette({ inline = false }) {
 	return (
-		<span className={`fc-sticker${inline ? ' is-inline' : ''}`} aria-hidden="true" title="In my collection">
-			<svg viewBox="0 0 24 24" width="18" height="18">
-				<path d="M7 10v10H4V10h3Zm2 10V10l4.2-6.3c.3-.4.8-.7 1.3-.7 1 0 1.7.9 1.5 1.9L15.3 9H20c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-2.4 7.6c-.3.9-1.1 1.4-2 1.4H9Z" />
+		<span className={`fc-rosette${inline ? ' is-inline' : ''}`} role="img" aria-label={FLOWCHART.shelfBadge} title={FLOWCHART.shelfBadge}>
+			<svg viewBox="0 0 40 48" width="46" height="55" aria-hidden="true">
+				<path className="fc-rosette-ribbon" d="M11 24 5 46l8-4 4 6 5-20Z M29 24l6 22-8-4-4 6-5-20Z" />
+				<polygon className="fc-rosette-badge" points="20.0,2.0 22.5,4.6 25.7,3.1 27.0,6.5 30.6,6.4 30.5,10.0 33.9,11.3 32.4,14.5 35.0,17.0 32.4,19.5 33.9,22.7 30.5,24.0 30.6,27.6 27.0,27.5 25.7,30.9 22.5,29.4 20.0,32.0 17.5,29.4 14.3,30.9 13.0,27.5 9.4,27.6 9.5,24.0 6.1,22.7 7.6,19.5 5.0,17.0 7.6,14.5 6.1,11.3 9.5,10.0 9.4,6.4 13.0,6.5 14.3,3.1 17.5,4.6" />
+				<circle className="fc-rosette-ring" cx="20" cy="17" r="10" />
+				<path className="fc-rosette-thumb" transform="translate(13.4 10.6) scale(0.55)" d="M7 10v10H4V10h3Zm2 10V10l4.2-6.3c.3-.4.8-.7 1.3-.7 1 0 1.7.9 1.5 1.9L15.3 9H20c1.1 0 2 .9 2 2 0 .2 0 .4-.1.6l-2.4 7.6c-.3.9-1.1 1.4-2 1.4H9Z" />
 			</svg>
 		</span>
 	);
@@ -600,7 +652,7 @@ function GameCard({ tile: open, gwGame, onClose }) {
 					{g.blurb && <p className="fc-card-blurb">{g.blurb}</p>}
 					{g.owned && (
 						<p className="fc-approved-note is-card">
-							<Approved inline /> {FLOWCHART.approved}
+							<Rosette inline /> {FLOWCHART.approved}
 						</p>
 					)}
 					<dl className="fc-bggdata">

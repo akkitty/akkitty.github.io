@@ -1,8 +1,9 @@
 """Share of the sum of ratings per year held by the top X% of games, ranked by Bayesian average rating.
 
-Ratings per year = num_user_ratings / (2021 - year_published + 1). Games with no year are left out."""
+Ratings per year = num_user_ratings / (LAST_YEAR - year_published + 1). Games with no year are left out."""
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -10,11 +11,13 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 MARKS = (1, 5, 10, 20, 50)
-LAST_YEAR = 2021
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games.merge(flags[["bgg_id", "duplicate_edition"]], on="bgg_id")
 g = games[~games.duplicate_edition]
@@ -58,9 +61,9 @@ for side in ("top", "right", "left"):
 ax.spines["bottom"].set_color(GRID)
 ax.tick_params(colors=MUTED, length=0, labelsize=12)
 ax.set_xlabel(f"Top X% of {n:,} games, highest Bayesian average rating first ({no_year} with no year left out)\n"
-              "Ratings per year = ratings / (2021 - year published + 1)", color=MUTED, fontsize=12)
+              f"Ratings per year = ratings / ({LAST_YEAR} - year published + 1)", color=MUTED, fontsize=12)
 ax.set_ylabel("Cumulative share of the sum of ratings per year (%)", color=MUTED, fontsize=12)
 ax.set_title("Share of ratings per year since release held by the top-ranked games", loc="left", color=INK, fontsize=16, pad=14)
 ax.legend(frameon=False, loc="lower right", fontsize=11)
 fig.tight_layout()
-fig.savefig(HERE / "ratings_per_year_share_by_rank.png", facecolor=SURFACE)
+fig.savefig(OUT / "ratings_per_year_share_by_rank.png", facecolor=SURFACE)

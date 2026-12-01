@@ -644,3 +644,84 @@
 		opacity: 0;
 	}
 }
+
+/* the first two boxes float over the bubble map: slightly see-through, so the games show behind them;
+   ink on 84% paper over the map stays well above AA */
+#intro .step:nth-child(-n + 2 of .step) .step-box {
+	background: color-mix(in srgb, var(--box) 84%, transparent);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+}
+
+/* ---------- the Reddit scene's field: the chapter turns the Reddit section's blue (steps 2+) ----------
+   Contrast on #1f4f8f: --field-reddit-ink #f7f3ea 7.9:1, --highlight #f2c230 5.2:1 (AA). The title keeps its
+   card plate; the feed cards stay light (ink on card). */
+#intro {
+	transition: background-color 600ms var(--ease-in-out), color 600ms var(--ease-in-out);
+}
+#intro .step-box {
+	transition:
+		background-color 600ms var(--ease-in-out),
+		color 600ms var(--ease-in-out),
+		opacity 220ms var(--ease-out),
+		transform 220ms var(--ease-out);
+}
+#intro .it-byline {
+	transition:
+		opacity 500ms ease 150ms,
+		color 600ms var(--ease-in-out);
+}
+#intro .ig-sub,
+#intro .ig-stats dt,
+#intro .ig-stats dd,
+#intro .fig,
+#intro .rf {
+	transition:
+		background-color 600ms var(--ease-in-out),
+		color 600ms var(--ease-in-out);
+}
+#intro.is-blue {
+	--chapter-field: var(--field-reddit);
+	--chapter-ink: var(--field-reddit-ink);
+	--fig: var(--highlight);
+}
+/* the text boxes stay paper on the blue (as in the Reddit chapter): ink text, red key figures */
+#intro.is-blue .step-box {
+	--fig: var(--signal);
+	box-shadow: 0 2px 0 rgb(0 0 0 / 0.18);
+}
+#intro.is-blue .it-byline,
+#intro.is-blue .it-byline a {
+	color: var(--field-reddit-ink);
+}
+#intro.is-blue .ig-sub {
+	color: var(--highlight);
+}
+#intro.is-blue .ig-stats dt {
+	color: var(--field-reddit-ink);
+	opacity: 0.85; /* ~6.3:1 */
+}
+#intro.is-blue .ig-stats dd {
+	color: var(--field-reddit-ink);
+}
+#intro.is-blue .rf {
+	background: rgba(247, 243, 234, 0.14);
+}
+@media (prefers-reduced-motion: reduce) {
+	#intro,
+	#intro .it-byline,
+	#intro .ig-sub,
+	#intro .ig-stats dt,
+	#intro .ig-stats dd,
+	#intro .fig,
+	#intro .rf {
+		transition-duration: 0ms;
+	}
+	#intro .step-box {
+		transition: opacity 150ms linear;
+	}
+}
+/* on the blue, the compact title keeps its full plate (a 72% plate would turn blue-grey) */
+#intro.is-blue .is-compact .ig-head {
+	opacity: 1;
+}

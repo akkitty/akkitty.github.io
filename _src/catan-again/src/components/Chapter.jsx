@@ -62,7 +62,10 @@ export default function Chapter({
 					} else if (keepLast && i === boxes.length - 1 && self.direction === 1) {
 						// the last box stays once reached (e.g. the page's last chapter, whose buttons must stay usable)
 					} else setShown((v) => (v === i ? -1 : v));
-				}
+				},
+				// back above the first box (e.g. "Back to the top", or a jump to the page top): the graphic
+				// returns to its first state instead of keeping the last step it showed
+				onLeaveBack: i === 0 ? () => setStep(0) : undefined
 			})
 		);
 		// every step is a stop for the pager (paged scrolling and the Next / Back buttons)

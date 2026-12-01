@@ -1,6 +1,7 @@
 """Scatter plot: number of user ratings against BoardGameGeek's Bayesian average rating, one dot per game."""
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -8,9 +9,12 @@ import pandas as pd
 from matplotlib.ticker import FuncFormatter, NullLocator
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 d = games[(games.bayes_avg_rating > 0) & games.num_user_ratings.notna()]
@@ -36,7 +40,7 @@ ax.set_ylabel("Number of user ratings (log scale)", color=MUTED, fontsize=12)
 ax.set_title("Number of user ratings against Bayesian average rating", loc="left", color=INK, fontsize=16, pad=14)
 ax.text(0.01, 0.97, f"{len(d):,} games, one dot each", transform=ax.transAxes, ha="left", va="top", fontsize=12, color=INK)
 fig.tight_layout()
-fig.savefig(HERE / "ratings_vs_bayes.png", facecolor=SURFACE)
+fig.savefig(OUT / "ratings_vs_bayes.png", facecolor=SURFACE)
 b = d.bayes_avg_rating
 print("games:", len(d), "| left out:", len(games) - len(d), "| bayes min/median/max:", round(b.min(), 2),
       round(b.median(), 2), round(b.max(), 2), "| share 5.4-5.7:", round(b.between(5.4, 5.7).mean(), 3))

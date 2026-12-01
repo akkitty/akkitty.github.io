@@ -1,13 +1,16 @@
 """% of each year's games with one mechanic, usually with one game marked on the line. One image each."""
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 FIRST_YEAR = 1980
 # file stem, mechanic as named in the data, title wording, game to mark, its year
 GRAPHS = [
@@ -39,6 +42,7 @@ EARLY_START = {"variable_player_powers": 1970}
 MARK_ONLY = {"Cosmic Encounter": 2008}  # game: year the data gives it
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 mech = pd.read_parquet(DATA / "mechanics_long.parquet")
@@ -48,14 +52,19 @@ plt.rcParams["font.family"] = "Segoe UI"
 
 for stem, mechanic, wording, game, year in GRAPHS:
     first = EARLY_START.get(stem, FIRST_YEAR)
-    shown = games[games.year_published >= first]
+    shown = games[games.year_published.between(first, PLOT_LAST_YEAR)]
     per_year = shown.groupby("year_published").size()
     names = [mechanic] if isinstance(mechanic, str) else mechanic
     ids = set(mech.bgg_id[mech.mechanic.isin(names)])
     # The marked game must be in the data, in that year, with this mechanic.
+    if not ids:  # newer BGG data may no longer use this mechanic (e.g. TableauBuilding)
+        print(stem, "| skipped: no game has", names)
+        continue
     if game:
         in_data = MARK_ONLY.get(game, year)
-        assert ((shown["name"] == game) & (shown.year_published == in_data) & shown.bgg_id.isin(ids)).any(), game
+        if not ((shown["name"] == game) & (shown.year_published == in_data) & shown.bgg_id.isin(ids)).any():
+            print(stem, "| not marked:", game, "is no longer in the data with this mechanic in", in_data)
+            game = None
     share = shown.bgg_id.isin(ids).groupby(shown.year_published).sum().reindex(per_year.index) / per_year * 100
     years, last = share.index.astype(int), int(share.index.max())
 
@@ -78,7 +87,7 @@ for stem, mechanic, wording, game, year in GRAPHS:
     ax.annotate(f"{share.iloc[-1]:.1f}%", (last, share.iloc[-1]), xytext=(8, 0),
                 textcoords="offset points", va="center", fontsize=12, color=INK)
 
-    ax.set_xticks(list(range(first, 2020, 5)) + [last])
+    ax.set_xticks(list(range(first, PLOT_LAST_YEAR - 1, 5)) + [last])
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}%")
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
@@ -90,7 +99,8 @@ for stem, mechanic, wording, game, year in GRAPHS:
     ax.set_title(f"Share of each year's games with {wording}, {first}–{last}",
                  loc="left", color=INK, fontsize=16, pad=16)
     fig.tight_layout()
-    fig.savefig(HERE / f"{stem}_by_year.png", facecolor=SURFACE)
+    mark_incomplete(ax)
+    fig.savefig(OUT / f"{stem}_by_year.png", facecolor=SURFACE)
     plt.close(fig)
     marked = f"{share.loc[year]:.1f}%" if game else "-"
     print(stem, "| games:", len(shown), "of", len(games), "| with:", int(shown.bgg_id.isin(ids).sum()),

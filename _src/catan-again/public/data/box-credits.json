@@ -271,7 +271,7 @@
  },
  {
   "bgg_id": 157354,
-  "name": "Five Tribes",
+  "name": "Five Tribes: The Djinns of Naqala",
   "bgg_url": "https://boardgamegeek.com/boardgame/157354/five-tribes-the-djinns-of-naqala",
   "publisher": null
  },
@@ -409,7 +409,7 @@
  },
  {
   "bgg_id": 244521,
-  "name": "The Quacks of Quedlinburg",
+  "name": "Quacks",
   "bgg_url": "https://boardgamegeek.com/boardgame/244521/quacks",
   "publisher": null
  },
@@ -475,7 +475,7 @@
  },
  {
   "bgg_id": 72125,
-  "name": "Eclipse",
+  "name": "Eclipse: New Dawn for the Galaxy",
   "bgg_url": "https://boardgamegeek.com/boardgame/72125/eclipse-new-dawn-for-the-galaxy",
   "publisher": null
  },
@@ -1177,7 +1177,7 @@
  },
  {
   "bgg_id": 21241,
-  "name": "Neuroshima Hex! 3.0",
+  "name": "Neuroshima Hex",
   "bgg_url": "https://boardgamegeek.com/boardgame/21241",
   "publisher": null
  },
@@ -1197,6 +1197,210 @@
   "bgg_id": 199478,
   "name": "Flamme Rouge",
   "bgg_url": "https://boardgamegeek.com/boardgame/199478",
+  "publisher": null
+ },
+ {
+  "bgg_id": 414317,
+  "name": "Harmonies",
+  "bgg_url": "https://boardgamegeek.com/boardgame/414317",
+  "publisher": null
+ },
+ {
+  "bgg_id": 342942,
+  "name": "Ark Nova",
+  "bgg_url": "https://boardgamegeek.com/boardgame/342942",
+  "publisher": null
+ },
+ {
+  "bgg_id": 295947,
+  "name": "Cascadia",
+  "bgg_url": "https://boardgamegeek.com/boardgame/295947",
+  "publisher": null
+ },
+ {
+  "bgg_id": 420087,
+  "name": "Flip 7",
+  "bgg_url": "https://boardgamegeek.com/boardgame/420087",
+  "publisher": null
+ },
+ {
+  "bgg_id": 373106,
+  "name": "Sky Team",
+  "bgg_url": "https://boardgamegeek.com/boardgame/373106",
+  "publisher": null
+ },
+ {
+  "bgg_id": 366013,
+  "name": "Heat: Pedal to the Metal",
+  "bgg_url": "https://boardgamegeek.com/boardgame/366013",
+  "publisher": null
+ },
+ {
+  "bgg_id": 418059,
+  "name": "SETI: Search for Extraterrestrial Intelligence",
+  "bgg_url": "https://boardgamegeek.com/boardgame/418059",
+  "publisher": null
+ },
+ {
+  "bgg_id": 421006,
+  "name": "The Lord of the Rings: Duel for Middle-earth",
+  "bgg_url": "https://boardgamegeek.com/boardgame/421006",
+  "publisher": null
+ },
+ {
+  "bgg_id": 436217,
+  "name": "The Lord of the Rings: Fate of the Fellowship",
+  "bgg_url": "https://boardgamegeek.com/boardgame/436217",
+  "publisher": null
+ },
+ {
+  "bgg_id": 359871,
+  "name": "Arcs",
+  "bgg_url": "https://boardgamegeek.com/boardgame/359871",
+  "publisher": null
+ },
+ {
+  "bgg_id": 371942,
+  "name": "The White Castle",
+  "bgg_url": "https://boardgamegeek.com/boardgame/371942",
+  "publisher": null
+ },
+ {
+  "bgg_id": 454103,
+  "name": "Magical Athlete",
+  "bgg_url": "https://boardgamegeek.com/boardgame/454103",
+  "publisher": null
+ },
+ {
+  "bgg_id": 391163,
+  "name": "Forest Shuffle",
+  "bgg_url": "https://boardgamegeek.com/boardgame/391163",
+  "publisher": null
+ },
+ {
+  "bgg_id": 410201,
+  "name": "Wyrmspan",
+  "bgg_url": "https://boardgamegeek.com/boardgame/410201",
+  "publisher": null
+ },
+ {
+  "bgg_id": 416851,
+  "name": "Castle Combo",
+  "bgg_url": "https://boardgamegeek.com/boardgame/416851",
+  "publisher": null
+ },
+ {
+  "bgg_id": 413246,
+  "name": "Bomb Busters",
+  "bgg_url": "https://boardgamegeek.com/boardgame/413246",
+  "publisher": null
+ },
+ {
+  "bgg_id": 350184,
+  "name": "Earth",
+  "bgg_url": "https://boardgamegeek.com/boardgame/350184",
+  "publisher": null
+ },
+ {
+  "bgg_id": 385761,
+  "name": "Faraway",
+  "bgg_url": "https://boardgamegeek.com/boardgame/385761",
+  "publisher": null
+ },
+ {
+  "bgg_id": 338960,
+  "name": "Slay the Spire: The Board Game",
+  "bgg_url": "https://boardgamegeek.com/boardgame/338960",
+  "publisher": null
+ },
+ {
+  "bgg_id": 367220,
+  "name": "Sea Salt & Paper",
+  "bgg_url": "https://boardgamegeek.com/boardgame/367220",
+  "publisher": null
+ },
+ {
+  "bgg_id": 336986,
+  "name": "Flamecraft",
+  "bgg_url": "https://boardgamegeek.com/boardgame/336986",
+  "publisher": null
+ },
+ {
+  "bgg_id": 364073,
+  "name": "Splendor Duel",
+  "bgg_url": "https://boardgamegeek.com/boardgame/364073",
+  "publisher": null
+ },
+ {
+  "bgg_id": 205398,
+  "name": "Citadels",
+  "bgg_url": "https://boardgamegeek.com/boardgame/205398",
+  "publisher": null
+ },
+ {
+  "bgg_id": 277085,
+  "name": "Love Letter",
+  "bgg_url": "https://boardgamegeek.com/boardgame/277085",
+  "publisher": null
+ },
+ {
+  "bgg_id": 299252,
+  "name": "Here to Slay",
+  "bgg_url": "https://boardgamegeek.com/boardgame/299252",
+  "publisher": null
+ },
+ {
+  "bgg_id": 402283,
+  "name": "Courtisans",
+  "bgg_url": "https://boardgamegeek.com/boardgame/402283",
+  "publisher": null
+ },
+ {
+  "bgg_id": 22245,
+  "name": "Royal Visit",
+  "bgg_url": "https://boardgamegeek.com/boardgame/22245",
+  "publisher": null
+ },
+ {
+  "bgg_id": 16991,
+  "name": "Khet: The Laser Game",
+  "bgg_url": "https://boardgamegeek.com/boardgame/16991",
+  "publisher": null
+ },
+ {
+  "bgg_id": 396618,
+  "name": "Waterfall Park",
+  "bgg_url": "https://boardgamegeek.com/boardgame/396618",
+  "publisher": null
+ },
+ {
+  "bgg_id": 357271,
+  "name": "San Francisco",
+  "bgg_url": "https://boardgamegeek.com/boardgame/357271",
+  "publisher": null
+ },
+ {
+  "bgg_id": 220193,
+  "name": "Chemistry Fluxx",
+  "bgg_url": "https://boardgamegeek.com/boardgame/220193",
+  "publisher": null
+ },
+ {
+  "bgg_id": 6187,
+  "name": "Avalon",
+  "bgg_url": "https://boardgamegeek.com/boardgame/6187",
+  "publisher": null
+ },
+ {
+  "bgg_id": 17075,
+  "name": "Giza",
+  "bgg_url": "https://boardgamegeek.com/boardgame/17075",
+  "publisher": null
+ },
+ {
+  "bgg_id": 138016,
+  "name": "WordARound",
+  "bgg_url": "https://boardgamegeek.com/boardgame/138016",
   "publisher": null
  }
 ]

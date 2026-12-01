@@ -54,6 +54,12 @@ function build(games, W, H) {
 	const wide = W >= 560 && W / H > 1.25;
 	const layout = wide ? band(games, W, H, { live: true }) : continent(games, W, H, { live: true });
 	if (!wide) spreadToWidth(layout.nodes, W);
+	// mirrored left to right (user, 2026-12-01: the bubbles on the right go on the left); the live "home"
+	// force pulls to hx, so that is mirrored too. The box art stays upright, only positions flip.
+	for (const d of layout.nodes) {
+		d.x = W - d.x;
+		if (d.hx != null) d.hx = W - d.hx;
+	}
 	// entrance order: from the middle out, a little jitter so it reads as a bloom, not rings
 	const cx = W / 2;
 	const cy = H / 2;

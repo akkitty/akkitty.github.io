@@ -12,11 +12,14 @@ import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 FIRST_YEAR, TOP_N = 1980, 20
 FLAGGED = "--flagged" in sys.argv[1:]
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 mech = pd.read_parquet(DATA / "mechanics_long.parquet")
@@ -34,7 +37,7 @@ slot = {name: every_top.index(name) if name in every_top else next(free) for nam
 SHOW_N = 10 if "--top10" in sys.argv[1:] else TOP_N
 top = top[:SHOW_N]
 
-shown = games[games.year_published >= FIRST_YEAR]
+shown = games[games.year_published.between(FIRST_YEAR, PLOT_LAST_YEAR)]
 per_year = shown.groupby("year_published").size()
 pairs = mech.merge(shown[["bgg_id", "year_published"]], on="bgg_id")
 share = (pairs[pairs.mechanic.isin(top)]
@@ -77,7 +80,7 @@ for name, y_label in zip(order, pos):
     ax.text(last + 3.5, y_label, f"{name}  {y_end:.0f}%", va="center",
             fontsize=10.5, color=INK, clip_on=False)
 
-ax.set_xticks(list(range(FIRST_YEAR, 2020, 5)) + [2021])
+ax.set_xticks(list(range(FIRST_YEAR, PLOT_LAST_YEAR - 1, 5)) + [PLOT_LAST_YEAR])
 ax.yaxis.set_major_formatter(lambda v, _: f"{v:.0f}%")
 ax.grid(axis="y", color=GRID, lw=0.8)
 ax.set_axisbelow(True)
@@ -89,9 +92,10 @@ ax.set_xlabel("Year published", color=MUTED, fontsize=11)
 ax.set_title(f"Share of each year's games using the top {SHOW_N} mechanics, "
              f"{FIRST_YEAR}–{last}" + (", flagged games only" if FLAGGED else ""), loc="left", color=INK, fontsize=15, pad=16)
 fig.subplots_adjust(left=0.045, right=0.78, top=0.93, bottom=0.07)
-out = HERE / ("mechanic_share_by_year" + ("_top10" if SHOW_N == 10 else "") + ("_flagged" if FLAGGED else "") + ".png")
+out = OUT / ("mechanic_share_by_year" + ("_top10" if SHOW_N == 10 else "") + ("_flagged" if FLAGGED else "") + ".png")
+mark_incomplete(ax)
 fig.savefig(out, facecolor=SURFACE)
 print(out, "| games:", len(shown), "| of", len(games))
 print("new in top:", [n for n in top if n not in every_top], "| dropped:", [n for n in every_top if n not in top]) if SHOW_N == TOP_N else print("shown:", top)
-print(per_year.loc[[1980, 2000, 2020, 2021]].to_string())
-print(share.loc[[1980, 2000, 2020, 2021]].T.round(1).to_string())
+print(per_year.loc[[1980, 2000, 2020, PLOT_LAST_YEAR]].to_string())
+print(share.loc[[1980, 2000, 2020, PLOT_LAST_YEAR]].T.round(1).to_string())

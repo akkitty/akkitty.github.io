@@ -10,7 +10,37 @@ import { BYLINE } from '../../copy.js';
 import Bubbles from './Bubbles.jsx';
 import RedditFeed from './RedditFeed.jsx';
 import IntroCountUp from '../../bits/IntroCountUp.jsx';
-import { reducedMotion, ScrollTrigger } from '../../lib/smooth.js';
+import { gsap, reducedMotion, ScrollTrigger } from '../../lib/smooth.js';
+
+// The caption's game count, counted up in ONE text node. IntroCountUp keeps an aria-hidden animated copy
+// and an sr-only final copy; wherever the sr-only rule doesn't apply (copied text, reader view, previews,
+// no CSS) the caption read "32,43732,437". Screen readers get the live number (final by then).
+const fmtN = (v) => Math.round(v).toLocaleString('en-US');
+function GameCount({ to, start }) {
+	const el = useRef(null);
+	useEffect(() => {
+		const node = el.current;
+		if (!node || !start) return;
+		if (reducedMotion()) {
+			node.textContent = fmtN(to);
+			return;
+		}
+		const v = { v: 0 };
+		const tween = gsap.to(v, {
+			v: to,
+			duration: 1.8,
+			delay: 0.6,
+			ease: 'expo.out',
+			onUpdate: () => (node.textContent = fmtN(v.v))
+		});
+		return () => tween.kill();
+	}, [to, start]);
+	return (
+		<span ref={el} style={{ fontVariantNumeric: 'tabular-nums' }}>
+			{start ? '0' : fmtN(to)}
+		</span>
+	);
+}
 
 const PLAYED_BEAT = 1300; // ms after the owned games light up, the played ones are picked out
 const norm = (s) => s.toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9]/g, '');
@@ -95,6 +125,13 @@ function IntroGraphic({ step, data }) {
 		return { all, played };
 	}, [data.games, data.collection]);
 
+	// the Reddit scene (steps 2+) turns the whole chapter to the Reddit section's blue (intro.css .is-blue)
+	useEffect(() => {
+		const root = document.getElementById('intro');
+		root?.classList.toggle('is-blue', step >= 2);
+	}, [step]);
+	useEffect(() => () => document.getElementById('intro')?.classList.remove('is-blue'), []);
+
 	const map = step <= 1;
 	const lit = step === 1;
 	const nCollection = data.collection?.length ?? 0;
@@ -104,15 +141,18 @@ function IntroGraphic({ step, data }) {
 			<div className="ig-body" ref={bodyRef}>
 				<header className="ig-head" ref={headRef} data-k={k}>
 					<Title onEntered={onEntered} />
-					<p className="it-byline">{BYLINE}</p>
+					<p className="it-byline">
+						{BYLINE.replace(/The Pudding Cup$/, '')}
+						<a href="https://pudding.cool/pudding-cup/" target="_blank" rel="noreferrer">The Pudding Cup</a>
+					</p>
 				</header>
 
 				<div className={`ig-scene ig-map${map ? ' is-on' : ''}`} aria-hidden={!map}>
 					<div className="ig-caption" ref={capRef} style={{ top: capTop, transform: compact ? 'none' : `translate3d(0, ${lift}px, 0)` }}>
 						<p className={`ig-cap${step === 0 ? ' is-on' : ''}`}>
 							The 200 most-rated of{' '}
-							<IntroCountUp to={data.bggGames ?? 21866} duration={1.8} delay={0.6} startWhen={!!data.bggGames} /> games on
-							BoardGameGeek (2021 data). Size: number of ratings.
+							<GameCount to={data.bggGames ?? 32437} start={!!data.bggGames} /> games on
+							BoardGameGeek (2026 data). Size: number of ratings.
 						</p>
 						<p className={`ig-cap ig-key${lit ? ' is-on' : ''}`}>
 							<span className="ig-key-lit" aria-hidden="true" />

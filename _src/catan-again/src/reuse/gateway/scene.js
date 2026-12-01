@@ -181,15 +181,19 @@ export async function createGatewayScene(
 		// take fewer pixels, which leaves the top ~quarter of the screen as sky above the top-third arch.
 		const fov1 = wide ? FOV : TALL_END_FOV;
 		// Wide end: small and on the left (user, 2026-11-29: "smaller and on the left on desktop").
-		const d1 = wide ? Math.max(16, fit(0.28, 0.19, turned)) : fit(0.26, 0.62, turned, fov1);
-		const end = wide ? { x: 0.15, y: 0.5 } : { x: 0.5, y: 0.22 };
+		// catan-again ('column' on a phone): smaller and higher, so the arch clears the picker's bubbles and the
+		// question box below it (user, 2026-12-01: the arch wasn't visible on mobile).
+		const col = layout === 'column';
+		const d1 = wide ? Math.max(16, fit(0.28, 0.19, turned)) : fit(col ? 0.17 : 0.26, col ? 0.42 : 0.62, turned, fov1);
+		const end = wide ? { x: 0.15, y: 0.5 } : { x: 0.5, y: col ? 0.15 : 0.22 };
 
 		const a = angle * mix.turn;
 		const d = d0 + (d1 - d0) * mix.pull;
 		// Slight low angle at the start. Wide: up a little at the end. Tall: the lens shift lifts the arch to the
 		// top third, which would push the horizon to the screen's top edge, so the camera goes down instead:
 		// a low eye line puts the horizon near the arch's feet and leaves the top ~quarter as sky.
-		const y = 1.55 + (wide ? 1.6 : TALL_END_Y - 1.55) * mix.pull;
+		// (column phone: the eye stays up, so the near grass doesn't hide the small arch's feet)
+		const y = 1.55 + (wide ? 1.6 : (col ? 1.7 : TALL_END_Y) - 1.55) * mix.pull;
 		camera.position.set(Math.sin(a) * d, y, Math.cos(a) * d);
 		target.set(0, CENTRE_Y, 0);
 		camera.lookAt(target);
@@ -210,13 +214,14 @@ export async function createGatewayScene(
 		// frameX < 0.5: the arch sits left of centre, so the ring must fit the part of the width left of the text
 		const wFrac = 0.92 * Math.min(1, frameX * 2);
 		const d0 = fit(0.5, wFrac, floaters ? 5.8 : ARCH.width);
-		const d1 = fit(0.46, wFrac, floaters ? 5.8 : ARCH.width);
+		// end: smaller and higher than the start (user, 2026-12-01), clear of the text and the picker
+		const d1 = fit(0.34, wFrac * 0.72, floaters ? 5.8 : ARCH.width);
 		const a = angle * mix.turn;
 		const d = d0 + (d1 - d0) * mix.pull;
 		camera.position.set(Math.sin(a) * d, 1.55 + 0.9 * mix.pull, Math.cos(a) * d);
 		target.set(0, CENTRE_Y, 0);
 		camera.lookAt(target);
-		const fy = 0.5 + (0.46 - 0.5) * mix.slide;
+		const fy = 0.5 + (0.36 - 0.5) * mix.slide;
 		camera.aspect = width / height;
 		camera.fov = FOV;
 		camera.setViewOffset(width, height, (0.5 - frameX) * width, (0.5 - fy) * height, width, height);

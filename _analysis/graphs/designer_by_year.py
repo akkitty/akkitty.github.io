@@ -1,24 +1,26 @@
 """Reiner Knizia: games published per year, and each game's average rating by publication year."""
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home() / "Downloads/Pudding Cup/Data"
-DATA = ROOT / "threnjen_parquet"
-RAW = ROOT / "boardgames_threnjen/datasets/threnjen/board-games-database-from-boardgamegeek/versions/4"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 DESIGNER = "Reiner Knizia"
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 designers = pd.read_csv(RAW / "designers_reduced.csv", encoding="utf-8-sig", usecols=["BGGId", DESIGNER])
 his = games[games.bgg_id.isin(designers.BGGId[designers[DESIGNER] == 1])]
-dated = his[his.year_published.notna()].astype({"year_published": int})
-first, last = dated.year_published.min(), int(games.year_published.max())
+dated = his[his.year_published.between(-10000, PLOT_LAST_YEAR)].astype({"year_published": int})
+first, last = dated.year_published.min(), min(int(games.year_published.max()), PLOT_LAST_YEAR)
 
 DOT, INK, MUTED, GRID, SURFACE = "#2a78d6", "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 plt.rcParams["font.family"] = "Segoe UI"
@@ -48,13 +50,15 @@ for year, v in per_year[per_year > 0].items():
 ax.set_ylim(0, per_year.max() * 1.12)
 ax.set_ylabel("Games", color=MUTED, fontsize=12)
 fig.tight_layout()
-fig.savefig(HERE / "knizia_games_per_year.png", facecolor=SURFACE)
+mark_incomplete(ax)
+fig.savefig(OUT / "knizia_games_per_year.png", facecolor=SURFACE)
 
 fig, ax = chart(f"Average rating of {DESIGNER}'s games, by publication year ({len(dated)} games, one dot each)")
 ax.scatter(dated.year_published, dated.avg_rating, s=38, color=DOT, alpha=0.6, edgecolors=SURFACE, linewidths=0.8)
 ax.set_ylabel("Average user rating (out of 10)", color=MUTED, fontsize=12)
 fig.tight_layout()
-fig.savefig(HERE / "knizia_ratings_by_year.png", facecolor=SURFACE)
+mark_incomplete(ax)
+fig.savefig(OUT / "knizia_ratings_by_year.png", facecolor=SURFACE)
 
 print("games:", len(his), "| with a year:", len(dated), "| years:", first, "to", dated.year_published.max())
 print("rating min/median/max:", dated.avg_rating.min().round(2), dated.avg_rating.median().round(2), dated.avg_rating.max().round(2))

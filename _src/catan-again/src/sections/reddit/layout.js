@@ -7,13 +7,15 @@
 //   0 bars   box 1: the five most mentioned games, bars build in
 //   1 share  box 2: two strips, all 2,787 games and all mentions; the top 78 games (2.8%) hold 50%
 //   2 pair   box 3, first third: bars narrow, BGG overall ranking axis appears, ranks 1 to 12
-//   3 out    box 3, second third: the ranking axis zooms out to rank 460
+//   3 out    box 3, second third: the ranking axis zooms out far enough to hold the lowest-ranked top game (Catan, #633 in 2026)
 //   4 lines  box 3, last third: yellow lines from each bar to the game's BGG rank
 //   5 gather box 4: the five games gather as circles, a hand-off to the gateway chapter
 
 export const N_TOP = 5;
 export const ZOOM_RMAX = 12;
-export const OUT_RMAX = 460;
+// Zoomed-out axis end: linear, from #1 to a round number ~8% past the lowest-ranked top game, so every
+// game (Catan included) stays on screen whatever the year's data. Ranks stay linear, so positions are true.
+export const outRmax = (top) => Math.ceil((Math.max(...top.map((g) => g.bgg_rank)) * 1.08) / 50) * 50;
 export const LINE_DELAYS = [0, 0.2, 0.34, 0.44, 0.5]; // uneven on purpose (Emil: no uniform stagger)
 export const ORDER = ['pre', 0, 1, 2, 3, 4, 5];
 const MIN_ROW = 46; // a bar row: name (15px) + gap + bar + air
@@ -39,6 +41,7 @@ export function prepare(data) {
 		top,
 		stars,
 		half,
+		outRmax: outRmax(top),
 		gameShare: half / n, // 0.028
 		mentionShare: topSum / total // 0.502
 	};
@@ -180,15 +183,15 @@ export function layoutFor(phase, D, F) {
 			break;
 		case 3:
 			setBars(narrow);
-			Object.assign(L, { valO: 0, rankO: 1, rmax: OUT_RMAX, clusterLabO: 1 });
+			Object.assign(L, { valO: 0, rankO: 1, rmax: D.outRmax, clusterLabO: 1 });
 			break;
 		case 4:
 			setBars(narrow);
-			Object.assign(L, { valO: 0, rankO: 1, rmax: OUT_RMAX, clusterLabO: 1, lp: 1, gameO: 1 });
+			Object.assign(L, { valO: 0, rankO: 1, rmax: D.outRmax, clusterLabO: 1, lp: 1, gameO: 1 });
 			break;
 		case 5:
 			setBars(narrow);
-			Object.assign(L, { barO: 0, nameO: 0, valO: 0, capO: 0, rmax: OUT_RMAX, lp: 1, gameO: 1, gat: 1, gatherLabO: 1 });
+			Object.assign(L, { barO: 0, nameO: 0, valO: 0, capO: 0, rmax: D.outRmax, lp: 1, gameO: 1, gat: 1, gatherLabO: 1 });
 			break;
 		default:
 			break;

@@ -6,15 +6,19 @@
 // <RadarChart game={gatewayRow} />                    the gateway on its own
 import { radarGrid, radarShape, radarSummary } from '../../reuse/flowchart/radar.js';
 
-export default function RadarChart({ game, reference = null, size = 200, legend = true }) {
-	const opts = { size, pad: size < 170 ? 36 : 44 };
+export default function RadarChart({ game, reference = null, size = 280, legend = true }) {
+	const opts = { size, pad: Math.round(Math.max(20, size * 0.13)) };
+	// Crop the square to the triangle: the top label to the base labels, so no empty band under the base.
+	const r = size / 2 - opts.pad;
+	const top = Math.max(0, size / 2 - r - 26);
+	const h = Math.min(size, size / 2 + r / 2 + 22) - top;
 	const grid = radarGrid(opts);
 	const shape = radarShape(game, opts);
 	const ref = reference && reference.bgg_id !== game.bgg_id ? radarShape(reference, opts) : null;
 	const summary = radarSummary(game, ref ? reference : null);
 	return (
 		<figure className="fc-radar">
-			<svg viewBox={`0 0 ${size} ${size}`} width={size} height={size} role="img" aria-label={summary}>
+			<svg viewBox={`0 ${top} ${size} ${h}`} width={size} height={h} role="img" aria-label={summary}>
 				{grid.rings.map((pts, i) => (
 					<polygon key={i} className="fc-ring" points={pts} />
 				))}
@@ -29,12 +33,9 @@ export default function RadarChart({ game, reference = null, size = 200, legend 
 				{ref && <polygon className="fc-ref" points={ref.points} />}
 				<polygon className="fc-shape" points={shape.points} />
 				{shape.vertices.map((v) => (
-					<g key={v.key}>
-						<circle className="fc-dot" cx={v.x} cy={v.y} r="4" />
-						<circle className="fc-hit" cx={v.x} cy={v.y} r="12">
-							<title>{v.text}</title>
-						</circle>
-					</g>
+					<circle key={v.key} className="fc-hit" cx={v.x} cy={v.y} r="12">
+						<title>{v.text}</title>
+					</circle>
 				))}
 			</svg>
 			{ref && legend && (

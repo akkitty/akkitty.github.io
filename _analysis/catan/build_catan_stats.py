@@ -1,15 +1,17 @@
 """Build _src/board-games/static/data/catan-stats.json for the section 5 stat panel.
 
-Every number is recomputed here from the 2021 BGG tables (duplicate editions excluded) and the Reddit
+Every number is recomputed here from the BGG tables (2021 by default; see graphs/snapshot.py) (duplicate editions excluded) and the Reddit
 recommendation counts. Run with the project venv: python -I build_catan_stats.py
 """
 import json
 from pathlib import Path
+import sys
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-DATA = Path.home() / "Downloads/Pudding Cup/Data/threnjen_parquet"
+sys.path.insert(0, str(HERE.parent / "graphs"))
+from snapshot import TABLES as DATA, LAST_YEAR  # noqa: E402
 REC = ROOT / "_analysis/reddit/data/reddit_recommendations.csv"
 OUT = ROOT / "_src/board-games/static/data/catan-stats.json"
 CATAN = 13
@@ -37,7 +39,7 @@ r = rec[rec.bgg_id == CATAN].iloc[0]
 good = c.good_players
 out = {
     "meta": {
-        "bgg": f"BoardGameGeek data 2021 (Kaggle threnjen v4), {N:,} non-duplicate games",
+        "bgg": f"BoardGameGeek data {LAST_YEAR}" + (" (Kaggle threnjen v4)" if LAST_YEAR == 2021 else "") + f", {N:,} non-duplicate games",
         "reddit": "r/boardgames recommendation threads, 2015 to Nov 2026; count = comments naming the game (once per comment)",
         "bgg_games": N,
         "reddit_games": len(rec),

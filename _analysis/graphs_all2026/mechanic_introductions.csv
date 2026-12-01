@@ -1,0 +1,167 @@
+mechanic,year,games_that_year
+Set Collection,1930,5
+Roll / Spin and Move,1935,6
+Dice Rolling,1961,5
+Grid Movement,1961,5
+Simulation,1961,6
+Hand Management,1963,5
+Point to Point Movement,1965,6
+Hexagon Grid,1969,5
+Tile Placement,1969,6
+Line of Sight,1971,5
+Movement Points,1971,9
+Ratio / Combat Results Table,1971,9
+Scenario / Mission / Campaign Game,1971,5
+Variable Set-up,1971,5
+Zone of Control,1971,5
+Paper-and-Pencil,1972,6
+Pattern Recognition,1972,5
+Secret Unit Deployment,1972,7
+Simultaneous Action Selection,1972,6
+Area Movement,1973,6
+Auction/Bidding,1973,6
+Commodity Speculation,1974,5
+Events,1974,6
+Trading,1974,5
+Betting and Bluffing,1975,6
+Pattern Building,1975,5
+Square Grid,1975,9
+Variable Player Powers,1975,5
+Team-Based Game,1977,5
+Pick-up and Deliver,1978,6
+Action Points,1979,6
+Modular Board,1979,7
+Player Elimination,1979,7
+Role Playing,1979,5
+Action Queue,1980,5
+Cooperative Game,1980,6
+Race,1980,5
+Critical Hits and Failures,1981,5
+Solo / Solitaire Game,1981,6
+Take That,1982,6
+Three Dimensional Movement,1982,5
+Area Majority / Influence,1986,6
+Chit-Pull System,1986,5
+Voting,1986,5
+Memory,1987,10
+Stock Holding,1987,7
+Drafting,1988,5
+Physical,1988,5
+Real-Time,1988,5
+Storytelling,1988,5
+Network and Route Building,1992,5
+Campaign / Battle Card Driven,1993,5
+Push Your Luck,1994,5
+Trick-taking,1995,7
+Dexterity,1999,5
+Victory Points as a Resource,1999,5
+Enclosure,2002,10
+Line Drawing,2002,7
+Variable Phase Order,2002,5
+Income,2004,6
+Measurement Movement,2004,7
+Spelling,2004,7
+End Game Bonuses,2005,6
+Market,2007,5
+Ownership,2007,5
+Worker Placement,2007,6
+Area-Impulse,2008,6
+Time Track,2008,5
+Track Movement,2008,5
+Contracts,2009,5
+"Deck, Bag, and Pool Building",2009,7
+Deduction,2009,6
+Hidden Roles,2009,5
+Loans,2009,5
+Traitor Game,2009,5
+Hidden Movement,2010,6
+Tech Trees / Tech Tracks,2010,5
+Card Play Conflict Resolution,2011,7
+Delayed Purchase,2011,7
+Die Icon Resolution,2011,6
+Re-rolling and Locking,2011,6
+Tags,2011,5
+Multi-Use Cards,2012,7
+Negotiation,2012,5
+Score-and-Reset Game,2012,5
+Turn Order: Auction,2012,5
+Turn Order: Progressive,2012,6
+Communication Limits,2013,7
+Deck Construction,2013,5
+Movement Template,2013,6
+Programmed Movement,2013,6
+Action Drafting,2014,5
+Action Retrieval,2014,5
+Catch the Leader,2014,5
+Grid Coverage,2014,5
+Mancala,2014,5
+Move Through Deck,2014,6
+Rondel,2014,5
+Semi-Cooperative Game,2014,5
+Stat Check Resolution,2014,5
+Sudden Death Ending,2014,6
+Turn Order: Stat-Based,2014,8
+Follow,2015,5
+"I Cut, You Choose",2015,6
+Investment,2015,6
+Layering,2015,10
+Map Addition,2015,6
+Narrative Choice / Paragraph,2015,5
+Once-Per-Game Abilities,2015,6
+Ordering,2015,5
+Player Judge,2015,5
+Resource to Move,2015,6
+Tug of War,2015,5
+Turn Order: Claim Action,2015,8
+Automatic Resource Growth,2016,5
+Bias,2016,5
+Connections,2016,5
+Predictive Bid,2016,6
+Action/Event,2017,7
+Bingo,2017,5
+Elapsed Real Time Ending,2017,13
+Hidden Victory Points,2017,5
+Highest-Lowest Scoring,2017,5
+Increase Value of Unchosen Resources,2017,11
+King of the Hill,2017,5
+Ladder Climbing,2017,7
+Legacy Game,2017,6
+Lose a Turn,2017,6
+Roles with Asymmetric Information,2017,5
+Speed Matching,2017,7
+Turn Order: Pass Order,2017,5
+Command Cards,2018,5
+Interrupts,2018,9
+Kill Steal,2018,5
+Melding and Splaying,2018,5
+Alliances,2019,5
+Bribery,2019,7
+Finale Ending,2019,6
+Map Deformation,2019,7
+Matching,2019,13
+Multiple Maps,2019,6
+Slide/Push,2019,7
+Advantage Token,2020,6
+Chaining,2020,19
+Map Reduction,2020,7
+Pattern Movement,2020,6
+Pieces as Map,2020,6
+Targeted Clues,2020,8
+Action Timer,2021,6
+Different Dice Movement,2021,6
+Hot Potato,2021,8
+Moving Multiple Units,2021,6
+Random Production,2021,7
+Drawing,2022,9
+Neighbor Scope,2022,7
+Relative Movement,2022,6
+Turn Order: Role Order,2022,5
+Force Commitment,2023,6
+Physical Removal,2023,6
+Questions and Answers,2023,5
+Resource Queue,2023,6
+Single Loser Game,2023,5
+Impulse Movement,2024,6
+Lane Battler,2025,5
+Prisoner's Dilemma,2025,5
+Selection Order Bid,2025,7

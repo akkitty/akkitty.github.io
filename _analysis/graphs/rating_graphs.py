@@ -4,6 +4,7 @@ Rating = plain average user rating (as in the Knizia graph). Duplicate editions 
 """
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -11,17 +12,18 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home() / "Downloads/Pudding Cup/Data"
-DATA = ROOT / "threnjen_parquet"
-RAW = ROOT / "boardgames_threnjen/datasets/threnjen/board-games-database-from-boardgamegeek/versions/4"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 FIRST = 1980
 MIN_MECH_GAMES = 500  # graph 3 shows mechanics with at least this many of the games used
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games.merge(flags[["bgg_id", "duplicate_edition", "has_10plus_weight_votes"]], on="bgg_id", validate="one_to_one")
 games = games[~games.duplicate_edition]
-dated = games[games.year_published >= FIRST].astype({"year_published": int})
+dated = games[games.year_published.between(FIRST, PLOT_LAST_YEAR)].astype({"year_published": int})
 last = int(dated.year_published.max())
 
 BLUE, ORANGE, INK, MUTED, GRID, SURFACE = "#2a78d6", "#eb6834", "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
@@ -42,7 +44,7 @@ def style(fig, ax, title, grid="y"):
 
 def save(fig, name):
     fig.tight_layout()
-    fig.savefig(HERE / name, facecolor=SURFACE)
+    fig.savefig(OUT / name, facecolor=SURFACE)
     plt.close(fig)
 
 
@@ -62,13 +64,14 @@ ax.scatter(knizia.year_published, knizia.avg_rating, s=16, color=ORANGE, alpha=0
 ax.plot(k_med.index, k_med["median"], color=ORANGE, lw=2.2, marker="o", ms=4,
         label="Knizia median (years with 5+ of their games)")
 ax.set_xlim(FIRST - 0.5, last + 0.5)
-ax.set_xticks(list(range(FIRST, 2020, 5)) + [last])
+ax.set_xticks(list(range(FIRST, PLOT_LAST_YEAR - 1, 5)) + [last])
 ax.set_xlabel("Year published", color=MUTED, fontsize=12)
 ax.set_ylabel("Average user rating (axis does not start at 0)", color=MUTED, fontsize=12)
 ax.legend(frameon=False, loc="upper left", fontsize=11)
+mark_incomplete(ax)
 save(fig, "rating_by_year.png")
 print("[1] games:", len(dated), "| Knizia:", len(knizia))
-print("    median rating by year:", q[0.5].loc[[1980, 1990, 2000, 2010, 2015, 2020, 2021]].round(2).to_dict())
+print("    median rating by year:", q[0.5].loc[[1980, 1990, 2000, 2010, 2015, 2020, PLOT_LAST_YEAR]].round(2).to_dict())
 diff = knizia.avg_rating - knizia.year_published.map(others)
 print("    Knizia games above their year's median:", int((diff > 0).sum()), "of", len(diff), "| median gap:", round(diff.median(), 2))
 
@@ -99,7 +102,7 @@ print("[2] games:", len(w), "| pearson", round(r, 3), "spearman", round(rho, 3))
 print(by_bin[["median", "size"]].round(2).to_string())
 
 # ---- 3. Mechanics and rating among games of the same year and weight ------------
-s = w[w.year_published >= FIRST].astype({"year_published": int}).reset_index(drop=True)
+s = w[w.year_published.between(FIRST, PLOT_LAST_YEAR)].astype({"year_published": int}).reset_index(drop=True)
 cell = s.groupby([s.year_published, (s.game_weight / 0.25).round()]).ngroup().to_numpy()
 y = s.avg_rating.to_numpy(float)
 mech = pd.read_parquet(DATA / "mechanics_long.parquet").drop_duplicates()
@@ -129,7 +132,7 @@ for m in chosen:
     b, margin = effect(x)
     res.append((m, int(x.sum()), y[x == 1].mean() - y[x == 0].mean(), b, margin))
 res = pd.DataFrame(res, columns=["mechanic", "games", "raw", "adjusted", "margin"]).sort_values("adjusted")
-res.to_csv(HERE / "mechanic_rating_difference.csv", index=False)
+res.to_csv(OUT / "mechanic_rating_difference.csv", index=False)
 
 fig, ax = plt.subplots(figsize=(16, 0.34 * len(res) + 2.6), dpi=150)
 style(fig, ax, f"Rating difference for games with each mechanic: {len(s):,} games with 10+ weight votes, {FIRST}–{last}\n"

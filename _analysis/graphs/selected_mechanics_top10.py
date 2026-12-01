@@ -1,19 +1,20 @@
 """The "Selected mechanics" graphs with each mechanic's 10 highest rated games marked.
 
 "Highest rated" = BoardGameGeek adjusted (Bayesian) average. The rank is the overall BGG rank
-recorded in the dataset (up to 2021). Writes top_<name>.png and selected_mechanics_top10.csv.
+recorded in the dataset (up to LAST_YEAR, default 2021). Writes top_<name>.png and selected_mechanics_top10.csv.
 """
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-ROOT = Path.home() / "Downloads/Pudding Cup/Data"
-DATA = ROOT / "threnjen_parquet"
-RAW = ROOT / "boardgames_threnjen/datasets/threnjen/board-games-database-from-boardgamegeek/versions/4"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 # stem, mechanic in the data, title wording, first year on the axis, game already marked (name, year)
 GRAPHS = [
     ("solo", "Solo / Solitaire Game", "solo play", 1980, None),
@@ -28,6 +29,7 @@ GRAPHS = [
 ]
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 raw = pd.read_csv(RAW / "games.csv", encoding="utf-8-sig", usecols=["BGGId", "Rank:boardgame"])
@@ -40,9 +42,12 @@ plt.rcParams["font.family"] = "Segoe UI"
 listed = []
 
 for stem, mechanic, wording, first, marked in GRAPHS:
-    shown = games[games.year_published >= first]
+    shown = games[games.year_published.between(first, PLOT_LAST_YEAR)]
     per_year = shown.groupby("year_published").size()
     ids = set(mech.bgg_id[mech.mechanic == mechanic])
+    if not ids:  # newer BGG data may no longer use this mechanic (e.g. TableauBuilding)
+        print(stem, "| skipped: no game has", mechanic)
+        continue
     share = shown.bgg_id.isin(ids).groupby(shown.year_published).sum().reindex(per_year.index) / per_year * 100
     years, last = share.index.astype(int), int(share.index.max())
 
@@ -51,7 +56,7 @@ for stem, mechanic, wording, first, marked in GRAPHS:
     for place, (_, g) in enumerate(best.iterrows(), 1):
         listed.append((mechanic, place, g["name"], None if pd.isna(g.year_published) else int(g.year_published),
                        round(float(g.bayes_avg_rating), 2), rank(g["Rank:boardgame"])))
-    on_axis = best[best.year_published >= first].sort_values(["year_published", "bayes_avg_rating"])
+    on_axis = best[best.year_published.between(first, PLOT_LAST_YEAR)].sort_values(["year_published", "bayes_avg_rating"])
     off_axis = best[~best.bgg_id.isin(on_axis.bgg_id)]
 
     # The line keeps to the lower part; the game names are stacked above it, one row each.
@@ -97,7 +102,7 @@ for stem, mechanic, wording, first, marked in GRAPHS:
     step = share.max() / 4
     nice = next(s for s in (0.25, 0.5, 1, 2, 2.5, 5, 10, 20) if s >= step)
     ax.set_yticks([i * nice for i in range(int(data_top // nice) + 1)])
-    ax.set_xticks(list(range(first, 2020, 5)) + [last])
+    ax.set_xticks(list(range(first, PLOT_LAST_YEAR - 1, 5)) + [last])
     ax.yaxis.set_major_formatter(lambda v, _: f"{v:g}%")
     ax.grid(axis="y", color=GRID, lw=0.8)
     ax.set_axisbelow(True)
@@ -107,13 +112,14 @@ for stem, mechanic, wording, first, marked in GRAPHS:
     ax.tick_params(colors=MUTED, length=0, labelsize=12)
     ax.set_xlabel("Year published", color=MUTED, fontsize=12)
     ax.set_title(f"Share of each year's games with {wording}, {first}–{last}\n"
-                 "Orange lines: its 10 highest rated games (BGG adjusted rating), with overall BGG rank up to 2021",
+                 f"Orange lines: its 10 highest rated games (BGG adjusted rating), with overall BGG rank up to {LAST_YEAR}",
                  loc="left", color=INK, fontsize=15, pad=14)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
-    fig.savefig(HERE / f"top_{stem}.png", facecolor=SURFACE)
+    mark_incomplete(ax)
+    fig.savefig(OUT / f"top_{stem}.png", facecolor=SURFACE)
     plt.close(fig)
     print(stem, "| marked on axis:", len(on_axis), "| off axis:", off_axis["name"].tolist())
 
 table = pd.DataFrame(listed, columns=["mechanic", "place", "game", "year", "adjusted_rating", "bgg_rank"])
-table.astype({"year": "Int64"}).to_csv(HERE / "selected_mechanics_top10.csv", index=False, encoding="utf-8-sig")
+table.astype({"year": "Int64"}).to_csv(OUT / "selected_mechanics_top10.csv", index=False, encoding="utf-8-sig")
 print("unranked in lists:", int((table.bgg_rank == "unranked").sum()))

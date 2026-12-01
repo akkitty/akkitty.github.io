@@ -3,6 +3,7 @@
 "Chance" = the mechanics shuffled between games so that every game keeps its number of mechanics
 and every mechanic keeps its number of games (curveball swaps). Colour = observed / chance.
 """
+import sys
 import random
 from pathlib import Path
 
@@ -14,13 +15,16 @@ import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 FIRST, SAMPLES, MIN_EXPECTED = 1980, 100, 5
-PERIODS = [(1980, 1999), (2000, 2009), (2010, 2015), (2016, 2021)]
+PERIODS = [(1980, 1999), (2000, 2009), (2010, 2015), (2016, PLOT_LAST_YEAR)]
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
-games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition]) & (games.year_published >= FIRST)]
+games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition]) & (games.year_published.between(FIRST, PLOT_LAST_YEAR))]
 mech = pd.read_parquet(DATA / "mechanics_long.parquet").drop_duplicates()
 mech = mech[mech.bgg_id.isin(games.bgg_id)]
 names = sorted(mech.mechanic.unique())
@@ -110,10 +114,10 @@ def colour_bar(fig, axes):
 observed, expected, n_all = compare(set(games.bgg_id), top)
 fig, ax = plt.subplots(figsize=(16, 13), dpi=150, facecolor=SURFACE, layout="constrained")
 draw(ax, observed, expected, top, True, 11)
-ax.set_title(f"Mechanic pairs compared with chance, {FIRST}–2021: {n_all:,} games with a mechanic, top 20 mechanics\n"
+ax.set_title(f"Mechanic pairs compared with chance, {FIRST}–{PLOT_LAST_YEAR}: {n_all:,} games with a mechanic, top 20 mechanics\n"
              "Each number is how many times as often as chance the two appear together", loc="left", color=INK, fontsize=15)
 colour_bar(fig, ax)
-fig.savefig(HERE / "mechanic_pairs.png", facecolor=SURFACE)
+fig.savefig(OUT / "mechanic_pairs.png", facecolor=SURFACE)
 plt.close(fig)
 
 pairs = pd.DataFrame([(top[i], top[j], int(observed[i, j]), expected[i, j], observed[i, j] / expected[i, j])
@@ -136,7 +140,7 @@ for ax, (a, b) in zip(axes.flat, PERIODS):
 fig.suptitle("How mechanic pairs compare with chance over time (top 15 mechanics; grey = too few games to judge)",
              x=0.01, ha="left", color=INK, fontsize=15)
 colour_bar(fig, axes)
-fig.savefig(HERE / "mechanic_pairs_by_period.png", facecolor=SURFACE)
+fig.savefig(OUT / "mechanic_pairs_by_period.png", facecolor=SURFACE)
 plt.close(fig)
 
 rows = []
@@ -145,7 +149,7 @@ for i in range(15):
         r = [o[i, j] / e[i, j] if e[i, j] >= MIN_EXPECTED else np.nan for o, e in by_period]
         rows.append((short[i], short[j], *r, *[int(o[i, j]) for o, _ in by_period]))
 t = pd.DataFrame(rows, columns=["a", "b", "r80", "r00", "r10", "r16", "n80", "n00", "n10", "n16"])
-t.to_csv(HERE / "mechanic_pairs_by_period.csv", index=False)
+t.to_csv(OUT / "mechanic_pairs_by_period.csv", index=False)
 t = t.dropna(subset=["r80", "r16"]).assign(change=lambda d: np.log2(d.r16.clip(0.1) / d.r80.clip(0.1)))
 big = t[(t.n80 + t.n16) >= 60]
 print("biggest rises 1980-99 to 2016-21:\n", big.nlargest(6, "change").round(2).to_string(index=False))

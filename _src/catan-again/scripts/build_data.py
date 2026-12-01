@@ -3,20 +3,26 @@
 Input: ../../_analysis/reddit/data/reddit_recommendations.csv (rec_comments = top-level comments naming
 the game, once per comment) and public/data/gateway-graphs.json (BGG rank per game).
 Run from _src/catan-again with the Pudding Cup .venv python.
+Optional environment overrides (defaults = the 2021 build): PC_TABLES (folder with games.parquet,
+game_flags.parquet), PC_REDDIT (reddit_recommendations.csv), PC_OUT (folder holding gateway-graphs.json
+and receiving reddit-mentions.json).
 """
 import json
+import os
 from pathlib import Path
 import pandas as pd
 
-DATA = Path.home() / 'Downloads/Pudding Cup/Data/threnjen_parquet'
+DATA = Path(os.environ.get('PC_TABLES', Path.home() / 'Downloads/Pudding Cup/Data/threnjen_parquet'))
+REDDIT = os.environ.get('PC_REDDIT', '../../_analysis/reddit/data/reddit_recommendations.csv')
+OUT = Path(os.environ.get('PC_OUT', 'public/data'))
 
-d = pd.read_csv('../../_analysis/reddit/data/reddit_recommendations.csv')
+d = pd.read_csv(REDDIT)
 d = d.sort_values('rec_comments', ascending=False).reset_index(drop=True)
 total = int(d.rec_comments.sum())
 cum = d.rec_comments.cumsum() / total
 half = int((cum >= 0.5).idxmax()) + 1
 
-g = json.load(open('public/data/gateway-graphs.json', encoding='utf-8'))
+g = json.load(open(OUT / 'gateway-graphs.json', encoding='utf-8'))
 # BGG rank: Bayesian average rank among non-duplicate games (same rule as build_gateway_graphs.py)
 bg = pd.read_parquet(DATA / 'games.parquet')
 fl = pd.read_parquet(DATA / 'game_flags.parquet')
@@ -37,5 +43,5 @@ out = {
     'top': top,
     'bgg_top': g['bgg_top'],
 }
-json.dump(out, open('public/data/reddit-mentions.json', 'w', encoding='utf-8'), ensure_ascii=False)
+json.dump(out, open(OUT / 'reddit-mentions.json', 'w', encoding='utf-8'), ensure_ascii=False)
 print(out['meta'], sum(1 for t in top if t['bgg_rank'] is None), 'top games without a BGG rank')

@@ -4,18 +4,22 @@ Counts games with at least one mechanic listed, as the analysis page does.
 """
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 FIRST = 1980
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
-games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition]) & (games.year_published >= FIRST)]
+games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition]) & (games.year_published.between(FIRST, PLOT_LAST_YEAR))]
 count = pd.read_parquet(DATA / "mechanics_long.parquet").drop_duplicates().groupby("bgg_id").size()
 n = games.bgg_id.map(count).fillna(0)
 used = games.assign(n=n)[n > 0]
@@ -35,7 +39,7 @@ for year in sorted({FIRST, 1990, 2000, 2010, 2020, last}):
                 bbox=dict(facecolor=SURFACE, edgecolor="none", pad=0.5))
 ax.set_xlim(FIRST - 0.8, last + 0.8)
 ax.set_ylim(0, (s["mean"] + s["std"]).max() * 1.1)
-ax.set_xticks(list(range(FIRST, 2020, 5)) + [last])
+ax.set_xticks(list(range(FIRST, PLOT_LAST_YEAR - 1, 5)) + [last])
 ax.grid(axis="y", color=GRID, lw=0.8)
 ax.set_axisbelow(True)
 for side in ("top", "right", "left"):
@@ -47,7 +51,8 @@ ax.set_ylabel("Mechanics per game", color=MUTED, fontsize=12)
 ax.set_title(f"Average mechanics per game by publication year, {FIRST}–{last}", loc="left", color=INK, fontsize=16, pad=14)
 ax.legend(frameon=False, loc="upper left", fontsize=11)
 fig.tight_layout()
-fig.savefig(HERE / "average_mechanics_by_year.png", facecolor=SURFACE)
+mark_incomplete(ax)
+fig.savefig(OUT / "average_mechanics_by_year.png", facecolor=SURFACE)
 
 print("games used:", len(used), "| left out, no mechanic:", int((n == 0).sum()), "| from", len(games))
-print(s.loc[[1980, 1990, 2000, 2010, 2020, 2021]].round(2).to_string())
+print(s.loc[[1980, 1990, 2000, 2010, 2020, PLOT_LAST_YEAR]].round(2).to_string())

@@ -4,16 +4,20 @@ Writes the list (mechanic_introductions.csv) and the graph of introductions per 
 """
 from pathlib import Path
 
+import sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import pandas as pd
 
 HERE = Path(__file__).resolve().parent
-DATA = Path.home() / "Downloads/Pudding Cup/Data" / "threnjen_parquet"
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
+DATA = TABLES
 MIN_GAMES = 5
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 dated = games[games.year_published.notna()]
@@ -25,9 +29,9 @@ intro = (n[n.games_that_year >= MIN_GAMES].sort_values("year_published")
          .groupby("mechanic", as_index=False).first()
          .rename(columns={"year_published": "year"}).astype({"year": int})
          .sort_values(["year", "mechanic"]))
-intro.to_csv(HERE / "mechanic_introductions.csv", index=False)
+intro.to_csv(OUT / "mechanic_introductions.csv", index=False)
 
-first, last = int(intro.year.min()), int(dated.year_published.max())
+first, last = int(intro.year.min()), min(int(dated.year_published.max()), PLOT_LAST_YEAR)
 per_year = intro.year.value_counts().reindex(range(first, last + 1), fill_value=0)
 
 BAR, INK, MUTED, GRID, SURFACE = "#2a78d6", "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
@@ -51,7 +55,8 @@ ax.tick_params(colors=MUTED, length=0, labelsize=12)
 ax.set_xlabel("First year with 5 or more games", color=MUTED, fontsize=12)
 ax.set_title(f"New mechanic introductions per year, {first}–{last}", loc="left", color=INK, fontsize=16, pad=16)
 fig.tight_layout()
-fig.savefig(HERE / "mechanic_introductions_per_year.png", facecolor=SURFACE)
+mark_incomplete(ax)
+fig.savefig(OUT / "mechanic_introductions_per_year.png", facecolor=SURFACE)
 
 never = sorted(set(mech.mechanic[mech.bgg_id.isin(games.bgg_id)]) - set(intro.mechanic))
 print("games:", len(dated), "of", len(games), "| introduced:", len(intro), "| never reached:", len(never))
