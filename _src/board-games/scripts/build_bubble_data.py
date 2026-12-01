@@ -125,6 +125,9 @@ def main():
     games = pd.read_parquet(DATA / "games.parquet")
     flags = pd.read_parquet(DATA / "game_flags.parquet")
     games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])].copy()
+    # BGG rank as on the site: position by Bayesian average among the de-duplicated games (as the
+    # catan-again builders build_game_stats.py / build_data.py compute it)
+    games["bgg_rank"] = games.bayes_avg_rating.rank(ascending=False, method="min").astype(int)
     games["key"] = games.name.map(norm)
     by_id = games.set_index("bgg_id")
     most_rated = (games.sort_values("num_user_ratings", ascending=False)
@@ -197,6 +200,7 @@ def main():
         out.append({
             "bgg_id": bid,
             "rank": clean(int(r["rank"])),
+            "bgg_rank": clean(g.bgg_rank),
             "name": g["name"],
             "list_name": r["game"],
             "year": clean(g.year_published),

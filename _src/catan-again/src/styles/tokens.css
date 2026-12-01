@@ -4,6 +4,7 @@
   Every component uses these, never raw colours.
 */
 :root {
+	color-scheme: light; /* light page: native scrollbars and controls stay light */
 	--paper: #f2efea; /* Dogs with Jobs' warm off-white */
 	--paper-deep: #e6e1d8;
 	--card: #fbf9f5;

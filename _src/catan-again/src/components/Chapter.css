@@ -207,6 +207,9 @@
 	}
 }
 @media (min-width: 860px) and (prefers-reduced-motion: reduce) {
+	.chapter-stack {
+		transition: none;
+	}
 	.stack-item {
 		transform: none;
 		transition: opacity 150ms linear;
