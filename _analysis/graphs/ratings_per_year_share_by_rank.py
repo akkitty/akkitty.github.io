@@ -12,11 +12,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 MARKS = (1, 5, 10, 20, 50)
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games.merge(flags[["bgg_id", "duplicate_edition"]], on="bgg_id")
 g = games[~games.duplicate_edition]

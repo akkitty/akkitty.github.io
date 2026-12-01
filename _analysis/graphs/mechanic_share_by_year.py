@@ -13,12 +13,13 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 FIRST_YEAR, TOP_N = 1980, 20
 FLAGGED = "--flagged" in sys.argv[1:]
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 mech = pd.read_parquet(DATA / "mechanics_long.parquet")
@@ -92,6 +93,7 @@ ax.set_title(f"Share of each year's games using the top {SHOW_N} mechanics, "
              f"{FIRST_YEAR}–{last}" + (", flagged games only" if FLAGGED else ""), loc="left", color=INK, fontsize=15, pad=16)
 fig.subplots_adjust(left=0.045, right=0.78, top=0.93, bottom=0.07)
 out = OUT / ("mechanic_share_by_year" + ("_top10" if SHOW_N == 10 else "") + ("_flagged" if FLAGGED else "") + ".png")
+mark_incomplete(ax)
 fig.savefig(out, facecolor=SURFACE)
 print(out, "| games:", len(shown), "| of", len(games))
 print("new in top:", [n for n in top if n not in every_top], "| dropped:", [n for n in every_top if n not in top]) if SHOW_N == TOP_N else print("shown:", top)

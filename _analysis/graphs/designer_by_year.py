@@ -9,11 +9,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 DESIGNER = "Reiner Knizia"
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 designers = pd.read_csv(RAW / "designers_reduced.csv", encoding="utf-8-sig", usecols=["BGGId", DESIGNER])
@@ -49,12 +50,14 @@ for year, v in per_year[per_year > 0].items():
 ax.set_ylim(0, per_year.max() * 1.12)
 ax.set_ylabel("Games", color=MUTED, fontsize=12)
 fig.tight_layout()
+mark_incomplete(ax)
 fig.savefig(OUT / "knizia_games_per_year.png", facecolor=SURFACE)
 
 fig, ax = chart(f"Average rating of {DESIGNER}'s games, by publication year ({len(dated)} games, one dot each)")
 ax.scatter(dated.year_published, dated.avg_rating, s=38, color=DOT, alpha=0.6, edgecolors=SURFACE, linewidths=0.8)
 ax.set_ylabel("Average user rating (out of 10)", color=MUTED, fontsize=12)
 fig.tight_layout()
+mark_incomplete(ax)
 fig.savefig(OUT / "knizia_ratings_by_year.png", facecolor=SURFACE)
 
 print("games:", len(his), "| with a year:", len(dated), "| years:", first, "to", dated.year_published.max())

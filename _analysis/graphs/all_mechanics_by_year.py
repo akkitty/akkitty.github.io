@@ -12,12 +12,13 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 FIRST_YEAR, COLS, ROWS = 1980, 5, 8
 KIND = "theme" if "--themes" in sys.argv[1:] else "mechanic"
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 shown = games[games.year_published.between(FIRST_YEAR, PLOT_LAST_YEAR)]
@@ -61,6 +62,9 @@ for n, names in enumerate(sheets, 1):
     fig.suptitle(f"Share of each year's games with each {KIND}, {FIRST_YEAR}–{last}. Sheet {n} of {len(sheets)}. "
                  "Each graph has its own scale.", x=0.01, ha="left", color=INK, fontsize=13)
     fig.tight_layout(rect=(0, 0, 1, 0.985), h_pad=1.6)
+    for ax in axes.flat:
+        if ax.axison:
+            mark_incomplete(ax, note=False)
     fig.savefig(OUT / f"all_{KIND}s_sheet{n}.png", facecolor=SURFACE)
     plt.close(fig)
 

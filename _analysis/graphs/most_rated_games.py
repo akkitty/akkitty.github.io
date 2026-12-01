@@ -9,11 +9,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 TOP = 100
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 top = games.sort_values(["num_user_ratings", "bgg_id"], ascending=[False, True]).head(TOP)

@@ -9,11 +9,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 FIRST = 1980
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games.merge(flags[["bgg_id", "duplicate_edition", "has_10plus_weight_votes"]], on="bgg_id")
 w = games[~games.duplicate_edition & games.game_weight.notna() & (games.year_published.between(FIRST, PLOT_LAST_YEAR))]
@@ -51,4 +52,5 @@ ax.set_ylabel("Average weight, on a 1 to 5 scale (axis shows 1 to 3)", color=MUT
 ax.set_title(f"Average game weight (complexity) by publication year, {FIRST}–{last}", loc="left", color=INK, fontsize=16, pad=14)
 ax.legend(frameon=False, loc="upper left", fontsize=11)
 fig.tight_layout()
+mark_incomplete(ax)
 fig.savefig(OUT / "weight_by_year.png", facecolor=SURFACE)

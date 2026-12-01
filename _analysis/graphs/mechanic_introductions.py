@@ -12,11 +12,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 MIN_GAMES = 5
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 dated = games[games.year_published.notna()]
@@ -54,6 +55,7 @@ ax.tick_params(colors=MUTED, length=0, labelsize=12)
 ax.set_xlabel("First year with 5 or more games", color=MUTED, fontsize=12)
 ax.set_title(f"New mechanic introductions per year, {first}–{last}", loc="left", color=INK, fontsize=16, pad=16)
 fig.tight_layout()
+mark_incomplete(ax)
 fig.savefig(OUT / "mechanic_introductions_per_year.png", facecolor=SURFACE)
 
 never = sorted(set(mech.mechanic[mech.bgg_id.isin(games.bgg_id)]) - set(intro.mechanic))

@@ -12,12 +12,13 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 FIRST_YEAR = 1980
 TOP_N = 10 if "--top10" in sys.argv[1:] else 20
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 themes = pd.read_parquet(DATA / "themes_long.parquet")
@@ -79,6 +80,7 @@ ax.set_xlabel("Year published", color=MUTED, fontsize=11)
 ax.set_title(f"Share of each year's games with the top {TOP_N} themes, {FIRST_YEAR}–{last}",
              loc="left", color=INK, fontsize=15, pad=16)
 fig.subplots_adjust(left=0.045, right=0.78, top=0.93, bottom=0.07)
+mark_incomplete(ax)
 fig.savefig(OUT / ("theme_share_by_year" + ("_top10" if TOP_N == 10 else "") + ".png"), facecolor=SURFACE)
 no_theme = int((~shown.bgg_id.isin(themes.bgg_id)).sum())
 print("games:", len(shown), "of", len(games), "| no theme:", no_theme, f"({no_theme / len(shown):.1%})")

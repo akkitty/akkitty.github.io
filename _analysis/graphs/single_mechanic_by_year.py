@@ -9,7 +9,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 FIRST_YEAR = 1980
 # file stem, mechanic as named in the data, title wording, game to mark, its year
@@ -42,6 +42,7 @@ EARLY_START = {"variable_player_powers": 1970}
 MARK_ONLY = {"Cosmic Encounter": 2008}  # game: year the data gives it
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 mech = pd.read_parquet(DATA / "mechanics_long.parquet")
@@ -98,6 +99,7 @@ for stem, mechanic, wording, game, year in GRAPHS:
     ax.set_title(f"Share of each year's games with {wording}, {first}–{last}",
                  loc="left", color=INK, fontsize=16, pad=16)
     fig.tight_layout()
+    mark_incomplete(ax)
     fig.savefig(OUT / f"{stem}_by_year.png", facecolor=SURFACE)
     plt.close(fig)
     marked = f"{share.loc[year]:.1f}%" if game else "-"

@@ -15,11 +15,12 @@ from matplotlib.patches import Patch
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 FIRST = 1980
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition]) & (games.year_published.between(FIRST, PLOT_LAST_YEAR))]
 used = games[games.mfg_playtime.notna()]
@@ -51,6 +52,7 @@ ax.legend(handles=[Line2D([], [], color=INK, lw=2.4, label="Median"),
                    Line2D([], [], color=MUTED, lw=1.4, label="10th to 90th percentile")],
           frameon=False, loc="upper right", fontsize=11)
 fig.tight_layout()
+mark_incomplete(ax)
 fig.savefig(OUT / "playtime_by_year.png", facecolor=SURFACE)
 
 print("games used:", len(used), "| no playtime:", len(games) - len(used))

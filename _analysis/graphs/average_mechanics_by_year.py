@@ -12,11 +12,12 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 FIRST = 1980
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition]) & (games.year_published.between(FIRST, PLOT_LAST_YEAR))]
 count = pd.read_parquet(DATA / "mechanics_long.parquet").drop_duplicates().groupby("bgg_id").size()
@@ -50,6 +51,7 @@ ax.set_ylabel("Mechanics per game", color=MUTED, fontsize=12)
 ax.set_title(f"Average mechanics per game by publication year, {FIRST}–{last}", loc="left", color=INK, fontsize=16, pad=14)
 ax.legend(frameon=False, loc="upper left", fontsize=11)
 fig.tight_layout()
+mark_incomplete(ax)
 fig.savefig(OUT / "average_mechanics_by_year.png", facecolor=SURFACE)
 
 print("games used:", len(used), "| left out, no mechanic:", int((n == 0).sum()), "| from", len(games))

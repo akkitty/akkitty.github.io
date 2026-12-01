@@ -13,12 +13,13 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 FIRST = 1980
 MIN_MECH_GAMES = 500  # graph 3 shows mechanics with at least this many of the games used
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games.merge(flags[["bgg_id", "duplicate_edition", "has_10plus_weight_votes"]], on="bgg_id", validate="one_to_one")
 games = games[~games.duplicate_edition]
@@ -67,6 +68,7 @@ ax.set_xticks(list(range(FIRST, PLOT_LAST_YEAR - 1, 5)) + [last])
 ax.set_xlabel("Year published", color=MUTED, fontsize=12)
 ax.set_ylabel("Average user rating (axis does not start at 0)", color=MUTED, fontsize=12)
 ax.legend(frameon=False, loc="upper left", fontsize=11)
+mark_incomplete(ax)
 save(fig, "rating_by_year.png")
 print("[1] games:", len(dated), "| Knizia:", len(knizia))
 print("    median rating by year:", q[0.5].loc[[1980, 1990, 2000, 2010, 2015, 2020, PLOT_LAST_YEAR]].round(2).to_dict())

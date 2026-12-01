@@ -13,7 +13,7 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, PLOT_LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 # stem, mechanic in the data, title wording, first year on the axis, game already marked (name, year)
 GRAPHS = [
@@ -29,6 +29,7 @@ GRAPHS = [
 ]
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 games = games[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])]
 raw = pd.read_csv(RAW / "games.csv", encoding="utf-8-sig", usecols=["BGGId", "Rank:boardgame"])
@@ -114,6 +115,7 @@ for stem, mechanic, wording, first, marked in GRAPHS:
                  f"Orange lines: its 10 highest rated games (BGG adjusted rating), with overall BGG rank up to {LAST_YEAR}",
                  loc="left", color=INK, fontsize=15, pad=14)
     fig.tight_layout(rect=(0, 0.03, 1, 1))
+    mark_incomplete(ax)
     fig.savefig(OUT / f"top_{stem}.png", facecolor=SURFACE)
     plt.close(fig)
     print(stem, "| marked on axis:", len(on_axis), "| off axis:", off_axis["name"].tolist())

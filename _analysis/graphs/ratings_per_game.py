@@ -15,13 +15,14 @@ from matplotlib.ticker import FixedLocator, FuncFormatter, NullLocator
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # -I leaves the script folder off sys.path
-from snapshot import TABLES, RAW, LAST_YEAR, OUT  # noqa: E402
+from snapshot import TABLES, RAW, LAST_YEAR, OUT, drop_future, mark_incomplete  # noqa: E402
 DATA = TABLES
 BLUE, INK, MUTED, GRID, SURFACE = "#2a78d6", "#0b0b0b", "#52514e", "#e4e3df", "#fcfcfb"
 WIDTH = 100  # ratings per bin on the linear graph
 CAP = 10_000  # most ratings shown on either graph (user's choice)
 
 games = pd.read_parquet(DATA / "games.parquet")
+games = drop_future(games)
 flags = pd.read_parquet(DATA / "game_flags.parquet")
 ratings = games.num_user_ratings[games.bgg_id.isin(flags.bgg_id[~flags.duplicate_edition])].dropna().astype(int)
 low, high = int(ratings.min()), int(ratings.max())
