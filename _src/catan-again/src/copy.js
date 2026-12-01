@@ -79,5 +79,25 @@ export const DETAILS = {
 export const FLOWCHART = {
 	heading: 'Exploring',
 	approved: 'Akash approved. This game is in my personal collection',
-	note: 'Let’s find you some new games you haven’t tried before, starting with ones you have. Dotted options are not in your beginning game, in case you want to explore past those bounds.'
+	note: 'Let’s find you some new games you haven’t tried before, starting with ones you have.',
+	// shown on its own line in a dashed box, like the dotted options themselves (user, 2026-12-01)
+	shelfBadge: 'On Akash’s shelf',
+	noteDotted: 'Dotted options are not in your beginning game, in case you want to explore past those bounds.',
+	// the hint when Next is pressed before answering the current question
+	nudge: {
+		first: 'Click on a category',
+		theme: 'Click on a theme',
+		mechanic: 'Click on a mechanic',
+		players: 'Click on a player count',
+		complexity: 'Click on a complexity',
+		time: 'Click on a play time'
+	},
+	results: {
+		best: 'Your best match',
+		shelf: 'From Akash’s shelf',
+		shelfAll: 'Matches everything you chose',
+		shelfMiss: 'Doesn’t match: ',
+		different: 'Something totally different',
+		differentNote: 'Maybe you want to try something totally different than what you think you want'
+	}
 };

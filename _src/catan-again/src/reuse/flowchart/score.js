@@ -54,7 +54,8 @@ export const MAX_POINTS =
 const LOG500 = Math.log(500);
 
 export function eligible(games, gw) {
-	return games.filter((g) => g.bgg_id !== gw.id && !EXCLUDED_IDS.has(g.bgg_id) && g.bayes >= MIN_BAYES);
+	// shelf_extra: the author's games outside the top 500, for the shelf card only (build_flowchart_data.py)
+	return games.filter((g) => !g.shelf_extra && g.bgg_id !== gw.id && !EXCLUDED_IDS.has(g.bgg_id) && g.bayes >= MIN_BAYES);
 }
 
 const plainShare = (have, picked) => (picked?.length ? picked.filter((x) => have.includes(x)).length / picked.length : 0);
@@ -240,4 +241,71 @@ export function opposite(games, c, steps, gw, pick, finals = []) {
 		})
 		.sort(byScore);
 	return list[0] ?? null;
+}
+
+// ---- The three end cards (user, 2026-12-01): best match, "From Akash's shelf", "Something totally different".
+
+/** Fit to the reader's answers only (the score without popularity, rating and the lighter lean). */
+export function criteriaFit(g, c, steps, gw) {
+	const p = scoreGame(g, c, steps, gw).parts;
+	return p.theme + p.mechanic + p.complexity + p.time + p.players;
+}
+
+/** The answered criteria a game does NOT meet, as short labels (same tests as matchesAll). */
+export function misses(g, c, steps, gw) {
+	const out = [];
+	const rel = (t) => g.themes.includes(t) || gw?.themeRelated?.[t]?.some((x) => g.themes.includes(x));
+	if (c.theme?.length && !c.theme.some(rel)) out.push(`theme ${c.theme.join(' / ')}`);
+	if (c.mechanic?.length && !c.mechanic.some((m) => g.mechanics.includes(m))) out.push(c.mechanic.join(' / '));
+	if (c.players) {
+		const o = find(steps.players, c.players);
+		if (!o.counts.every((n) => n >= g.min_players && n <= g.max_players)) out.push(o.label);
+	}
+	if (c.complexity) {
+		const o = find(steps.complexity, c.complexity);
+		if (weightFit(g.weight, o) < 1) out.push(o.label);
+	}
+	if (c.time) {
+		const o = find(steps.time, c.time);
+		if (timeFit(g, o) < 1) out.push(o.label);
+	}
+	return out;
+}
+
+/**
+ * Card 2, "From Akash's shelf": the owned game (collection.json by bgg_id; the data file carries every one,
+ * the ones outside the top 500 marked shelf_extra) with the best scoreGame total, the same scoring as the
+ * main pick. No quality floor (it's his shelf); the gateway (also another edition of it, by name) and `skip`
+ * ids are left out.
+ */
+export function shelfPick(games, c, steps, gw, skip = new Set()) {
+	const list = games
+		.filter((g) => g.owned && g.bgg_id !== gw.id && g.name !== gw.name && !skip.has(g.bgg_id))
+		.map((g) => scoreGame(g, c, steps, gw))
+		.sort(byScore);
+	const best = list[0];
+	return best ? { ...best, misses: misses(best.game, c, steps, gw) } : null;
+}
+
+/** Share of the eligible pool (lowest criteria fit) that counts as "totally different". */
+export const DIFFERENT_SHARE = 0.2;
+/** "Well known": within this popularity rank (number of BGG ratings) of the top 500. */
+export const WELL_KNOWN = 150;
+
+/**
+ * Card 3, "Something totally different". Rule: take the eligible games (quality floor, no gateway, none
+ * already shown), rank them by criteriaFit and keep the lowest-fitting DIFFERENT_SHARE (20%); of those, the
+ * highest-rated (BGG Bayesian average) among the WELL_KNOWN (pop_rank <= 150) wins; if none of them is that
+ * well known, the highest-rated of the whole 20%. Ties: more popular. Deterministic.
+ */
+export function differentPick(games, c, steps, gw, skip = new Set()) {
+	const fit = eligible(games, gw)
+		.filter((g) => !skip.has(g.bgg_id))
+		.map((g) => ({ g, f: criteriaFit(g, c, steps, gw) }))
+		.sort((a, b) => a.f - b.f || a.g.pop_rank - b.g.pop_rank);
+	const low = fit.slice(0, Math.max(1, Math.ceil(fit.length * DIFFERENT_SHARE))).map((x) => x.g);
+	const known = low.filter((g) => g.pop_rank <= WELL_KNOWN);
+	const pickFrom = known.length ? known : low;
+	const g = [...pickFrom].sort((a, b) => b.bayes - a.bayes || a.pop_rank - b.pop_rank)[0];
+	return g ? { ...scoreGame(g, c, steps, gw), misses: misses(g, c, steps, gw) } : null;
 }

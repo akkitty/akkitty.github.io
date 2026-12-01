@@ -253,3 +253,38 @@
 	position: relative;
 	z-index: 2;
 }
+
+/* The question's box: higher on desktop, so the nine bubbles fit under it within the screen; lower on
+   phones, so the bubbles (above it) leave the top of the screen to the arch. */
+@media (min-width: 860px) {
+	.step-box:has(.gw-ask) {
+		translate: 0 -24svh;
+	}
+}
+@media (max-width: 859px) {
+	.step-box:has(.gw-ask) {
+		translate: 0 15svh;
+	}
+}
+
+/* The question's box: higher on desktop, so the nine bubbles fit under it within the screen; lower on
+   phones, so the bubbles (above it) leave the top of the screen to the arch. */
+@media (min-width: 860px) {
+	.step-box:has(.gw-ask) {
+		translate: 0 -24svh;
+	}
+}
+@media (max-width: 859px) {
+	.step-box:has(.gw-ask) {
+		translate: 0 15svh;
+	}
+}
+.gw-sub {
+	margin-top: 0.45rem;
+	font-family: var(--font-ui);
+	font-size: var(--step-small);
+	font-stretch: normal;
+	letter-spacing: 0.02em;
+	color: var(--box-ink);
+	opacity: 0.8;
+}

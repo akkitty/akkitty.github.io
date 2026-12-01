@@ -644,3 +644,11 @@
 		opacity: 0;
 	}
 }
+
+/* the first two boxes float over the bubble map: slightly see-through, so the games show behind them;
+   ink on 84% paper over the map stays well above AA */
+#intro .step:nth-child(-n + 2 of .step) .step-box {
+	background: color-mix(in srgb, var(--box) 84%, transparent);
+	-webkit-backdrop-filter: blur(3px);
+	backdrop-filter: blur(3px);
+}

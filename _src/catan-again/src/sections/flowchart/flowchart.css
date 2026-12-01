@@ -30,6 +30,10 @@
 	font-size: var(--step-1);
 	line-height: 1.35;
 }
+.fc-note-dotted {
+	padding: 0.6rem 0.8rem;
+	border: 2px dashed var(--ink); /* the same outline as .fc-opt.is-dotted */
+}
 .fc-counter {
 	margin-top: 1.4rem;
 	font-size: var(--step-small);
@@ -310,10 +314,61 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 12px;
 }
-@media (min-width: 1000px) {
+/* three cards (best, shelf, different): stacked on phones, side by side from tablet width */
+.fc-finals {
+	grid-template-columns: minmax(0, 1fr);
+	gap: 16px;
+}
+@media (min-width: 700px) {
 	.fc-finals {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
+		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
+}
+.fc-tile {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+.fc-tile-btn {
+	flex: 1;
+}
+.fc-tile-note {
+	margin: 0;
+	font-family: var(--font-body);
+	font-size: 0.9375rem;
+	line-height: 1.35;
+	color: var(--ink);
+	text-wrap: pretty;
+}
+/* "Something totally different": the inverted card (the dark closer's ground and ink, 14:1) */
+.fc-tile.is-opposite .fc-tile-btn {
+	background: var(--field-chosen);
+	color: var(--field-chosen-ink);
+	border: 2px solid var(--field-chosen);
+}
+.fc-tile.is-opposite .fc-small {
+	color: var(--highlight);
+}
+.fc-tile.is-opposite .fc-approved-note,
+.fc-tile.is-opposite .fc-tile-year,
+.fc-tile.is-opposite .fc-axis {
+	color: var(--field-chosen-ink);
+	fill: var(--field-chosen-ink);
+}
+.fc-tile.is-opposite .fc-ref {
+	stroke: var(--field-chosen-ink);
+}
+.fc-tile.is-opposite .fc-ring,
+.fc-tile.is-opposite .fc-spoke {
+	stroke: rgb(243 239 230 / 0.3);
+}
+.fc-tile.is-opposite .fc-shape {
+	fill: rgb(140 203 228 / 0.25);
+	stroke: var(--label);
+}
+.fc-tile.is-opposite .fc-tile-note {
+	font-family: var(--font-display);
+	font-style: italic;
 }
 .fc-finals-key {
 	margin: -0.6rem 0 0;
@@ -341,10 +396,6 @@
 	transition:
 		transform 180ms var(--ease-out),
 		box-shadow 180ms var(--ease-out);
-}
-.fc-tile.is-opposite .fc-tile-btn {
-	background: transparent;
-	border: 2px dashed var(--ink-muted);
 }
 @media (hover: hover) and (pointer: fine) {
 	/* the card lifts off the page: up a little, with a real (offset, soft) shadow under it */
@@ -464,7 +515,6 @@
 .fc-tile .fc-radar svg {
 	width: 100%;
 	max-width: 150px;
-	margin-bottom: -1.6rem; /* the chart's square box is empty below the triangle's base labels */
 }
 .fc-tile .fc-axis {
 	font-size: 12px;
@@ -682,7 +732,7 @@
 .fc-spoke {
 	fill: none;
 	stroke: #d8cfbf;
-	stroke-width: 1;
+	stroke-width: 0.75;
 }
 .fc-axis {
 	fill: var(--ink-muted);
@@ -692,20 +742,15 @@
 .fc-ref {
 	fill: none;
 	stroke: var(--ink-muted);
-	stroke-width: 2;
-	stroke-dasharray: 5 4;
+	stroke-width: 1.25;
+	stroke-dasharray: 4 3;
 	stroke-linejoin: round;
 }
 .fc-shape {
 	fill: rgb(47 109 181 / 0.18);
 	stroke: var(--meeple-blue);
-	stroke-width: 2;
+	stroke-width: 1.25;
 	stroke-linejoin: round;
-}
-.fc-dot {
-	fill: var(--meeple-blue);
-	stroke: var(--card);
-	stroke-width: 2;
 }
 .fc-hit {
 	fill: transparent;
@@ -795,5 +840,107 @@
 	.fc-lines path {
 		stroke-dasharray: none;
 		animation: none;
+	}
+}
+
+/* the "Click on a ..." hint, just above the fixed Next button (Pager.css), fading out in ~1.5 s */
+.fc-nudge {
+	position: fixed;
+	right: var(--gutter);
+	bottom: calc(max(16px, env(safe-area-inset-bottom)) + 58px);
+	z-index: 51;
+	margin: 0;
+	pointer-events: none;
+}
+.fc-nudge-pop {
+	display: block;
+	padding: 0.45rem 0.75rem;
+	background: var(--ink);
+	color: var(--card);
+	font-family: var(--font-ui);
+	font-size: 0.9375rem;
+	font-weight: 600;
+	box-shadow: 0 8px 18px -10px rgb(20 18 16 / 0.5);
+	animation: fc-nudge 1.5s var(--ease-out) forwards;
+}
+@keyframes fc-nudge {
+	0% { opacity: 0; transform: translateY(6px); }
+	12% { opacity: 1; transform: none; }
+	70% { opacity: 1; }
+	100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.fc-nudge-pop {
+		animation: fc-nudge-still 1.5s linear forwards;
+	}
+	@keyframes fc-nudge-still {
+		0%, 80% { opacity: 1; }
+		100% { opacity: 0; }
+	}
+}
+
+/* "On Akash's shelf" rosette, pinned to the card's top-right corner (any of the three cards) */
+.fc-tile {
+	position: relative;
+}
+.fc-rosette {
+	position: absolute;
+	top: -12px;
+	right: -8px;
+	z-index: 2;
+	rotate: 10deg;
+	pointer-events: none;
+	filter: drop-shadow(0 3px 3px rgb(20 18 16 / 0.3));
+}
+.fc-rosette svg {
+	display: block;
+	overflow: visible;
+}
+.fc-rosette-badge {
+	fill: var(--highlight);
+	stroke: var(--ink);
+	stroke-width: 1.4;
+	stroke-linejoin: round;
+}
+.fc-rosette-ribbon {
+	fill: var(--meeple-red);
+	stroke: var(--ink);
+	stroke-width: 1.2;
+	stroke-linejoin: round;
+}
+.fc-rosette-ring {
+	fill: none;
+	stroke: var(--ink);
+	stroke-width: 1;
+	stroke-dasharray: 1.5 1.5;
+}
+.fc-rosette-thumb {
+	fill: var(--ink);
+}
+/* on the dark card: a light rim so the ink outline doesn't sink into the ground */
+.fc-tile.is-opposite .fc-rosette {
+	filter: drop-shadow(0 0 0 var(--card)) drop-shadow(0 3px 3px rgb(0 0 0 / 0.5));
+}
+.fc-tile.is-opposite .fc-rosette-badge,
+.fc-tile.is-opposite .fc-rosette-ribbon {
+	stroke: var(--card);
+}
+.fc-rosette.is-inline {
+	position: static;
+	display: inline-block;
+	vertical-align: middle;
+	margin-right: 0.35rem;
+	rotate: -6deg;
+	filter: none;
+}
+.fc-rosette.is-inline svg {
+	width: 26px;
+	height: 31px;
+}
+/* phones: the card is full width, so keep the rosette inside the edge */
+@media (max-width: 699px) {
+	.fc-rosette:not(.is-inline) {
+		top: -14px;
+		right: 6px;
 	}
 }

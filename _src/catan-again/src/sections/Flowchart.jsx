@@ -53,6 +53,7 @@ export default function Flowchart() {
 					{FLOWCHART.heading}
 				</h2>
 				<p className="fc-note">{FLOWCHART.note}</p>
+				<p className="fc-note fc-note-dotted">{FLOWCHART.noteDotted}</p>
 			</div>
 			<div className="fc-main">
 				{games ? (

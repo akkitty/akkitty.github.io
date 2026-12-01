@@ -5,6 +5,9 @@ flowchart scores on: weight, players, playtime, themes and mechanics. Run with t
     python -I build_flowchart_data.py
 Optional environment overrides (defaults = the 2021 build): PC_TABLES (parquet folder), PC_RAW (folder
 with the raw games.csv), PC_OUT (output folder), PC_BOXES (box image folder), PC_SOURCE_LABEL (meta source).
+Also adds every game in the author's collection (_src/catan-again/public/data/collection.json, by its own
+bgg_id, so newer editions flagged as duplicates are kept) that is outside the top 500, marked
+"shelf_extra": true: the frontend uses those for the "From Akash's shelf" card only.
 """
 import json
 import os
@@ -26,6 +29,7 @@ USER_THEMES = HERE.parents[1] / "_src/board-games/scripts/data/board_game_themes
 # Box thumbnails (bubble map's 200 plus the flowchart's picks, see process_flowchart_boxes.py).
 BOXES = Path(os.environ.get("PC_BOXES", HERE.parents[1] / "_src/board-games/static/images/boxes"))
 TOP_N = 500
+COLLECTION = HERE.parents[1] / "_src/catan-again/public/data/collection.json"
 
 # Step 8 ("finally ask for a theme", draft reading): the 9 story themes of the bubble map. Games on the
 # user's list keep the user's main and sub theme. Other games get story themes from their BGG theme tags
@@ -59,11 +63,22 @@ fl = pd.read_parquet(DATA / "game_flags.parquet")
 themes = pd.read_parquet(DATA / "themes_long.parquet")
 mechs = pd.read_parquet(DATA / "mechanics_long.parquet")
 
+g_all = g
 g = g[g.bgg_id.isin(fl.bgg_id[~fl.duplicate_edition])].copy()
 n_all = len(g)
 g["pop_rank"] = g.num_user_ratings.rank(ascending=False, method="min").astype(int)
 g["bgg_rank"] = g.bayes_avg_rating.rank(ascending=False, method="min").astype(int)
 top = g.sort_values(["num_user_ratings", "bgg_id"], ascending=[False, True]).head(TOP_N)
+ids = set(top.bgg_id)
+
+# The author's shelf games outside the top 500 (any edition: the collection's own ids). Their ranks are
+# where they would sit among the non-duplicate games.
+shelf_ids = {int(x["bgg_id"]) for x in json.loads(COLLECTION.read_text(encoding="utf-8"))["games"]}
+extra = g_all[g_all.bgg_id.isin(shelf_ids - ids)].copy()
+extra["pop_rank"] = [int((g.num_user_ratings > v).sum()) + 1 for v in extra.num_user_ratings]
+extra["bgg_rank"] = [int((g.bayes_avg_rating > v).sum()) + 1 for v in extra.bayes_avg_rating]
+missing_shelf = shelf_ids - ids - set(extra.bgg_id)
+top = pd.concat([top, extra.sort_values(["num_user_ratings", "bgg_id"], ascending=[False, True])])
 ids = set(top.bgg_id)
 
 raw = pd.read_csv(RAW, usecols=["BGGId", "Cat:War", "Cat:Party"]).set_index("BGGId")
@@ -102,6 +117,7 @@ def num(v, nd=None):
 rows = []
 for r in top.itertuples():
     rows.append({
+        **({"shelf_extra": True} if int(r.bgg_id) not in set(top.bgg_id.iloc[:TOP_N]) else {}),
         "bgg_id": int(r.bgg_id),
         "name": r.name,
         "year": num(r.year_published),
@@ -138,13 +154,14 @@ OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
 
 # ---- checks printed for the notes ----
+print(f"shelf extras: {len(extra)} ({', '.join(extra.name)}); not in the tables: {sorted(missing_shelf) or 'none'}")
 print(f"wrote {OUT.name}: {len(rows)} games, {OUT.stat().st_size / 1024:.0f} KB; "
-      f"cut-off {top.num_user_ratings.min()} ratings")
+      f"cut-off {top.num_user_ratings.iloc[:TOP_N].min()} ratings")
 by_owned = set(g.sort_values("num_owned", ascending=False).head(TOP_N).bgg_id)
 print(f"top {TOP_N} by ratings vs by owners: {len(ids & by_owned)} games in both")
 print(f"no theme tag: {sum(1 for r in rows if not r['themes'])}, no mechanic: "
       f"{sum(1 for r in rows if not r['mechanics'])}")
-print(f"weight median {top.game_weight.median():.2f}; com_min != pub playtime: "
+print(f"weight median {top.game_weight.iloc[:TOP_N].median():.2f}; com_min != pub playtime: "
       f"{(top.com_min_playtime != top.mfg_playtime).sum()}; com_max != pub: "
       f"{(top.com_max_playtime != top.mfg_playtime).sum()}")
 
@@ -166,7 +183,7 @@ CURATED = {
     "Love Letter": (["Renaissance"], ["Deduction", "Hand Management", "Player Elimination", "Score-and-Reset Game"]),
 }
 all_t, all_m = set(themes.theme), set(mechs.mechanic)
-by_name = {r["name"]: r for r in rows}
+by_name = {r["name"]: r for r in rows if not r.get("shelf_extra")}
 for name, (ts, ms) in CURATED.items():
     r = by_name[name]
     bad = [x for x in ts if x not in all_t] + [x for x in ms if x not in all_m]

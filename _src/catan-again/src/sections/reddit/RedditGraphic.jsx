@@ -176,7 +176,7 @@ export default function RedditGraphic({ phase }) {
 			{D && F && L && <Scene D={D} F={F} L={L} phase={phase} look={look} />}
 			{F && (
 				<p className="reddit-source" style={{ top: F.source, left: F.A.x, maxWidth: F.W - F.A.x - 16 }}>
-					r/boardgames recommendation threads 2015 to Nov 2026; BGG 2021 data
+					r/boardgames recommendation threads 2015 to Nov 2026; BGG 2026 data
 				</p>
 			)}
 			{D && (

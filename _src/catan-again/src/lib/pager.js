@@ -72,7 +72,16 @@ function go(y) {
 	listeners.forEach((f) => f());
 }
 
+// A section can hold Next back (the flowchart's unanswered question): the gate returns true to block.
+let gate = null;
+export function setNextGate(f) {
+	gate = f;
+	return () => {
+		if (gate === f) gate = null;
+	};
+}
 export function next() {
+	if (gate?.()) return;
 	const y = current();
 	const s = stops().find((v) => v > y + 4);
 	if (s != null) go(s);
