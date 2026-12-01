@@ -8,7 +8,9 @@ Run from anywhere:
 
 Paths (environment variables, all optional):
     PUDDING_DATA   folder with games.parquet and game_flags.parquet
-                   (default: ~/Downloads/Pudding Cup/Data/threnjen_parquet)
+                   (default: ~/Downloads/Pudding Cup/Data/threnjen_parquet; PC_TABLES also accepted)
+    PC_OUT         folder for bubble-games.json and box-credits.json (default: static/data)
+    PC_IMAGES      folder holding games/ and boxes/ image folders (default: static/images)
     BUBBLE_CSV     the game list (default: scripts/data/board_game_themes.csv)
     THRENJEN_RAW   folder with the raw threnjen CSVs, for publishers_reduced.csv (default:
                    ~/Downloads/Pudding Cup/Data/boardgames_threnjen/datasets/threnjen/
@@ -18,8 +20,8 @@ CSV columns: rank, game, main_theme, sub_theme, description, bgg_id, bgg_url, li
 
 Rules
 - Join on the CSV's bgg_id. Duplicate editions (game_flags.duplicate_edition) are left out.
-- Name check: if the data's name for that bgg_id differs from the CSV name (ignoring capitals
-  and spaces) and the CSV name matches another game in the data, the game the user named is
+- Name check: if the data's name for that bgg_id differs from the CSV name (ignoring capitals,
+  spaces, and a subtitle the data name adds after a colon) and the CSV name matches another game in the data, the game the user named is
   used and a warning is printed. Known case: row 134, "Sherlock Holmes Consulting Detective:
   The Thames Murders & Other Cases" has bgg_id 204305 (Jack the Ripper & West End Adventures,
   2016); the script uses 2511 (The Thames Murders), as the user decided (2026-11-29).
@@ -51,14 +53,16 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 SITE = HERE.parent
 DATA = Path(os.environ.get(
-    "PUDDING_DATA", Path.home() / "Downloads" / "Pudding Cup" / "Data" / "threnjen_parquet"))
+    "PUDDING_DATA", os.environ.get("PC_TABLES") or Path.home() / "Downloads" / "Pudding Cup" / "Data" / "threnjen_parquet"))
 CSV = Path(os.environ.get("BUBBLE_CSV", HERE / "data" / "board_game_themes.csv"))
-OUT = SITE / "static" / "data" / "bubble-games.json"
-IMAGES = SITE / "static" / "images" / "games"
-BOXES = SITE / "static" / "images" / "boxes"
-BOX_CREDITS = SITE / "static" / "data" / "box-credits.json"
+OUT_DIR = Path(os.environ.get("PC_OUT", SITE / "static" / "data"))
+IMG_DIR = Path(os.environ.get("PC_IMAGES", SITE / "static" / "images"))
+OUT = OUT_DIR / "bubble-games.json"
+IMAGES = IMG_DIR / "games"
+BOXES = IMG_DIR / "boxes"
+BOX_CREDITS = OUT_DIR / "box-credits.json"
 RAW = Path(os.environ.get(
-    "THRENJEN_RAW", Path.home() / "Downloads" / "Pudding Cup" / "Data" / "boardgames_threnjen" /
+    "THRENJEN_RAW", os.environ.get("PC_RAW") or Path.home() / "Downloads" / "Pudding Cup" / "Data" / "boardgames_threnjen" /
     "datasets" / "threnjen" / "board-games-database-from-boardgamegeek" / "versions" / "4"))
 
 THEMES = ["party", "art", "economic", "history", "war", "scifi", "horror", "fantasy", "nature"]
@@ -150,7 +154,9 @@ def main():
                       "(or a duplicate edition); matching by name")
             bid = int(most_rated[key]) if key in most_rated.index else None
             url = None
-        elif norm(by_id.at[bid, "name"]) != key and key in most_rated.index:
+        elif (norm(by_id.at[bid, "name"]) != key and key in most_rated.index
+              and not norm(by_id.at[bid, "name"]).startswith(key + ":")):
+            # (a data name that only adds a subtitle, e.g. 2026 "Eclipse: New Dawn for the Galaxy", is kept)
             alt = int(most_rated[key])
             print(f"WARNING row {r['rank']}: CSV name {r['game']!r} but bgg_id {bid} is "
                   f"{by_id.at[bid, 'name']!r}; using {alt} (the name written)")
@@ -232,7 +238,7 @@ def main():
     n_img = sum(g["image"] is not None for g in out)
     n_desc = sum(g["description"] is not None for g in out)
     print(f"Wrote {len(out)} games ({n_img} images, {n_desc} descriptions, "
-          f"{sum(g['is_anchor'] for g in out)} anchors) to {OUT.relative_to(SITE)}")
+          f"{sum(g['is_anchor'] for g in out)} anchors) to {OUT}")
 
 
 if __name__ == "__main__":

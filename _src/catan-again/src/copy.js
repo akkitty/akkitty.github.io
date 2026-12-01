@@ -41,10 +41,10 @@ export const REDDIT_HEADING = 'here’s what I found';
 export const REDDIT = [
 	[
 		{
-			t: 'I scraped r/boardgames for recommendation threads over the past 10 years, saving every comment. I then took a list of the top 2000 games (from BGG) and counted the mentions of each one.'
+			t: 'I scraped r/boardgames for recommendation threads over the past 10 years, saving every comment. I then took a list of the top 4,300 games (from BGG) and counted the mentions of each one.'
 		}
 	],
-	[{ t: 'I found that the top ' }, { n: '2.8%' }, { t: ' of games make up ' }, { n: '50%' }, { t: ' of all mentions.' }],
+	[{ t: 'I found that the top ' }, { n: '2.2%' }, { t: ' of games make up ' }, { n: '50%' }, { t: ' of all mentions.' }],
 	[{ t: 'However, when compared to overall ranking...' }, { br: true }, { t: 'These ubiquitous games don’t even break the ' }, { n: 'top 100' }],
 	[{ t: 'This is explained by an idea called ‘gateway games’' }]
 ];

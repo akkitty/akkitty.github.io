@@ -12,7 +12,7 @@ def st(path, total_list):
     return o, d
 a, da = st('data/reddit_recommendations.csv', 2789)
 b, db = st('data_2026/reddit_recommendations.csv', 3592)
-c, dc = st('data_all2026/reddit_recommendations.csv', 4318)
+c, dc = st('data_all2026/reddit_recommendations.csv', 4313)
 for k in a: print(k, '|', a[k], '|', b[k], '|', c[k])
 ia, ic = set(da.bgg_id), set(dc.bgg_id)
 ent = dc[dc.bgg_id.isin(ic - ia)]; left = da[da.bgg_id.isin(ia - ic)]
